@@ -64,7 +64,7 @@ The [interaction lab](docs/interaction-lab/index.html) adds a replayable complet
 
 ## First playable milestone
 
-**Available in this alpha:** Find Countries across the whole world, by subregion or continent, with hints, found/remaining lists, reveal/skip, a completed-map postcard, review, and local perfect-time records. Countries & Areas includes overseas places such as French Guiana.
+**Available in this alpha:** Find Countries across the whole world, by subregion or continent, with hints, found/remaining lists, reveal/skip, a completed-map postcard, review, and local perfect-time records. Countries & Areas includes overseas territories and places such as French Guiana.
 
 Later versions add country recall, capitals, flags, mistake review, and country packs. The Philippines comes first, followed by the USA and UK.
 
