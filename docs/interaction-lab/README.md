@@ -1,5 +1,5 @@
 # Completion depth and country-shaped flags
-
+larp
 Run `node scripts/preview.mjs` from the repository root, then open `/interaction-lab/`.
 
 This is a design experiment. It is not the application scaffold, a playable quiz, or a completed 1:1 reproduction of Farflung's motion. Session numbers and lists are illustrative.
