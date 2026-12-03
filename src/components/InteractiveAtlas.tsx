@@ -8,7 +8,7 @@ import { longitudeInterval } from '../map/grid';
 import { AtlasMap } from './AtlasMap';
 import { captureMap, paintResolved } from '../map/completion';
 import type { Session } from '../game/session';
-import { paintArrow } from '../map/feedback';
+import { paintArrow, feedbackBounds } from '../map/feedback';
 import { borderLines } from '../map/borders';
 import { oceanWaves } from '../map/cartography';
 import { gridPainter } from '../map/grid-renderer';
@@ -77,7 +77,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ area, expanded,
           if (zoomInButton.current) zoomInButton.current.disabled = atlas.getZoom() >= 11.99;
           if (zoomOutButton.current) zoomOutButton.current.disabled = atlas.getZoom() <= .31;
           if (gridCanvas.current) paintGrid(gridCanvas.current, atlas);
-          if (overlay.current) paintResolved(overlay.current, atlas, dataRef.current ?? data, latest.current.answered, latest.current.complete);
+          if (overlay.current) paintResolved(overlay.current, atlas, dataRef.current ?? data, latest.current.answered, latest.current.complete, feedbackBounds(atlas,data,latest.current.wrong ?? null,latest.current.targetId,!!latest.current.hintId));
           if (feedbackCanvas.current) paintArrow(feedbackCanvas.current, atlas, data, latest.current.wrong ?? null, latest.current.targetId, !!latest.current.hintId);
           if (container.current) {
             container.current.parentElement!.dataset.mapZoom = atlas.getZoom().toFixed(2);
@@ -103,7 +103,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ area, expanded,
           atlas.addLayer({ id: 'coast-ink', type: 'line', source: 'coast', paint: { 'line-color': '#3a2c1d', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.2, 6, 1.5, 12, 2.2] } });
           atlas.addLayer({ id: 'hover-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#f8f0dc', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], .16, 0] } });
           atlas.addLayer({ id: 'wrong-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#c0362d', 'fill-opacity': ['case', ['boolean', ['feature-state', 'wrong'], false], .24, 0] } });
-          atlas.addLayer({ id: 'selection-border', type: 'line', source: 'places', paint: { 'line-color': ['case', ['any', ['boolean', ['feature-state', 'hint'], false], ['boolean', ['feature-state', 'wrong'], false]], '#c0362d', '#2b2118'], 'line-width': ['case', ['boolean', ['feature-state', 'hint'], false], 3, ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 1.6]], 'line-opacity': ['case', ['any', ['boolean', ['feature-state', 'selected'], false], ['boolean', ['feature-state', 'hint'], false], ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'wrong'], false]], 1, 0] } });
+          atlas.addLayer({ id: 'selection-border', type: 'line', source: 'places', paint: { 'line-color': ['case', ['boolean', ['feature-state', 'wrong'], false], '#c0362d', '#2b2118'], 'line-width': ['case', ['boolean', ['feature-state', 'hint'], false], 3, ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 1.6]], 'line-opacity': ['case', ['any', ['boolean', ['feature-state', 'selected'], false], ['boolean', ['feature-state', 'hint'], false], ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'wrong'], false]], 1, 0] } });
           const points = data.features.map(feature => {
             const metrics = shapeMetrics(feature);
             const opacity = Object.fromEntries(Array.from({ length: 49 }, (_, i) => [`a${i}`, aidOpacity(metrics.size, i / 4)]));
