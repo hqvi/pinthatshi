@@ -213,3 +213,19 @@ test('regional thumbnails frame local geography without pulling all of Siberia i
   const source=shapeMetrics(geography.features.find(f=>f.id==='RUS')).bounds;
   assert.ok(source[2]>150); // Framing never alters the actual quiz polygon.
 });
+
+test('region-card framing contains selected coastlines outside nominal area boxes', () => {
+  for(const id of ['southern-asia','northern-africa','north-central-america','oceania']) {
+    const area=findArea(id),members=geography.features.filter(f=>inScope(f.properties,area,false));
+    const [w,s,e,n]=framing(geography,area,new Set(members.map(f=>f.id))),mid=(w+e)/2;
+    for(const feature of members){
+      const polygons=feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates;
+      for(const polygon of polygons)for(const [lon,lat] of polygon[0]){
+        const wrapped=lon+Math.round((mid-lon)/360)*360;
+        assert.ok(wrapped>=w && wrapped<=e && lat>=s && lat<=n,`${id}: ${feature.id} clipped at ${lon},${lat}`);
+      }
+    }
+  }
+  const globe=framing(geography,world,new Set());
+  assert.ok(globe[3]>=84,'Greenland should fit in the world overview');
+});

@@ -59,4 +59,12 @@ Country plaques are placed in geographic order. Both rectangles and connecting s
 
 Validation: 34 tests and production build pass. A separate local Caribbean fixture with eleven found countries and a Barbados-to-Dominica wrong guess checked dense labels, both hint stages, black reveal outlines, and RMB zoom. No browser errors were recorded. Overlay p95 ranged from 1.8 ms before feedback exclusions to 7.6 ms during the final dense/zoomed check; these local overlay timings do not establish whole-page FPS.
 
+### 2026-12-03 — Controls guide and full region-card context
+
+The round footer includes a compact mouse-button guide beside Hint: left-click pins, right-click zooms, scrolling zooms, and dragging pans. A coarse-pointer device gets tap/pinch/drag instructions instead. Round options retain the keyboard shortcuts.
+
+Region SVGs fit their selected-country bounds with `meet`; only the physical panel edge clips the map. Removing the internal geographic clip lets neighboring countries fill the previously empty strips. Surrounding countries have stronger borders while retaining muted fills. Selected coastlines beyond the nominal area rectangle, including Iran and Sudan, now contribute to the fitted bounds. European Russia retains local framing; the world overview includes Greenland's northern coast.
+
+Validation: 35 tests and production build pass. Reviewed the Asia region-card grid and round footer in the browser, checked a 390 × 844 layout without horizontal overflow, and found no browser errors.
+
 Grid/coordinate overlays draw synchronously from MapLibre camera frames, with 180ms spacing crossfades and spacing hysteresis; GPU waves keep stable geographic positions. The interface does not ease overlays behind the camera. Region-card hover uses a 160ms translation/border response; the mode card straightens from a slight tilt over 180ms. Streak banners use a brief entrance, with gold confetti only at ten and later milestones. Keyboard celebrations omit positional entrances, and reduced motion removes particle travel and tilt.

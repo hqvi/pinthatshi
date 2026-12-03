@@ -312,6 +312,14 @@ h2 { font-size: 22px; }
 .round-options > div { position: absolute; bottom: 42px; left: 0; z-index: 6; background: var(--paper-texture), var(--paper); border: 1px solid var(--ink); box-shadow: 3px 3px var(--ink); width: 235px; padding: 10px 15px; display: grid; gap: 5px; }
 .round-options .text-action { text-align: left; }
 .round-options small { font-size: 15px; color: var(--ink-2); }
+.quiz-tools { flex: 1; min-width: 0; }
+.map-controls-guide { color: var(--ink-2); font-size: 15px; line-height: 1.2; }
+.mouse-controls { display: flex; flex-wrap: wrap; gap: 5px 12px; }
+.mouse-controls > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mouse-controls svg { flex-shrink: 0; color: var(--ink); }
+.touch-controls { display: none; }
+.quiz-tools .round-options summary { padding: 8px 0 0; }
+@media (pointer: coarse) { .mouse-controls { display: none; } .touch-controls { display: inline; } }
 .unfound-dot { border: 1px solid var(--pencil); border-radius: 50%; width: 8px; height: 8px; margin-right: 7px; flex-shrink: 0; }
 .answer-lists li { font-size: 16px; letter-spacing: .02em; }
 .save-notice { order: 4; }
