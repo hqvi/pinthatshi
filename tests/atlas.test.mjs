@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { coordinateLabel, gridStep, gridValues, longitudeInterval } from '../src/map/grid.ts';
 import { inScope, normalizeAnswer, primaryContinent } from '../src/map/scope.ts';
 import { scopeColors, palette } from '../src/map/palette.ts';
-import { aidOpacity, containsPoint, shapeMetrics, framing } from '../src/map/geometry.ts';
+import { aidOpacity, containsPoint, shapeMetrics, framing, fitThumbnailBox } from '../src/map/geometry.ts';
+import { pickSmallPlace } from '../src/map/selection.ts';
 import { borderLines } from '../src/map/borders.ts';
 import { directionAngle, hintRing, arrowFeedback } from '../src/map/feedback.ts';
 import { layoutLabels, leaderTouchesRect, leadersConflict } from '../src/map/completion.ts';
@@ -228,4 +229,30 @@ test('region-card framing contains selected coastlines outside nominal area boxe
   }
   const globe=framing(geography,world,new Set());
   assert.ok(globe[3]>=84,'Greenland should fit in the world overview');
+});
+
+test('thumbnail viewports fill wide and tall panels without cropping fitted geography', () => {
+  const original=[120,230,80,160];
+  for(const aspect of [1.45,1.9,3.2,.8]){
+    const [x,y,w,h]=fitThumbnailBox(original,aspect);
+    assert.ok(Math.abs(w/h-aspect)<1e-9);
+    assert.ok(x<=original[0] && y<=original[1]);
+    assert.ok(x+w>=original[0]+original[2] && y+h>=original[1]+original[3]);
+  }
+});
+
+test('easy selection keeps tiny targets usable and picks forgiving desktop/touch hits without a GPU layer', () => {
+  const feature=geography.features.find(f=>f.id==='MDV'),metrics=shapeMetrics(feature);
+  const map={getCenter:()=>({lng:metrics.anchor[0]}),getZoom:()=>4,project:([lon,lat])=>({x:lon*10,y:mercatorY(lat)*3600})};
+  const anchor=map.project(metrics.anchor);
+  assert.equal(pickSmallPlace(map,[feature],{x:anchor.x+17,y:anchor.y})?.id,'MDV');
+  assert.equal(pickSmallPlace(map,[feature],{x:anchor.x+19,y:anchor.y}),null);
+  assert.equal(pickSmallPlace(map,[feature],{x:anchor.x+25,y:anchor.y},[],true)?.id,'MDV');
+  assert.equal(pickSmallPlace(map,[feature],anchor,['MDV']),null);
+  assert.ok(aidOpacity(.001,12,true)>.9,'tiny markers remain usable at max zoom in easy mode');
+  assert.equal(aidOpacity(2,6,true),0,'markers fade when the shape itself becomes easy to select');
+  const synthetic={...feature,properties:{...feature.properties,id:'other'},geometry:structuredClone(feature.geometry)};
+  assert.equal(pickSmallPlace(map,[feature,synthetic],anchor,['MDV'])?.id,'other','a found marker must not swallow an unresolved marker at the same point');
+  const thin=geography.features.find(f=>f.id==='GMB'),thinMetrics=shapeMetrics(thin);
+  assert.ok(thinMetrics.selectionSize<thinMetrics.size,'narrow places use their short dimension for marker eligibility');
 });

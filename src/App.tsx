@@ -17,6 +17,7 @@ const FindCountries = lazy(() => import('./components/FindCountries').then(modul
 type Screen = 'home' | 'games' | 'areas' | 'play';
 type Route = { screen: Screen; area: Area; expanded: boolean };
 function readCoverage() { try { return localStorage.getItem('pinthatshi.coverage') === 'areas'; } catch { return false; } }
+function readEasySelection() { try { return localStorage.getItem('pinthatshi.easy-selection') !== 'false'; } catch { return true; } }
 function readRoute(): Route {
   const [path, query = ''] = window.location.hash.slice(1).split('?');
   const params = new URLSearchParams(query);
@@ -41,6 +42,8 @@ const futureGames = [
 ];
 
 export function App() {
+  const [easySelection,setEasySelection]=useState(readEasySelection);
+  const changeEasySelection=(enabled:boolean)=>{setEasySelection(enabled);try{localStorage.setItem('pinthatshi.easy-selection',String(enabled));}catch{/* Selection remains usable if storage is unavailable. */}};
   useEffect(() => {
     const click = (event: MouseEvent) => {
       const button = event.target instanceof Element ? event.target.closest('button') : null;
@@ -104,8 +107,8 @@ export function App() {
         <div className="library-intro"><span className="eyebrow">The game library</span><h1 ref={heading} id="games-title" tabIndex={-1}>Play & Learn</h1><p>Start small. Get to know the whole world.</p></div>
         <div className="collections">{futureGames.map((collection, i) => <article className="collection paper" key={collection.name}><div className="collection-art">{i === 0 ? <AtlasMap area={world} colorful decorative geography={geography} expanded={false} /> : <div className="collection-placeholder" aria-hidden="true">{i === 1 ? 'A CAPITAL IDEA' : 'FLAGS OF THE WORLD'}<small>Coming later</small></div>}<span>{collection.name}</span></div><div className="collection-content"><h2>{collection.name}</h2><p>{collection.description}</p>{i === 0 ? <button className="mode-button" onClick={() => navigate('areas')}><strong>Find Countries</strong><span>Choose a region to explore</span></button> : null}<ul>{collection.modes.map(mode => <li key={mode}>{mode}</li>)}</ul><span className="planned-label">{i === 0 ? 'More country games planned' : 'Planned collection'}</span></div></article>)}</div>
         <div className="library-bottom"><article><span className="eyebrow">Country packs · planned</span><h2>Closer to home</h2><p>Philippine regions and provinces first.<br />USA and UK follow.</p></article><article><span className="eyebrow">Practice · planned</span><h2>Review Mistakes</h2><p>Revisit the places you’re still learning.</p></article></div>
-      </section> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening Find Countries…</p>}><FindCountries key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} /></Suspense> : <section className="area-layout" aria-labelledby="areas-title">
-        <div className="map-stage"><Suspense fallback={<AtlasMap area={world} />}><InteractiveAtlas area={world} expanded={route.expanded} selection={selection} onSelect={selectPlace} /></Suspense></div>
+      </section> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening Find Countries…</p>}><FindCountries easySelection={easySelection} onEasySelectionChange={changeEasySelection} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} /></Suspense> : <section className="area-layout" aria-labelledby="areas-title">
+        <div className="map-stage"><Suspense fallback={<AtlasMap area={world} />}><InteractiveAtlas area={world} expanded={route.expanded} easySelection={easySelection} selection={selection} onSelect={selectPlace} /></Suspense></div>
         <aside className="area-panel paper">
           <div className="panel-nav"><button className="back-button" onClick={() => navigate('games')}><span className="back-mark" aria-hidden="true">‹</span><span><small>Back to</small>Games</span></button><SoundButton /></div>
           <div className="area-scroll">
@@ -113,6 +116,7 @@ export function App() {
               {geographyFailed ? <p role="status">Place totals could not load. <button className="text-action" onClick={() => setGeographyAttempt(n => n + 1)}>Retry place list</button></p> : null}<div className="overview-card"><AtlasMap area={world} colorful decorative geography={geography} expanded={route.expanded} /><div><span>{geography ? geography.features.filter(f => (route.expanded || f.properties.kind === 'country') && progress.learned.includes(f.properties.id)).length : 0} learned</span><span>{geography ? geography.features.filter(f => route.expanded || f.properties.kind === 'country').length : '…'} places · {22} maps</span></div></div>
               {progress.archivedRounds.length ? <p className="legacy-note">Earlier rounds and records are retained. Updated maps start new times.</p> : null}<p className="overview-note">Pick a map to begin. Your progress and best times stay in this browser.</p>
               <label className="coverage-option"><input type="checkbox" checked={route.expanded} onChange={e => updateRoute({ ...route, expanded: e.target.checked })} /><span>Include territories & overseas areas</span></label>
+              <label className="coverage-option selection-option"><input type="checkbox" checked={easySelection} onChange={e=>changeEasySelection(e.target.checked)}/><span>Easy to select small places<small>Clearer markers and larger click areas. Off: shapes only.</small></span></label>
             </div>
             {continents.map(continent => <section className="continent-section" key={continent.area.id} aria-labelledby={`heading-${continent.area.id}`}><h2 id={`heading-${continent.area.id}`}>{continent.name}</h2><div className="area-grid">{continent.regions.map(area => card(area))}{offersWhole(continent.area) ? card(continent.area, true) : null}</div></section>)}
             <section className="continent-section" aria-labelledby="heading-world"><h2 id="heading-world">Everything</h2>{card(world, true)}</section>

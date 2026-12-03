@@ -67,4 +67,14 @@ Region SVGs fit their selected-country bounds with `meet`; only the physical pan
 
 Validation: 35 tests and production build pass. Reviewed the Asia region-card grid and round footer in the browser, checked a 390 × 844 layout without horizontal overflow, and found no browser errors.
 
+### 2026-12-03 — Pixel controls and easier small-place selection
+
+Thumbnail viewBoxes now expand to the measured panel aspect ratio. This preserves the fitted country bounds while eliminating the remaining internal letterbox gaps. Fills are drawn before all borders, so later land faces cannot erase earlier outlines. SVG definitions reuse geography across wrapped world copies.
+
+Easy selection defaults on and can be switched in the picker or Round options. Markers use the smaller projected dimension of the main land shape, remain usable for genuinely tiny places at maximum zoom, and have stronger cream/dark rings. Ring size is reduced at world zoom to limit clutter. Hit testing checks projected centers directly with an 18px mouse or 26px touch radius, without depending on a GPU query returning a faint marker. Already-found places are excluded from marker hits. Turning the setting off hides marker aids and uses country shapes only; the preference is saved locally. Initial camera framing, reset, and Fit area now include the actual selected country/territory geometry.
+
+The pin cursor is 24 × 30 with its hotspot at the needle tip. The footer uses original colored pixel mouse/pan sprites and darker 17px labels.
+
+Validation: 37 automated checks cover the existing flows plus aspect-fit containment, forgiving territory clicks, overlapping found/unresolved markers, and narrow-place eligibility. Browser checks confirmed full panel aspect matching and actual clicks 15px outside Maldives and British Indian Ocean Territory geometry. Colored controls rendered without browser errors.
+
 Grid/coordinate overlays draw synchronously from MapLibre camera frames, with 180ms spacing crossfades and spacing hysteresis; GPU waves keep stable geographic positions. The interface does not ease overlays behind the camera. Region-card hover uses a 160ms translation/border response; the mode card straightens from a slight tilt over 180ms. Streak banners use a brief entrance, with gold confetti only at ten and later milestones. Keyboard celebrations omit positional entrances, and reduced motion removes particle travel and tilt.
