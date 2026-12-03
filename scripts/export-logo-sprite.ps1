@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Source)
+param([Parameter(Mandatory=$true)][string]$Source, [ValidatePattern('^v[0-9]+$')][string]$Version = 'v1')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 # A deterministic export pass: block-majority palette sampling, binary alpha,
@@ -45,5 +45,5 @@ public static class LogoSpriteExport {
 $logoOutput = Join-Path $PSScriptRoot '../docs/logo-concepts'
 New-Item -ItemType Directory -Force -Path $logoOutput | Out-Null
 [LogoSpriteExport]::Export((Resolve-Path -LiteralPath $Source).Path,
-  (Join-Path $logoOutput 'pinthatshi-island-sprite-v1.png'),
-  (Join-Path $logoOutput 'pinthatshi-island-sprite-v1-preview.png'))
+  (Join-Path $logoOutput "pinthatshi-island-sprite-$Version.png"),
+  (Join-Path $logoOutput "pinthatshi-island-sprite-$Version-preview.png"))
