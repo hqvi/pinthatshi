@@ -6,7 +6,8 @@ import { inScope, normalizeAnswer, primaryContinent } from '../src/map/scope.ts'
 import { scopeColors, palette } from '../src/map/palette.ts';
 import { aidOpacity, containsPoint, shapeMetrics, framing } from '../src/map/geometry.ts';
 import { borderLines } from '../src/map/borders.ts';
-import { directionAngle, hintRing } from '../src/map/feedback.ts';
+import { directionAngle, hintRing, arrowFeedback } from '../src/map/feedback.ts';
+import { layoutLabels, leaderTouchesRect, leadersConflict } from '../src/map/completion.ts';
 import { mercatorY } from '../src/map/cartography.ts';
 import { allAreas, findArea, world, continents } from '../src/data/areas.ts';
 
@@ -145,12 +146,50 @@ test('selection aids anchor on actual geometry, fade with country footprint and 
   assert.equal(aidOpacity(1,5),0);
   assert.equal(aidOpacity(.001,12),0);
 });
-test('direction arrows take the short route across the date line and remain coarse compass directions', () => {
+test('direction arrows take the short route across the date line without snapping their angle', () => {
   assert.equal(directionAngle([179,0],[-179,0]),0);
   assert.equal(directionAngle([899,0],[-179,0]),0);
   assert.equal(Math.abs(directionAngle([-179,0],[179,0])),Math.PI);
   const angle = directionAngle([0,0],[20,10]);
-  assert.ok(Number.isInteger(angle/(Math.PI/4)));
+  assert.ok(Math.abs(angle-Math.atan2((mercatorY(10)-mercatorY(0))*360,20))<1e-9);
+  assert.ok(!Number.isInteger(angle/(Math.PI/4)));
+});
+
+test('arrows follow projected target direction, shorten nearby, scale with zoom and keep geographic warmth', () => {
+  const camera = scale => ({ getCenter:()=>({lng:0}), project:([lon,lat])=>({x:lon*scale,y:mercatorY(lat)*360*scale}) });
+  const arrow=arrowFeedback(camera(10),[-61,14],[-61.4,15.4]);
+  const end=camera(10).project([-61.4,15.4]);
+  const tip={x:arrow.start.x+Math.cos(arrow.angle)*arrow.length,y:arrow.start.y+Math.sin(arrow.angle)*arrow.length};
+  assert.ok(Math.abs((tip.x-arrow.start.x)*(end.y-arrow.start.y)-(tip.y-arrow.start.y)*(end.x-arrow.start.x))<1e-8);
+  assert.ok(Math.hypot(tip.x-end.x,tip.y-end.y)<Math.hypot(arrow.start.x-end.x,arrow.start.y-end.y));
+  const zoom=arrowFeedback(camera(20),[-61,14],[-61.4,15.4]);
+  assert.ok(Math.abs(zoom.length-arrow.length*2)<1e-8);
+  assert.equal(zoom.color,arrow.color);
+  const close=arrowFeedback(camera(10),[0,0],[.02,.01]),far=arrowFeedback(camera(10),[0,0],[40,20]);
+  assert.ok(close.length<arrow.length && arrow.length<far.length);
+  assert.ok(close.length<Math.hypot(.2,(mercatorY(.01)-mercatorY(0))*3600));
+  assert.notEqual(close.color,far.color);
+  const wrapped=arrowFeedback(camera(10),[179,0],[-179,1]);
+  assert.ok(wrapped.angle<0 && wrapped.angle>-Math.PI/2);
+});
+
+test('dense Caribbean plaques and leaders stay separate without crossing or hiding country anchors', () => {
+  const countries=geography.features.filter(f=>inScope(f.properties,findArea('caribbean'),false));
+  const inputs=countries.map(f=>{
+    const [lon,lat]=shapeMetrics(f).anchor;
+    return {id:f.id,x:(lon+90)*26,y:(mercatorY(lat)-mercatorY(30))*9360,width:f.properties.name.length*6.5+22,height:22,offset:true};
+  });
+  const placed=layoutLabels(inputs,1000,850);
+  assert.ok(placed.length>=12,`Only ${placed.length} visible country labels`);
+  assert.deepEqual(layoutLabels([...inputs].reverse(),1000,850),placed);
+  for(let i=0;i<placed.length;i++) for(let j=i+1;j<placed.length;j++){
+    const a=placed[i],b=placed[j];
+    assert.ok(a.rect.x+a.rect.width<=b.rect.x || b.rect.x+b.rect.width<=a.rect.x || a.rect.y+a.rect.height<=b.rect.y || b.rect.y+b.rect.height<=a.rect.y,`${a.id}/${b.id}: plaques overlap`);
+    if(a.leader)assert.equal(leaderTouchesRect(a.leader,b.rect),false,`${a.id}: line crosses ${b.id}`);
+    if(b.leader)assert.equal(leaderTouchesRect(b.leader,a.rect),false,`${b.id}: line crosses ${a.id}`);
+    if(a.leader&&b.leader)assert.equal(leadersConflict(a.leader,b.leader),false,`${a.id}/${b.id}: crossed leaders`);
+  }
+  for(const label of placed)for(const input of inputs)if(input.id!==label.id)assert.ok(input.x<label.rect.x-6 || input.x>label.rect.x+label.rect.width+6 || input.y<label.rect.y-6 || input.y>label.rect.y+label.rect.height+6,`${label.id} covers ${input.id}`);
 });
 test('Morocco and Western Sahara retain separate source geometry and coverage ownership', () => {
   const morocco = geography.features.find(f=>f.id==='MAR'), sahara = geography.features.find(f=>f.id==='SAH');

@@ -31,7 +31,39 @@ export function hintRing(map: Pick<LibreMap, 'project' | 'getCenter'>, feature: 
 export function directionAngle(from: readonly number[], to: readonly number[]) {
   const x = (((to[0] - from[0] + 180) % 360) + 360) % 360 - 180;
   const y = (mercatorY(to[1]) - mercatorY(from[1])) * 360;
-  return Math.round(Math.atan2(y,x)/(Math.PI/4))*(Math.PI/4);
+  return Math.atan2(y,x);
+}
+
+export function arrowFeedback(map: Pick<LibreMap, 'project' | 'getCenter'>, from: readonly number[], to: readonly number[]) {
+  const longitude = from[0] + Math.round((map.getCenter().lng - from[0]) / 360) * 360;
+  const delta = (((to[0] - from[0] + 180) % 360) + 360) % 360 - 180;
+  const start = map.project([longitude, from[1]]), end = map.project([longitude + delta, to[1]]);
+  const radians = Math.PI / 180, lat = (to[1] - from[1]) * radians;
+  const haversine = Math.sin(lat / 2) ** 2 + Math.cos(from[1] * radians) * Math.cos(to[1] * radians) * Math.sin(delta * radians / 2) ** 2;
+  const distanceKm = 12742 * Math.asin(Math.sqrt(Math.max(0, Math.min(1, haversine))));
+  // Distance, rather than screen zoom, determines the warm/cold color.
+  const warmth = Math.min(1, Math.log1p(distanceKm / 40) / Math.log1p(2500 / 40));
+  const colors = [[141,189,67], [255,184,28], [228,91,71]];
+  const index = warmth < .5 ? 0 : 1, mix = warmth < .5 ? warmth * 2 : warmth * 2 - 1;
+  const color = '#' + colors[index].map((value, i) => Math.round(value + (colors[index + 1][i] - value) * mix).toString(16).padStart(2,'0')).join('');
+  const distance = Math.hypot(end.x - start.x, end.y - start.y);
+  return { start, angle: Math.atan2(end.y-start.y, end.x-start.x), length: Math.min(112, distance * .45), color, distanceKm };
+}
+
+export function feedbackBounds(map: Pick<LibreMap, 'project' | 'getCenter'>, data: Geography, wrong: Session['lastWrong'], targetId?: string, location = false) {
+  const target = data.features.find(f => f.properties.id === targetId);
+  const bounds: {x:number;y:number;width:number;height:number}[] = [];
+  if (!target) return bounds;
+  if (location) {
+    const ring=hintRing(map,target);
+    bounds.push({x:ring.x-ring.rx-5,y:ring.y-ring.ry-5,width:ring.rx*2+10,height:ring.ry*2+10});
+  }
+  if (wrong) {
+    const arrow=arrowFeedback(map,wrong.point,shapeMetrics(target).anchor);
+    const x=arrow.start.x+Math.cos(arrow.angle)*arrow.length,y=arrow.start.y+Math.sin(arrow.angle)*arrow.length;
+    bounds.push({x:Math.min(x,arrow.start.x)-8,y:Math.min(y,arrow.start.y)-8,width:Math.abs(x-arrow.start.x)+16,height:Math.abs(y-arrow.start.y)+16});
+  }
+  return bounds;
 }
 export function paintFeedback(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, locationId?: string) {
   const ctx = prepareCanvas(canvas, map.getContainer().clientWidth, map.getContainer().clientHeight); if (!ctx) return;
@@ -48,10 +80,11 @@ export function paintArrow(canvas: HTMLCanvasElement, map: LibreMap, data: Geogr
   const prepared = paintFeedback(canvas,map,data,location ? targetId : undefined);
   if (!prepared || !wrong || !targetId) return;
   const f = data.features.find(f => f.properties.id === targetId); if (!f) return;
-  const { ctx,project } = prepared, p = project(wrong.point), anchor = shapeMetrics(f).anchor;
-  const angle = directionAngle(wrong.point,anchor);
-  ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(angle);
-  ctx.beginPath(); ctx.moveTo(4,0); ctx.lineTo(50,0); ctx.strokeStyle = '#f4e9cd'; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1.75; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(60,0); ctx.lineTo(47,-5); ctx.lineTo(47,5); ctx.closePath(); ctx.fillStyle = '#ffb81c'; ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.arc(0,0,3.5,0,Math.PI*2); ctx.fillStyle = '#f4e9cd'; ctx.fill(); ctx.stroke(); ctx.restore();
+  const { ctx } = prepared, arrow = arrowFeedback(map,wrong.point,shapeMetrics(f).anchor);
+  if (arrow.length < 2) return;
+  const head = Math.min(11, arrow.length * .4), tail = Math.min(3.5, arrow.length * .15);
+  ctx.save(); ctx.translate(arrow.start.x,arrow.start.y); ctx.rotate(arrow.angle);
+  ctx.beginPath(); ctx.moveTo(tail,0); ctx.lineTo(arrow.length-head*.7,0); ctx.strokeStyle = '#f4e9cd'; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(arrow.length,0); ctx.lineTo(arrow.length-head,-head*.45); ctx.lineTo(arrow.length-head,head*.45); ctx.closePath(); ctx.fillStyle = arrow.color; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0,0,tail,0,Math.PI*2); ctx.fillStyle = '#f4e9cd'; ctx.fill(); ctx.stroke(); ctx.restore();
 }

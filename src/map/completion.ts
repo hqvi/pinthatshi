@@ -5,15 +5,75 @@ import { shapeMetrics } from './geometry.ts';
 import { mercatorY } from './cartography.ts';
 
 type Rect = { x: number; y: number; width: number; height: number };
-export function findLabelRect(x: number, y: number, width: number, height: number, viewportWidth: number, viewportHeight: number, occupied: Rect[], preferOffset = false): Rect | null {
+type Point = { x: number; y: number };
+type AnchorIndex = Map<string,Point[]>;
+function nearbyAnchors(rect: Rect, anchors: Point[], index?: AnchorIndex) {
+  if (!index) return anchors;
+  const nearby: Point[] = [];
+  for(let x=Math.floor((rect.x-7)/64);x<=Math.floor((rect.x+rect.width+7)/64);x++)
+    for(let y=Math.floor((rect.y-7)/64);y<=Math.floor((rect.y+rect.height+7)/64);y++) {
+      const cell=index.get(`${x},${y}`);if(cell)nearby.push(...cell);
+    }
+  return nearby;
+}
+export type Leader = { start: Point; end: Point };
+const edge = (point: Point, rect: Rect): Point => ({ x: Math.max(rect.x,Math.min(rect.x+rect.width,point.x)), y: Math.max(rect.y,Math.min(rect.y+rect.height,point.y)) });
+function pointSegmentDistance(p: Point, line: Leader) {
+  const dx = line.end.x-line.start.x, dy = line.end.y-line.start.y;
+  const t = Math.max(0,Math.min(1,((p.x-line.start.x)*dx+(p.y-line.start.y)*dy)/(dx*dx+dy*dy || 1)));
+  return Math.hypot(p.x-line.start.x-t*dx,p.y-line.start.y-t*dy);
+}
+export function leadersConflict(a: Leader, b: Leader) {
+  const cross = (p: Point,q: Point,r: Point) => (q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);
+  if (Math.max(a.start.x,a.end.x)+3 < Math.min(b.start.x,b.end.x) || Math.max(b.start.x,b.end.x)+3 < Math.min(a.start.x,a.end.x) || Math.max(a.start.y,a.end.y)+3 < Math.min(b.start.y,b.end.y) || Math.max(b.start.y,b.end.y)+3 < Math.min(a.start.y,a.end.y)) return false;
+  if (cross(a.start,a.end,b.start)*cross(a.start,a.end,b.end)<0 && cross(b.start,b.end,a.start)*cross(b.start,b.end,a.end)<0) return true;
+  return Math.min(pointSegmentDistance(a.start,b),pointSegmentDistance(a.end,b),pointSegmentDistance(b.start,a),pointSegmentDistance(b.end,a)) < 4;
+}
+export function leaderTouchesRect(line: Leader, rect: Rect, padding = 3) {
+  const left=rect.x-padding,right=rect.x+rect.width+padding,top=rect.y-padding,bottom=rect.y+rect.height+padding;
+  let from=0,to=1;
+  for (const [start,delta,min,max] of [[line.start.x,line.end.x-line.start.x,left,right],[line.start.y,line.end.y-line.start.y,top,bottom]]) {
+    if (Math.abs(delta)<1e-9) { if(start<min || start>max)return false; }
+    else { const a=(min-start)/delta,b=(max-start)/delta;from=Math.max(from,Math.min(a,b));to=Math.min(to,Math.max(a,b));if(from>to)return false; }
+  }
+  return true;
+}
+export function findLabelRect(x: number, y: number, width: number, height: number, viewportWidth: number, viewportHeight: number, occupied: Rect[], preferOffset = false, leaders: Leader[] = [], anchors: Point[] = [], anchorIndex?: AnchorIndex): Rect | null {
   if (x < 0 || y < 0 || x > viewportWidth || y > viewportHeight) return null;
   const near = preferOffset ? [[-width/2-20,0],[width/2+20,0],[-width/2-20,-28],[width/2+20,28],[0,-30],[0,30]] : [[0,0]];
   for (const [dx, dy] of [...near, ...[28,52,80,112,150].flatMap(d => [[0,-d],[0,d],[d,0],[-d,0],[d,-d],[-d,d],[d,d],[-d,-d]])]) {
     const candidate = { x: x + dx - width / 2, y: y + dy - height / 2, width, height };
     if (candidate.x < 32 || candidate.y < 20 || candidate.x + width > viewportWidth - 15 || candidate.y + height > viewportHeight - 28) continue;
-    if (!occupied.some(r => candidate.x < r.x + r.width + 3 && candidate.x + width + 3 > r.x && candidate.y < r.y + r.height + 3 && candidate.y + height + 3 > r.y)) return candidate;
+    if (occupied.some(r => candidate.x < r.x + r.width + 5 && candidate.x + width + 5 > r.x && candidate.y < r.y + r.height + 5 && candidate.y + height + 5 > r.y)) continue;
+    // Reserve both directions: new labels cannot cover old lines, and new
+    // lines cannot pass through old labels or cross an existing connection.
+    if (leaders.some(line => leaderTouchesRect(line,candidate))) continue;
+    if (nearbyAnchors(candidate,anchors,anchorIndex).some(p => (p.x !== x || p.y !== y) && p.x > candidate.x-7 && p.x < candidate.x+width+7 && p.y > candidate.y-7 && p.y < candidate.y+height+7)) continue;
+    const leader = { start: { x,y }, end: edge({ x,y },candidate) };
+    const lineBounds={x:Math.min(x,leader.end.x),y:Math.min(y,leader.end.y),width:Math.abs(x-leader.end.x),height:Math.abs(y-leader.end.y)};
+    if (Math.hypot(leader.end.x-x,leader.end.y-y)>5 && (occupied.some(r => leaderTouchesRect(leader,r)) || leaders.some(line => leadersConflict(leader,line)) || nearbyAnchors(lineBounds,anchors,anchorIndex).some(p => (p.x !== x || p.y !== y) && pointSegmentDistance(p,leader)<6))) continue;
+    return candidate;
   }
   return null;
+}
+
+export type LabelInput = Point & { id: string; width: number; height: number; offset: boolean };
+export function layoutLabels(inputs: LabelInput[], viewportWidth: number, viewportHeight: number, obstacles: Rect[] = []) {
+  const occupied = [...obstacles], leaders: Leader[] = [];
+  const placements: { id: string; rect: Rect; leader?: Leader }[] = [];
+  // Geographic order keeps nearby island connections in the same order.
+  const visible = inputs.filter(p => p.x>=0 && p.x<=viewportWidth && p.y>=0 && p.y<=viewportHeight).sort((a,b) => a.y-b.y || a.x-b.x || a.id.localeCompare(b.id));
+  const anchorIndex: AnchorIndex = new Map();
+  for(const point of visible){const key=`${Math.floor(point.x/64)},${Math.floor(point.y/64)}`;const cell=anchorIndex.get(key);if(cell)cell.push(point);else anchorIndex.set(key,[point]);}
+  for (const input of visible) {
+    const rect = findLabelRect(input.x,input.y,input.width,input.height,viewportWidth,viewportHeight,occupied,input.offset,leaders,visible,anchorIndex);
+    if (!rect) continue;
+    const line = { start: { x:input.x,y:input.y }, end: edge(input,rect) };
+    const leader = Math.hypot(line.start.x-line.end.x,line.start.y-line.end.y)>5 ? line : undefined;
+    occupied.push(rect); if (leader) leaders.push(leader);
+    placements.push({ id:input.id, rect, leader });
+  }
+  return placements;
 }
 
 const paths = new WeakMap<object, { ids: string; path: Path2D }>();
@@ -32,7 +92,7 @@ function resolvedPath(data: Geography, ids: readonly string[]) {
   paths.set(key, { ids: joined, path }); return path;
 }
 
-export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, ids: readonly string[], complete: boolean) {
+export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, ids: readonly string[], complete: boolean, exclusions: Rect[] = []) {
   const width = map.getContainer().clientWidth, height = map.getContainer().clientHeight;
   const ctx = prepareCanvas(canvas, width, height);
   if (!ctx || !width || !height) return;
@@ -48,24 +108,28 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
       ctx.restore();
     }
   }
-  const occupied: Rect[] = [ { x: 0, y: height - 175, width: 100, height: 175 }, { x: width - 80, y: height - 90, width: 80, height: 90 }];
+  const occupied: Rect[] = [ { x: 0, y: height - 175, width: 100, height: 175 }, { x: width - 80, y: height - 90, width: 80, height: 90 }, ...exclusions];
   ctx.font = '16px VT323, monospace'; ctx.textBaseline = 'middle';
-  for (const id of [...ids].reverse()) {
-    const feature = data.features.find(f => f.properties.id === id);
+  const labels: LabelInput[] = [], places = new Map(data.features.map(f => [f.properties.id,f]));
+  for (const id of ids) {
+    const feature = places.get(id);
     if (!feature) continue;
     const place = feature.properties, anchor = shapeMetrics(feature).anchor;
     const longitude = anchor[0] + Math.round((map.getCenter().lng - anchor[0]) / 360) * 360;
     const point = map.project([longitude, anchor[1]]);
     const measured = widths.get(place.name) ?? ctx.measureText(place.name).width; widths.set(place.name, measured);
-    const rect = findLabelRect(point.x, point.y, measured + 22, 22, width, height, occupied, shapeMetrics(feature).size * 2 ** map.getZoom() < 24);
-    if (!rect) continue;
-    occupied.push(rect);
-    const endX = Math.max(rect.x, Math.min(rect.x + rect.width, point.x)), endY = Math.max(rect.y, Math.min(rect.y + rect.height, point.y));
-    if (Math.hypot(endX - point.x, endY - point.y) > 5) {
-      ctx.beginPath(); ctx.moveTo(point.x,point.y); ctx.lineTo(endX,endY);
+    labels.push({id,x:point.x,y:point.y,width:measured+22,height:22,offset:shapeMetrics(feature).size*2**map.getZoom()<24});
+  }
+  const placements = layoutLabels(labels,width,height,occupied);
+  // Paint every connector beneath every plaque, rather than interleaving them.
+  for (const {id,leader} of placements) if (leader) {
+      const place = places.get(id)!.properties;
+      ctx.beginPath(); ctx.moveTo(leader.start.x,leader.start.y); ctx.lineTo(leader.end.x,leader.end.y);
       ctx.strokeStyle = '#f4e9cd'; ctx.lineWidth = 3.5; ctx.stroke(); ctx.strokeStyle = place.color; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.beginPath(); ctx.arc(point.x,point.y,3.5,0,Math.PI*2); ctx.fillStyle = place.color; ctx.fill(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.stroke();
-    }
+      ctx.beginPath(); ctx.arc(leader.start.x,leader.start.y,3.5,0,Math.PI*2); ctx.fillStyle = place.color; ctx.fill(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  for (const {id,rect} of placements) {
+    const place = places.get(id)!.properties;
     ctx.fillStyle = '#f4e9cd'; ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
     ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.strokeRect(rect.x, rect.y, rect.width, rect.height);
     ctx.fillStyle = place.color; ctx.beginPath(); ctx.arc(rect.x + 8, rect.y + 11, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();

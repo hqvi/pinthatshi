@@ -49,4 +49,14 @@ Find Countries now connects the atlas to live prompts, answers, review, records,
 
 The smooth-map checkpoint supersedes the earlier immediate hint/refit behavior. First Space shows the silhouette, second Space circles the location, and the third mistake automatically enables the location cue. Wrong-country fills and direction arrows persist for that prompt. Ordinary answer clicks never refit the camera. Scope-wide completion capture occurs behind the opaque paper surface after the stationary-map hold.
 
+### 2026-12-03 — Arrow accuracy and clear connections
+
+Direction arrows now aim at the projected target anchor without eight-direction snapping. Their length follows the projected distance, stops short of the target, and is capped at 112 CSS pixels. Close guesses have green arrowheads, medium distances amber, and far guesses red; the smooth color scale uses geographic distance so zooming does not change its meaning. The arrowhead and origin shrink with very short arrows.
+
+Location rings enclose the complete country shape and follow the camera. A revealed target keeps its black outline; only wrong guesses receive a red country outline.
+
+Country plaques are placed in geographic order. Both rectangles and connecting segments reserve space, rejecting crossed or closely overlapping connectors and connections through another plaque or country marker. Arrow and location-ring bounds are also reserved. All connectors are painted beneath all plaques. A plaque without a clear placement is omitted until more room is available; every found name remains in the sidebar.
+
+Validation: 34 tests and production build pass. A separate local Caribbean fixture with eleven found countries and a Barbados-to-Dominica wrong guess checked dense labels, both hint stages, black reveal outlines, and RMB zoom. No browser errors were recorded. Overlay p95 ranged from 1.8 ms before feedback exclusions to 7.6 ms during the final dense/zoomed check; these local overlay timings do not establish whole-page FPS.
+
 Grid/coordinate overlays draw synchronously from MapLibre camera frames, with 180ms spacing crossfades and spacing hysteresis; GPU waves keep stable geographic positions. The interface does not ease overlays behind the camera. Region-card hover uses a 160ms translation/border response; the mode card straightens from a slight tilt over 180ms. Streak banners use a brief entrance, with gold confetti only at ten and later milestones. Keyboard celebrations omit positional entrances, and reduced motion removes particle travel and tilt.

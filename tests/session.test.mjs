@@ -71,8 +71,12 @@ test('every region, continent and world scope can finish in both coverage modes'
 test('crowded country plaques move or hide instead of overlapping or leaving the viewport', () => {
   const first = findLabelRect(150, 150, 85, 22, 500, 400, []);
   const second = findLabelRect(151, 150, 85, 22, 500, 400, [first]);
-  assert.ok(first && second);
-  assert.ok(second.y + second.height <= first.y || first.y + first.height <= second.y);
+  assert.ok(first);
+  // A connection starting beneath another plaque cannot be drawn cleanly.
+  assert.equal(second, null);
+  const third = findLabelRect(190, 190, 85, 22, 500, 400, [first]);
+  assert.ok(third);
+  assert.ok(third.y + third.height <= first.y || first.y + first.height <= third.y);
   assert.equal(findLabelRect(-50, -50, 80, 22, 500, 400, []), null);
 });
 
