@@ -3,7 +3,7 @@ import type { Area, Bounds } from '../data/areas';
 import { longitudeInterval, normalizeLongitude } from './grid.ts';
 
 export type PlaceShape = Geography['features'][number];
-const cache = new WeakMap<object, { anchor: [number, number]; bounds: Bounds; size: number }>();
+const cache = new WeakMap<object, { anchor: [number, number]; bounds: Bounds; size: number; selectionSize: number }>();
 const my = (lat: number) => (1 - Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, lat)) * Math.PI / 360)) / Math.PI) / 2;
 export function pointInRing(point: readonly number[], ring: number[][]): boolean {
   let inside = false;
@@ -37,11 +37,19 @@ export function shapeMetrics(feature: PlaceShape) {
       if (d < distance && containsPoint(feature, point)) { anchor = point; distance = d; }
     }
   }
-  const result = { anchor, bounds: [west, south, east, north] as Bounds, size: 512 * Math.max((le - lw) / 360, Math.abs(my(ln) - my(ls))) };
+  const result = { anchor, bounds: [west, south, east, north] as Bounds, size: 512 * Math.max((le - lw) / 360, Math.abs(my(ln) - my(ls))), selectionSize: 512 * Math.min((le-lw)/360,Math.abs(my(ln)-my(ls))) };
   cache.set(feature.geometry, result); return result;
 }
-export function aidOpacity(sizeAtZoom0: number, zoom: number) {
+export function aidOpacity(sizeAtZoom0: number, zoom: number, easy = false) {
+  if (easy) return Math.max(0,Math.min(1,(36-sizeAtZoom0*2**zoom)/18));
   return Math.max(0, Math.min(1, (24 - sizeAtZoom0 * 2 ** zoom) / 12)) * Math.max(0, Math.min(1, (12 - zoom) / .75));
+}
+
+export function fitThumbnailBox(box: readonly number[], aspect: number): [number,number,number,number] {
+  const [x,y,width,height]=box;
+  if (!Number.isFinite(aspect) || aspect<=0) return [x,y,width,height];
+  if (width/height<aspect) { const fitted=height*aspect;return [x-(fitted-width)/2,y,fitted,height]; }
+  const fitted=width/aspect;return [x,y-(fitted-height)/2,width,fitted];
 }
 export function framing(data: Geography, area: Area, ids: ReadonlySet<string>): Bounds {
   if (area.level === 'world') return [-180, -60, 180, 85];
