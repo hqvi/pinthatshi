@@ -171,7 +171,6 @@ h2 { font-size: 22px; }
 .quiz-map { position: relative; min-width: 0; }
 .live-quiz-map { position: absolute; inset: 0; }
 .resolved-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
-.map-crosshair { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 4; color: var(--red); text-shadow: 1px 1px var(--paper); font: 30px var(--font-pixel); }
 .quiz-sidebar { border-left: 1px solid var(--ink); display: flex; flex-direction: column; min-height: 0; }
 .round-topbar { display: flex; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid var(--ink); gap: 15px; }
 .round-topbar strong { font-size: 29px; line-height: 1; font-weight: 400; }
@@ -287,8 +286,6 @@ h2 { font-size: 22px; }
 .map-attribution summary { list-style: none; text-align: right; cursor: pointer; padding: 0 5px; }
 .map-attribution[open] { border: 1px solid var(--ink); padding: 3px 6px; }
 .map-attribution a { color: var(--ink); }
-.map-crosshair { display: none; }
-.interactive-atlas:has(canvas.maplibregl-canvas:focus-visible) .map-crosshair { display: block; }
 .quiz-sidebar { position: relative; }
 .round-topbar { height: 53px; padding: 0; gap: 0; align-items: stretch; flex-shrink: 0; }
 .round-back { width: 43px; flex-shrink: 0; background: none; border: 0; border-right: 1px solid var(--ink); font-size: 31px; }

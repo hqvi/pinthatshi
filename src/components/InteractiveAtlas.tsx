@@ -68,7 +68,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ area, expanded,
         atlas.on('mousedown', event => { if (event.originalEvent.button === 2) rightDown = event.point; });
         atlas.on('contextmenu', event => { event.preventDefault(); if (event.originalEvent.button !== 2) return; if (rightDown && Math.hypot(event.point.x - rightDown.x, event.point.y - rightDown.y) > 5) return; atlas.zoomTo(Math.min(12, atlas.getZoom() + .5), { around: event.lngLat, duration: duration() ? 180 : 0 }); });
         atlas.keyboard.disableRotation();
-        atlas.getCanvas().setAttribute('aria-label', latest.current.mode === 'quiz' ? 'Quiz atlas. Arrow keys pan; plus and minus zoom. Enter selects the country under the center crosshair; Space gives a hint.' : 'Interactive atlas. Arrow keys pan; plus and minus zoom. Click a country to explore its outline.');
+        atlas.getCanvas().setAttribute('aria-label', latest.current.mode === 'quiz' ? 'Quiz atlas. Arrow keys pan; plus and minus zoom. Enter selects the country at the map center; Space gives a hint.' : 'Interactive atlas. Arrow keys pan; plus and minus zoom. Click a country to explore its outline.');
         let ready = false;
         const timings: number[] = [];
         const updateGrid = () => {
@@ -229,7 +229,6 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ area, expanded,
     <canvas ref={gridCanvas} className="coordinate-grid" aria-hidden="true" />
     <canvas ref={feedbackCanvas} className="feedback-overlay" aria-hidden="true" />
     <canvas ref={overlay} className="resolved-overlay" aria-hidden="true" />
-    {mode === 'quiz' && !complete ? <span className="map-crosshair" aria-hidden="true">+</span> : null}
     {phase !== 'ready' ? <div className="atlas-fallback"><AtlasMap area={area} /><p role="status" className="paper">{phase === 'loading' ? 'Unfolding the atlas…' : 'Interactive map unavailable. The overview is still here.'}{phase === 'error' ? <button onClick={() => setAttempt(value => value + 1)}>Try again</button> : null}</p></div> : null}
     <div className="map-controls" aria-label="Atlas controls"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= 11.99} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= .31} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area); }}>Fit area</button></div>
     <Compass map={mapInstance} onReset={() => { if (mapRef.current) fitArea(mapRef.current, area); }} />

@@ -6,11 +6,35 @@ import { inScope, normalizeAnswer, primaryContinent } from '../src/map/scope.ts'
 import { scopeColors, palette } from '../src/map/palette.ts';
 import { aidOpacity, containsPoint, shapeMetrics, framing } from '../src/map/geometry.ts';
 import { borderLines } from '../src/map/borders.ts';
-import { directionAngle } from '../src/map/feedback.ts';
+import { directionAngle, hintRing } from '../src/map/feedback.ts';
+import { mercatorY } from '../src/map/cartography.ts';
 import { allAreas, findArea, world, continents } from '../src/data/areas.ts';
 
 const geography = JSON.parse(await readFile(new URL('../src/assets/places.geojson', import.meta.url), 'utf8'));
 const get = id => geography.features.find(f => f.id === id)?.properties;
+
+test('hint rings enclose entire countries and follow zoom, pan, and wrapped worlds', () => {
+  const camera = (scale, center = 0) => ({ getCenter: () => ({ lng: center }),
+    project: ([lon, lat]) => ({ x: (lon - center) * scale, y: mercatorY(lat) * 360 * scale }) });
+  for (const id of ['CUB', 'FJI', 'RUS', 'KIR']) {
+    const feature = geography.features.find(f => f.id === id);
+    assert.ok(feature, id);
+    const map = camera(10), ring = hintRing(map, feature);
+    const mid = (shapeMetrics(feature).bounds[0] + shapeMetrics(feature).bounds[2]) / 2;
+    const offset = Math.round(-mid / 360) * 360;
+    const polygons = feature.geometry.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+    for (const polygon of polygons) for (const [lon, lat] of polygon[0]) {
+      const point = map.project([lon + Math.round((mid - lon) / 360) * 360 + offset, lat]);
+      assert.ok(((point.x-ring.x)/ring.rx)**2 + ((point.y-ring.y)/ring.ry)**2 < 1, `${id}: outline lies inside ring`);
+    }
+    const zoomed = hintRing(camera(20), feature);
+    assert.ok(Math.abs(zoomed.rx - 12 - (ring.rx - 12) * 2) < 1e-6);
+    assert.ok(Math.abs(zoomed.ry - 12 - (ring.ry - 12) * 2) < 1e-6);
+    const wrapped = hintRing(camera(10, 720), feature);
+    assert.ok(Math.abs(wrapped.x-ring.x) < 1e-6);
+    assert.ok(Math.abs(wrapped.rx-ring.rx) < 1e-6);
+  }
+});
 
 test('longitude labels wrap correctly on both sides of the date line', () => {
   assert.equal(coordinateLabel(190, false), '170°W');

@@ -4,6 +4,30 @@ import { shapeMetrics } from './geometry.ts';
 import type { Geography } from './geography';
 import { mercatorY } from './cartography.ts';
 import type { Session } from '../game/session';
+import type { PlaceShape } from './geometry.ts';
+
+const ringExtents = new WeakMap<object, number>();
+export function hintRing(map: Pick<LibreMap, 'project' | 'getCenter'>, feature: PlaceShape) {
+  const [west, south, east, north] = shapeMetrics(feature).bounds;
+  const mid = (west + east) / 2;
+  const offset = Math.round((map.getCenter().lng - mid) / 360) * 360;
+  const nw = map.project([west + offset, north]), se = map.project([east + offset, south]);
+  let extent = ringExtents.get(feature.geometry);
+  if (extent === undefined) {
+    const cy = (mercatorY(north) + mercatorY(south)) / 2;
+    const dx = Math.max((east - west) / 2, 1e-9), dy = Math.max(Math.abs(mercatorY(south) - mercatorY(north)) / 2, 1e-9);
+    const polygons = feature.geometry.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+    extent = 1;
+    for (const polygon of polygons) for (const point of polygon[0]) {
+      const lon = point[0] + Math.round((mid - point[0]) / 360) * 360;
+      extent = Math.max(extent, Math.hypot((lon - mid) / dx, (mercatorY(point[1]) - cy) / dy));
+    }
+    ringExtents.set(feature.geometry, extent);
+  }
+  return { x: (nw.x + se.x) / 2, y: (nw.y + se.y) / 2,
+    rx: Math.abs(se.x - nw.x) / 2 * extent + 12,
+    ry: Math.abs(se.y - nw.y) / 2 * extent + 12 };
+}
 export function directionAngle(from: readonly number[], to: readonly number[]) {
   const x = (((to[0] - from[0] + 180) % 360) + 360) % 360 - 180;
   const y = (mercatorY(to[1]) - mercatorY(from[1])) * 360;
@@ -14,8 +38,8 @@ export function paintFeedback(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
   const project = (point: readonly number[]) => map.project([point[0]+Math.round((map.getCenter().lng-point[0])/360)*360,point[1]]);
   const target = data.features.find(f => f.properties.id === locationId);
   if (target) {
-    const p = project(shapeMetrics(target).anchor);
-    ctx.strokeStyle = '#c0362d'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(p.x,p.y,18,0,Math.PI*2); ctx.stroke();
+    const ring = hintRing(map, target);
+    ctx.strokeStyle = '#c0362d'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(ring.x,ring.y,ring.rx,ring.ry,0,0,Math.PI*2); ctx.stroke();
   }
   // The arrow target is supplied separately from location visibility by the caller.
   return { ctx, project };
