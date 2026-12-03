@@ -44,9 +44,7 @@ export function aidOpacity(sizeAtZoom0: number, zoom: number) {
   return Math.max(0, Math.min(1, (24 - sizeAtZoom0 * 2 ** zoom) / 12)) * Math.max(0, Math.min(1, (12 - zoom) / .75));
 }
 export function framing(data: Geography, area: Area, ids: ReadonlySet<string>): Bounds {
-  // Thumbnail framing crops the polar margins like the reference; the live atlas
-  // retains its full camera bounds and all source geometry.
-  if (area.level === 'world') return [-180, -58, 180, 76];
+  if (area.level === 'world') return [-180, -60, 180, 85];
   const members = data.features.filter(f => ids.has(f.properties.id));
   if (!members.length) return area.bounds;
   const [west,south,east,north] = area.bounds;
@@ -56,10 +54,14 @@ export function framing(data: Geography, area: Area, ids: ReadonlySet<string>): 
   };
   const points = members.flatMap(f => {
     const polygons = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
-    return [...polygons.flatMap(p => p[0]).filter(local), ...[shapeMetrics(f).anchor].filter(local)];
+    // Fit full selected countries, including coastlines beyond the nominal
+    // region box (for example Iran in Southern Asia and Sudan in North Africa).
+    // Russia spans Europe and Asia; its European cards retain a local crop.
+    const vertices=polygons.flatMap(p => p[0]);
+    return f.properties.id === 'RUS' ? [...vertices.filter(local), ...[shapeMetrics(f).anchor].filter(local)] : vertices;
   });
   if (!points.length) return area.bounds;
   const [w,e] = longitudeInterval(points.map(p => p[0]));
-  const s = Math.max(-80, Math.min(...points.map(p => p[1]))), n = Math.min(80, Math.max(...points.map(p => p[1])));
-  return [w-2,s-2,e+2,n+2];
+  const s = Math.min(...points.map(p => p[1])), n = Math.max(...points.map(p => p[1]));
+  return [w-2,Math.max(-85,s-2),e+2,Math.min(85,n+2)];
 }
