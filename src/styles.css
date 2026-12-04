@@ -1,5 +1,6 @@
 @import '../docs/style-guide/tokens.css';
 @import '../docs/style-guide/assets/textures.css';
+:root { --paper-texture: linear-gradient(100deg, #f7eedb18, #fff9ea36 50%, #d2b78215), url('./assets/atlas-paper.jpg'); }
 @font-face { font-family: Oswald; src: url('../docs/style-guide/fonts/Oswald-Variable.ttf') format('truetype'); font-weight: 200 700; font-display: swap; }
 @font-face { font-family: Yellowtail; src: url('../docs/style-guide/fonts/Yellowtail-Regular.ttf') format('truetype'); font-display: swap; }
 
@@ -14,7 +15,7 @@ h1, h2, p { margin: 0; }
 h1, h2 { font-family: var(--font-heading); font-weight: 400; line-height: 1.2; }
 h1 { font-size: 30px; text-shadow: 1px 2px var(--land-shade); }
 h2 { font-size: 22px; }
-.paper, .atlas-book { background: var(--paper-texture), var(--paper); }
+.paper, .atlas-book { background: var(--paper-texture), var(--paper); background-size: cover; }
 .atlas-book { max-width: 1600px; margin: auto; border: 1px solid var(--ink); outline: 3px solid var(--paper); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); min-height: calc(100svh - 20px); }
 .book-header { height: 48px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ink); gap: 16px; padding: 0 16px; }
 .small-wordmark { background: transparent; border: 0; font-size: 22px; letter-spacing: .03em; }
@@ -61,7 +62,7 @@ h2 { font-size: 22px; }
 .area-layout { display: grid; grid-template-columns: minmax(0, 1fr) 430px; height: calc(100svh - 99px); min-height: 600px; }
 .map-stage { min-width: 0; }
 .map-stage > .atlas-map { padding: 20px; }
-.map-stage::after, .home-atlas::after { content: ''; position: absolute; inset: 0; background-image: var(--paper-texture); pointer-events: none; opacity: .7; }
+.map-stage::after, .home-atlas::after { content: ''; position: absolute; inset: 0; background-image: var(--paper-texture); background-size: cover; pointer-events: none; opacity: .14; mix-blend-mode: multiply; }
 .map-stage::after { z-index: 1; }
 .map-stage > .compass, .map-caption { z-index: 3; pointer-events: none; }
 .interactive-atlas, .map-canvas, .atlas-fallback { position: absolute; inset: 0; }
@@ -316,7 +317,7 @@ h2 { font-size: 22px; }
 .map-controls-guide { color: var(--ink); font-size: 17px; line-height: 1.2; }
 .mouse-controls { display: flex; flex-wrap: wrap; gap: 7px 12px; }
 .mouse-controls > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-.mouse-controls svg { flex-shrink: 0; color: var(--ink); }
+.mouse-controls img { flex-shrink: 0; display: block; image-rendering: pixelated; }
 .touch-controls { display: none; }
 .quiz-tools .round-options summary { padding: 8px 0 0; }
 .selection-option { margin-top: 10px; align-items: flex-start; }

@@ -77,4 +77,12 @@ The pin cursor is 24 × 30 with its hotspot at the needle tip. The footer uses o
 
 Validation: 37 automated checks cover the existing flows plus aspect-fit containment, forgiving territory clicks, overlapping found/unresolved markers, and narrow-place eligibility. Browser checks confirmed full panel aspect matching and actual clicks 15px outside Maldives and British Indian Ocean Territory geometry. Colored controls rendered without browser errors.
 
+### 2026-12-04 — Action-only sprite guide and archival paper
+
+The guide now shows native 12 × 16 PNG mouse/pan indicators followed only by `pin`, `zoom`, `zoom`, and `pan`. Colored fields fill their whole mouse-button region. Full input descriptions remain in accessible labels. The cursor is a native transparent 24 × 32 PNG from a 12 × 16 source grid, enlarged exactly 2× with a needle-tip hotspot at 12,30. These assets have hard pixel edges and binary alpha; regenerate with `scripts/create-control-sprites.ps1`.
+
+Actual game paper surfaces use a new archival-paper image with cellulose fibers, warm mottling, and faint aging rather than the previous tiled square dots. The map overlay uses a light multiply treatment to preserve border and label contrast. The original reference-sheet texture remains unchanged. See [material provenance](ui-materials.md).
+
+Validation: 37 tests and production build pass. Native asset inspection confirmed a five-color cursor with only alpha 0/255 and identical pixels within each 2 × 2 block. Browser checks confirmed the visible action-only text, all four sprite images loaded at their native 12 × 16 size, readable library and round surfaces, and no horizontal overflow at 390 × 844. No browser errors were recorded.
+
 Grid/coordinate overlays draw synchronously from MapLibre camera frames, with 180ms spacing crossfades and spacing hysteresis; GPU waves keep stable geographic positions. The interface does not ease overlays behind the camera. Region-card hover uses a 160ms translation/border response; the mode card straightens from a slight tilt over 180ms. Streak banners use a brief entrance, with gold confetti only at ten and later milestones. Keyboard celebrations omit positional entrances, and reduced motion removes particle travel and tilt.
