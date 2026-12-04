@@ -48,9 +48,33 @@ $panRows=@(
 )
 [ControlSprites]::Write((Join-Path $spriteDirectory 'pan.png'),$panRows,1)
 $cursorRows=@(
-  '...OOOOOO...','..ORRRRRRO..','.ORHHRRRRRO.','.ORHHRRRRRO.',
-  '.ORRRRRRRRO.','..ORRRRRWO..','...OWWWWO...','....OOOO....',
-  '.....OSO....','.....OSO....','.....OSO....','.....OSO....',
-  '.....OSO....','.....OSO....','......OO....','......O.....'
+  '........OOOOOOO........',
+  '......ORRRRRRRRRO......',
+  '.....ORRRRRRRRRRRO.....',
+  '....ORRRRRRRRRRRRRO....',
+  '...ORRHHHRRRRRRRRRRO...',
+  '...ORHHHHRRRRRRRRRRO...',
+  '..ORRHHHHRRRRRRRRRRRO..',
+  '..ORRRHHRRRRRRRRRRRRO..',
+  '..ORRRRRRRRRRRRRRRRRO..',
+  '..ORRRRRRRRRRRRRRWWWO..',
+  '..ORRRRRRRRRRRRRRWWWO..',
+  '...ORRRRRRRRRRRRRWWO...',
+  '...ORRRRRRRRRRRRRWWO...',
+  '....ORRRRRRRRRRRRWO....',
+  '.....OWWWWWWWWWWWO.....',
+  '......OWWWWWWWWWO......',
+  '........OOOOOOO........',
+  '..........OSO..........',
+  '..........OSO..........',
+  '..........OSO..........',
+  '..........OSO..........',
+  '..........OSO..........',
+  '..........OSO..........',
+  '..........OSO..........',
+  '..........OSO..........',
+  '..........OSO..........',
+  '..........OSO..........',
+  '...........O...........'
 )
-[ControlSprites]::Write((Join-Path $spriteDirectory 'pushpin.png'),$cursorRows,2)
+[ControlSprites]::Write((Join-Path $spriteDirectory 'pushpin.png'),$cursorRows,1)

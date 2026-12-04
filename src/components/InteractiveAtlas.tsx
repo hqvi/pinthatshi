@@ -225,7 +225,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ area, expanded,
     return () => { marker.remove(); };
   }, [selection, phase, area, expanded]);
 
-  return <div className="interactive-atlas" data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${pinCursor}") 12 30, crosshair` } as React.CSSProperties}>
+  return <div className="interactive-atlas" data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${pinCursor}") 11 27, crosshair` } as React.CSSProperties}>
     <div className="map-canvas" ref={container} />
     <canvas ref={gridCanvas} className="coordinate-grid" aria-hidden="true" />
     <canvas ref={feedbackCanvas} className="feedback-overlay" aria-hidden="true" />
