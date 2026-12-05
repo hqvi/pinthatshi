@@ -96,7 +96,7 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
   const width = map.getContainer().clientWidth, height = map.getContainer().clientHeight;
   const ctx = prepareCanvas(canvas, width, height);
   if (!ctx || !width || !height) return;
-  if (complete) {
+  if (complete && map.getProjection().type === 'mercator') {
     const path = resolvedPath(data, ids), scale = 512 * 2 ** map.getZoom(), center = map.getCenter();
     const left = (center.lng + 180) / 360 - width / scale / 2, top = mercatorY(center.lat) - height / scale / 2;
     for (const erase of [false, true]) {
@@ -117,6 +117,8 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
     const place = feature.properties, anchor = shapeMetrics(feature).anchor;
     const longitude = anchor[0] + Math.round((map.getCenter().lng - anchor[0]) / 360) * 360;
     const point = map.project([longitude, anchor[1]]);
+    const visible = map.unproject(point);
+    if (Math.abs(visible.lat - anchor[1]) > .1 || Math.abs(((visible.lng - longitude + 540) % 360) - 180) > .1) continue;
     const measured = widths.get(place.name) ?? ctx.measureText(place.name).width; widths.set(place.name, measured);
     labels.push({id,x:point.x,y:point.y,width:measured+22,height:22,offset:shapeMetrics(feature).size*2**map.getZoom()<24});
   }
