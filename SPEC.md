@@ -1,0 +1,416 @@
+# pinthatshi — experience specification
+
+Status: **spec and stack approved; remaining gameplay choices delegated to the agent**. Implementation proceeds on `codex/learn-countries-experience`. Reference verification limits below remain disclosed.
+
+Inspection date: 6 December 2026, Asia/Taipei. Scope: private personal-use Learn Countries, with four variants. No application code has been changed for this specification. The existing alpha is evidence about the repository, not proof that the requested experience is finished.
+
+## 1. Authority, scope, and evidence
+
+The latest user instructions control. Confirmed during this audit:
+
+1. Farflung's layout takes priority when the wireframes differ.
+2. Use a plain atlas-styled 3D globe. The earlier brass gimbal requirement is retired.
+3. Preserve exact measured dimensions, including fractional typography and dimensions outside a 4/8px grid. Use a 4/8px grid for new layouts where it does not contradict measured reference geometry.
+4. Journey: Home → Country variant → Scope → Play. These added stages remain required even though live Farflung goes directly from Home to its country scope picker.
+5. Default view is 3D. The destination-labelled toggle changes all relevant screens and previews and persists. The 2D view follows the reference atlas. The globe is an extension: no inspected Farflung globe exists to measure.
+6. Write independent application code; use independently obtained Natural Earth data, a placeholder pinthatshi logo, and the user's own 16×16–24×24 sprites. Do not ship Farflung's code, textures, illustrations, branding, or dataset.
+7. Only Learn Countries is playable in this scope. Capitals, Flags, and Administrative Divisions require future extension points, not current implementations.
+8. Complete the spec, resolve gameplay questions, and obtain spec approval before proposing the stack for its separate approval. Do not implement before both approvals. Each subsequent milestone requires comparison and user acceptance.
+
+Evidence labels used below:
+
+| Label | Meaning |
+| --- | --- |
+| Measured | Live DOM/computed styles, rendered screenshots, or public-source inspection on the date above |
+| Played | Interaction exercised in a real reference session |
+| Required | Explicit user requirement or confirmed answer |
+| Proposed | A necessary extension without a reference equivalent; requires approval |
+| Pending | Not yet established; must not be presented as an exact measurement |
+
+Primary reference: [Farflung](https://farflung.game/), Home → Learn Countries; the direct [Learn Countries URL](https://farflung.game/learn-countries) is also a reference entry. Browser inspection used the interactive application, not the server-rendered FAQ alone.
+
+Reviewed [recording-structured-brief.md](recording-structured-brief.md), [wireframe-screen-inventory.md](wireframe-screen-inventory.md), the local walkthrough documentation, prior design/motion/roster documents, and the active [Figma wireframes](https://www.figma.com/design/JlvEtlrye8MtaIXUSAfIsX/pinthatshi--Complete-Game-Wireframes?node-id=16-57011). The Figma page is “01 · Plain wireframes — source layouts”; “Archived · Rejected styled draft” is not visual authority. Original photographed sheets referenced by the inventory were not located in the workspace or attached to this chat's visible input. The reconstructed Figma file was inspected instead; this does not establish a photograph-by-photograph comparison.
+
+### Phase 0 completion limits
+
+Three full rounds were played: Central Asia assisted (4/5 first-go, 2:02), Central Asia clean (5/5, 1:06 new best), and Southern Africa (5/5, 0:48 new best). All 22 sheets were opened and their initial play states captured. Menu destinations, all six states of the three difficulty controls, mute persistence, hints, wrong and out-of-scope input, completion, records, dragging, and fit-area were inspected.
+
+**Phase 0 is not exhaustive or complete.** Browser captures and 36 additional screenshot buffers were taken during the audit, but a durable local screenshot archive has not been exported. Not every state has been captured at all four widths. Audio definitions were inspected, but the browser tool supplies no audible playback/capture for a listening comparison. Native touch/pinch, a real phone software keyboard, every hover/pressed state, signed-in states, and deliberately induced graphics/network/storage failures remain unverified. These items remain in the audit ledger; they are not silently waived by this draft.
+
+## 2. Screens, states, and navigation
+
+### Shared shell
+
+Required on every relevant screen: persistent destination-view toggle, mute/unmute, visible keyboard focus, and meaningful Back/Home actions. Preserve view and mute on navigation and reload. Menus overlay the current scene; closing returns focus to their opener. Map drag/zoom cannot answer a prompt accidentally. Map attribution remains available.
+
+Reference shell: wood surround, inset atlas frame, parchment surfaces, double/ink rules, square controls, pixel UI text, book-serif prompts, and separate map/UI layers. Measured reference advertising occupies 92px above the game. Proposed private-game adaptation: omit ads and their reserved strip; retain the 12px frame inset relative to the application viewport. This omission changes absolute vertical coordinates and must be acknowledged in comparison captures.
+
+### Home
+
+Required: placeholder logo; dominant Learn Countries entry; secondary Capitals, Flags, and Administrative Divisions entries; Menu and destination-view control at the upper right; restrained pointer response in both globe and map views.
+
+Farflung's daily-expedition title, daily challenge, archive, account, and promotional FAQ are reference observations, not automatically new pinthatshi gameplay. Proposed future-subject entries remain visible but clearly unavailable. Do not make them appear playable.
+
+States: first visit/3D; returning preference/2D; pointer over scene; primary hover/press/focus; future entry unavailable; menu open; local unfinished round available; graphics loading; 3D unavailable with an explicit 2D fallback. Exact pointer displacement, spring, and globe camera remain pending design approval and measurement in our eventual build.
+
+### Country variant chooser
+
+Required entries, in this order: Find Countries, Name the Highlighted Country, Name the Outline, Name All. Each has its own meaningful preview. Globe previews follow 3D preference, atlas previews follow 2D; the isolated silhouette must still communicate the Outline task. Back → Home; selection → that variant's Scope; Menu → shared menu. Keep mute/view access.
+
+States: default; hover; pressed; keyboard focus; pending preview data; unavailable preview with usable text entry; 2D/3D switched. No Farflung counterpart was found: final dimensions and transition are proposed, not measured.
+
+### Scope picker
+
+Required: dominant map/globe; scrollable continent/subregion choices; world overview; whole world at the bottom; scope counts and existing best times; coverage separate from recognition task. The selected variant is visible. Back → variant chooser; Home → Home. A scope card starts the scope; no extra Start stage is required by the reference.
+
+Coverage labels: “Countries” and “Countries & Territories” (proposed wording). Earlier Easy/Hard wording describes coverage, not Outline difficulty. Preserve both coverages across all variants; do not treat the Outline variant as territory coverage.
+
+States: fresh/no best; completed; perfect badge; coverage changing; active preference; scrolling/sticky continent headings; first/last scroll position; empty scope; geometry loading; data failure/retry; unavailable 3D; resume candidate. Empty/error behavior is required but reference screenshots for failures remain pending.
+
+### Find Countries play
+
+Required content: scope, elapsed and best times, progress, “Find {country}”, feedback, Found count/list, Still to Find count/list, hints, control guide, map zoom and fit controls. Wide layout follows Farflung; compact layouts reposition the prompt and dock and may hide the lists. The wireframe mobile progress view supplies a required accessible way to inspect hidden lists.
+
+States: initial prompt; country hover; pointer-down; keyboard-selected country; water/no selection; drag; wheel/pinch; fit; correct first-go; correct later; correct after silhouette hint; correct after location reveal; distinct wrong country; repeated wrong country; already-found country; country outside the sheet; silhouette hint; ring hint; exhausted/disabled hint; streak; final input locked against duplicate completion; completed map; postcard; new best; replay; next scope; review; leave/pause/resume; loading/failure.
+
+Back during play returns to scope selection through the approved leave behavior. Home returns to Home through the same policy. Exact resume policy is a question in §11.
+
+### Typing play
+
+All three typing variants use a bottom-center answer box inside the map panel, with prompt and feedback remaining legible. Keyboard-open mobile layout is a first-class state. Submitted names are hidden from “Haven't Named” until revealed/end, as shown in the active wireframes.
+
+States in addition to shared play: empty field; focused; composing with IME; valid alias; wrong answer; unknown name; out-of-scope answer; duplicate; correct; blurred; keyboard open/closed; hint; explicit finish; empty review. These variants have no inspected live Farflung equivalent. Their gameplay decisions are listed in §11.
+
+### Completion and review
+
+Reference: completed multicolour map, hard down/right depth, a folding postcard, geographic title with map-colour imagery, first-go tally, elapsed time, previous/new best, COMPLETE or PERFECT stamp, Play Again, Next Map, and Share. Clicking the postcard opens the map; “Fold the map” returns to the postcard. A perfect-sheet reward was observed in Souvenirs.
+
+Required pinthatshi additions: missed-place review and replay/review navigation. Proposed: replace external Share with a local Save image action or omit it, pending §11. Review displays correct/assisted/missed classifications and can launch practice of the relevant subset. A review subset cannot overwrite a full-scope record.
+
+States: pointer completion; keyboard completion; reduced motion; complete/perfect; first record/new record/slower result; empty review; nonempty review; postcard snapshot failure with text/results still usable; return to map; refold; next scope; same-scope replay; leave.
+
+### Menu/settings/help
+
+Proposed private menu: Continue round when available, Home, How to play, Settings, Map credits. Settings: sound, 2D/3D preference, reduced motion, keyboard controls. Existing Figma Menu/Settings frames supply the feature inventory; Farflung's measured paper and controls supply the treatment.
+
+Observed Farflung menu: Logbook, Passport, Souvenirs, Archive, Difficulty, Other Games, Social, Account, Inbox, Disputes, How to Play, support/social/legal links. Logbook, Passport, Archive, and the rarity scoring/tutorial serve the daily expedition. They are outside Learn Countries unless explicitly added. Signed-out social/dispute/account states were read without signing in. Inbox Read and empty Unread were checked. Account deletion was disabled; no deletion was attempted.
+
+Reference Difficulty has Names On/Off, Borders On/Off, Clock None/60s. All were exercised and restored. They are daily-expedition settings; Learn Countries forces borders/learning behavior separately. They are not the Countries/Territories coverage selector.
+
+## 3. Country roster and scopes
+
+Live reference counts, observed across every sheet:
+
+| Group | Sheets and countries |
+| --- | --- |
+| North America | North and Central 10; The Caribbean 13 |
+| South America | South America 12 |
+| Europe | Northern 10; Western 9; Eastern 10; Southern 16; Europe 45 |
+| Asia | Western 18; Central 5; Southern 9; Eastern 6; South-Eastern 11; Asia 49 |
+| Africa | Northern 6; Western 16; Central 9; Eastern 18; Southern 5; Africa 54 |
+| Oceania | Oceania 14 |
+| Everything | The world 197 |
+
+This is 22 selectable sheets. North America has two subregion sheets and no separate all-North-America card in the inspected country picker. The reference's daily Passport does have a 23-country North America total; that is a different screen.
+
+Required data source: independently acquired Natural Earth. Its [terms](https://www.naturalearthdata.com/about/terms-of-use/) identify the map data as public domain. Existing project data identifies Natural Earth v5.1.2 at 1:50m, 197 countries and 56 additional areas (253 total); these are repository facts, not a live Farflung territories option. The exact territory roster and grouping need approval before using those totals as final scope labels.
+
+Country policy currently documented in the repository: 193 UN members plus Holy See/Vatican City, Palestine, Taiwan, and Kosovo. Preserve source classification separately from game inclusion. Countries and territories need stable distinct identifiers, explicit membership, and no duplicated answer inside a round. Antarctica is currently excluded. Territory parent relationships must not turn disputed-source claims into administrative labels.
+
+## 4. Exact Find Countries rules
+
+The following is the inspected reference behavior unless marked otherwise.
+
+### Setup and prompt progression
+
+The selected scope supplies a unique country pool. Shuffle its order once per new round (Fisher–Yates behavior was inspected). Ask one country at a time. The pending count starts at N; progress text initially reads 1 of N. Correct selection inks and labels that country, then advances. The final answer completes once, stops the timer, and starts completion. No lives, numeric distance-points game, or forced countdown was found in Learn Countries.
+
+First-go feedback has a 90ms reading delay; assisted/later feedback has 260ms. These are source timing inputs, not the entire end-to-end latency or camera duration.
+
+### Input outcome table
+
+| Input | Rule |
+| --- | --- |
+| Current target, no distinct wrong guess or hint/ring | Resolve as first-go |
+| Current target after mistake or silhouette hint | Resolve as later, unless ringed |
+| Current target after location ring | Resolve as shown |
+| Different unresolved country inside pool | Add it to distinct tried countries, retain target, reset consecutive first-go run |
+| Third distinct wrong country | Automatically ring the target |
+| Repeat a country already tried for this target | “already tried”; do not add a distinct mistake |
+| Already resolved country | “already found”; do not penalize; reference also calls attention to its existing plaque |
+| Country outside sheet | “not on this sheet”; retain score and streak |
+| Water/no selectable country | No answer transition |
+| Drag or pinch | Move camera; no answer transition |
+
+A Southern Africa round retained a three-answer streak and 5/5 perfect completion after a Mozambique context click. An incorrect Uzbekistan guess for Kyrgyzstan within Central Asia lowered the final first-go tally to 4/5.
+
+### Scoring and records
+
+Let N be pool size; F be the number resolved with no wrong country, hint, or automatic ring. Summary score is **F/N first-go**, not daily rarity distance. Percentage, if displayed by pinthatshi, is proposed as 100×F/N and is not a measured reference readout.
+
+Perfect means F=N. Consecutive first-go answers increment a run; an actual in-scope miss resets it, and resolving an assisted answer resets it. Inspecting the hint function showed it marks assistance immediately; the run counter is reset when that assisted answer resolves. Streak banners occur at 3 and every multiple of 5 (5, 10, 15, 20, …), except on the final answer. Gold treatment begins at 10. Do not use the old local 3/5/10/20-only schedule as a reference claim.
+
+**The inspected reference saves fastest completion time independently of perfection.** Its completion path calls the best-time comparison for every completed sheet, and records perfect status and best first-go run separately. The existing alpha's perfect-only time policy differs. The spec's default target is current Farflung behavior; preserving older local records requires separate dataset/rules keys. A first-go performance record can coexist with the fastest completion time; never label them interchangeably.
+
+Source timer uses monotonic elapsed time, pauses accumulation when the document is hidden, and refreshes the displayed value on a 250ms interval. Display floors total seconds, with m:ss below an hour and h:mm:ss thereafter. Loading/unavailable-map timing and menu/leave timing require remaining interaction verification.
+
+### Hint progression
+
+Hint/Space, stage 1: silhouette beside prompt plus textual rough location. Target remains unanswered; button becomes “Show it”. Stage 2: target location ring; button becomes disabled/spent. Player must still select the country. The third distinct wrong country activates the ring automatically. Shape/ring usage removes first-go eligibility. Preserve the distinction between finding an assisted country and skipping it.
+
+“Reveal & Skip” exists in the current alpha but was not found as a reference Learn Countries control. Whether to retain it is an extension question. Do not quietly count a skip as Found.
+
+## 5. Typing variant rules requiring approval
+
+Common required behavior: aliases such as USA = United States; bottom-center input; missed-country tracking; hints and mute; 3D/2D continuity; usable phone with keyboard open.
+
+Proposed shared answer processing: explicit Enter/submit, ignore empty submissions, preserve IME composition, normalize case and surrounding/repeated whitespace, accept reviewed aliases, and distinguish duplicate/out-of-scope/unknown/wrong-target responses. Accent folding, punctuation normalization, fuzzy spelling, and answer auto-completion are unresolved in §11. Never silently accept an ambiguous alias such as “Congo”.
+
+| Variant | Required task | Unresolved details |
+| --- | --- | --- |
+| Name the Highlighted Country | Highlight one country within surrounding geography; allow zooming out for context; type its name | Initial camera; hint ladder; whether a valid different in-scope country is a mistake |
+| Name the Outline | Isolate one country's silhouette, with no neighbouring geography; type its name | North-up vs rotation; islands/overseas pieces; silhouette projection; hints and eventual context reveal |
+| Name All | Recall all countries in scope, any order, without per-country prompts | Finish-early control; hints selecting a remaining target; mistake attribution; scoring denominator |
+
+The active wireframes hide unanswered names for all typing variants. Preserve this to avoid giving away answers. Already-named countries can retain map labels. A clue must not expose the answer through accessible labels, input suggestions, or a hidden DOM list.
+
+## 6. Measured component geometry and typography
+
+All values are CSS pixels unless stated. These are reference measurements, not grid-rounded replacements. Advertising and safe-area offsets are separate.
+
+| Component | Measured specification |
+| --- | --- |
+| Frame edge | 12 |
+| Title/HUD height | 46; corner button visible box 45×45 |
+| Scope sidebar at width ≥900 | clamp(400px, 38vw, 520px); border-left 3px double ink |
+| Scope inner paper | 22px 22px 28px at desktop |
+| Scope cards | Two columns; grid gap 15px vertical/12px horizontal; grid padding 6px 2px 8px; continent/world cards may span both columns |
+| Card caption | min-height 34; padding 4px 9px 1px; 15px text; line-height 1.05; tracking .08em |
+| Card borders | 2px hard shadow outline; 3px downward hard offset; image/caption divider 2px |
+| Scope heading | Bungee 400, 37.5px / 39.375px |
+| UI body | VT323 400, 18.75px / 25px |
+| Small/fine | VT323 15px / 20px; fine 12.5px |
+| Prompt | Newsreader 500, 23px / 28px compact; 30px / 35px at ≥900px and height ≥501px; tracking 0; 5px top margin |
+| Prompt panel | Compact padding 9px 14px 11px; desktop 10px 18px 12px |
+| Timer | VT323 25px / 22.5px; best suffix 15px / 15px |
+| List headings | 15px; padding 14px 0 8px; sticky top −2px; weight 400 |
+| List | Two columns with 16px column gap; row gap 7px between dot and text; row padding 3px 0 2px; 15px / 16.5px; tracking .04em |
+| List dots | 9×9; 1px border; 1px top margin |
+| List panel | Padding 2px 16px 16px 18px; independent vertical scroll |
+| Hint | 25px / 25px; padding 4px 12px 0; 58px high in sidebar; compact desktop minimum 50 |
+| Shortcut badge | 12.5px / 12.5px; padding 2px 4px 0; 1px border; opacity .8; shown for fine hover pointer |
+| Map +/− buttons | 36×36 visual boxes, hard 2px outline and 3px drop; 18.75px text |
+| Compass/whole sheet | 58×58 visual box |
+| Map plaque | 12.5px, uppercase .04em, line-height 1; 1px ink border; sheet at 90% alpha; padding 3px 4px 1px, compact ≤600px uses 2px 3px 0 |
+| Focus | 2px accent outline, offset 4px for buttons/scope cards |
+| Disabled | Opacity .55, default cursor, no pressed transform |
+| Corners | Square, radius 0 for panels/cards/buttons; circles remain circular |
+
+Newsreader is not currently in the project's bundled-font list. Its [upstream licence](https://github.com/google/fonts/blob/main/ofl/newsreader/OFL.txt) is SIL OFL 1.1; retain its notice when bundling it. VT323, Bungee, Yellowtail, and Oswald are already bundled with notices. Use exact free upstream fonts where licensing allows; a substitute font is not necessary merely because it is a reference font.
+
+### Wireframe measurements retained as source evidence
+
+These are reviewed Figma dimensions, not final overrides of Farflung:
+
+| Frame | Source geometry |
+| --- | --- |
+| Desktop frames | 1440×900 |
+| Home/3D | Background x70 y65 w1300 h790; logo x385 y65 w670 h180; primary entry x502 y435 w466 h63 |
+| Home/2D | Same background; logo y160; primary x430 y535 w580 h64 |
+| Variant chooser | Previews x100/770, y120/485, w570 h245; caption height55; two columns |
+| Scope/play | Map1000 wide; sidebar440 wide; source map controls start x16 |
+| Typing desktop | Input x220 y800 w600 h58 within the 1000px map |
+| Phone source | 390×844; typing prompt top60 h90; map y150 h300; input x20 y530 w350 h44; keyboard y594 h250 |
+
+Desktop Home and variant layouts still need adaptation to the approved Farflung-first composition; copy no placeholder X lines or explanatory annotations into the UI. User-requested 375px validation is separate from the 390px source frame.
+
+## 7. Design tokens
+
+Measured live tokens, grouped by role. Multiple palette paths intentionally coexist.
+
+| Role | Values |
+| --- | --- |
+| Paper | Sheet/panel #f4e9cd; secondary sheet #eadcb7; raised card/key #f8f0dc |
+| Ink | Main/rule #2b2118; secondary #6a583f; pencil/hairline #b9a67e; plot #5d5243; translucent inset border #2b2118d1 |
+| Red | UI accent/title kick/focus/warning #b8322b; pin/filled accent #c0362d; route/map focus #d6453d; route deep #6b1c18; route light #f6ecd6 |
+| Blue | Cover #24394c; cover deep #1a2b3a; wash #dbe6e3 |
+| Gold/materials | Gold #f2c14e; foil #e3bd6c; kraft #cfa86f; twine #6f522e |
+| Desk/cloth | Desk #573923; desk shadow #180e068c; cloth #5b3f2a; cloth deep #45301f |
+| Chart | Sea #a9c3c9; land #ecdfb9; shade #e4d5a9; light #f3e8c8; coast #3a2c1d |
+| Coastal details | Shallow #b7ced1; shoal #c7dad9; wave #4868746b; graticule #3a2c1d4d |
+| Generic underlay palette | Sea #9ab8c2; land #e3d2a8; dim #c9b891; lit #f7e7bd; coast #4a3a26; border #8a7250; road #c9b48c; grid #7f9ea8 |
+| Country colour choices | #ff5e7e, #ffb81c, #00a99d, #4f7cff, #a35cff, #ff7a2f, #7dcc3a, #ff8fd0 |
+| Rarity tokens, daily game only | Tourist #c9b48c; Traveller #2c9d6c; Guidebook #9d8a6c; Farflung #ffd166; Wayfarer #ff5252; Lost #8fa4bf; Uncharted #9d7bff |
+| Rarity ink, daily game only | #6b5d4a, #20684b, #736118, #7f5a00, #b62f28, #45607f, #5d43b5 respectively |
+| Miscellaneous | Inactive pip #d6c599; on-accent #f4e9cd; disabled opacity .55 |
+
+Country colours are shared between fills, plaques, list dots, and progress. Reference colour selection avoids adjacent-country collisions where possible, then balances use of the palette. Base fill opacity differs by answer classification: first .9, later .72, shown .5. The completion tint path also has play .62 and done .95; these are different stages, not conflicting replacements for one opacity.
+
+Measured gold foil gradient: 115deg, #fbe39a 0%, #f2c14e 34%, #e8b23d 52%, #f7d683 70%, #d9a12c 100%. Glint: 90deg, transparent, #fffae6bf across 45–55%, transparent. Desk darkening: elliptical radial gradient 75%×80% at 50% 45%, transparent through 50% to #0e08036b. Recreate textures independently; do not copy the embedded reference texture images.
+
+Hard shadows: panel 0 0 0 1px ink; bevel 0 0 0 1px ink plus 2px 2px 0 1px ink; drop 0 0 0 2px ink plus 0 3px 0 2px ink; pressed drop only 0 0 0 2px ink. Dialog rings: 2px ink, 4px sheet, 5px ink. Focus token rings: 2px sheet and 4px accent. Text chromatic shadow uses accent-fill at 82% alpha, offset 2×2 or 3×3.
+
+Typography families: VT323 for pixel UI, Bungee for heavy section titles, Newsreader for book text/prompts, Yellowtail for script accents, Oswald for selected postcard/display text. Tracking steps .04/.08/.12/.16em; display scale 75/62.5/50px, figure25px; book17.5px, book-small15.5px, book-fine13.5px.
+
+Measured z-order roles: streets0, chart1, marks2, entrance3, spotlight5, under-page8, page9, screen12, frame13, plate14, instruments15, over-instruments16, title20, flyer25, under-menu29, menu30, title-over-menu31, grain40, over-grain41, words42, cover45, desk46, embed-line60, carried70, dim80, toast90, tool95. These establish layering relationships; our independent code need not preserve arbitrary numeric gaps if rendering order is equivalent.
+
+## 8. Motion and feedback
+
+Measured named easings: out cubic-bezier(.22,1,.36,1); in/out (.65,0,.35,1); snap (.34,1.56,.64,1); land (.2,1.5,.4,1); thud (.2,.9,.3,1); press steps(2,end).
+
+Reference spring responses are physics-derived, not a generic CSS ease. Parameters: glide nominal700ms/bounce0; pull500ms/.2; settle550ms/.25; pop450ms/.4; toss600ms/.16. Their sampled CSS durations are respectively1040/736/784/816/864ms. Sampling uses 16ms intervals and stops at positional error <.001 and velocity <.01. The underlying angular frequency is 2π/nominal-duration, damping ratio1−bounce. Fallback easing is cubic-bezier(.2,.9,.3,1.15). An independent implementation must reproduce the response, not substitute the nominal duration for the actual sampled CSS duration.
+
+| Trigger/effect | Duration, delay, easing and shape |
+| --- | --- |
+| Scope page enters | 500ms out; from translateX(100%) |
+| Scope page exits | 380ms in/out; toward −100%, or +100% for desktop back |
+| Scope card entry | 784ms settle; delay220ms + card-index×35ms; starts y14px/scale.96/opacity0 |
+| Card press | 90ms steps(2,end) for transform/shadow; active translates down3px, removes drop; active itself has no transition |
+| Scope card focus | Immediate 2px accent/4px offset outline |
+| Prompt replacement | 784ms settle; starts y9px/opacity0; opacity becomes1 at8% |
+| Wrong feedback text | 420ms cubic-bezier(.36,.07,.19,.97); x−1 at10/90%, +3 at20/80%, −5 at30/50/70%, +5 at40/60% |
+| Correct ripple | 700ms (.15,.7,.3,1); opacity.95→0; scale.3→4.2; second850ms with100ms delay |
+| Correct specks | 750ms (.12,.75,.3,1); start opaque and scale1.2×base; opacity held through70%; end scale.2 with y+14 |
+| Miss rings | 600ms (.15,.7,.3,1); scale.4→2.6, opacity1→0; second delay160ms |
+| Plaque entry | 816ms pop; start y10px/scale.4/opacity0; opaque by60% |
+| Plaque context fading | 1040ms glide, opacity |
+| Progress bar fill | 816ms pop; scaleY0→1, origin bottom |
+| Hint silhouette/dot | 816ms pop; scale.3/opacity0→normal |
+| Direction arrow draw/tip | 420ms (.2,.8,.25,1); line starts scaleX.08; tip starts −.85×length and transparent, opaque by40% |
+| Arrow idle | Default1800ms ease-in-out, delay600ms, infinite; x+4px midpoint |
+| Location ring entry | 816ms pop; starts scale2.4/opacity0 |
+| Location ring idle | 1100ms ease-in-out, delay500ms, infinite; midpoint scale1.14/opacity.55 |
+| List row addition | 816ms pop; starts x−8px/opacity0 |
+| Streak stamp | 816ms pop; starts rotate−14deg/scale2.4/opacity0; opacity1 by55%; rest rotation−3deg |
+| Gold confetti | Elements fall to105vh, opaque through85%, cubic-bezier(.25,.5,.5,1); cleanup3200ms; per-particle duration pending |
+| Result controls | 816ms pop; y30px/scale.86→rest; opacity1 by22%; action delays indexed80ms plus sequence start |
+| Completion map | Sink starts60ms and lasts600ms; lift starts120ms; colour wave starts300ms; fold beat180ms |
+| Paper folds | First fold100ms; second500ms; each400ms, impact at80%; postcard flight begins895ms relative to fold-sequence start |
+| Region camera home | 700ms for new region; 400ms when returning to same region; distinct from CSS page slide |
+| Keyboard pan | General map path180ms for90px; Learn Countries may intercept arrows to choose countries instead |
+
+These are verified timing inputs, not a complete reconstruction of the postcard timeline. Exact postcard trajectory, camera interruption dynamics, confetti distribution, hover-triggered audio, and every globe transition remain pending. The old alpha's 500ms postcard entrance is not the measured full Farflung fold sequence.
+
+Reference reduced-motion CSS disables transitions and animations broadly; backdrop still has200ms fade. JavaScript spring/camera paths also inspect reduced motion. Proposed globe must avoid forced spinning/zooming under reduced motion. Completion and progress must remain usable without decorative motion.
+
+## 9. Sound map
+
+Source-inspected; **not listened to through the browser tool**. The reference synthesizes oscillator/noise cues. Independent Web Audio equivalents require no purchased/sample library; exact auditory equivalence remains a listening check.
+
+| Event | Inspected sound construction / independent equivalent target |
+| --- | --- |
+| New prompt | 100ms filtered noise plus1568Hz triangle beginning50ms later,160ms duration |
+| Correct first-go | 60ms rising420→1400Hz accent plus two ascending notes15/85ms after input; pitch increases with run; additional sparkle from run3 |
+| Correct assisted/later | Quieter accent;392Hz then523.25Hz at15/100ms |
+| Distinct wrong country | Two dissonant120ms clusters at0/150ms; square146.8/155.6Hz and saw73.4Hz |
+| Outside scope/repeated wrong/already found | Triangle660→620Hz over60ms |
+| Silhouette hint | 160ms filtered-noise movement plus784Hz note at60ms |
+| Location ring |1046.5/1318.51/1567.98Hz tones,700ms each, stagger50ms |
+| Streak milestone | Four rising notes stagger70ms from160ms; sparkle from420ms; low110→55Hz accent; larger treatment at10+ |
+| Completion colour wave | Short ascending note per wave step; cycle derived from the learning-note sequence |
+| Map lift |523.25/659.25/783.99Hz stagger25ms, plus filtered noise and131→196Hz bass |
+| Paper fold/open/slap | Layered short low pitch thud and filtered noise synchronized to fold contacts; 70ms slap and45/12ms noise layers |
+| Stamp |150→58Hz160ms impact plus90/25ms noise; small trailing noise100ms later |
+| Perfect result | Ascending chord/arpeggio synchronized to tally and stamp |
+| Nonperfect completion |783.99Hz and1046.5Hz tones at100/200ms |
+| Result button clicks | Brief triangle/noise cues; exact generic UI/hover event coverage pending |
+| Mute | All game cues suppressed; persisted across reload (played) |
+
+Proposed: unlock audio after the first user gesture, use a single mute preference across screens, cancel obsolete scheduled sounds when leaving/replaying, and avoid overlapping stale celebrations. Browser autoplay, hidden-tab suspension, and device output must be tested in implementation. Do not invent a sound on every hover merely because the brief requests selected hover sounds.
+
+## 10. Map, responsiveness, and data architecture requirements
+
+### Map appearance and input
+
+Measured reference 2D projection is Web Mercator: longitude normalized linearly; latitude clamped ±85.05112878 before projection. The learning map is north-up. Geographic wrapping and country bounding boxes are handled across the antimeridian. The world initial frame and complete geometry are not identical: initial world framing uses approximately22°W–62°E/64°N–38°S, with a broader completed view reaching78°N–56°S. Regional framing uses main-land shapes and explicit display bounds for countries such as Russia, USA, Japan, Indonesia, Philippines, New Zealand, Malaysia, and Italy. Do not confuse framing with roster membership or discard remote polygons.
+
+Measured custom-chart coast width interpolates1.2px at zoom1,1.5px at6,2.2px at12. Inland border width1.25px with dash pattern[4,1.6,1,1.6] multiplied by that width (5,2,1.25,2px). Separate coastal bands use radii10/6.5/3.5px in shallow/sea/shoal colours. Band transition zoom6.25–7; land-detail transition7–7.75. Thumbnail land/borders use .8px non-scaling strokes; small-island rings1.3px.
+
+The MapLibre underlay has its own widths: coast .8/1.4/2.2 at zoom1/6/12; border .6/1.1/1.8 at1/6/12; opacity.9. Rivers .6px at zoom4 to2.5px at10. Major roads .6px at5 to3px at12; minor roads .5px at10 to2px at14. These are underlay inputs, not replacements for custom-chart coast styling. The atlas restyler replaces some generic palette values with chart tokens and hides terrain detail. Detail tiles are optional; local geometry must remain sufficient for answers.
+
+Observed renderer arrangement: MapLibre canvas underlay, custom interactive chart canvas, frame canvas, DOM feedback/labels, and a separate completion-depth canvas. Underlay interaction is disabled; antialias false; fadeDuration0; pixel ratio capped at2. Implementation may choose another arrangement after stack approval if it can meet the experience without misaligned interaction geometry.
+
+Country plaques follow the camera and avoid collisions; unplaceable labels can be hidden while the list retains their names. No unanswered country labels should spoil Find/typing tasks. Graticules and coordinate edge labels must represent geographic positions and move synchronously with the map. Sparse horizontal waves stay geographically stable across camera movement. Full wave-density/grid-spacing algorithms remain pending independent measurement/verification.
+
+Small-place source aid radius is11px mouse/16px touch; eligibility includes a projected shape-size threshold13px. Do not reuse the alpha's18/26px hit radii as reference measurements. Exact conflict resolution among nearby aids requires test cases.
+
+Completion depth:5px down/right below700px map width,7px at/above700px; fill accent at.82 alpha; subtract original answered-land union plus1.4px clearance. Preserve in postcard captures.
+
+Played: left click answers; dragging pans without answering; Whole sheet refits; hint does not submit. General reference map supports pointer-anchored wheel zoom, pinch, double-click±1 zoom (Shift reverses), keyboard±.75 zoom, and keyboard90px pan. Learn Countries intercepts arrows/Enter for country selection. Drag threshold and inertial response remain to be documented precisely.
+
+**Right-click discrepancy:** the inspected current reference rejects non-left mouse pointer-down; the attempted right click did not zoom. Right-click-to-zoom is nevertheless an explicit pinthatshi requirement, so it remains a documented extension. Proposed increment .75 around pointer, matching keyboard/control zoom; final increment needs approval. Touch equivalents: tap answer, one-finger drag pan/rotate, pinch zoom, explicit +/− and Fit area. Real touch verification is pending.
+
+3D required extension: plain atlas globe, same fills/outlines/labels/answer state, sphere rotation instead of flat-map pan, target visibility and fit rules, seam/pole/horizon-safe picking, and unchanged round state when switching view. A country on the far side must become reachable without guessing. Initial camera, spin inertia, back-side hint behavior, and post-answer rotation are open.
+
+### Responsive measurements
+
+The tested dimensions include height because the reference uses aspect ratio as well as width. Wide side-panel mode requires aspect ratio ≥3:2 and height ≥600, with browser support for CSS round(); short-landscape mode uses height≤500 and width≥540. Thus a1280×720 view can differ from1280×900. Font/scope-card desktop rules also use width900.
+
+Measured Find Countries rectangles (x,y,width,height), with the92px ad strip present:
+
+| Viewport | HUD | Prompt | Bottom dock | Lists |
+| --- | --- | --- | --- | --- |
+|375×812 |12,104,351,46 |12,150,351,73 |12,662,351,138 |Hidden |
+|768×1024 |12,104,744,46 |12,150,744,73 |12,874,744,138 |Hidden |
+|1280×900 |12,104,1256,46 |12,150,1256,82 |12,802,1256,86 |Hidden |
+|1920×1080 |1434,104,474,46 |1434,150,474,82 |1434,983,474,85 |1434,232,474,751 |
+
+Hint boxes measured328×58 at375,721×58 at768,1233×50 at1280,96×58 at1920. Browser frame/dock rules account for the remaining border/shadow pixels. Remove advertising offsets deliberately, not by guessing a new map-to-sidebar ratio.
+
+At375 the scope picker becomes a full-width paper list, while the desktop picker remains right-sided from900px. Keep mobile map/globe access from the wireframe requirement without pretending the reference mobile picker shows the same large left panel. At375/768 play, preserve access to hidden progress through the proposed progress sheet. At all widths test menu scrolling, long names, world197 progress, tiny islands, notches/safe areas, reduced motion, and zoomed text.
+
+For typing, use the visual viewport/available height so input stays above the actual software keyboard. The wireframe's250px keyboard is illustrative, not a universal keyboard height. Test real iOS/Android keyboard, browser chrome, orientation, IME, and safe-area changes. Desktop resizing alone does not verify this.
+
+### Required data contract, independent of stack
+
+Each place needs: stable id; display/short names; ISO identifiers when available; answer aliases with ambiguity/normalization policy; country/territory/disputed classification; sovereign/source metadata kept separate from administrative parent; continent/subregion membership; geometry with islands/holes and antimeridian handling; main shape and full bounds; representative point/label anchors; data version and provenance.
+
+Each scope needs: stable id, group, ordered card position, unique place ids per coverage, framing bounds/overrides, preview bounds, and data version. Every displayed count is derived from that pool. Borders/coastlines, graticules, and land geometry must align; raster decorative artwork never defines hit testing.
+
+Future subjects need separate prompt content: capitals as city entities (including multiple/administrative seats and alias policies), flags as proportion-preserving assets with attribution/version, and divisions as versioned country/level packs with hierarchy. Do not encode these into the country-name field or require a renderer rewrite to add them.
+
+Round state needs: round id; variant; scope; coverage; rules/data versions; stable shuffled order; target index; resolved classifications; distinct wrong attempts per target; hint stage; elapsed active milliseconds; current/longest run; missed/assisted place ids; completion status and timestamp. Rendering/camera state, input interpretation, scoring, and persistence must remain distinct responsibilities.
+
+Records need separate keys for variant, scope, coverage, data/rules version and any gameplay-affecting assistance option. Keep fastest-time and first-go records distinct. Review runs identify their subset and cannot impersonate a full sheet. Persist user view/mute/reduced-motion preferences independently. Saving must tolerate unavailable storage and malformed/older saves without losing the running session.
+
+Backend assessment is reserved for Phase2. The specified private local play, aliases, preferences, review and records do not inherently require accounts or a server; cross-device synchronization is not currently requested.
+
+## 11. Delegated gameplay decisions
+
+The user approved this spec and delegated remaining choices to reduce planning time. These decisions resolve the questions below:
+
+- Accept reviewed aliases after case, whitespace, accent and punctuation normalization. Do not accept fuzzy typos. Empty/unknown input gives correction feedback without a scored mistake; a recognized wrong in-scope country does count as a mistake. Reject ambiguous aliases.
+- Find retains silhouette then location hints. Highlighted/Outline naming uses first-letter then explicit answer reveal. Name All hints choose an unresolved country and mark it assisted. Keep Reveal & Skip; skipped places are missed, never Found. Hints do not submit answers.
+- Outline uses a north-up Mercator silhouette with every geographic piece, fitted without distortion. No random rotation. Tiny/remote pieces remain part of the shape; no country-name labels.
+- Preserve globe orientation between prompts. Only location hints rotate toward hidden targets. Initial scope selection and Fit area may reposition the view.
+- Retain the existing 197-country/56-area roster and 22 measured sheets. No additional North America sheet now. Keep political source metadata separate from learning inclusion.
+- Automatically save/resume unfinished rounds by variant/scope/coverage. Keep fastest full-round completion time independently from first-go/perfect performance; preserve old perfect-only records under their original rules key. Review never replaces a full-round record.
+- Completion includes postcard, missed-place review and local image saving. Souvenir collectibles are deferred beyond this Learn Countries delivery; no account or external sharing.
+- Right-click zooms by .75 around the pointer. In Find, arrows choose countries and Enter answers, matching the reference's learning controls. Drag pans/rotates; wheel, pinch and explicit controls zoom. In typing modes arrows retain text editing behavior while the input is focused.
+- Keep future subject entries visible and clearly disabled. Their gameplay remains out of scope.
+
+The original questions are retained below as a decision audit trail, not pending requests.
+
+Already settled: Farflung layout priority, plain globe, and exact measured dimensions. Do not ask those again.
+
+1. **Typing acceptance:** strict reviewed aliases with case/space normalization, or also accent/punctuation folding and typo tolerance? Should a recognized but incorrect country count as a mistake while unknown spelling simply asks for correction?
+2. **Hint/skip behavior:** retain the reference two-stage silhouette→ring ladder only for Find, and define first-letter→name reveal for typing? In Name All, should hints choose a remaining country? Is Reveal & Skip required, and is it counted as missed rather than Found?
+3. **Outline definition:** north-up or randomly rotated; all island/overseas geometry or main shape; preserve equal treatment of small countries by fitting each silhouette to the same panel? Which projection should define isolated silhouettes?
+4. **3D context:** should a new prompt preserve the player's globe orientation, or rotate toward the target's region? A target-centering rotation can reveal its location and alter Find difficulty. Should only hints rotate toward a hidden target?
+5. **Roster/coverage:** retain the current 197-country/56-area policy, or review the exact expanded roster before implementing? Should an all-North-America card be added beyond the 22 measured sheets?
+6. **Leaving and records:** automatically save/resume one unfinished round per variant/scope/coverage, or start fresh when selecting a card? Follow current Farflung's fastest completion record for all runs, with separate perfection/first-go records, replacing the alpha's perfect-only speed policy?
+7. **Completion scope:** include the six country-related souvenir rewards, or just postcard/review/local records? Keep a local image-save action in place of Share, or omit it?
+8. **Controls:** confirm right-click increment .75, and whether keyboard arrows in Learn select countries as the reference does or pan as the brief's general map controls suggest. Dedicated pan controls can coexist, but their bindings must be explicit.
+9. **Future subjects on Home:** show disabled labelled entries now or hide them until implemented? Their gameplay remains out of scope either way.
+
+## 12. Remaining audit and acceptance gates
+
+Before calling Phase0 complete: export and index durable screenshots; inspect every required state at375/768/1280/1920 with stated heights; verify actual hover/pressed/focus; measure drag threshold, wheel/inertia and camera interruption; listen to cues/verify hover triggers; examine the complete postcard sequence; exercise storage/graphics/detail-tile failure states; verify native touch and real phone keyboard; reconcile source photographs if provided.
+
+Before approving Phase1: answer §11; fill remaining measurable specification gaps; approve extension geometry/motion for globe, chooser, typing, progress and review; explicitly accept any unavailable reference state rather than fabricate it.
+
+Phase2 then proposes tools and their roles, evaluates the existing React/TypeScript/Vite/MapLibre project, and justifies any additions. No dependency installation or code migration is authorized by this draft.
+
+Build milestones after approvals: (1) tokens/base components; (2) static screens; (3) map/globe; (4) complete Find Countries; (5) sound/motion/mute; (6) highlighted naming; (7) outline naming; (8) Name All. Preserve correct Find behavior while refining milestone5; do not delay functional wrong/hint/completion state handling until the sound pass.
+
+After each milestone: reference and build at the same viewport, height, DPR, scope, camera, prompt, answer state and motion preference; compare layouts/tokens/typography and map geometry; compare timed interaction recordings and sound; list differences; fix and repeat; show remaining differences and wait for user OK. Intentional extensions and omitted advertising must be identified explicitly in the diff. “Negligible” is an observed review conclusion, not a promise based on matching a palette.
