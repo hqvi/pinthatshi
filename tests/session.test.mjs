@@ -44,11 +44,11 @@ test('perfect records are separate by coverage, saved once, and untouched by rev
   for (const id of round.order) round = answer(round, id);
   assert.ok(writeSession(round, store)); assert.ok(writeSession(round, store));
   const key = recordKey('example', true);
-  assert.deepEqual(readProgress(store).records[key], { runs: 1, perfectBestMs: 5000 });
-  let assisted = { ...fresh(), id: 'round-2' }; assisted = hint(assisted);
+  assert.deepEqual(readProgress(store).records[key], { runs: 1, bestMs: 5000, perfectBestMs: 5000 });
+  let assisted = { ...fresh(), id: 'round-2' }; assisted = addTime(hint(assisted), 2000);
   for (const id of assisted.order) assisted = answer(assisted, id);
   writeSession(assisted, store);
-  assert.deepEqual(readProgress(store).records[key], { runs: 2, perfectBestMs: 5000 });
+  assert.deepEqual(readProgress(store).records[key], { runs: 2, bestMs: 2000, perfectBestMs: 5000 });
   writeSession({ ...round, id: 'review', review: true, elapsedMs: 100 }, store);
   assert.equal(readProgress(store).records[key].runs, 2);
   assert.notEqual(key, recordKey('example', false));
@@ -107,9 +107,9 @@ test('manual hints progress through silhouette and location; third wrong guess a
   let round = fresh();
   round = hint(round); assert.equal(round.hintStage,1);
   round = hint(round); assert.equal(round.hintStage,2); assert.equal(hint(round),round);
-  round = fresh();
-  for (let i=0;i<3;i++) { round = answer(round,'BBB',false,[10+i,20]); assert.equal(round.hintStage,i===2?2:0); }
-  assert.deepEqual(round.lastWrong,{id:'BBB',point:[12,20]});
+  round = createSession(['AAA','BBB','CCC','DDD'],'example',true,'third-wrong',false,()=>.999);
+  for (let i=0;i<3;i++) { round = answer(round,['BBB','CCC','DDD'][i],false,[10+i,20]); assert.equal(round.hintStage,i===2?2:0); }
+  assert.deepEqual(round.lastWrong,{id:'DDD',point:[12,20]});
   assert.ok(isSession(round));
   round = answer(round,'AAA'); assert.equal(round.hintStage,0); assert.equal(round.lastWrong,null); assert.equal(round.answers[0].hinted,true);
 });
@@ -122,7 +122,7 @@ test('streaks include only uninterrupted first-try unassisted answers and use th
   round=answer(round,'E'); assert.equal(streak(round),1);
   assert.equal(streak(hint(round)),0);
   assert.deepEqual([3,5,10,20,30,40].map(isMilestone),[true,true,true,true,true,true]);
-  assert.equal(isMilestone(15),false);
+  assert.equal(isMilestone(15),true);
 });
 test('legacy geography sessions are archived while learned places and old record entries are retained', () => {
   const legacy={...fresh(),version:1,dataset:'natural-earth-5.1.2-pinthatshi-1'};

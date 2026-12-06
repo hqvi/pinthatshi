@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { acceptsAnswer } from '../src/game/aliases.ts';
+import { createSession, answer } from '../src/game/session.ts';
+
+test('typing accepts familiar aliases, accents and punctuation without cross-country matches', () => {
+  for (const text of ['USA','U.S.A.','United States','United States of America']) assert.ok(acceptsAnswer({id:'USA',name:'United States of America'},text));
+  assert.ok(acceptsAnswer({id:'TUR',name:'Turkey'},'Türkiye'));
+  assert.ok(acceptsAnswer({id:'SWZ',name:'Eswatini'},'Swaziland'));
+  assert.ok(acceptsAnswer({id:'CIV',name:'Ivory Coast'},'Côte d’Ivoire'));
+  assert.ok(!acceptsAnswer({id:'COD',name:'Democratic Republic of the Congo'},'Republic of the Congo'));
+  assert.ok(!acceptsAnswer({id:'KOR',name:'South Korea'},'North Korea'));
+  assert.ok(!acceptsAnswer({id:'USA',name:'United States of America'},''));
+});
+test('every Natural Earth country and territory accepts its displayed name', async () => {
+  const data = JSON.parse(await readFile(new URL('../src/assets/places.geojson',import.meta.url),'utf8'));
+  for (const {properties:place} of data.features) assert.ok(acceptsAnswer(place,place.name),place.name);
+});
+test('repeated wrong pins and out-of-scope places never increase mistakes', () => {
+  let round = createSession(['A','B','C','D'],'test',false,'distinct',false,()=>.999);
+  round = answer(round,'B');
+  assert.equal(answer(round,'B'),round);
+  assert.equal(answer(round,'outside'),round);
+  round = answer(round,'C'); assert.equal(round.mistakes,2); assert.equal(round.hintStage,0);
+  round = answer(round,'D'); assert.equal(round.mistakes,3); assert.equal(round.hintStage,2);
+});

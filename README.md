@@ -6,7 +6,9 @@ Find countries, remember capitals, recognize flags, and eventually learn the reg
 
 ## Where the project is now
 
-**UI/UX polish alpha — v0.6.0-alpha.1.** Find Countries works across 22 reference-style region, continent, and world maps. Choose Countries (197 worldwide) or Countries & Areas (253), click a region card to start or resume, and find each named place on the atlas. Hints, reveal/skip, results, review, replay, and local perfect-time records are connected to real session state.
+**Playable experience checkpoint.** Home uses the measured map, title-plaque and ticket-dock composition. Learn Countries offers Find Countries, Name the Highlighted Country, Name the Outline, and Name All across 22 scopes. Globe/map preference persists through screens and previews. Rounds, hints, aliases, missed-country review and best times save locally. Capitals, Flags and Administrative Divisions remain future subjects.
+
+This is still a fidelity pass. See [the approved specification](SPEC.md), [stack](STACK.md), and [current delivery notes](docs/milestone-2-playable-experience.md) for verified behavior and remaining differences.
 
 - [Game design and complete mode catalog](docs/game-design.md)
 - [Smooth-map checkpoint and verification](docs/smooth-map-checkpoint.md)
@@ -30,7 +32,7 @@ npm run dev
 
 Open the local URL printed in the terminal. `npm run build` checks TypeScript and creates the production files in `dist/`. `npm run preview` serves that build locally. The app uses bundled fonts and atlas illustrations; it needs no account or API key.
 
-The Learn Countries screen keeps the atlas fixed while its paper sidebar scrolls. Region cards fit selected country coastlines and keep neighboring countries visible through the panel edge, with readable context borders. A region card starts or resumes that map directly. Drag or use arrow keys to pan; use the wheel without Ctrl, the zoom buttons, or keyboard plus/minus to zoom. Pinch zoom works on touch devices. Enter answers at the map center; Space first shows the country silhouette and then its location. RMB zooms half a level around the pointer; LMB selects without zooming. The compact footer guide uses native pixel mouse indicators with fully colored button areas and only the action labels: pin, zoom, zoom, and pan; touch devices show tap/pinch/drag instructions. Round options contain pause, reveal/skip, hide timer, and restart.
+The Learn Countries screen keeps the atlas fixed while its paper sidebar scrolls. Region cards fit selected country coastlines and keep neighboring countries visible through the panel edge, with readable context borders. A region card starts or resumes that map directly. Drag or use arrow keys to pan; use the wheel without Ctrl, the zoom buttons, or keyboard plus/minus to zoom. Pinch zoom works on touch devices. Enter answers at the map center; Space first shows the country silhouette and then its location. RMB zooms three quarters of a level around the pointer; LMB selects without zooming. The compact footer guide uses native pixel mouse indicators with fully colored button areas and only the action labels: pin, zoom, zoom, and pan; touch devices show tap/pinch/drag instructions. Round options contain pause, reveal/skip, hide timer, and restart.
 
 The renderer uses bundled Natural Earth v5.1.2 1:50m country, map-unit, and coastline geometry. Hover and answer checks use the displayed polygons; small places have circular selection aids. This is generalized atlas geometry, rather than street-level or cadastral boundary data. Separate coastlines keep shores solid and inland boundaries dash-dotted. Adaptive coordinate grids draw from the same camera frame as the map, with readable edge labels and spacing crossfades. Cached GPU point sprites render horizontal waves beneath land and coastal bands; existing wave positions persist as more detail fades in. Camera frames do not trigger React state updates.
 
@@ -42,7 +44,7 @@ Synthesized sound cues cover UI clicks, entry, correct/wrong answers, hints, str
 
 Unfinished rounds save separately by region and coverage, preserving compatible saves and archiving earlier geography sessions. Earlier records stay stored under their original dataset keys; updated geography/rules use new records. Learned totals count actual found places, including assisted answers; revealed/skipped answers do not count as learned. Perfect times require a complete full-scope round without mistakes, hints, or skips. Review cannot replace full-map records. The timer pauses while the tab is hidden, the map is unavailable, or the round is paused. Storage is specific to this browser/origin; no account or cross-device sync exists yet.
 
-`npm test` runs 37 checks covering geography, adaptive grids, every scope/coverage combination, palette consistency, scoring, review, save migration, independent region saves, records, and label layout. GitHub Actions runs tests and production builds when changes are eventually pushed.
+`npm test` runs 40 checks covering geography, adaptive grids, every scope/coverage combination, palette consistency, scoring, review, save migration, independent region saves, records, and label layout. GitHub Actions runs tests and production builds when changes are eventually pushed.
 
 ## Open the original design previews
 

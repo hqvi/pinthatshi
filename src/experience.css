@@ -157,3 +157,117 @@ button:disabled, .button:disabled {
 @media (prefers-reduced-motion: reduce) {
   .button, .mode-button, .continue-practice, .area-card { transition: none; }
 }
+/* Home composition measured against the reference's 500px plaque and 752px dock. */
+.screen-home.atlas-book { max-width:none; min-height:calc(100svh - 24px); }
+.expedition-home { height:calc(100svh - 26px); min-height:600px; display:flex; flex-direction:column; }
+.expedition-hud { height:46px; flex:none; display:flex; align-items:center; border-bottom:2px solid var(--ink); position:relative; z-index:3; }
+.expedition-hud button { border:0; border-left:1px solid var(--ink); box-shadow:none; height:44px; background:transparent; border-radius:0; }
+.expedition-hud .menu-control { width:45px; border-left:0; border-right:1px solid var(--ink); font-size:24px; }
+.expedition-date { display:flex; flex:1; flex-direction:column; padding:0 16px; line-height:22px; }
+.expedition-date small { font-size:12.5px; letter-spacing:.16em; line-height:16px; }
+.expedition-date span { font-size:22px; }
+.view-control { white-space:nowrap; min-height:36px; padding:4px 10px; font:inherit; font-size:15px; border:1px solid var(--ink); color:var(--ink); background:var(--sheet); }
+.expedition-hud .sound-control { width:45px; }
+.expedition-surface { position:relative; flex:1; isolation:isolate; overflow:hidden; display:flex; align-items:center; flex-direction:column; justify-content:space-between; padding:10px 12px; background:#a9c3c9; }
+.expedition-map { position:absolute; inset:-4px; z-index:-1; transition:transform 350ms ease-out; }
+.expedition-map > .interactive-atlas { height:100%; }
+.expedition-map .map-controls,.expedition-map .compass-control,.expedition-map .map-attribution { display:none; }
+.expedition-map .map-canvas { cursor:grab; }
+.expedition-title { width:min(500px,100%); padding:18px 12px 12px; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); text-align:center; pointer-events:none; }
+.expedition-title h1 { font-size:clamp(29px,5vw,48px); line-height:1.25; letter-spacing:.05em; text-shadow:2px 3px 0 #b8322b; text-transform:uppercase; margin:0 0 8px; }
+.expedition-subtitle { display:flex; align-items:center; justify-content:center; gap:10px; color:#b8322b; font-size:18.75px; letter-spacing:.16em; white-space:nowrap; }
+.expedition-subtitle span { height:4px; width:70px; border-block:1px solid #b8322b; }
+.expedition-title p { margin:8px 0 0; font-size:15px; line-height:20px; letter-spacing:.04em; }
+.expedition-dock { width:min(752px,100%); padding:8px 11px 10px; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); text-align:center; margin-top:140px; }
+.how-to-control { display:block; width:174px; min-height:34px; margin:0 auto 10px; font-size:15px; border:2px solid var(--ink); background:var(--sheet); box-shadow:2px 2px 0 var(--ink); }
+.how-to-control span { color:#b8322b; }
+.learn-ticket { width:100%; height:60px; padding:4px; display:flex; align-items:stretch; color:var(--sheet); background:#24394c; border:3px double #f2c14e; outline:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); }
+.learn-ticket > span { flex:1; display:grid; place-items:center; border:1px solid #f2c14e; font-size:25px; letter-spacing:.12em; }
+.learn-ticket small { writing-mode:vertical-rl; width:32px; border:1px solid #f2c14e; border-left:2px dashed #f2c14e; padding:4px; font-size:15px; }
+.expedition-links { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.expedition-links button { height:54px; border:2px solid var(--ink); background:var(--sheet); display:flex; justify-content:center; align-items:center; gap:8px; font-family:var(--font-display); font-size:18px; box-shadow:2px 2px 0 var(--ink); }
+.expedition-links button:first-child { background:var(--wave-texture),#a9c3c9; }
+.expedition-links button:last-child { transform:rotate(-1deg); border-bottom:4px solid #b8322b; }
+.expedition-links img { image-rendering:pixelated; flex:none; }
+.handwritten { color:#b8322b; font:italic 26px Newsreader,serif; }
+.atlas-dialog { background:var(--paper-texture),var(--sheet); color:var(--ink); border:2px solid var(--ink); box-shadow:5px 5px 0 var(--ink); width:min(460px,calc(100vw - 32px)); padding:22px; max-height:calc(100svh - 48px); overflow:auto; }
+.atlas-dialog::backdrop { background:#2b211866; }
+.dialog-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid var(--ink); padding-bottom:12px; }
+.dialog-heading h2 { font-size:25px; margin:0; }
+.dialog-heading button { width:36px; height:36px; background:transparent; border:1px solid var(--ink); font-size:25px; }
+.menu-dialog { margin:12px auto 12px 12px; min-height:calc(100svh - 24px); }
+.menu-entry { display:flex; width:100%; justify-content:space-between; background:transparent; border:0; border-bottom:1px solid var(--ink); padding:16px 0; text-align:left; font-size:23px; }
+.menu-settings { display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px; margin:24px 0; }
+.menu-note { font-size:15px; }
+@media(max-width:600px) {
+  .expedition-home { min-height:560px; }
+  .expedition-date { padding:0 8px; }
+  .expedition-date small { font-size:10px; letter-spacing:.08em; }
+  .expedition-date span { font-size:18.75px; }
+  .expedition-hud .view-control { font-size:12.5px; padding-inline:8px; }
+  .expedition-surface { padding:10px 8px; }
+  .expedition-title { padding:16px 8px 12px; }
+  .expedition-title h1 { font-size:30px; }
+  .expedition-subtitle { font-size:15px; letter-spacing:.1em; gap:6px; }
+  .expedition-subtitle span { width:26px; }
+  .expedition-title p { font-size:12.5px; }
+  .expedition-dock { padding:8px; margin-top:130px; }
+  .learn-ticket > span { font-size:20px; letter-spacing:.06em; }
+  .expedition-links { gap:8px; }
+  .expedition-links button { font-size:12.5px; gap:4px; }
+  .expedition-links img { width:32px; height:32px; }
+  .handwritten { font-size:20px; }
+}
+@media(prefers-reduced-motion:reduce) { .expedition-map { transition:none; transform:none!important; } }
+.expedition-map .atlas-compass { display:none; }
+.screen-games.atlas-book { max-width:none; }
+.variant-layout .variant-choices { padding:0 24px 24px; display:grid; gap:16px; }
+.variant-choice { display:flex; align-items:center; gap:14px; width:100%; padding:16px 12px; text-align:left; background:var(--sheet); border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); }
+.variant-choice > span:nth-child(2) { flex:1; }
+.variant-choice strong { display:block; font-family:var(--font-display); font-size:18px; line-height:1.4; }
+.variant-choice small { display:block; margin-top:8px; font-size:18.75px; line-height:23px; }
+.variant-number { color:#b8322b; font-size:25px; }
+.variant-choice img { image-rendering:pixelated; }
+.country-answer { position:absolute; z-index:6; bottom:24px; left:50%; transform:translateX(-50%); padding:10px 12px; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); width:min(460px,calc(100% - 32px)); }
+.country-answer label { display:block; margin-bottom:6px; }
+.country-answer > div { display:flex; gap:8px; }
+.country-answer input { width:100%; min-width:0; min-height:45px; border:1px solid var(--ink); background:#f8f0dc; padding:8px; font:23px Newsreader,serif; color:var(--ink); }
+.country-answer button { flex:none; padding:0 10px; border:1px solid var(--ink); background:#24394c; color:#f4e9cd; font:inherit; }
+.outline-stage { position:absolute; inset:0; display:grid; place-items:center; padding:60px 40px 140px; background:var(--paper-texture),var(--sheet); }
+.outline-stage .hint-silhouette { width:100%; height:100%; max-width:450px; max-height:420px; margin:0; }
+.outline-stage .hint-silhouette path { fill:#2b2118; }
+.typed-result { padding:32px; text-align:center; border:2px solid var(--ink); box-shadow:5px 5px 0 var(--ink); width:min(560px,90%); }
+.typed-result h1 { font-size:30px; }
+.typed-result button { margin:8px; }
+.typing-layout .quiz-actions { flex-wrap:wrap; }
+@media(max-width:899px) {
+  .variant-layout { display:flex; flex-direction:column; }
+  .variant-layout > .map-stage { min-height:220px; height:32svh; }
+  .variant-layout .variant-choices { padding:0 16px 24px; }
+  .typing-layout .quiz-map { min-height:48svh; }
+  .country-answer { bottom:12px; padding:8px; }
+  .country-answer input { font-size:20px; }
+  .typing-layout .question-block h1 { font-size:23px; line-height:28px; }
+  .outline-stage { padding:24px 24px 120px; }
+}
+.round-home,.home-control { min-width:36px; min-height:36px; background:var(--sheet); border:1px solid var(--ink); color:var(--ink); font-size:24px; }
+.outline-stage .hint-silhouette { position:static; inset:auto; transform:none; align-self:stretch; justify-self:stretch; width:100%; height:100%; min-height:0; }
+.typing-layout .clock-readout { gap:6px; }
+.typing-layout progress { width:100%; height:8px; border:1px solid var(--pencil); border-radius:0; accent-color:#b8322b; }
+.typing-layout progress { appearance:none; background:#eadcb7; }
+.typing-layout progress::-webkit-progress-bar { background:#eadcb7; }
+.typing-layout progress::-webkit-progress-value { background:#b8322b; }
+.typing-layout progress::-moz-progress-bar { background:#b8322b; }
+.clock-readout { display:grid; grid-template-columns:auto 1fr; grid-template-rows:13px 23px; align-content:center; column-gap:6px; padding:3px 8px; min-width:100px; flex-shrink:0; }
+.clock-readout > .eyebrow,.clock-readout > span { grid-column:1; grid-row:1; margin:0; font-size:12.5px; line-height:13px; }
+.clock-readout strong { grid-column:1 / -1; grid-row:2; white-space:nowrap; }
+.clock-readout small { grid-column:2; grid-row:1; white-space:nowrap; margin:0; font-size:12.5px; line-height:13px; }
+.round-topbar .round-progress { flex:1; width:auto; max-width:150px; padding:7px 8px 4px 0; }
+.round-progress .eyebrow { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.round-topbar > button { flex-shrink:0; }
+.expedition-title { min-height:158.75px; }
+.expedition-dock { min-height:195px; }
+.future-subjects { display:grid; gap:8px; margin-top:24px; }
+.future-subjects p { margin:0; font-size:15px; text-transform:uppercase; letter-spacing:.08em; }
+.future-subjects button { text-align:left; padding:8px; background:transparent; border:1px solid var(--pencil); color:var(--ink-2); font:inherit; }
+@media(max-width:600px) { .expedition-title { min-height:0; } }

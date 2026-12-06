@@ -1,7 +1,7 @@
 import { DATASET, isSession, summarize, type Session } from './session.ts';
 
 const KEY = 'pinthatshi.progress.v1';
-type RecordEntry = { runs: number; perfectBestMs: number | null };
+type RecordEntry = { bestMs?: number | null; runs: number; perfectBestMs: number | null };
 export type Progress = { version: 1; active: Session | null; records: Record<string, RecordEntry>; recordedIds: string[]; rounds: Record<string, Session>; learned: string[]; archivedRounds: unknown[] };
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 const empty = (): Progress => ({ version: 1, active: null, records: {}, recordedIds: [], rounds: {}, learned: [], archivedRounds: [] });
@@ -13,7 +13,7 @@ export function readProgress(store?: Store): Progress {
     const parsed = JSON.parse(raw) as Progress;
     if (parsed.version !== 1 || !parsed.records || typeof parsed.records !== 'object' || !Array.isArray(parsed.recordedIds)) return empty();
     const records: Progress['records'] = {};
-    for (const [key, entry] of Object.entries(parsed.records)) if (entry && Number.isInteger(entry.runs) && entry.runs >= 0 && (entry.perfectBestMs === null || (Number.isFinite(entry.perfectBestMs) && entry.perfectBestMs >= 0))) records[key] = entry;
+    for (const [key, entry] of Object.entries(parsed.records)) if (entry && Number.isInteger(entry.runs) && entry.runs >= 0 && (entry.perfectBestMs === null || (Number.isFinite(entry.perfectBestMs) && entry.perfectBestMs >= 0))) records[key] = { ...entry, bestMs: typeof entry.bestMs === 'number' && Number.isFinite(entry.bestMs) && entry.bestMs >= 0 ? entry.bestMs : entry.perfectBestMs };
     const archivedRounds: unknown[] = Array.isArray(parsed.archivedRounds) ? parsed.archivedRounds.slice(-100) : [];
     const legacy = [parsed.active, ...Object.values(parsed.rounds ?? {})].filter((r): r is Session => !!r && typeof r === 'object' && (r as Session).dataset !== DATASET);
     for (const round of legacy) if (!archivedRounds.some(r => !!r && typeof r === 'object' && 'id' in r && r.id === round.id)) archivedRounds.push(round);
@@ -37,7 +37,7 @@ export function writeSession(session: Session | null, store?: Store): boolean {
     if (session?.status === 'complete' && !session.review && !progress.recordedIds.includes(session.id)) {
       const key = recordKey(session.scopeId, session.expanded);
       const record = progress.records[key] ?? { runs: 0, perfectBestMs: null };
-      progress.records[key] = { runs: record.runs + 1, perfectBestMs: summarize(session).perfect ? Math.min(record.perfectBestMs ?? Infinity, session.elapsedMs) : record.perfectBestMs };
+      progress.records[key] = { runs: record.runs + 1, bestMs: Math.min(record.bestMs ?? Infinity, session.elapsedMs), perfectBestMs: summarize(session).perfect ? Math.min(record.perfectBestMs ?? Infinity, session.elapsedMs) : record.perfectBestMs };
       progress.recordedIds = [...progress.recordedIds, session.id].slice(-100);
     }
     storage.setItem(KEY, JSON.stringify(progress));
@@ -56,4 +56,14 @@ export function clearRound(scopeId: string, expanded: boolean): void {
     if (progress.active?.scopeId === scopeId && progress.active.expanded === expanded) progress.active = null;
     localStorage.setItem(KEY, JSON.stringify(progress));
   } catch { /* A fresh in-memory round can still be played. */ }
+}
+
+/** All country variants contribute to the same learned-country atlas. */
+export function writeLearned(ids: readonly string[]): boolean {
+  try {
+    const progress = readProgress();
+    progress.learned = [...new Set([...progress.learned, ...ids])];
+    localStorage.setItem(KEY, JSON.stringify(progress));
+    return true;
+  } catch { return false; }
 }

@@ -3,7 +3,9 @@ let context: AudioContext | undefined;
 let muted = false;
 try { muted = localStorage.getItem('pinthatshi.sound.muted') === 'true'; } catch { /* Browser-local preferences are optional. */ }
 export const soundMuted = () => muted;
-export function setSoundMuted(value: boolean) { muted = value; try { localStorage.setItem('pinthatshi.sound.muted', String(value)); } catch { /* Keep the current session preference. */ } }
+const listeners = new Set<() => void>();
+export function subscribeSound(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; }
+export function setSoundMuted(value: boolean) { muted = value; listeners.forEach(listener => listener()); try { localStorage.setItem('pinthatshi.sound.muted', String(value)); } catch { /* Keep the current session preference. */ } }
 export function playSound(cue: Cue, count = 0) {
   if (muted || document.hidden) return;
   try {

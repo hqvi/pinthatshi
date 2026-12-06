@@ -17,7 +17,7 @@ Status: approved by the user's instruction to proceed with the first version. SP
 | Local font files | VT323, Bungee, Newsreader and reference script/display families | Retain existing licensed fonts; add Newsreader with its OFL notice |
 | Node test runner + TypeScript + Vite build | Game/data tests, type checking and production validation | Use existing checks; add focused tests for new rules |
 
-No backend, account, database service, deployment or paid API is needed for the requested private game. No new runtime library is currently necessary. MapLibre already supports globe rendering; a separate Three.js renderer would duplicate geographic rendering and complicate synchronization. Official reference: [MapLibre globe design](https://github.com/maplibre/maplibre-gl-js/blob/main/developer-guides/globe.md).
+No backend, account, database service, deployment or paid API is needed for the requested private game. A small d3-geo runtime dependency was added for horizon-safe spherical SVG previews; this avoids creating a separate WebGL context for every scope card. Its orthographic projection is documented in the [official D3 reference](https://d3js.org/d3-geo/azimuthal#geoOrthographic). MapLibre already supports globe rendering; a separate Three.js renderer would duplicate geographic rendering and complicate synchronization. Official reference: [MapLibre globe design](https://github.com/maplibre/maplibre-gl-js/blob/main/developer-guides/globe.md).
 
 ## Reuse and necessary changes
 
@@ -36,7 +36,7 @@ Known gaps include the persistent view toggle, three typing variants, exact refe
 5. Motion/audio refinement and mute persistence.
 6. Highlighted naming, Outline, then Name All using the shared round system.
 
-Each milestone gets relevant checks and a reference/build comparison. User acceptance remains required at milestone boundaries. Reference audit gaps remain listed in SPEC.md; device/audio limitations must not be disguised as verified fidelity.
+Each milestone gets relevant checks and a reference/build comparison. The user subsequently requested uninterrupted implementation and delegated remaining decisions, so milestone checkpoints are documented without approval pauses. Reference audit gaps remain listed in SPEC.md; device/audio limitations must not be disguised as verified fidelity.
 
 The seven-day window is a prioritization constraint, not a guarantee of an exact match. Reusing the alpha and avoiding new infrastructure puts effort into the requested game.
 
