@@ -22,7 +22,6 @@ const FindCountries = lazy(() => import('./components/FindCountries').then(modul
 type Screen = 'home' | 'games' | 'areas' | 'play';
 type Route = { screen: Screen; area: Area; expanded: boolean; variant: Variant };
 function readCoverage() { try { return localStorage.getItem('pinthatshi.coverage') === 'areas'; } catch { return false; } }
-function readEasySelection() { try { return localStorage.getItem('pinthatshi.easy-selection') !== 'false'; } catch { return true; } }
 function readRoute(): Route {
   const [path, query = ''] = window.location.hash.slice(1).split('?');
   const params = new URLSearchParams(query);
@@ -42,8 +41,6 @@ function AreaCard({ area, onSelect, wide = false, count, best, resume, geography
 
 export function App() {
   const [overlay, setOverlay] = useState<'menu' | 'help' | null>(null);
-  const [easySelection,setEasySelection]=useState(readEasySelection);
-  const changeEasySelection=(enabled:boolean)=>{setEasySelection(enabled);try{localStorage.setItem('pinthatshi.easy-selection',String(enabled));}catch{/* Selection remains usable if storage is unavailable. */}};
   useEffect(() => {
     const click = (event: MouseEvent) => {
       const button = event.target instanceof Element ? event.target.closest('button') : null;
@@ -100,14 +97,14 @@ export function App() {
   return <>
     <a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('h1[tabindex]')?.focus(); }}>Skip to content</a>
     <main id="main-content" className={`atlas-book screen-${route.screen}`}>
-      {route.screen === 'home' ? <HomeScreen onLearn={() => navigate('games')} onMenu={() => setOverlay('menu')} onHelp={() => setOverlay('help')} /> : route.screen === 'games' ? <CountryVariants geography={geography} onBack={() => navigate('home')} onChoose={variant => updateRoute({ ...route, variant, screen: 'areas' })} /> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening your country game…</p>}>{route.variant !== 'find' ? <TypingCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} key={`${route.variant}:${route.area.id}:${route.expanded}`} variant={route.variant} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} /> : <FindCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} easySelection={easySelection} onEasySelectionChange={changeEasySelection} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} />}</Suspense> : <section className="area-layout" aria-labelledby="areas-title">
+      {route.screen === 'home' ? <HomeScreen onLearn={() => navigate('games')} onMenu={() => setOverlay('menu')} onHelp={() => setOverlay('help')} /> : route.screen === 'games' ? <CountryVariants geography={geography} onBack={() => navigate('home')} onChoose={variant => updateRoute({ ...route, variant, screen: 'areas' })} /> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening your country game…</p>}>{route.variant !== 'find' ? <TypingCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} key={`${route.variant}:${route.area.id}:${route.expanded}`} variant={route.variant} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} /> : <FindCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} easySelection={true} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} />}</Suspense> : <section className="area-layout" aria-labelledby="areas-title">
         <div className="map-stage"><Suspense fallback={<AtlasMap area={world} />}><InteractiveAtlas area={world} expanded={route.expanded} easySelection={false} selection={selection} onSelect={selectPlace} /></Suspense></div>
         <aside className="area-panel paper">
           <div className="panel-nav"><button className="back-button" onClick={() => navigate('games')}><span className="back-mark" aria-hidden="true">‹</span><span><small>Back to</small>Games</span></button><button className="home-control" aria-label="Home" onClick={() => navigate('home')}>⌂</button><ViewButton /><SoundButton /></div>
           <div className="area-scroll">
             <div className="panel-intro"><h1 ref={heading} id="areas-title" tabIndex={-1}>Learn Countries</h1><p className="scope-variant">{variants.find(variant => variant.id === route.variant)?.name}</p>
               {geographyFailed ? <p role="status">Place totals could not load. <button className="text-action" onClick={() => setGeographyAttempt(n => n + 1)}>Retry place list</button></p> : null}<div className="overview-card"><AtlasMap area={world} colorful decorative geography={geography} expanded={route.expanded} /><div><span>{geography ? geography.features.filter(f => (route.expanded || f.properties.kind === 'country') && progress.learned.includes(f.properties.id)).length : 0} learned</span><span>{geography ? geography.features.filter(f => route.expanded || f.properties.kind === 'country').length : '…'} places · {22} maps</span></div></div>
-              <ScopeSettings expanded={route.expanded} onCoverageChange={expanded => updateRoute({ ...route, expanded })} easy={easySelection} onDifficultyChange={changeEasySelection} showDifficulty={route.variant === 'find'} />
+              <ScopeSettings expanded={route.expanded} onCoverageChange={expanded => updateRoute({ ...route, expanded })} />
             </div>
             {continents.map(continent => <section className="continent-section" key={continent.area.id} aria-labelledby={`heading-${continent.area.id}`}><h2 id={`heading-${continent.area.id}`}>{continent.name}</h2><div className="area-grid">{continent.regions.map(area => card(area))}{offersWhole(continent.area) ? card(continent.area, true) : null}</div></section>)}
             <section className="continent-section" aria-labelledby="heading-world"><h2 id="heading-world">Everything</h2>{card(world, true)}</section>

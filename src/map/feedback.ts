@@ -1,5 +1,5 @@
 import type { Map as LibreMap } from 'maplibre-gl';
-import { globeFrameRadius } from './globe-frame.ts';
+import { visibleGlobeRadius } from './globe-frame.ts';
 import { prepareCanvas } from './grid-renderer.ts';
 import { shapeMetrics } from './geometry.ts';
 import type { Geography } from './geography';
@@ -69,7 +69,7 @@ export function feedbackBounds(map: Pick<LibreMap, 'project' | 'getCenter'>, dat
 export function paintFeedback(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, locationId?: string) {
   const ctx = prepareCanvas(canvas, map.getContainer().clientWidth, map.getContainer().clientHeight); if (!ctx) return;
   ctx.save();
-  if (map.getProjection()?.type !== 'mercator') { ctx.beginPath(); ctx.arc(map.getContainer().clientWidth / 2, map.getContainer().clientHeight / 2, globeFrameRadius(map.getContainer().clientWidth,map.getContainer().clientHeight),0,Math.PI*2); ctx.clip(); }
+  if (map.getProjection()?.type !== 'mercator') { ctx.beginPath(); ctx.arc(map.getContainer().clientWidth / 2, map.getContainer().clientHeight / 2, visibleGlobeRadius(map),0,Math.PI*2); ctx.clip(); }
   const project = (point: readonly number[]) => map.project([point[0]+Math.round((map.getCenter().lng-point[0])/360)*360,point[1]]);
   const target = data.features.find(f => f.properties.id === locationId);
   if (target) {

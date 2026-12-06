@@ -403,3 +403,27 @@ button:disabled, .button:disabled {
 }
 .compact-input .quiz-sidebar .question-block { padding:5px 12px; }
 .compact-input .quiz-sidebar .question-block h1 { font-size:18.75px; line-height:23px; }
+
+/* Reference correction: textures and coordinates stay on the atlas surface. */
+.map-stage::after,.expedition-map::after,.home-atlas::after { display:block; content:''; position:absolute; inset:0; pointer-events:none; background-image:var(--paper-texture); opacity:.36; z-index:2; }
+.map-view-toggle { position:absolute; top:16px; right:16px; z-index:5; }
+.map-view-toggle .view-control { display:flex; align-items:center; justify-content:center; gap:8px; width:146px; height:44px; border:1px solid var(--ink); background:var(--sheet); box-shadow:2px 2px 0 var(--ink); font:20px VT323,monospace; }
+.interactive-atlas .map-controls { top:auto; right:auto; left:12px!important; bottom:40px; width:76px; padding:0; border:0; box-shadow:none; background:none; }
+.map-controls .map-zoom-row { display:flex; flex-direction:column; gap:6px; }
+.interactive-atlas .map-controls .map-zoom-row button { width:40px; height:40px; }
+.interactive-atlas .map-controls .fit-control { width:76px; font-size:16px; margin-top:2px; }
+.round-topbar { height:46px; min-height:46px; }
+.round-topbar .round-back { width:45px; min-width:45px; height:45px; font-size:28px; }
+.clock-readout { grid-template-columns:auto auto; grid-template-rows:13px 23px; gap:0 6px; padding:4px 16px; min-width:130px; }
+.clock-readout strong { grid-column:1; grid-row:2; font-size:25px; line-height:23px; }
+.clock-readout small { grid-column:2; grid-row:2; align-self:end; font-size:15px; line-height:20px; }
+.round-topbar .round-progress { margin-left:auto; max-width:none; padding-right:16px; }
+.round-topbar > .sound-control { width:45px; min-width:45px; height:45px; }
+.round-topbar .progress-ticks { justify-content:end; }
+.scope-settings p { margin-bottom:0; font-size:18px; }
+.interactive-atlas[data-mode="quiz"][data-interaction="typing"] .maplibregl-canvas { cursor:var(--map-pin); }
+@media(max-width:760px) { .clock-readout { min-width:104px; padding:4px 8px; } .map-view-toggle { top:10px; right:10px; } .map-view-toggle .view-control { width:132px; } }
+
+.typing-layout[data-variant="outline"] .outline-stage { cursor:url('./assets/controls/outline-cursor.svg') 12 20, crosshair; }
+.typing-layout[data-variant="all"] .interactive-atlas .maplibregl-canvas { cursor:url('./assets/controls/all-cursor.svg') 10 10, crosshair; }
+.typing-layout[data-variant="all"] .interactive-atlas .maplibregl-canvas.map-dragging { cursor:grabbing; }

@@ -2,7 +2,7 @@ import type { Map as LibreMap } from 'maplibre-gl';
 import type { Geography } from './geography';
 import { prepareCanvas, drawGrid } from './grid-renderer.ts';
 import { shapeMetrics } from './geometry.ts';
-import { globeFrameRadius } from './globe-frame.ts';
+import { visibleGlobeRadius } from './globe-frame.ts';
 import { mercatorY } from './cartography.ts';
 
 type Rect = { x: number; y: number; width: number; height: number };
@@ -109,7 +109,7 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
       ctx.restore();
     }
   }
-  const globeRadius = map.getProjection().type !== 'mercator' ? globeFrameRadius(width, height) : 0;
+  const globeRadius = map.getProjection().type !== 'mercator' ? visibleGlobeRadius(map) : 0;
   ctx.save();
   if (globeRadius) { ctx.beginPath(); ctx.arc(width / 2, height / 2, globeRadius, 0, Math.PI * 2); ctx.clip(); }
   const occupied: Rect[] = [ { x: 0, y: height - 175, width: 100, height: 175 }, { x: width - 80, y: height - 90, width: 80, height: 90 }, ...exclusions];
