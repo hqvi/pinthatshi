@@ -14,8 +14,23 @@ const aliases: Record<string, readonly string[]> = {
   MKD: ['North Macedonia', 'Macedonia'], BHS: ['Bahamas', 'The Bahamas'],
   GMB: ['Gambia', 'The Gambia'], FSM: ['Micronesia', 'Federated States of Micronesia'],
   STP: ['Sao Tome and Principe'], ATG: ['Antigua and Barbuda'],
+  ARE: ['UAE', 'United Arab Emirates'], CAF: ['CAR', 'Central African Republic'],
+  PNG: ['PNG', 'Papua New Guinea'], NZL: ['NZ', 'New Zealand'],
+  LCA: ['St Lucia', 'Saint Lucia'], KNA: ['St Kitts and Nevis', 'Saint Kitts and Nevis'],
+  VCT: ['St Vincent', 'Saint Vincent', 'St Vincent and the Grenadines', 'Saint Vincent and Grenadines'],
+  IRL: ['Ireland', 'Republic of Ireland'], IRN: ['Iran', 'Islamic Republic of Iran'],
+  SYR: ['Syria', 'Syrian Arab Republic'], TZA: ['Tanzania', 'United Republic of Tanzania'],
+  MDA: ['Moldova', 'Republic of Moldova'], PSE: ['Palestine', 'State of Palestine'],
+  TWN: ['Taiwan', 'Republic of China'], MAC: ['Macao', 'Macau'],
 };
+const key = (text: string) => normalizeAnswer(text.replace(/&/g, ' and ')).replace(/ /g, '');
+const names = (place: { id: string; name: string }) => [place.name, ...(aliases[place.id] ?? [])];
 export function acceptsAnswer(place: { id: string; name: string }, text: string): boolean {
-  const answer = normalizeAnswer(text).replace(/ /g, '');
-  return !!answer && [place.name, ...(aliases[place.id] ?? [])].some(name => normalizeAnswer(name).replace(/ /g, '') === answer);
+  const answer = key(text);
+  return !!answer && names(place).some(name => key(name) === answer);
+}
+/** Defer auto-submit when Niger, Dominica or Guinea could still be a longer name. */
+export function hasLongerAnswer(place: { id: string; name: string }, text: string): boolean {
+  const answer = key(text);
+  return !!answer && names(place).some(name => key(name).startsWith(answer) && key(name) !== answer);
 }

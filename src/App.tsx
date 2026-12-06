@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AtlasMap } from './components/AtlasMap';
 import { continents, findArea, world, offersWhole, type Area } from './data/areas';
+import { AtlasMenu } from './components/AtlasMenu';
 import { CountryVariants } from './components/CountryVariants';
 import { readVariant, typedCardProgress, variants, type Variant } from './game/variants';
 import { HomeScreen } from './components/HomeScreen';
@@ -33,12 +34,13 @@ function makeHash(route: Route) {
 
 function AreaCard({ area, onSelect, wide = false, count, best, resume, geography, expanded, bestLabel = 'Perfect' }: { bestLabel?: string; area: Area; onSelect: (area: Area) => void; wide?: boolean; count?: number; best?: number | null; resume?: boolean; geography?: Geography | null; expanded: boolean }) {
   return <button className={`area-card${wide ? ' area-card-wide' : ''}`} onClick={() => onSelect(area)} aria-label={`${resume ? 'Continue' : 'Play'} ${area.name}${count === undefined ? '' : `, ${count} places`}`}>
-    <span className="card-map"><AtlasMap area={area} colorful decorative geography={geography} expanded={expanded} />{best != null || resume ? <span className={`card-state${best != null ? ' perfect-badge' : ''}`}>{best != null ? `${bestLabel} ${formatTime(best)}` : 'Continue'}</span> : null}</span>
+    <span className="card-map"><AtlasMap area={area} colorful decorative geography={geography} expanded={expanded} />{best != null || resume ? <span className={`card-state${best != null && bestLabel === 'Perfect' ? ' perfect-badge' : ''}`}>{best != null ? `${bestLabel} ${formatTime(best)}` : 'Continue'}</span> : null}</span>
     <span className="card-label">{area.name}<span>{count ?? '…'}</span></span>
   </button>;
 }
 
 export function App() {
+  const [overlay, setOverlay] = useState<'menu' | 'help' | null>(null);
   const [easySelection,setEasySelection]=useState(readEasySelection);
   const changeEasySelection=(enabled:boolean)=>{setEasySelection(enabled);try{localStorage.setItem('pinthatshi.easy-selection',String(enabled));}catch{/* Selection remains usable if storage is unavailable. */}};
   useEffect(() => {
@@ -79,16 +81,25 @@ export function App() {
     firstRender.current = false;
     previousScreen.current = route.screen;
   }, [route.screen, route.area.name]);
-  const updateRoute = (next: Route) => { try { localStorage.setItem('pinthatshi.coverage', next.expanded ? 'areas' : 'countries'); } catch { /* Optional preference. */ } setSelection(null); setRoute(next); window.location.hash = makeHash(next); };
+  const updateRoute = (next: Route) => { setOverlay(null); try { localStorage.setItem('pinthatshi.coverage', next.expanded ? 'areas' : 'countries'); } catch { /* Optional preference. */ } setSelection(null); setRoute(next); window.location.hash = makeHash(next); };
   const navigate = (screen: Screen) => updateRoute({ ...route, screen });
   const selectPlace = (place: Place | null) => setSelection(previous => place ? { place, focus: false, revision: (previous?.revision ?? 0) + 1 } : null);
   const startRound = (fresh: boolean, area = route.area) => { if (fresh) clearRound(area.id, route.expanded); playSound('entry'); updateRoute({ ...route, area, screen: 'play' }); };
-  const card = (area: Area, wide = false) => <AreaCard key={area.id} area={area} wide={wide} geography={geography} expanded={route.expanded} count={geography?.features.filter(f => inScope(f.properties, area, route.expanded)).length} bestLabel={route.variant === 'find' ? 'Perfect' : 'Best'} best={route.variant === 'find' ? progress.records[recordKey(area.id, route.expanded)]?.perfectBestMs : typedCardProgress(route.variant, area.id, route.expanded).best} resume={route.variant === 'find' ? !!progress.rounds[recordKey(area.id, route.expanded)] : typedCardProgress(route.variant, area.id, route.expanded).resume} onSelect={area => startRound(false, area)} />;
+  const card = (area: Area, wide = false) => {
+    const record = progress.records[recordKey(area.id, route.expanded)];
+    const typed = route.variant === 'find' ? null : typedCardProgress(route.variant, area.id, route.expanded);
+    return <AreaCard key={area.id} area={area} wide={wide} geography={geography} expanded={route.expanded}
+      count={geography?.features.filter(feature => inScope(feature.properties, area, route.expanded)).length}
+      bestLabel={route.variant === 'find' && record?.perfectBestMs != null ? 'Perfect' : 'Best'}
+      best={typed ? typed.best : record?.perfectBestMs ?? record?.bestMs}
+      resume={typed ? typed.resume : !!progress.rounds[recordKey(area.id, route.expanded)]}
+      onSelect={selected => startRound(false, selected)} />;
+  };
 
   return <>
     <a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('h1[tabindex]')?.focus(); }}>Skip to content</a>
     <main id="main-content" className={`atlas-book screen-${route.screen}`}>
-      {route.screen === 'home' ? <HomeScreen onLearn={() => navigate('games')} /> : route.screen === 'games' ? <CountryVariants onBack={() => navigate('home')} onChoose={variant => updateRoute({ ...route, variant, screen: 'areas' })} /> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening your country game…</p>}>{route.variant !== 'find' ? <TypingCountries onHome={() => navigate('home')} key={`${route.variant}:${route.area.id}:${route.expanded}`} variant={route.variant} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} /> : <FindCountries onHome={() => navigate('home')} easySelection={easySelection} onEasySelectionChange={changeEasySelection} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} />}</Suspense> : <section className="area-layout" aria-labelledby="areas-title">
+      {route.screen === 'home' ? <HomeScreen onLearn={() => navigate('games')} onMenu={() => setOverlay('menu')} onHelp={() => setOverlay('help')} /> : route.screen === 'games' ? <CountryVariants geography={geography} onBack={() => navigate('home')} onChoose={variant => updateRoute({ ...route, variant, screen: 'areas' })} /> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening your country game…</p>}>{route.variant !== 'find' ? <TypingCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} key={`${route.variant}:${route.area.id}:${route.expanded}`} variant={route.variant} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} /> : <FindCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} easySelection={easySelection} onEasySelectionChange={changeEasySelection} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} />}</Suspense> : <section className="area-layout" aria-labelledby="areas-title">
         <div className="map-stage"><Suspense fallback={<AtlasMap area={world} />}><InteractiveAtlas area={world} expanded={route.expanded} easySelection={false} selection={selection} onSelect={selectPlace} /></Suspense></div>
         <aside className="area-panel paper">
           <div className="panel-nav"><button className="back-button" onClick={() => navigate('games')}><span className="back-mark" aria-hidden="true">‹</span><span><small>Back to</small>Games</span></button><button className="home-control" aria-label="Home" onClick={() => navigate('home')}>⌂</button><ViewButton /><SoundButton /></div>
@@ -105,6 +116,8 @@ export function App() {
         </aside>
       </section>}
 
+      {route.screen !== 'home' && route.screen !== 'play' ? <button className="atlas-menu-trigger" aria-label="Open menu" onClick={() => setOverlay('menu')}>☰</button> : null}
     </main>
+    <AtlasMenu panel={overlay} onClose={() => setOverlay(null)} onHome={() => navigate('home')} onLearn={() => navigate('games')} onHelp={() => setOverlay('help')} />
   </>;
 }

@@ -10,6 +10,7 @@ import { captureMap, paintResolved } from '../map/completion';
 import type { Session } from '../game/session';
 import { paintArrow, feedbackBounds } from '../map/feedback';
 import { borderLines } from '../map/borders';
+import { paintGlobeFrame } from '../map/globe-frame';
 import { waterTile } from '../map/waves';
 import { globeGrid } from '../map/globe-grid';
 
@@ -23,7 +24,7 @@ import pinCursor from '../assets/controls/pushpin.png';
 import { pickSmallPlace } from '../map/selection';
 
 export type Selection = { place: Place; focus: boolean; revision: number } | null;
-type Props = { background?: boolean; highlightedId?: string; area: Area; expanded: boolean; selection: Selection; onSelect: (place: Place | null, keyboard?: boolean, pin?: [number, number]) => void; easySelection?: boolean; mode?: 'explore' | 'quiz'; answered?: readonly string[]; assisted?: readonly string[]; wrong?: Session['lastWrong']; targetId?: string; complete?: boolean; capture?: boolean; hintId?: string; fitRequest?: number; onReady?: (ready: boolean) => void; onSnapshot?: (image: string | null) => void };
+type Props = { interaction?: 'pin' | 'typing'; background?: boolean; highlightedId?: string; area: Area; expanded: boolean; selection: Selection; onSelect: (place: Place | null, keyboard?: boolean, pin?: [number, number]) => void; easySelection?: boolean; mode?: 'explore' | 'quiz'; answered?: readonly string[]; assisted?: readonly string[]; wrong?: Session['lastWrong']; targetId?: string; complete?: boolean; capture?: boolean; hintId?: string; fitRequest?: number; onReady?: (ready: boolean) => void; onSnapshot?: (image: string | null) => void };
 const noAnswers: readonly string[] = [];
 setWorkerUrl(workerUrl);
 const style: StyleSpecification = { version: 8, projection: { type: 'vertical-perspective' }, light: { anchor: 'viewport', color: '#fff2d7', intensity: .48, position: [1.4, 310, 42] }, sources: {}, layers: [{ id: 'water', type: 'background', paint: { 'background-color': '#a9c3c9' } }] };
@@ -43,7 +44,7 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
   map.fitBounds([[west, Math.max(-85, south)], [east, Math.min(85, north)]], { padding: { top: small ? 60 : 90, left: 35, right: 30, bottom: 45 }, maxZoom: 6, duration: animate ? duration() : 0 });
 }
 
-export const InteractiveAtlas = memo(function InteractiveAtlas({ background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
+export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
   const view = useAtlasView();
   const renderCount = useRef(0); renderCount.current++;
   const container = useRef<HTMLDivElement>(null);
@@ -54,10 +55,11 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ background = fa
   const gridCanvas = useRef<HTMLCanvasElement>(null);
   const [mapInstance, setMapInstance] = useState<LibreMap | null>(null);
   const [tilesFailed, setTilesFailed] = useState(false);
-  const latest = useRef({ background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot });
-  latest.current = { background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot };
+  const latest = useRef({ interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot });
+  latest.current = { interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot };
   const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
+  const [keyboardName, setKeyboardName] = useState('');
   const zoomInButton = useRef<HTMLButtonElement>(null), zoomOutButton = useRef<HTMLButtonElement>(null);
   const zoom = mapRef.current?.getZoom() ?? 0;
 
@@ -71,7 +73,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ background = fa
       if (disposed || !container.current) return;
       dataRef.current = data;
       try {
-        map = new LibreMap({ container: container.current, style, center: [0, 15], zoom: 1, minZoom: -1, maxZoom: 12, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, cooperativeGestures: false, canvasContextAttributes: { preserveDrawingBuffer: latest.current.mode === 'quiz', antialias: true } });
+        map = new LibreMap({ container: container.current, style, center: [0, 15], zoom: 1, minZoom: -1, maxZoom: 12, attributionControl: false, doubleClickZoom: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, cooperativeGestures: false, canvasContextAttributes: { preserveDrawingBuffer: latest.current.mode === 'quiz', antialias: true } });
         mapRef.current = map; setMapInstance(map);
         const atlas = map;
         atlas.touchZoomRotate.disableRotation();
@@ -80,15 +82,16 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ background = fa
         atlas.on('mousedown', event => { if (event.originalEvent.button === 2) rightDown = event.point; });
         atlas.on('contextmenu', event => { event.preventDefault(); if (event.originalEvent.button !== 2) return; if (rightDown && Math.hypot(event.point.x - rightDown.x, event.point.y - rightDown.y) > 5) return; atlas.zoomTo(Math.min(12, atlas.getZoom() + .75), { around: event.lngLat, duration: duration() ? 180 : 0 }); });
         atlas.keyboard.disableRotation();
-        atlas.getCanvas().setAttribute('aria-label', latest.current.mode === 'quiz' ? 'Quiz atlas. Arrow keys pan; plus and minus zoom. Enter selects the country at the map center; Space gives a hint.' : 'Interactive atlas. Arrow keys pan; plus and minus zoom. Click a country to explore its outline.');
+        atlas.getCanvas().setAttribute('aria-label', latest.current.background ? 'Atlas background. Drag to explore; scroll or pinch to zoom.' : latest.current.interaction === 'typing' ? 'Country atlas. Drag or use arrow keys to explore; plus and minus zoom. Type your answer in the answer field.' : latest.current.mode === 'quiz' ? 'Quiz atlas. Arrow keys select countries; plus and minus zoom. Enter pins the selected country; Space gives a hint.' : 'Interactive atlas. Arrow keys pan; plus and minus zoom. Click a country to explore its outline.');
         let ready = false;
         const timings: number[] = [];
         const updateGrid = () => {
           if (disposed || !ready) return;
           const started = performance.now();
           if (zoomInButton.current) zoomInButton.current.disabled = atlas.getZoom() >= 11.99;
-          if (zoomOutButton.current) zoomOutButton.current.disabled = atlas.getZoom() <= .31;
+          if (zoomOutButton.current) zoomOutButton.current.disabled = atlas.getZoom() <= -.99;
 
+          if (gridCanvas.current) paintGlobeFrame(gridCanvas.current, atlas);
           if (overlay.current) paintResolved(overlay.current, atlas, dataRef.current ?? data, latest.current.answered, latest.current.complete, feedbackBounds(atlas,data,latest.current.wrong ?? null,latest.current.targetId,!!latest.current.hintId));
           if (feedbackCanvas.current) paintArrow(feedbackCanvas.current, atlas, data, latest.current.wrong ?? null, latest.current.targetId, !!latest.current.hintId);
           if (container.current) {
@@ -118,7 +121,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ background = fa
           atlas.addLayer({ id: 'coast-ink', type: 'line', source: 'coast', paint: { 'line-color': '#3a2c1d', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.2, 6, 1.5, 12, 2.2] } });
           atlas.addLayer({ id: 'hover-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#f8f0dc', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], .16, 0] } });
           atlas.addLayer({ id: 'wrong-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#c0362d', 'fill-opacity': ['case', ['boolean', ['feature-state', 'wrong'], false], .24, 0] } });
-          atlas.addLayer({ id: 'selection-border', type: 'line', source: 'places', paint: { 'line-color': ['case', ['boolean', ['feature-state', 'wrong'], false], '#c0362d', '#2b2118'], 'line-width': ['case', ['boolean', ['feature-state', 'hint'], false], 3, ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 1.6]], 'line-opacity': ['case', ['any', ['boolean', ['feature-state', 'selected'], false], ['boolean', ['feature-state', 'hint'], false], ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'wrong'], false]], 1, 0] } });
+          atlas.addLayer({ id: 'selection-border', type: 'line', source: 'places', paint: { 'line-color': ['case', ['boolean', ['feature-state', 'wrong'], false], '#c0362d', '#2b2118'], 'line-width': ['case', ['boolean', ['feature-state', 'hint'], false], 3, ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 1.6]], 'line-opacity': ['case', ['any', ['boolean', ['feature-state', 'selected'], false], ['boolean', ['feature-state', 'keyboard'], false], ['boolean', ['feature-state', 'hint'], false], ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'wrong'], false]], 1, 0] } });
           atlas.addLayer({ id: 'raised-countries', type: 'fill-extrusion', source: 'places',
             filter: ['in', ['get', 'id'], ['literal', []]],
             paint: {
@@ -149,7 +152,27 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ background = fa
             latest.current.onSelect(hitAt(x,y), keyboard, [coordinate.lng, coordinate.lat]);
           };
           atlas.on('click', event => chooseAt(event.point.x, event.point.y));
-          atlas.getCanvas().addEventListener('keydown', event => { if (event.key === 'Enter' && latest.current.mode === 'quiz') { event.preventDefault(); chooseAt(atlas.getContainer().clientWidth / 2, atlas.getContainer().clientHeight / 2, true); } });
+          let keyboardPlace: Place | undefined;
+          atlas.getCanvas().addEventListener('keydown', event => {
+            if (latest.current.mode !== 'quiz' || latest.current.interaction !== 'pin' || latest.current.complete || event.altKey || event.ctrlKey || event.metaKey) return;
+            if (event.key.startsWith('Arrow')) {
+              event.preventDefault(); event.stopImmediatePropagation();
+              const pool = data.features.filter(feature => inScope(feature.properties, latest.current.area, latest.current.expanded) && !latest.current.answered.includes(feature.properties.id)).map(feature => feature.properties).sort((a,b) => a.name.localeCompare(b.name));
+              if (!pool.length) return;
+              const previous = pool.findIndex(place => place.id === keyboardPlace?.id);
+              const step = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+              if (keyboardPlace) atlas.setFeatureState({ source: 'places', id: keyboardPlace.id }, { keyboard: false });
+              keyboardPlace = pool[previous < 0 ? step > 0 ? 0 : pool.length - 1 : (previous + step + pool.length) % pool.length];
+              atlas.setFeatureState({ source: 'places', id: keyboardPlace.id }, { keyboard: true });
+              setKeyboardName(`${keyboardPlace.name} selected. Press Enter to pin.`);
+              const feature = data.features.find(item => item.properties.id === keyboardPlace!.id)!;
+              atlas.easeTo({ center: shapeMetrics(feature).anchor, duration: 0 });
+            } else if (event.key === 'Enter') {
+              event.preventDefault();
+              if (keyboardPlace) latest.current.onSelect(keyboardPlace, true, shapeMetrics(data.features.find(feature => feature.properties.id === keyboardPlace!.id)!).anchor);
+              else chooseAt(atlas.getContainer().clientWidth / 2, atlas.getContainer().clientHeight / 2, true);
+            }
+          }, true);
           let hovered: string | number | undefined;
           const clearHover = () => { if (hovered !== undefined) atlas.setFeatureState({ source: 'places', id: hovered }, { hover: false }); hovered = undefined; };
           atlas.on('mousemove', event => {
@@ -264,6 +287,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ background = fa
 
   return <div className="interactive-atlas" data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${pinCursor}") 10 23, crosshair` } as React.CSSProperties}>
     <div className="map-canvas" ref={container} />
+    <span className="map-keyboard-status" role="status">{keyboardName}</span>
     <canvas ref={gridCanvas} className="coordinate-grid" aria-hidden="true" />
     <canvas ref={feedbackCanvas} className="feedback-overlay" aria-hidden="true" />
     <canvas ref={overlay} className="resolved-overlay" aria-hidden="true" />

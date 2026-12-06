@@ -16,7 +16,7 @@ The three typing variants have working map highlights, isolated silhouettes or a
 
 ## Verification
 
-- 40 Node tests pass, including every displayed country/territory name, common aliases, distinct wrong pins, all scope/coverage combinations, save migration, review and records.
+- 48 Node tests pass, including every displayed country/territory name, common aliases, distinct wrong pins, all scope/coverage combinations, save migration, review and records.
 - TypeScript and production build pass. The existing large MapLibre chunk warning remains.
 - Browser checked Home at 375×812, 768×1024, 1280×900 and 1920×1080; no horizontal overflow in measured Home states.
 - Phone typing checked at 375×650. Silhouette and answer box have separate measured bounds after fixing an overlap.
@@ -29,6 +29,30 @@ The three typing variants have working map highlights, isolated silhouettes or a
 
 This is a playable checkpoint, not a claim of an exact replica. The placeholder wordmark differs by design. Coastline detail, texture density, graticule treatment, globe edge/water treatment, country labels and some camera timing still differ. The Home dialogue copy and four-variant chooser are independently designed extensions because the inspected reference has no equivalent typing flow.
 
-Variant cards currently use the notebook object rather than four fully distinct task previews. Typing completion uses a simpler summary than Find's folding postcard. Typing timer checkpoints are less frequent than the reference's display timer. Review resumes are local; completed typed review pools are not presented in a separate notebook library. Full alias coverage, IME composition, 3D graphics fallback, real software-keyboard behavior and native touch/pinch need further checks. Audible A/B comparison remains unavailable with the current browser tools; Web Audio equivalents are implemented, not verified as matching.
+Variant cards now have distinct pin, red-country, silhouette and notebook previews. Typing completion uses a simpler summary than Find's folding postcard. Review resumes are local; completed typed review pools are not presented in a separate notebook library. Full alias coverage, native IME composition, 3D graphics fallback, real software-keyboard behavior and native touch/pinch need further checks. Audible A/B comparison remains unavailable with the current browser tools; Web Audio equivalents are implemented, not verified as matching.
 
 MapLibre's optional remote detail tiles can fail while local Natural Earth geometry stays playable. No backend is needed. Current map bundle size remains a loading/performance concern.
+
+
+## Follow-up refinement
+
+A shared native-dialog menu/help is now available from every screen. Opening it pauses Find and typing timers; closing it preserves an existing manual pause. Menu → Help → Continue was browser-checked with a stable 0:11 timer throughout, and switching view retained a found Botswana answer. Help describes all four tasks, aliases and input controls. The chooser uses the full available height and correct panel width; distinct previews replace repeated notebook icons. The preview’s geographical shape remains vector geometry; the pin and notebook objects retain their native 24px/16px grids and integer scaling.
+
+Find feedback now retains the resolved prompt for the measured 90ms first-go / 260ms assisted reading pause. A synchronous input lock prevents double submission during that pause. This is a timed state update, with no extra animation added to this frequent action. Typing input defers recognition during composition and ignores modified/composing Space shortcuts. Native IME still requires a device check.
+
+
+The globe now has a paper surround and a crisp 1px atlas rim, derived from MapLibre's public geographic projection. The rim follows rotation/zoom and is removed in flat view. Analytic tests verify the perspective horizon at equatorial, high-latitude and dateline centers, with invalid projections safely omitted. It introduces no photographic atmosphere or gimbal. This is an original implementation of the approved globe extension, rather than a measured Farflung 3D treatment. Long rounds now use h:mm:ss after the first hour.
+
+
+Final browser regression: a new Southern Africa Find round finished 5/5 perfect after the feedback-delay change. A double-click on Eswatini added one answer and did not zoom; all subsequent prompts advanced, the final answer produced no redundant five-answer streak banner, and the postcard/best record completed normally. Home was restored to the saved globe view.
+
+
+Typing layout now follows visualViewport resize events, including keyboard-driven viewport changes that do not resize the layout viewport. At 375×375, the prompt, status, silhouette and answer box all fit above the viewport bottom; Space requested a Namibia hint and typing Namibia advanced to 2/5. This is a browser-sized keyboard simulation, not a claim of native-device verification. Both round displays now refresh at the reference's 250ms interval.
+
+
+A complete 5/5 Southern Africa round was played using arrow selection and Enter only. Local PNG export downloaded successfully and the 960×640 image was visually inspected. It uses normalized spherical geometry and bundled fonts, without uploading the result. All four variants expose the export action. Typing reviews now have a separate resumable subset slot; they contribute learned countries but cannot overwrite full-scope speed records. Corrupt review saves no longer hide valid normal saves. Prefix-name handling prevents premature Niger/Dominica/Guinea auto-submission while a longer unresolved answer is possible.
+
+
+## Review checkpoint
+
+The user requested a pause after this milestone. A fresh browser tab restored the Africa Name All review with Ghana found and 51 countries remaining. No browser errors were recorded in that fresh test. The preview was returned to Home and shown for review. The next milestone waits for user feedback. Fine map/motion matching, native-device checks and audible reference comparison remain outstanding.

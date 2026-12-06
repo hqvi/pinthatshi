@@ -5,15 +5,19 @@ import { inScope, loadGeography, type Geography, type Place } from '../map/geogr
 import { addTime, answer, canResume, createSession, formatTime, hint, streak, isMilestone, summarize, targetId, type Session } from '../game/session';
 import { readProgress, recordKey, writeSession, savedRound } from '../game/storage';
 import { scopeColors } from '../map/palette';
+import { saveResultImage } from '../map/result-image';
 import { playSound } from '../game/sound';
 import { CountrySilhouette, StreakBanner } from './QuizFeedback';
 import { shapeMetrics } from '../map/geometry';
 import { SoundButton } from './SoundButton';
 import { MapControlsGuide } from './MapControlsGuide';
 
-export function FindCountries({ area, expanded, easySelection, onEasySelectionChange, onExit, onNext, onHome }: { onHome: () => void; area: Area; expanded: boolean; easySelection:boolean; onEasySelectionChange:(enabled:boolean)=>void; onExit: () => void; onNext: (area: Area) => void }) {
+export function FindCountries({ externallyPaused = false, onMenu, area, expanded, easySelection, onEasySelectionChange, onExit, onNext, onHome }: { onMenu: () => void; externallyPaused?: boolean; onHome: () => void; area: Area; expanded: boolean; easySelection:boolean; onEasySelectionChange:(enabled:boolean)=>void; onExit: () => void; onNext: (area: Area) => void }) {
   const [data, setData] = useState<Geography | null>(null);
   const [session, setSession] = useState<Session | null>(null);
+  const [displayTarget, setDisplayTarget] = useState<string | null>(null);
+  const [transitioning, setTransitioning] = useState(false);
+  const inputLocked = useRef(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [ready, setReady] = useState(false);
@@ -28,6 +32,7 @@ export function FindCountries({ area, expanded, easySelection, onEasySelectionCh
   const [preparingCard, setPreparingCard] = useState(false);
   const [showCard, setShowCard] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [best, setBest] = useState<number | null>(null);
   const prompt = useRef<HTMLHeadingElement>(null);
   const cardTitle = useRef<HTMLHeadingElement>(null);
@@ -53,14 +58,14 @@ export function FindCountries({ area, expanded, easySelection, onEasySelectionCh
     return () => { active = false; };
   }, [area, expanded, attempt]);
 
-  const activeClock = !!session && session.status === 'playing' && ready && !paused && visible;
+  const activeClock = !!session && session.status === 'playing' && ready && !paused && !externallyPaused && visible;
   useEffect(() => {
     running.current = activeClock; lastTick.current = performance.now();
     if (!activeClock) return;
     const tick = window.setInterval(() => {
       const now = performance.now(), elapsed = now - lastTick.current; lastTick.current = now;
       setSession(previous => previous ? addTime(previous, elapsed) : null);
-    }, 500);
+    }, 250);
     return () => { clearInterval(tick); running.current = false; };
   }, [activeClock]);
   useEffect(() => {
@@ -82,13 +87,20 @@ export function FindCountries({ area, expanded, easySelection, onEasySelectionCh
   const answered = useMemo(() => session?.answers.map(a => a.id) ?? [], [session?.answers]);
   const stats = session ? summarize(session) : null;
   const assisted = useMemo(() => session?.answers.filter(a => a.hinted || a.skipped).map(a => a.id) ?? [], [session?.answers]);
-  const target = session ? places.get(targetId(session)) : null;
+  const target = session ? places.get(displayTarget ?? targetId(session)) : null;
+  useEffect(() => {
+    if (!session || !transitioning) return;
+    const last = session.answers.at(-1);
+    const delay = last && !last.mistakes && !last.hinted && !last.skipped ? 90 : 260;
+    const timer = window.setTimeout(() => { setDisplayTarget(null); inputLocked.current = false; setTransitioning(false); }, delay);
+    return () => clearTimeout(timer);
+  }, [session?.answers, transitioning]);
   function change(action: (round: Session) => Session) {
     const now = performance.now(), elapsed = running.current ? now - lastTick.current : 0; lastTick.current = now;
     setSession(previous => previous ? action(addTime(previous, elapsed)) : null);
   }
   function choose(place: Place | null, keyboard = false, pin?: [number, number]) {
-    if (!session || session.status !== 'playing' || paused || !visible || !ready) return;
+    if (!session || session.status !== 'playing' || paused || externallyPaused || inputLocked.current || !visible || !ready) return;
     if (!place) { playSound('click'); setFeedback('Choose a place inside this practice area.'); return; }
     if (answered.includes(place.id)) { playSound('click'); setFeedback(`${place.name} is already on your completed map.`); return; }
     if (session.wrongIds?.includes(place.id)) { setFeedback(`That is still ${place.name}. Try another place.`); return; }
@@ -97,29 +109,38 @@ export function FindCountries({ area, expanded, easySelection, onEasySelectionCh
     playSound(correct ? 'correct' : 'wrong', session.answers.length);
     if (correct) { const count = streak(answer(session, place.id)); if (isMilestone(count) && session.answers.length + 1 < session.order.length) setMilestone(count); } else setMilestone(0);
     setFeedback(correct ? `Correct — ${place.name}.` : session.hintStage === 2 || session.mistakes + 1 >= 3 ? `That is ${place.name}. ${target?.name} is circled in red.` : `That is ${place.name}. Follow the arrow toward ${target?.name}.`);
-    if (correct) setSelection(null);
+    if (correct) { inputLocked.current = true; setDisplayTarget(targetId(session)); setTransitioning(true); setSelection(null); }
     const shape = data?.features.find(f => f.properties.id === place.id);
     change(round => answer(round, place.id, false, pin ?? (shape ? shapeMetrics(shape).anchor : [place.longitude,place.latitude])));
   }
   const chooseRef = useRef(choose); chooseRef.current = choose;
   const selectCountry = useCallback((place: Place | null, keyboard = false, pin?: [number, number]) => chooseRef.current(place, keyboard, pin), []);
   function revealHint() {
-    if (!target || !session || session.hintStage >= 2 || paused || !ready) return;
+    if (!target || !session || session.hintStage >= 2 || paused || externallyPaused || inputLocked.current || !ready) return;
     playSound('hint');
     change(hint); setMilestone(0);
     setFeedback(session.hintStage === 0 ? 'Its shape is beside its name. Press Space again to show its location.' : 'Its location is circled in red. This answer is assisted.');
   }
   function skip(keyboard: boolean) {
-    if (!target || paused || !ready) return;
+    if (!target || paused || externallyPaused || inputLocked.current || !ready) return;
     playSound('click');
     animateCard.current = !keyboard; setFeedback(`Revealed ${target.name}. It will be included in review.`);
+    inputLocked.current = true; setDisplayTarget(target.id); setTransitioning(true);
     setSelection(null); setMilestone(0);
     change(round => answer(round, null, true));
+  }
+  async function exportResult() {
+    if (!data || !session || !stats || exporting) return;
+    setExporting(true);
+    try { await saveResultImage({ geography: data, area, expanded, found: session.answers.filter(answer => !answer.skipped).map(answer => answer.id), total: session.order.length, elapsed: session.elapsedMs, variant: 'Find Countries', reviewCount: stats.reviewIds.length }); }
+    catch { setFeedback('The image could not save. Your results are still here.'); }
+    finally { setExporting(false); }
   }
   function restart(review = false) {
     if (!data || !session || !stats) return;
     const ids = review ? stats.reviewIds : data.features.filter(f => inScope(f.properties, area, expanded)).map(f => f.properties.id);
     if (!ids.length) return;
+    inputLocked.current = false; setDisplayTarget(null); setTransitioning(false);
     setSession(createSession(ids, area.id, expanded, crypto.randomUUID(), review));
     playSound('entry');
     setMilestone(0); setSnapshot(undefined); setPreparingCard(false); setShowCard(false); setSelection(null); setPaused(false); setFitRequest(n => n + 1);
@@ -130,7 +151,7 @@ export function FindCountries({ area, expanded, easySelection, onEasySelectionCh
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if (event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey || (event.target instanceof HTMLElement && event.target.closest('button,input,textarea,select,summary,a'))) return;
-      if (current.current?.status === 'playing' && current.current.hintStage < 2 && ready && !paused && visible) { event.preventDefault(); revealHint(); }
+      if (current.current?.status === 'playing' && current.current.hintStage < 2 && ready && !paused && !externallyPaused && visible) { event.preventDefault(); revealHint(); }
     };
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
@@ -152,9 +173,10 @@ export function FindCountries({ area, expanded, easySelection, onEasySelectionCh
   if (!session || !data || !stats) return <section className="quiz-loading"><h1 ref={prompt} tabIndex={-1}>Find Countries</h1><p role="status">{failed ? 'The place list could not be loaded.' : 'Preparing your map…'}</p>{failed ? <button onClick={() => setAttempt(n => n + 1)}>Try again</button> : null}<button className="text-action" onClick={onExit}>Choose another area</button></section>;
   const complete = session.status === 'complete';
   const nextArea = allAreas[(allAreas.findIndex(a => a.id === area.id) + 1) % allAreas.length];
-  const disabled = !ready || paused || !visible;
+  const disabled = !ready || paused || externallyPaused || transitioning || !visible;
   return <section className="quiz-layout" aria-label="Find Countries round" data-round-state={session.status}>
     <div className="quiz-map map-stage">
+      <button className="atlas-menu-trigger" aria-label="Open menu" onClick={onMenu}>☰</button>
       <div className="live-quiz-map" inert={showCard || preparingCard || paused || !visible} aria-hidden={showCard || preparingCard || paused || !visible ? true : undefined}>
         <InteractiveAtlas area={area} expanded={expanded} easySelection={easySelection} mode="quiz" selection={selection} onSelect={selectCountry} answered={answered} assisted={assisted} wrong={session.lastWrong} targetId={!complete ? target?.id : undefined} complete={complete} capture={preparingCard} hintId={session.hintStage === 2 && !complete ? target?.id : undefined} fitRequest={fitRequest} onReady={setReady} onSnapshot={setSnapshot} />
 
@@ -162,13 +184,13 @@ export function FindCountries({ area, expanded, easySelection, onEasySelectionCh
       {!paused && !showCard ? <StreakBanner count={milestone} animated={animateCard.current} /> : null}
       {!complete && (paused || !visible) ? <div className="pause-screen paper"><h2>Take your time.</h2><p>The round is paused.</p><button className="button" onClick={() => setPaused(false)}>Resume</button></div> : null}
       {complete && preparingCard && !showCard ? <div className="result-surface" role="status">Preparing your postcard…</div> : null}
-      {complete && showCard ? <section className={`result-surface${animateCard.current ? ' reveal-card' : ''}`} aria-labelledby="postcard-title"><article className="result-postcard paper"><p className="greetings">Greetings from</p><h2 style={snapshot ? { backgroundImage: `url(${snapshot})` } : undefined} ref={cardTitle} id="postcard-title" tabIndex={-1}>{area.name}</h2><div className="postcard-columns"><div className="postcard-picture">{snapshot ? <img src={snapshot} alt={`Your completed ${area.name} map, with place labels and its raised red edge`} /> : <p>{snapshot === undefined ? 'Preparing your map image…' : 'Map image unavailable. Your results are saved below.'}</p>}<span className={`postcard-stamp${stats.perfect ? ' stamp-perfect' : ''}`}>{stats.perfect ? 'Perfect' : 'Complete'}</span></div><div className="postcard-details"><p className="postcard-number">{stats.firstTry}<small>/{session.order.length}</small></p><span className="eyebrow">First try, unassisted</span><p className="postcard-time">Time <strong>{formatTime(session.elapsedMs)}</strong></p><p>{stats.found} found · {stats.skipped} revealed<br />{stats.mistakes} {stats.mistakes === 1 ? 'mistake' : 'mistakes'} · {stats.hints} {stats.hints === 1 ? 'hint' : 'hints'}</p><div className="result-buttons"><button className="button" onClick={() => restart()}>Play again</button><button className="button button-navy" onClick={() => onNext(nextArea)}>Next map</button>{stats.reviewIds.length ? <button className="button button-red" onClick={() => restart(true)}>Review {stats.reviewIds.length} places</button> : null}<button className="text-action" onClick={() => setShowCard(false)}>View completed map</button></div></div></div><footer>pinthatshi · {session.review ? 'Review' : 'Find Countries'} · {expanded ? 'Countries & Areas' : 'Countries'}</footer></article></section> : null}
+      {complete && showCard ? <section className={`result-surface${animateCard.current ? ' reveal-card' : ''}`} aria-labelledby="postcard-title"><article className="result-postcard paper"><p className="greetings">Greetings from</p><h2 style={snapshot ? { backgroundImage: `url(${snapshot})` } : undefined} ref={cardTitle} id="postcard-title" tabIndex={-1}>{area.name}</h2><div className="postcard-columns"><div className="postcard-picture">{snapshot ? <img src={snapshot} alt={`Your completed ${area.name} map, with place labels and its raised red edge`} /> : <p>{snapshot === undefined ? 'Preparing your map image…' : 'Map image unavailable. Your results are saved below.'}</p>}<span className={`postcard-stamp${stats.perfect ? ' stamp-perfect' : ''}`}>{stats.perfect ? 'Perfect' : 'Complete'}</span></div><div className="postcard-details"><p className="postcard-number">{stats.firstTry}<small>/{session.order.length}</small></p><span className="eyebrow">First try, unassisted</span><p className="postcard-time">Time <strong>{formatTime(session.elapsedMs)}</strong></p><p>{stats.found} found · {stats.skipped} revealed<br />{stats.mistakes} {stats.mistakes === 1 ? 'mistake' : 'mistakes'} · {stats.hints} {stats.hints === 1 ? 'hint' : 'hints'}</p><div className="result-buttons"><button className="button" onClick={() => restart()}>Play again</button><button className="button button-navy" onClick={() => onNext(nextArea)}>Next map</button>{stats.reviewIds.length ? <button className="button button-red" onClick={() => restart(true)}>Review {stats.reviewIds.length} places</button> : null}<button className="button" disabled={exporting} onClick={() => void exportResult()}>{exporting ? 'Preparing image…' : 'Save result image'}</button><button className="text-action" onClick={() => setShowCard(false)}>View completed map</button></div></div></div><footer>pinthatshi · {session.review ? 'Review' : 'Find Countries'} · {expanded ? 'Countries & Areas' : 'Countries'}</footer></article></section> : null}
     </div>
     <aside className="quiz-sidebar paper">
       <div className="round-topbar"><button className="round-home" aria-label="Home" onClick={onHome}>⌂</button><button className="round-back" aria-label="Back to areas" onClick={onExit}>‹</button><div className="clock-readout"><span className="eyebrow">{session.review ? 'Review time' : 'Time'}</span><strong>{hideClock ? '—:—' : formatTime(session.elapsedMs)}</strong>{best != null ? <small>best {formatTime(best)}</small> : null}</div><div className="round-progress"><progress value={answered.length} max={session.order.length} aria-label="Places completed" /><span className="progress-ticks" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${session.order.length}, minmax(0, 1fr))`, gap: session.order.length > 80 ? 0 : 2 }}>{session.order.map(id => <i key={id} style={{ backgroundColor: answered.includes(id) ? places.get(id)?.color : undefined, borderWidth: session.order.length > 80 ? 0 : 1 }} />)}</span><span className="eyebrow">{area.name}</span></div><SoundButton /></div>
       <div className="question-block" aria-live="polite"><span className="eyebrow">{complete ? session.review ? 'Review complete' : 'Map complete' : `${answered.length + 1} of ${session.order.length}`}</span><h1 ref={prompt} tabIndex={-1}>{complete ? stats.perfect ? 'Perfect map!' : 'A little more learned.' : `Find ${target?.name}`}</h1>{session.hintStage > 0 && target ? <CountrySilhouette feature={data.features.find(f => f.properties.id === target.id)!} /> : null}<small>{expanded ? 'Countries & Areas' : 'Countries'}{session.review ? ' · Review' : ''}</small></div>
       <p className="round-feedback" role="status">{complete ? `${stats.firstTry} first try without help. ${stats.reviewIds.length ? `${stats.reviewIds.length} places worth another look.` : 'Every place found without help.'}` : feedback}</p>
-      <div className="quiz-actions">{complete ? <><button className="button" onClick={() => restart()}>Play again</button><button className="button button-navy" onClick={() => onNext(nextArea)}>Next map</button><button className="button button-red" onClick={() => setShowCard(true)}>View postcard</button>{stats.reviewIds.length ? <button className="text-action" onClick={() => restart(true)}>Review {stats.reviewIds.length} places</button> : null}</> : <><div className="quiz-tools"><MapControlsGuide /><details className="round-options"><summary>Round options</summary><div><label className="round-selection-option"><input type="checkbox" checked={easySelection} onChange={e=>onEasySelectionChange(e.target.checked)}/><span>Easy to select small places</span></label><button className="text-action" onClick={event => skip(event.detail === 0)} disabled={disabled}>Reveal & skip</button><button className="text-action" onClick={() => { change(round => round); setPaused(value => !value); }}>{paused ? 'Resume' : 'Pause'}</button><button className="text-action" onClick={() => setHideClock(value => !value)}>{hideClock ? 'Show timer' : 'Hide timer'}</button><button className="text-action" onClick={() => restart()}>Start over</button><small>Arrow keys pan · +/− zoom · Enter selects the center · Space hints</small></div></details></div><button className="button button-red hint-button" onClick={revealHint} disabled={disabled || session.hintStage === 2}>{session.hintStage === 0 ? 'Hint' : session.hintStage === 1 ? 'Show it' : 'Shown'}<kbd>Space</kbd></button></>}</div>
+      <div className="quiz-actions">{complete ? <><button className="button" onClick={() => restart()}>Play again</button><button className="button button-navy" onClick={() => onNext(nextArea)}>Next map</button><button className="button button-red" onClick={() => setShowCard(true)}>View postcard</button>{stats.reviewIds.length ? <button className="text-action" onClick={() => restart(true)}>Review {stats.reviewIds.length} places</button> : null}</> : <><div className="quiz-tools"><MapControlsGuide /><details className="round-options"><summary>Round options</summary><div><label className="round-selection-option"><input type="checkbox" checked={easySelection} onChange={e=>onEasySelectionChange(e.target.checked)}/><span>Easy to select small places</span></label><button className="text-action" onClick={event => skip(event.detail === 0)} disabled={disabled}>Reveal & skip</button><button className="text-action" onClick={() => { change(round => round); setPaused(value => !value); }}>{paused ? 'Resume' : 'Pause'}</button><button className="text-action" onClick={() => setHideClock(value => !value)}>{hideClock ? 'Show timer' : 'Hide timer'}</button><button className="text-action" onClick={() => restart()}>Start over</button><small>Arrows select countries · +/− zoom · Enter pins · Space hints</small></div></details></div><button className="button button-red hint-button" onClick={revealHint} disabled={disabled || session.hintStage === 2}>{session.hintStage === 0 ? 'Hint' : session.hintStage === 1 ? 'Show it' : 'Shown'}<kbd>Space</kbd></button></>}</div>
       <div className="answer-lists"><h2>Found {stats.found}</h2><ul>{session.answers.filter(a => !a.skipped).sort((a, b) => (places.get(a.id)?.name ?? '').localeCompare(places.get(b.id)?.name ?? '')).map(a => <li key={a.id}><i className="place-dot" style={{ backgroundColor: places.get(a.id)?.color }} />{places.get(a.id)?.name}{a.hinted ? <small>hint</small> : a.mistakes ? <small>retry</small> : null}</li>)}</ul>{stats.skipped ? <><h2>Revealed {stats.skipped}</h2><ul>{session.answers.filter(a => a.skipped).map(a => <li key={a.id}><i className="place-dot" style={{ backgroundColor: places.get(a.id)?.color }} />{places.get(a.id)?.name}</li>)}</ul></> : null}{!complete ? <><h2>Still to find {session.order.length - answered.length}</h2><ul className="remaining-places">{session.order.slice(answered.length).sort((a, b) => (places.get(a)?.name ?? '').localeCompare(places.get(b)?.name ?? '')).map(id => <li key={id}><i className="unfound-dot" />{places.get(id)?.name}</li>)}</ul></> : null}</div>
       {saveFailed ? <p className="save-notice" role="status">Progress couldn’t be saved in this browser. You can keep playing.</p> : null}
     </aside>

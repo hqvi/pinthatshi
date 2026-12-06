@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { acceptsAnswer } from '../src/game/aliases.ts';
+import { acceptsAnswer, hasLongerAnswer } from '../src/game/aliases.ts';
 import { createSession, answer } from '../src/game/session.ts';
 
 test('typing accepts familiar aliases, accents and punctuation without cross-country matches', () => {
@@ -24,4 +24,15 @@ test('repeated wrong pins and out-of-scope places never increase mistakes', () =
   assert.equal(answer(round,'outside'),round);
   round = answer(round,'C'); assert.equal(round.mistakes,2); assert.equal(round.hintStage,0);
   round = answer(round,'D'); assert.equal(round.mistakes,3); assert.equal(round.hintStage,2);
+});
+
+
+test('auto-submit can distinguish countries that are prefixes of longer names',()=>{
+ for(const [short,long,id] of [['Niger','Nigeria','NGA'],['Dominica','Dominican Republic','DOM'],['Guinea','Guinea-Bissau','GNB']]) {
+  assert.ok(hasLongerAnswer({id,name:long},short));
+  assert.ok(!acceptsAnswer({id,name:long},short));
+ }
+ assert.ok(acceptsAnswer({id:'NER',name:'Niger'},'Niger'));
+ assert.ok(acceptsAnswer({id:'KNA',name:'Saint Kitts and Nevis'},'St Kitts & Nevis'));
+ assert.ok(acceptsAnswer({id:'ARE',name:'United Arab Emirates'},'UAE'));
 });

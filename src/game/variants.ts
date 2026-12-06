@@ -12,7 +12,8 @@ export function typedCardProgress(variant: Variant, scope: string, expanded: boo
   try {
     const key = typedRoundKey(variant, scope, expanded);
     const time = Number(localStorage.getItem(`${key}.best`));
-    const round = JSON.parse(localStorage.getItem(key) ?? 'null');
+    const review = JSON.parse(localStorage.getItem(`${key}.active-review`) ?? 'null');
+    const round = review?.dataset === DATASET && review?.review && Array.isArray(review.found) && Array.isArray(review.order) && review.found.length < review.order.length ? review : JSON.parse(localStorage.getItem(key) ?? 'null');
     return { best: Number.isFinite(time) && time > 0 ? time : null, resume: round?.ended !== true && round?.dataset === DATASET && Array.isArray(round.order) && Array.isArray(round.found) && round.found.length < round.order.length };
   } catch { return { best: null, resume: false }; }
 }

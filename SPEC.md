@@ -382,7 +382,7 @@ The user approved this spec and delegated remaining choices to reduce planning t
 - Accept reviewed aliases after case, whitespace, accent and punctuation normalization. Do not accept fuzzy typos. Empty/unknown input gives correction feedback without a scored mistake; a recognized wrong in-scope country does count as a mistake. Reject ambiguous aliases.
 - Find retains silhouette then location hints. Highlighted/Outline naming uses first-letter then explicit answer reveal. Name All hints choose an unresolved country and mark it assisted. Keep Reveal & Skip; skipped places are missed, never Found. Hints do not submit answers.
 - Outline uses a north-up Mercator silhouette with every geographic piece, fitted without distortion. No random rotation. Tiny/remote pieces remain part of the shape; no country-name labels.
-- Preserve globe orientation between prompts. Only location hints rotate toward hidden targets. Initial scope selection and Fit area may reposition the view.
+- Find preserves globe orientation between prompts; location hints can rotate toward a hidden target. Highlighted naming centers the highlighted country so the naming prompt is visible. Initial scope selection and Fit area may reposition the view.
 - Retain the existing 197-country/56-area roster and 22 measured sheets. No additional North America sheet now. Keep political source metadata separate from learning inclusion.
 - Automatically save/resume unfinished rounds by variant/scope/coverage. Keep fastest full-round completion time independently from first-go/perfect performance; preserve old perfect-only records under their original rules key. Review never replaces a full-round record.
 - Completion includes postcard, missed-place review and local image saving. Souvenir collectibles are deferred beyond this Learn Countries delivery; no account or external sharing.
@@ -414,3 +414,13 @@ Phase2 then proposes tools and their roles, evaluates the existing React/TypeScr
 Build milestones after approvals: (1) tokens/base components; (2) static screens; (3) map/globe; (4) complete Find Countries; (5) sound/motion/mute; (6) highlighted naming; (7) outline naming; (8) Name All. Preserve correct Find behavior while refining milestone5; do not delay functional wrong/hint/completion state handling until the sound pass.
 
 After each milestone: reference and build at the same viewport, height, DPR, scope, camera, prompt, answer state and motion preference; compare layouts/tokens/typography and map geometry; compare timed interaction recordings and sound; list differences; fix and repeat; show remaining differences and wait for user OK. Intentional extensions and omitted advertising must be identified explicitly in the diff. “Negligible” is an observed review conclusion, not a promise based on matching a palette.
+
+
+## Implementation continuation — 6 December 2026
+
+The user subsequently requested uninterrupted implementation and delegated remaining design choices. Milestone approval pauses are superseded for this build; retain audit gaps as explicit limitations. The approved spec and stack remain the target, with source-measured values taking priority where available.
+
+Name All automatic acceptance defers an exact name that is also a prefix of another unresolved accepted name (Niger/Nigeria, Dominica/Dominican Republic, Guinea/Guinea-Bissau). Enter can explicitly submit the shorter answer. Unknown spelling gives correction feedback without a scored mistake. Typing reviews save independently from full rounds and cannot replace their times. Local result images are independent 960×640 atlas PNGs generated from bundled geometry. Keyboard country stepping is alphabetical through unresolved places; exact reference stepping order still requires an observed comparison.
+
+
+Latest review direction: finish the current interrupted milestone, then pause for the user's review before beginning the next milestone. This supersedes the earlier uninterrupted-work request. No further design decisions or implementation milestones should proceed until the user gives feedback or asks to resume.

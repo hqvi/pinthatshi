@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSession, answer, hint, targetId, summarize, addTime, isSession, canResume, streak, isMilestone } from '../src/game/session.ts';
+import { createSession, answer, hint, targetId, summarize, addTime, isSession, canResume, streak, isMilestone, formatTime } from '../src/game/session.ts';
 import { readProgress, writeSession, recordKey } from '../src/game/storage.ts';
 import { findLabelRect } from '../src/map/completion.ts';
 import { allAreas } from '../src/data/areas.ts';
@@ -139,4 +139,12 @@ test('tiny-country plaques leave the shape visible and provide space for their l
   assert.ok(rect);
   const x=Math.max(rect.x,Math.min(rect.x+rect.width,250)),y=Math.max(rect.y,Math.min(rect.y+rect.height,150));
   assert.ok(Math.hypot(x-250,y-150)>=15);
+});
+
+
+test('long world rounds format hours without losing minute and second padding', () => {
+  assert.equal(formatTime(59999),'0:59');
+  assert.equal(formatTime(3599999),'59:59');
+  assert.equal(formatTime(3600000),'1:00:00');
+  assert.equal(formatTime(3661000),'1:01:01');
 });
