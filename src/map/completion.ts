@@ -2,6 +2,7 @@ import type { Map as LibreMap } from 'maplibre-gl';
 import type { Geography } from './geography';
 import { prepareCanvas, drawGrid } from './grid-renderer.ts';
 import { shapeMetrics } from './geometry.ts';
+import { globeFrameRadius } from './globe-frame.ts';
 import { mercatorY } from './cartography.ts';
 
 type Rect = { x: number; y: number; width: number; height: number };
@@ -108,8 +109,11 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
       ctx.restore();
     }
   }
+  const globeRadius = map.getProjection().type !== 'mercator' ? globeFrameRadius(width, height) : 0;
+  ctx.save();
+  if (globeRadius) { ctx.beginPath(); ctx.arc(width / 2, height / 2, globeRadius, 0, Math.PI * 2); ctx.clip(); }
   const occupied: Rect[] = [ { x: 0, y: height - 175, width: 100, height: 175 }, { x: width - 80, y: height - 90, width: 80, height: 90 }, ...exclusions];
-  ctx.font = '16px VT323, monospace'; ctx.textBaseline = 'middle';
+  ctx.font = '20px VT323, monospace'; ctx.textBaseline = 'alphabetic';
   const labels: LabelInput[] = [], places = new Map(data.features.map(f => [f.properties.id,f]));
   for (const id of ids) {
     const feature = places.get(id);
@@ -119,8 +123,9 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
     const point = map.project([longitude, anchor[1]]);
     const visible = map.unproject(point);
     if (Math.abs(visible.lat - anchor[1]) > .1 || Math.abs(((visible.lng - longitude + 540) % 360) - 180) > .1) continue;
+    if (globeRadius && Math.hypot(point.x - width / 2, point.y - height / 2) > globeRadius - 20) continue;
     const measured = widths.get(place.name) ?? ctx.measureText(place.name).width; widths.set(place.name, measured);
-    labels.push({id,x:point.x,y:point.y,width:measured+22,height:22,offset:shapeMetrics(feature).size*2**map.getZoom()<24});
+    labels.push({id,x:point.x,y:point.y,width:Math.ceil(measured)+28,height:28,offset:shapeMetrics(feature).size*2**map.getZoom()<24});
   }
   const placements = layoutLabels(labels,width,height,occupied);
   // Paint every connector beneath every plaque, rather than interleaving them.
@@ -131,12 +136,15 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
       ctx.beginPath(); ctx.arc(leader.start.x,leader.start.y,3.5,0,Math.PI*2); ctx.fillStyle = place.color; ctx.fill(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.stroke();
   }
   for (const {id,rect} of placements) {
+    if (globeRadius && [[rect.x,rect.y],[rect.x+rect.width,rect.y],[rect.x,rect.y+rect.height],[rect.x+rect.width,rect.y+rect.height]].some(([x,y]) => Math.hypot(x-width/2,y-height/2)>globeRadius-2)) continue;
+    rect.x = Math.round(rect.x); rect.y = Math.round(rect.y);
     const place = places.get(id)!.properties;
     ctx.fillStyle = '#f4e9cd'; ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
-    ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.strokeRect(rect.x, rect.y, rect.width, rect.height);
-    ctx.fillStyle = place.color; ctx.beginPath(); ctx.arc(rect.x + 8, rect.y + 11, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#2b2118'; ctx.fillText(place.name, rect.x + 16, rect.y + 11);
+    ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.strokeRect(rect.x + .5, rect.y + .5, rect.width, rect.height);
+    ctx.fillStyle = place.color; ctx.beginPath(); ctx.arc(rect.x + 10, rect.y + 14, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#2b2118'; ctx.fillText(place.name, rect.x + 20, rect.y + 20);
   }
+  ctx.restore();
 }
 
 export function captureMap(map: LibreMap, overlay: HTMLCanvasElement, grid?: HTMLCanvasElement | null): string {

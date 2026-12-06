@@ -1,4 +1,5 @@
 import type { Map as LibreMap } from 'maplibre-gl';
+import { globeFrameRadius } from './globe-frame.ts';
 import { prepareCanvas } from './grid-renderer.ts';
 import { shapeMetrics } from './geometry.ts';
 import type { Geography } from './geography';
@@ -67,6 +68,8 @@ export function feedbackBounds(map: Pick<LibreMap, 'project' | 'getCenter'>, dat
 }
 export function paintFeedback(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, locationId?: string) {
   const ctx = prepareCanvas(canvas, map.getContainer().clientWidth, map.getContainer().clientHeight); if (!ctx) return;
+  ctx.save();
+  if (map.getProjection()?.type !== 'mercator') { ctx.beginPath(); ctx.arc(map.getContainer().clientWidth / 2, map.getContainer().clientHeight / 2, globeFrameRadius(map.getContainer().clientWidth,map.getContainer().clientHeight),0,Math.PI*2); ctx.clip(); }
   const project = (point: readonly number[]) => map.project([point[0]+Math.round((map.getCenter().lng-point[0])/360)*360,point[1]]);
   const target = data.features.find(f => f.properties.id === locationId);
   if (target) {
@@ -78,7 +81,9 @@ export function paintFeedback(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
 }
 export function paintArrow(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, wrong: Session['lastWrong'], targetId?: string, location = false) {
   const prepared = paintFeedback(canvas,map,data,location ? targetId : undefined);
-  if (!prepared || !wrong || !targetId) return;
+  if (!prepared) return;
+  try {
+  if (!wrong || !targetId) return;
   const f = data.features.find(f => f.properties.id === targetId); if (!f) return;
   const { ctx } = prepared, arrow = arrowFeedback(map,wrong.point,shapeMetrics(f).anchor);
   if (arrow.length < 2) return;
@@ -87,4 +92,5 @@ export function paintArrow(canvas: HTMLCanvasElement, map: LibreMap, data: Geogr
   ctx.beginPath(); ctx.moveTo(tail,0); ctx.lineTo(arrow.length-head*.7,0); ctx.strokeStyle = '#f4e9cd'; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.beginPath(); ctx.moveTo(arrow.length,0); ctx.lineTo(arrow.length-head,-head*.45); ctx.lineTo(arrow.length-head,head*.45); ctx.closePath(); ctx.fillStyle = arrow.color; ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.arc(0,0,tail,0,Math.PI*2); ctx.fillStyle = '#f4e9cd'; ctx.fill(); ctx.stroke(); ctx.restore();
+  } finally { prepared.ctx.restore(); }
 }

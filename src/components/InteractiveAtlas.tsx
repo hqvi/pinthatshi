@@ -10,8 +10,8 @@ import { captureMap, paintResolved } from '../map/completion';
 import type { Session } from '../game/session';
 import { paintArrow, feedbackBounds } from '../map/feedback';
 import { borderLines } from '../map/borders';
-import { paintGlobeFrame } from '../map/globe-frame';
-import { waterTile } from '../map/waves';
+import { paintGlobeFrame, globeFrameRadius } from '../map/globe-frame';
+import { gridPainter } from '../map/grid-renderer';
 import { globeGrid } from '../map/globe-grid';
 
 import { shapeMetrics, aidOpacity, framing } from '../map/geometry';
@@ -20,7 +20,7 @@ import { scopeColors } from '../map/palette';
 import { addMapDetails } from '../map/details';
 import { Compass } from './Compass';
 import { useAtlasView, ViewButton } from './ViewButton';
-import pinCursor from '../assets/controls/pushpin.png';
+import pinCursor from '../assets/controls/pinthatshi-pin.png';
 import { pickSmallPlace } from '../map/selection';
 
 export type Selection = { place: Place; focus: boolean; revision: number } | null;
@@ -31,9 +31,23 @@ const style: StyleSpecification = { version: 8, projection: { type: 'vertical-pe
 const duration = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350;
 
 function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | null, expanded = false, background = false) {
+  const flat = map.getProjection()?.type === 'mercator';
+  if (!flat) {
+    const size = Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight);
+    const base = Math.log2(Math.max(size, 180) / 196) + .25;
+    map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
+    map.setMinZoom(-1); map.setMaxZoom(12); map.setMinZoom(base);
+    const center: [number, number] = area.level === 'world' ? [10,15] : [(area.bounds[0] + area.bounds[2]) / 2, (area.bounds[1] + area.bounds[3]) / 2];
+    if (area.level === 'world') map.easeTo({ center, zoom: base, duration: animate ? duration() : 0 });
+    else {
+      const bounds = data ? framing(data, area, new Set(data.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id))) : area.bounds;
+      map.fitBounds([[bounds[0], Math.max(-85,bounds[1])],[bounds[2],Math.min(85,bounds[3])]], { padding: Math.min(map.getContainer().clientWidth,map.getContainer().clientHeight) * .23, maxZoom: 12, duration: animate ? duration() : 0 });
+    }
+    return;
+  }
+  map.setMinZoom(-1); map.setMaxZoom(12);
   if (area.level === 'world') {
     const size = Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight);
-    const flat = map.getProjection()?.type === 'mercator';
     const fitZoom = flat ? Math.log2((background ? Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight * .7) : Math.min(map.getContainer().clientWidth, size * 1.8)) / 512) - .25 : Math.log2(Math.max(size, 180) / 196);
     map.easeTo({center: [10, 15], zoom: fitZoom, duration: animate ? duration() : 0});
     return;
@@ -80,18 +94,19 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
         atlas.doubleClickZoom.disable();
         let rightDown: { x: number; y: number } | undefined;
         atlas.on('mousedown', event => { if (event.originalEvent.button === 2) rightDown = event.point; });
-        atlas.on('contextmenu', event => { event.preventDefault(); if (event.originalEvent.button !== 2) return; if (rightDown && Math.hypot(event.point.x - rightDown.x, event.point.y - rightDown.y) > 5) return; atlas.zoomTo(Math.min(12, atlas.getZoom() + .75), { around: event.lngLat, duration: duration() ? 180 : 0 }); });
+        atlas.on('contextmenu', event => { event.preventDefault(); if (event.originalEvent.button !== 2) return; if (rightDown && Math.hypot(event.point.x - rightDown.x, event.point.y - rightDown.y) > 5) return; atlas.zoomTo(Math.min(atlas.getMaxZoom(), atlas.getZoom() + .75), { around: event.lngLat, duration: duration() ? 180 : 0 }); });
         atlas.keyboard.disableRotation();
         atlas.getCanvas().setAttribute('aria-label', latest.current.background ? 'Atlas background. Drag to explore; scroll or pinch to zoom.' : latest.current.interaction === 'typing' ? 'Country atlas. Drag or use arrow keys to explore; plus and minus zoom. Type your answer in the answer field.' : latest.current.mode === 'quiz' ? 'Quiz atlas. Arrow keys select countries; plus and minus zoom. Enter pins the selected country; Space gives a hint.' : 'Interactive atlas. Arrow keys pan; plus and minus zoom. Click a country to explore its outline.');
         let ready = false;
         const timings: number[] = [];
+        const paintFlatGrid = gridPainter();
         const updateGrid = () => {
           if (disposed || !ready) return;
           const started = performance.now();
-          if (zoomInButton.current) zoomInButton.current.disabled = atlas.getZoom() >= 11.99;
-          if (zoomOutButton.current) zoomOutButton.current.disabled = atlas.getZoom() <= -.99;
+          if (zoomInButton.current) zoomInButton.current.disabled = atlas.getZoom() >= atlas.getMaxZoom() - .01;
+          if (zoomOutButton.current) zoomOutButton.current.disabled = atlas.getZoom() <= atlas.getMinZoom() + .01;
 
-          if (gridCanvas.current) paintGlobeFrame(gridCanvas.current, atlas);
+          if (gridCanvas.current) { if (atlas.getProjection()?.type === 'mercator') paintFlatGrid(gridCanvas.current, atlas); else paintGlobeFrame(gridCanvas.current, atlas); }
           if (overlay.current) paintResolved(overlay.current, atlas, dataRef.current ?? data, latest.current.answered, latest.current.complete, feedbackBounds(atlas,data,latest.current.wrong ?? null,latest.current.targetId,!!latest.current.hintId));
           if (feedbackCanvas.current) paintArrow(feedbackCanvas.current, atlas, data, latest.current.wrong ?? null, latest.current.targetId, !!latest.current.hintId);
           if (container.current) {
@@ -108,8 +123,6 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
         atlas.on('error', event => { if (!disposed && 'sourceId' in event && event.sourceId === 'openfreemap') setTilesFailed(true); });
         atlas.on('load', () => {
           if (disposed) return;
-          atlas.addImage('atlas-wave', waterTile());
-          atlas.addLayer({ id: 'sea-waves', type: 'background', paint: { 'background-pattern': 'atlas-wave', 'background-opacity': .45 } });
           atlas.addSource('globe-grid', {type: 'geojson', data: globeGrid()});
           atlas.addLayer({id: 'graticule', type: 'line', source: 'globe-grid', paint: {'line-color': '#50696c', 'line-width': .75, 'line-opacity': .35}});
           atlas.addSource('places', { type: 'geojson', data, promoteId: 'id', tolerance: .25, maxzoom: 12 });
@@ -130,6 +143,10 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
               'fill-extrusion-vertical-gradient': true
             }
           });
+          const edgeVisible = ['all', ['boolean', ['feature-state', 'active'], false], ['any', ['boolean', ['feature-state', 'selected'], false], ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'keyboard'], false]]] as ExpressionSpecification;
+          for (const [id, width, tint] of [['country-depth-wash', 16, 'edgeLight'], ['country-depth-rim', 9, 'edgeMid'], ['country-depth-ink', 2, 'color']] as const) {
+            atlas.addLayer({ id, type: 'line', source: 'places', paint: { 'line-color': ['coalesce', ['feature-state', tint], ['get', 'color']], 'line-width': width, 'line-opacity': ['case', edgeVisible, 1, 0] }, layout: { 'line-join': 'round' } });
+          }
           const points = data.features.map(feature => {
             const metrics = shapeMetrics(feature);
             const opacity = Object.fromEntries(Array.from({ length: 49 }, (_, i) => [`a${i}`, aidOpacity(metrics.selectionSize, i / 4, true)]));
@@ -140,6 +157,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
           const ringOpacity = (alpha=1) => ['interpolate', ['linear'], ['zoom'], ...Array.from({ length: 49 }, (_, i) => [i / 4, ['case', ['all',['boolean', ['feature-state', 'active'], false],['boolean',['feature-state','easy'],true]], ['*', alpha, ['case',['boolean',['feature-state','selected'],false],.4,.95], ['get', `a${i}`]], 0]]).flat()] as ExpressionSpecification;
           for (const [id, radius, stroke, width] of [['small-place-halos', 13, '#f8f0dc', 3], ['small-place-dots', 10, '#5b4934', 1.6]] as const) atlas.addLayer({ id, type: 'circle', source: 'small-places', paint: { 'circle-radius': ['interpolate',['linear'],['zoom'],0,radius*.4,2,radius*.6,4,radius], 'circle-color': '#f4e9cd', 'circle-opacity': ringOpacity(.16), 'circle-stroke-color': id === 'small-place-dots' ? ['case', ['boolean', ['feature-state', 'wrong'], false], '#c0362d', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], stroke], stroke] : stroke, 'circle-stroke-width': width, 'circle-stroke-opacity': ringOpacity() } });
           const hitAt = (x: number, y: number) => {
+            if (atlas.getProjection()?.type !== 'mercator' && Math.hypot(x - atlas.getContainer().clientWidth / 2, y - atlas.getContainer().clientHeight / 2) > globeFrameRadius(atlas.getContainer().clientWidth, atlas.getContainer().clientHeight)) return null;
             if(latest.current.easySelection){
               const eligible=data.features.filter(f=>inScope(f.properties,latest.current.area,latest.current.expanded));
               const aid=pickSmallPlace(atlas,eligible,{x,y},latest.current.mode==='quiz'?latest.current.answered:[],window.matchMedia('(pointer: coarse)').matches);
@@ -148,6 +166,9 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
             return atlas.queryRenderedFeatures([x,y], { layers: ['land'] }).map(hit => placeById.get(String(hit.id))?.properties).find(p => p && inScope(p, latest.current.area, latest.current.expanded)) ?? null;
           };
           const chooseAt = (x: number, y: number, keyboard = false) => {
+            // The paper and stationary meridian ring are outside the playable globe.
+            const container = atlas.getContainer();
+            if (atlas.getProjection()?.type !== 'mercator' && Math.hypot(x - container.clientWidth / 2, y - container.clientHeight / 2) > globeFrameRadius(container.clientWidth, container.clientHeight)) return;
             const coordinate = atlas.unproject([x,y]);
             latest.current.onSelect(hitAt(x,y), keyboard, [coordinate.lng, coordinate.lat]);
           };
@@ -184,6 +205,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
           atlas.on('dragstart', () => { clearHover(); atlas.getCanvas().classList.add('map-dragging'); });
           atlas.on('dragend', () => atlas.getCanvas().classList.remove('map-dragging'));
           addMapDetails(atlas);
+          atlas.moveLayer('graticule', 'hover-wash');
           fitArea(atlas, latest.current.area, false, data,latest.current.expanded);
           const localReady = () => {
             if (!disposed && ['places', 'coast', 'small-places'].every(id => atlas.getSource(id) && atlas.isSourceLoaded(id))) { ready = true; setPhase('ready'); atlas.triggerRepaint(); }
@@ -192,7 +214,15 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
           atlas.once('idle', localReady);
           updateGrid();
         });
-        observer = new ResizeObserver(() => { atlas.resize(); if (latest.current.background) fitArea(atlas, latest.current.area, false, dataRef.current, latest.current.expanded, true); updateGrid(); });
+        observer = new ResizeObserver(() => {
+          const center = atlas.getCenter(), relativeZoom = atlas.getZoom() - atlas.getMinZoom();
+          atlas.resize();
+          if (atlas.getProjection()?.type !== 'mercator') {
+            fitArea(atlas, latest.current.area, false, dataRef.current, latest.current.expanded, latest.current.background);
+            atlas.jumpTo({ center, zoom: Math.min(atlas.getMaxZoom(), atlas.getMinZoom() + Math.max(0, relativeZoom)) });
+          } else if (latest.current.background) fitArea(atlas, latest.current.area, false, dataRef.current, latest.current.expanded, true);
+          updateGrid();
+        });
         observer.observe(container.current);
       } catch { if (!disposed) setPhase('error'); }
     }).catch(() => { if (!disposed) setPhase('error'); });
@@ -207,17 +237,18 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
       const id = feature.properties.id;
       const rawColor = colors.get(id) ?? feature.properties.color;
       const opacity = assisted.includes(id) ? .5 : id === answered.at(-1) ? .9 : .72;
-      const composite = '#' + [0, 1, 2].map(i => Math.round(parseInt(rawColor.slice(1 + i * 2, 3 + i * 2), 16) * opacity + [236, 223, 185][i] * (1 - opacity)).toString(16).padStart(2, '0')).join('');
-      const state = { highlighted: id === highlightedId, easy:easySelection, color: mode === 'quiz' ? composite : rawColor, wrong: id === wrong?.id, active: inScope(feature.properties, area, expanded), selected: mode === 'quiz' ? answered.includes(feature.properties.id) : feature.id === selection?.place.id && inScope(feature.properties, area, expanded), hint: feature.id === hintId };
+      const tint = (amount: number) => '#' + [0, 1, 2].map(i => Math.round(parseInt(rawColor.slice(1 + i * 2, 3 + i * 2), 16) * amount + [236, 223, 185][i] * (1 - amount)).toString(16).padStart(2, '0')).join('');
+      const composite = tint(opacity);
+      const state = { edgeLight: tint(.3), edgeMid: tint(.6), highlighted: id === highlightedId, easy:easySelection, color: mode === 'quiz' && view === 'map' ? composite : rawColor, wrong: id === wrong?.id, active: inScope(feature.properties, area, expanded), selected: mode === 'quiz' ? answered.includes(feature.properties.id) : feature.id === selection?.place.id && inScope(feature.properties, area, expanded), hint: feature.id === hintId };
       map.setFeatureState({ source: 'places', id: feature.id }, state);
       map.setFeatureState({ source: 'small-places', id: feature.id }, state);
     }
     map.setFilter('raised-countries', ['in', ['get', 'id'], ['literal', mode === 'quiz' ? [...answered] : []]]);
-    map.setPaintProperty('land', 'fill-color', ['case', ['boolean', ['feature-state', 'highlighted'], false], '#c0362d', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], ['get', 'color']], ['boolean', ['feature-state', 'active'], false], '#ecdfb9', complete ? '#b2c4c3' : '#bacac5']);
+    map.setPaintProperty('land', 'fill-color', ['case', ['boolean', ['feature-state', 'highlighted'], false], '#c0362d', ['boolean', ['feature-state', 'selected'], false], view === 'globe' ? '#ecdfb9' : ['coalesce', ['feature-state', 'color'], ['get', 'color']], ['boolean', ['feature-state', 'active'], false], '#ecdfb9', complete ? '#b2c4c3' : '#bacac5']);
     const coloredData = { ...data, features: data.features.map(f => ({ ...f, properties: { ...f.properties, color: colors.get(f.properties.id) ?? f.properties.color } })) };
     dataRef.current = coloredData;
     map.triggerRepaint();
-  }, [area, expanded, selection, phase, answered, complete, mode, hintId, wrong, assisted,easySelection, highlightedId]);
+  }, [area, expanded, selection, phase, answered, complete, mode, hintId, wrong, assisted,easySelection, highlightedId, view]);
 
   useEffect(() => { latest.current.onReady?.(phase === 'ready'); if (phase === 'error' && complete) latest.current.onSnapshot?.(null); }, [phase, complete]);
   useEffect(() => { if (fitRequest && phase === 'ready' && mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }, [fitRequest, phase, area, expanded]);
@@ -244,7 +275,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
     if (phase !== 'ready' || !map || !feature) return;
     const point = shapeMetrics(feature).anchor;
     const position = map.project(point), width = map.getContainer().clientWidth, height = map.getContainer().clientHeight;
-    if (position.x < 30 || position.x > width - 30 || position.y < 30 || position.y > height - 30) map.panTo(point, { duration: duration() });
+    if ((map.getProjection()?.type !== 'mercator' && Math.hypot(position.x - width / 2, position.y - height / 2) > globeFrameRadius(width, height) * .8) || position.x < 30 || position.x > width - 30 || position.y < 30 || position.y > height - 30) map.panTo(point, { duration: duration() });
   }, [hintId, phase]);
 
   useEffect(() => {
@@ -252,7 +283,11 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
     if (phase !== 'ready' || !map) return;
     map.setProjection({ type: view === 'globe' ? 'vertical-perspective' : 'mercator' });
     map.setRenderWorldCopies(view === 'map');
-    map.setLayoutProperty('raised-countries', 'visibility', view === 'globe' ? 'visible' : 'none');
+    if (view === 'globe') { map.touchZoomRotate.enableRotation(); map.dragRotate.enable(); }
+    else { map.touchZoomRotate.disableRotation(); map.dragRotate.disable(); map.setBearing(0); }
+    map.setLayoutProperty('raised-countries', 'visibility', 'none');
+    map.setLayoutProperty('graticule', 'visibility', view === 'globe' ? 'visible' : 'none');
+    for (const id of ['country-depth-wash','country-depth-rim','country-depth-ink']) map.setLayoutProperty(id, 'visibility', view === 'globe' ? 'visible' : 'none');
     fitArea(map, area, false, dataRef.current, expanded, background);
   }, [view, phase, area, expanded, background]);
 
@@ -285,14 +320,14 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
     return () => { marker.remove(); };
   }, [selection, phase, area, expanded]);
 
-  return <div className="interactive-atlas" data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${pinCursor}") 10 23, crosshair` } as React.CSSProperties}>
+  return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${pinCursor}") 12 19, crosshair` } as React.CSSProperties}>
     <div className="map-canvas" ref={container} />
     <span className="map-keyboard-status" role="status">{keyboardName}</span>
     <canvas ref={gridCanvas} className="coordinate-grid" aria-hidden="true" />
     <canvas ref={feedbackCanvas} className="feedback-overlay" aria-hidden="true" />
     <canvas ref={overlay} className="resolved-overlay" aria-hidden="true" />
-    {phase !== 'ready' ? <div className="atlas-fallback"><AtlasMap area={area} /><p role="status" className="paper">{phase === 'loading' ? 'Unfolding the atlas…' : 'Interactive map unavailable. The overview is still here.'}{phase === 'error' ? <button onClick={() => setAttempt(value => value + 1)}>Try again</button> : null}</p></div> : null}
-    <div className="map-controls" aria-label="Atlas controls"><ViewButton /><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= 11.99} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= -.99} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
+    {phase !== 'ready' ? <div className="atlas-fallback"><AtlasMap area={area} geography={dataRef.current} /><p role="status" className="paper">{phase === 'loading' ? 'Unfolding the atlas…' : 'Interactive map unavailable. The overview is still here.'}{phase === 'error' ? <button onClick={() => setAttempt(value => value + 1)}>Try again</button> : null}</p></div> : null}
+    <div className="map-controls" aria-label="Atlas controls"><ViewButton /><div className="map-zoom-row"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= (mapRef.current?.getMaxZoom() ?? 12) - .01} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= (mapRef.current?.getMinZoom() ?? -1) + .01} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button></div><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
     <Compass map={mapInstance} onReset={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }} />
     <details className="map-attribution"><summary aria-label="Map credits">©</summary><span><a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · Natural Earth{tilesFailed ? ' · Detail tiles unavailable; local atlas active.' : ''}</span></details>
   </div>;

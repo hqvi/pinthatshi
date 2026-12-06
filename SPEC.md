@@ -424,3 +424,13 @@ Name All automatic acceptance defers an exact name that is also a prefix of anot
 
 
 Latest review direction: finish the current interrupted milestone, then pause for the user's review before beginning the next milestone. This supersedes the earlier uninterrupted-work request. No further design decisions or implementation milestones should proceed until the user gives feedback or asks to resume.
+
+## Map and readability review — 6 December 2026
+
+The latest supplied references supersede earlier conflicting visual choices: map surfaces have no grain or wave pattern; selection thumbnails remain flat in both views; the globe has a stationary graduated brass meridian ring, without a pedestal. The globe surface rotates and zooms within a fixed circular viewport. This is a viewport treatment rather than a physical camera simulation of Globle. The existing 2D coordinate renderer is reused with matching brass and parchment rails.
+
+Coverage remains separate from Easy/Hard selection difficulty. Easy supplies larger small-country click areas; Hard uses country shapes only. Space gives a hint and Enter drops a pin, as explicitly confirmed by the user. Find Countries uses the supplied native 24×24 pin PNG unchanged, with hotspot (12,19). Other variant cursors are deferred as requested.
+
+Readability changes use 20px VT323 country plaques and answer lists, a 36px desktop prompt, and a 28px phone prompt. Globe country accents use layered palette-colored outlines and cream faces. Paper texture remains on interface panels only. Map controls occupy a bordered panel away from the compass.
+
+Validation: 48 automated tests passed; TypeScript and production build passed. Desktop and 375px responsive layouts, globe zoom, flat thumbnails, 2D coordinates, difficulty selection, keyboard pinning, supplied cursor bytes, and browser console were checked. Native phone touch and software-keyboard behavior remain unverified. The fixed globe frame and layered edges require user visual approval; exact Globle camera physics and complete Farflung parity are not claimed. Pause here for review before further milestones.

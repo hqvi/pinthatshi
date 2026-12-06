@@ -1,42 +1,44 @@
 import type { Map as LibreMap } from 'maplibre-gl';
+import { coordinateLabel } from './grid.ts';
+import { prepareCanvas } from './grid-renderer.ts';
 
-type Point = { x: number; y: number };
-type Center = { lng: number; lat: number };
-type Project = (coordinate: [number, number]) => Point;
-
-/** Find the visible sphere's rim through the renderer's public projection. */
-export function globeHorizon(center: Center, project: Project): { center: Point; radius: number } | null {
-  const origin = project([center.lng, center.lat]);
-  const latitude = center.lat * Math.PI / 180;
-  const radiusAt = (distance: number) => {
-    const lat = Math.asin(Math.sin(latitude) * Math.cos(distance));
-    const lon = center.lng * Math.PI / 180 + Math.atan2(Math.sin(distance) * Math.cos(latitude), Math.cos(distance) - Math.sin(latitude) * Math.sin(lat));
-    const point = project([lon * 180 / Math.PI, lat * 180 / Math.PI]);
-    return Math.hypot(point.x - origin.x, point.y - origin.y);
-  };
-  // Perspective radial distance has one maximum before the back hemisphere.
-  let low = 0, high = Math.PI / 2;
-  for (let iteration = 0; iteration < 28; iteration++) {
-    const first = low + (high - low) / 3, second = high - (high - low) / 3;
-    if (radiusAt(first) < radiusAt(second)) low = first; else high = second;
-  }
-  const radius = radiusAt((low + high) / 2);
-  return [origin.x, origin.y, radius].every(Number.isFinite) && radius > 0 ? { center: origin, radius } : null;
+/** The globe stays inside its meridian ring while the surface zooms beneath it. */
+export function globeFrameRadius(width: number, height: number): number {
+  return Math.max(0, Math.min(Math.min(width, height) * .4, Math.min(width, height) / 2 - 44));
 }
-
 export function paintGlobeFrame(canvas: HTMLCanvasElement, map: LibreMap) {
   const width = map.getContainer().clientWidth, height = map.getContainer().clientHeight;
-  const pixelRatio = window.devicePixelRatio || 1;
-  const backingWidth = Math.round(width * pixelRatio), backingHeight = Math.round(height * pixelRatio);
-  if (canvas.width !== backingWidth || canvas.height !== backingHeight) { canvas.width = backingWidth; canvas.height = backingHeight; }
-  const ink = canvas.getContext('2d');
-  if (!ink) return;
-  ink.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0); ink.clearRect(0, 0, width, height);
-  if (map.getProjection()?.type !== 'vertical-perspective' || map.getZoom() > 4) return;
-  const rim = globeHorizon(map.getCenter(), point => map.project(point));
-  if (!rim) return;
-  const { x, y } = rim.center;
-  ink.beginPath(); ink.rect(0, 0, width, height); ink.moveTo(x + rim.radius, y); ink.arc(x, y, rim.radius, 0, Math.PI * 2);
+  const ink = prepareCanvas(canvas, width, height);
+  if (!ink || map.getProjection()?.type !== 'vertical-perspective') return;
+  const x = width / 2, y = height / 2, radius = globeFrameRadius(width, height);
+  if (!radius) return;
+  ink.beginPath(); ink.rect(0, 0, width, height); ink.moveTo(x + radius, y); ink.arc(x, y, radius, 0, Math.PI * 2);
   ink.fillStyle = '#f4e9cd'; ink.fill('evenodd');
-  ink.beginPath(); ink.arc(x, y, rim.radius, 0, Math.PI * 2); ink.strokeStyle = '#3a2c1d'; ink.lineWidth = 1; ink.stroke();
+  // A stationary graduated meridian ring; no pedestal, and no restriction on rotation.
+  ink.save(); ink.beginPath(); ink.rect(0, 0, width, height); ink.arc(x, y, radius + 1, 0, Math.PI * 2, true); ink.clip('evenodd');
+  ink.translate(x, y); ink.rotate(-18 * Math.PI / 180);
+  const brass = ink.createLinearGradient(-radius, -radius, radius, radius);
+  brass.addColorStop(0, '#6e5a30'); brass.addColorStop(.4, '#b9a578'); brass.addColorStop(.7, '#8b7545'); brass.addColorStop(1, '#5d4927');
+  ink.beginPath(); ink.arc(0, 0, radius + 20, Math.PI / 2, Math.PI * 1.5); ink.strokeStyle = brass; ink.lineWidth = 12; ink.stroke();
+  ink.beginPath(); ink.arc(0, 0, radius + 20, Math.PI * 1.5, Math.PI * 2.5); ink.strokeStyle = '#867346'; ink.lineWidth = 1; ink.stroke();
+  ink.font = '20px VT323, monospace'; ink.textAlign = 'center'; ink.textBaseline = 'middle';
+  for (let degrees = 90; degrees <= 270; degrees += 5) {
+    const angle = degrees * Math.PI / 180, major = degrees % 30 === 0;
+    ink.beginPath(); ink.moveTo(Math.cos(angle) * (radius + 15), Math.sin(angle) * (radius + 15));
+    ink.lineTo(Math.cos(angle) * (radius + (major ? 27 : 22)), Math.sin(angle) * (radius + (major ? 27 : 22)));
+    ink.strokeStyle = '#46391f'; ink.lineWidth = 1; ink.stroke();
+    if (major) {
+      ink.save(); ink.translate(Math.cos(angle) * (radius + 40), Math.sin(angle) * (radius + 40)); ink.rotate(18 * Math.PI / 180);
+      ink.fillStyle = '#2b2118'; ink.fillText(coordinateLabel(degrees - 180, true), 0, 0); ink.restore();
+    }
+  }
+  for (const angle of [Math.PI / 2, Math.PI * 1.5]) {
+    ink.beginPath(); ink.arc(Math.cos(angle) * (radius + 20), Math.sin(angle) * (radius + 20), 6, 0, Math.PI * 2); ink.fillStyle = '#806b3d'; ink.fill(); ink.strokeStyle = '#45351b'; ink.stroke();
+  }
+  ink.restore();
+  ink.save(); ink.beginPath(); ink.arc(x, y, radius, 0, Math.PI * 2); ink.clip();
+  const shade = ink.createRadialGradient(x - radius * .35, y - radius * .4, radius * .1, x, y, radius * 1.1);
+  shade.addColorStop(0, '#fff9e817'); shade.addColorStop(.65, '#2b211800'); shade.addColorStop(1, '#2b211847');
+  ink.fillStyle = shade; ink.fillRect(x - radius, y - radius, radius * 2, radius * 2); ink.restore();
+  ink.beginPath(); ink.arc(x, y, radius, 0, Math.PI * 2); ink.strokeStyle = '#65583d'; ink.lineWidth = 1; ink.stroke();
 }

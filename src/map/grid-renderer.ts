@@ -3,8 +3,9 @@ import { coordinateLabel, gridStep, gridValues } from './grid.ts';
 
 type GridLayer = { x: number; y: number; opacity: number };
 export function prepareCanvas(canvas: HTMLCanvasElement, width: number, height: number) {
-  const ratio = Math.min(devicePixelRatio || 1, 2), w = Math.round(width * ratio), h = Math.round(height * ratio);
+  const ratio = Math.min(devicePixelRatio || 1, 3), w = Math.round(width * ratio), h = Math.round(height * ratio);
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
   const ctx = canvas.getContext('2d');
   if (ctx) { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, width, height); }
   return ctx;
@@ -18,7 +19,10 @@ export function drawGrid(ctx: CanvasRenderingContext2D, map: LibreMap, layer?: G
   ctx.strokeStyle = '#3a2c1d4d'; ctx.lineWidth = .75; ctx.setLineDash([1, 3]);
   for (const x of xs) { const px = map.project([x, 0]).x; ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, height); ctx.stroke(); }
   for (const y of ys) { const py = map.project([map.getCenter().lng, y]).y; ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(width, py); ctx.stroke(); }
-  ctx.setLineDash([]); ctx.font = '14px VT323, monospace'; ctx.lineWidth = 3; ctx.strokeStyle = '#f4e9cd'; ctx.fillStyle = '#2b2118'; ctx.lineJoin = 'round';
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#f4e9cdef'; ctx.fillRect(0, height - 29, width, 29); ctx.fillRect(0, 0, 55, height);
+  ctx.strokeStyle = '#8b7545'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(54, 0); ctx.lineTo(54, height - 29); ctx.lineTo(width, height - 29); ctx.stroke();
+  ctx.font = '20px VT323, monospace'; ctx.lineWidth = 3; ctx.strokeStyle = '#f4e9cd'; ctx.fillStyle = '#2b2118'; ctx.lineJoin = 'round';
   let last = -Infinity;
   ctx.textAlign = 'center';
   for (const x of xs) {

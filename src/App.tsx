@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AtlasMap } from './components/AtlasMap';
 import { continents, findArea, world, offersWhole, type Area } from './data/areas';
+import { ScopeSettings } from './components/ScopeSettings';
 import { AtlasMenu } from './components/AtlasMenu';
 import { CountryVariants } from './components/CountryVariants';
 import { readVariant, typedCardProgress, variants, type Variant } from './game/variants';
@@ -106,9 +107,7 @@ export function App() {
           <div className="area-scroll">
             <div className="panel-intro"><h1 ref={heading} id="areas-title" tabIndex={-1}>Learn Countries</h1><p className="scope-variant">{variants.find(variant => variant.id === route.variant)?.name}</p>
               {geographyFailed ? <p role="status">Place totals could not load. <button className="text-action" onClick={() => setGeographyAttempt(n => n + 1)}>Retry place list</button></p> : null}<div className="overview-card"><AtlasMap area={world} colorful decorative geography={geography} expanded={route.expanded} /><div><span>{geography ? geography.features.filter(f => (route.expanded || f.properties.kind === 'country') && progress.learned.includes(f.properties.id)).length : 0} learned</span><span>{geography ? geography.features.filter(f => route.expanded || f.properties.kind === 'country').length : '…'} places · {22} maps</span></div></div>
-              {progress.archivedRounds.length ? <p className="legacy-note">Earlier rounds and records are retained. Updated maps start new times.</p> : null}<p className="overview-note">Pick a map to begin. Your progress and best times stay in this browser.</p>
-              <label className="coverage-option"><input type="checkbox" checked={route.expanded} onChange={e => updateRoute({ ...route, expanded: e.target.checked })} /><span>Include territories & overseas areas</span></label>
-              {route.variant === 'find' ? <label className="coverage-option selection-option"><input type="checkbox" checked={easySelection} onChange={e=>changeEasySelection(e.target.checked)}/><span>Easy to select small places<small>Clearer markers and larger click areas. Off: shapes only.</small></span></label> : null}
+              <ScopeSettings expanded={route.expanded} onCoverageChange={expanded => updateRoute({ ...route, expanded })} easy={easySelection} onDifficultyChange={changeEasySelection} showDifficulty={route.variant === 'find'} />
             </div>
             {continents.map(continent => <section className="continent-section" key={continent.area.id} aria-labelledby={`heading-${continent.area.id}`}><h2 id={`heading-${continent.area.id}`}>{continent.name}</h2><div className="area-grid">{continent.regions.map(area => card(area))}{offersWhole(continent.area) ? card(continent.area, true) : null}</div></section>)}
             <section className="continent-section" aria-labelledby="heading-world"><h2 id="heading-world">Everything</h2>{card(world, true)}</section>
