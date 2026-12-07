@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AtlasMap } from './components/AtlasMap';
-import { continents, findArea, world, offersWhole, type Area } from './data/areas';
+import { allAreas, continents, findArea, world, offersWhole, type Area } from './data/areas';
 import { ScopeSettings } from './components/ScopeSettings';
 import { AtlasMenu } from './components/AtlasMenu';
 import { CountryVariants } from './components/CountryVariants';
-import { readVariant, typedCardProgress, variants, type Variant } from './game/variants';
+import { clearTypedRound, readVariant, typedCardProgress, variants, type Variant } from './game/variants';
 import { HomeScreen } from './components/HomeScreen';
 import { ViewButton } from './components/ViewButton';
 import type { Selection } from './components/InteractiveAtlas';
@@ -82,8 +82,15 @@ export function App() {
   const updateRoute = (next: Route) => { setOverlay(null); try { localStorage.setItem('pinthatshi.coverage', next.expanded ? 'areas' : 'countries'); } catch { /* Optional preference. */ } setSelection(null); setRoute(next); window.location.hash = makeHash(next); };
   const navigate = (screen: Screen) => updateRoute({ ...route, screen });
   const selectPlace = (place: Place | null) => setSelection(previous => place ? { place, focus: false, revision: (previous?.revision ?? 0) + 1 } : null);
-  const startRound = (fresh: boolean, area = route.area) => { if (fresh) clearRound(area.id, route.expanded); playSound('entry'); updateRoute({ ...route, area, screen: 'play' }); };
+  const startRound = (fresh: boolean, area = route.area) => { if (fresh) { if (route.variant === 'find') clearRound(area.id, route.expanded); else clearTypedRound(route.variant,area.id,route.expanded); } playSound('entry'); updateRoute({ ...route, area, screen: 'play' }); };
+  const candidates = [route.area, ...allAreas.filter(area => area.id !== route.area.id)];
+  const inPlay = candidates.map(area => {
+    if (route.variant !== 'find') { const save = typedCardProgress(route.variant,area.id,route.expanded); return save.resume ? {area,found:save.found,total:save.total} : null; }
+    const save = progress.active?.status === 'playing' && progress.active.scopeId === area.id && progress.active.expanded === route.expanded ? progress.active : progress.rounds[recordKey(area.id,route.expanded)];
+    return save ? {area,found:save.answers.filter(answer => !answer.skipped).map(answer => answer.id),total:save.order.length} : null;
+  }).find(Boolean);
   const card = (area: Area, wide = false) => {
+    if (area.id === inPlay?.area.id) return null;
     const record = progress.records[recordKey(area.id, route.expanded)];
     const typed = route.variant === 'find' ? null : typedCardProgress(route.variant, area.id, route.expanded);
     return <AreaCard key={area.id} area={area} wide={wide} geography={geography} expanded={route.expanded}
@@ -106,6 +113,7 @@ export function App() {
               {geographyFailed ? <p role="status">Place totals could not load. <button className="text-action" onClick={() => setGeographyAttempt(n => n + 1)}>Retry place list</button></p> : null}<div className="overview-card"><AtlasMap area={world} colorful decorative geography={geography} expanded={route.expanded} /><div><span>{geography ? geography.features.filter(f => (route.expanded || f.properties.kind === 'country') && progress.learned.includes(f.properties.id)).length : 0} learned</span><span>{geography ? geography.features.filter(f => route.expanded || f.properties.kind === 'country').length : '…'} places · {22} maps</span></div></div>
               <ScopeSettings expanded={route.expanded} onCoverageChange={expanded => updateRoute({ ...route, expanded })} />
             </div>
+            {inPlay ? <section className="in-play" aria-label={`In play: ${inPlay.area.name}`}><h2>In play</h2><button className="in-play-card" aria-label={`Resume ${inPlay.area.name}, ${inPlay.found.length} of ${inPlay.total} found`} onClick={() => startRound(false,inPlay.area)}><AtlasMap area={inPlay.area} colorful resolvedIds={inPlay.found} geography={geography} expanded={route.expanded}/><span><strong>{inPlay.area.name}</strong><small>{inPlay.found.length} of {inPlay.total} found</small></span></button><div className="in-play-actions"><button className="button" onClick={() => startRound(true,inPlay.area)}>Start again</button><button className="button button-navy" onClick={() => startRound(false,inPlay.area)}>Resume</button></div></section> : null}
             {continents.map(continent => <section className="continent-section" key={continent.area.id} aria-labelledby={`heading-${continent.area.id}`}><h2 id={`heading-${continent.area.id}`}>{continent.name}</h2><div className="area-grid">{continent.regions.map(area => card(area))}{offersWhole(continent.area) ? card(continent.area, true) : null}</div></section>)}
             <section className="continent-section" aria-labelledby="heading-world"><h2 id="heading-world">Everything</h2>{card(world, true)}</section>
           </div>

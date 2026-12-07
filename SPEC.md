@@ -471,3 +471,16 @@ Map grain consists of 1 CSS pixel dots, matching each wave stroke's native CSS p
 ## Cursor integer scaling — 7 December 2026
 
 The 32px display size is superseded by 48px, exactly twice each supplied 24px source. Each source pixel is a uniform 2×2 display block; all source colors and transparency are preserved. Proportional hotspots use the original native coordinates doubled. Verified every output block and palette against the original files. The 32px comparison exports remain, but no active cursor references them.
+
+
+## Coastline depth, interface cursor and saved-round flow — 7 December 2026
+
+Updated the supplied magnifier PNG, retaining exact 2× scaling at 48px. Created a native 24px paper-airplane sprite plus a 48px display copy and editable SVG pixel grid in docs/cursor-sprites. The airplane is the Home/sidebar/interface cursor, including menus, view switch, fit and zoom controls. Game cursors apply only to the Learn Countries scope/play atlas or silhouette surface; the variant chooser and its background keep the airplane. Text fields retain a text cursor.
+
+View controls now use colored pixel map/globe icons. Label connector lines are ink black; the country marker/dot keeps its identifying color. Globe depth uses a hard red-brown physical-coastline stroke translated 3px right and 4px down, drawn behind the land. The land masks the interior side; inland country borders do not extrude. No soft glow is added. This is an illustrated coastline relief treatment, not physical terrain elevation.
+
+Reviewed the supplied 21.74-second recording and revisited Farflung. Started Western Europe and returned: Farflung showed an In Play preview with Start Again/Resume, and omitted that scope from the ordinary list. Implemented the same controls for country variants. The preview colors found countries; Resume preserves the current round, and Start Again removes only the chosen save/review, retaining records and other scopes. Browser verified Home → Learn → Find → Resume retained 3/9 and the next prompt; Start Again reset to 0/9 at 0:00.
+
+Observed Farflung Three in a Row after three unassisted correct answers and verified the existing build's card after three correct keyboard answers. Raised its z-order so it remains above chart overlays. Existing 3/5/10/15… rules are unchanged. Added restrained 120ms button/hover feedback, 2px card lift and pressed feedback, with fine-pointer gating and reduced-motion support. Do not animate the map/pane data as decorative hover motion.
+
+Validation: 50 tests pass, including typed Start Again preserving best time and other scopes; TypeScript and production build pass. Browser verified coastline depth, pixel view icons, black label connector, airplane/game cursor split, streak card and Home/resume/restart flow without console errors. Native touch and exact audio comparison remain unverified.

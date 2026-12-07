@@ -141,6 +141,8 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
           atlas.addSource('border-lines', { type: 'geojson', data: borderLines(data), tolerance: .25 });
           atlas.addSource('coast', { type: 'geojson', data: coastline, tolerance: .03 });
           for (const [id, width, color] of [['shallows', 20, '#b7ced1'], ['waterline', 13, '#a9c3c9'], ['coastal-rim', 7, '#c7dad9']] as const) atlas.addLayer({ id, type: 'line', source: 'coast', paint: { 'line-color': color, 'line-width': width }, layout: { 'line-join': 'round' } });
+          // Offset the physical coastline under land: shared inland borders never extrude.
+          atlas.addLayer({ id: 'coast-shadow', type: 'line', source: 'coast', layout: { 'line-join': 'round', visibility: 'none' }, paint: { 'line-color': '#b84f3f', 'line-width': 5, 'line-translate': [3,4], 'line-translate-anchor': 'viewport', 'line-opacity': .9 } });
           atlas.addLayer({ id: 'land', type: 'fill', source: 'places', paint: { 'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], ['get', 'color']], ['boolean', ['feature-state', 'active'], false], '#ecdfb9', '#b8c8c4'], 'fill-opacity': 1 } });
           atlas.addLayer({ id: 'boundaries', type: 'line', source: 'border-lines', paint: { 'line-color': '#3a2c1d', 'line-width': 1.25, 'line-opacity': .78, 'line-dasharray': [4, 1.6, 1, 1.6] }, layout: { 'line-join': 'round' } });
           atlas.addLayer({ id: 'coast-ink', type: 'line', source: 'coast', paint: { 'line-color': '#3a2c1d', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.2, 6, 1.5, 12, 2.2] } });
@@ -293,6 +295,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
     map.setRenderWorldCopies(view === 'map');
     if (view === 'globe') { map.touchZoomRotate.enableRotation(); map.dragRotate.enable(); }
     else { map.touchZoomRotate.disableRotation(); map.dragRotate.disable(); map.setBearing(0); }
+    map.setLayoutProperty('coast-shadow','visibility',view === 'globe' ? 'visible' : 'none');
     map.setLayoutProperty('raised-countries', 'visibility', 'none');
     map.setLayoutProperty('ocean-waves', 'visibility', view === 'map' ? 'visible' : 'none');
     map.setLayoutProperty('sea-waves', 'visibility', view === 'globe' ? 'visible' : 'none');

@@ -132,7 +132,7 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
   for (const {id,leader} of placements) if (leader) {
       const place = places.get(id)!.properties;
       ctx.beginPath(); ctx.moveTo(leader.start.x,leader.start.y); ctx.lineTo(leader.end.x,leader.end.y);
-      ctx.strokeStyle = '#f4e9cd'; ctx.lineWidth = 3.5; ctx.stroke(); ctx.strokeStyle = place.color; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = '#f4e9cd'; ctx.lineWidth = 3.5; ctx.stroke(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.beginPath(); ctx.arc(leader.start.x,leader.start.y,3.5,0,Math.PI*2); ctx.fillStyle = place.color; ctx.fill(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.stroke();
   }
   for (const {id,rect} of placements) {
