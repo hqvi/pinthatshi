@@ -1,7 +1,7 @@
-# Updated cursor sprites
+# Pixel-crisp cursor sprites
 
-Your four supplied 24×24 PNGs are preserved unchanged. Files ending -32.png are the displayed 32×32 nearest-neighbor versions. No smoothing or redrawing.
+The app uses -48.png files: exact 2× enlargements of your original 24×24 PNGs. Every source pixel is an identical 2×2 block, with no interpolation, smoothing or new colors. Native originals are preserved.
 
-Display hotspots: Find 16,25; Highlight 16,23; Outline 16,27; Name All 13,13.
+Hotspots: Find 24,38; Highlight 24,34; Outline 24,40; Name All 20,20.
 
-cursor-sheet-32.png contains four 32×32 cells in that order. cursor-sheet-preview.png is an enlarged inspection image. Earlier SVG exports remain for reference; the app now uses your PNG artwork for every cursor.
+cursor-sheet-48.png has four 48×48 cells in that order. cursor-sheet-preview.png is a larger inspection image. Previous 32px files are retained for comparison; the app no longer uses them.

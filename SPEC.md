@@ -466,3 +466,8 @@ All four native 24×24 cursor PNGs, two editable SVG originals, a 96×24 transpa
 Use the user's latest four PNGs, including the updated signpost and magnifier, at 32×32 using nearest-neighbor scaling. Preserve their native 24×24 files. Update hotspots proportionally and refresh the cursor export ZIP and sheets. Remove the three colored country-depth line layers entirely; full answer fills and normal ink/hover borders remain.
 
 Map grain consists of 1 CSS pixel dots, matching each wave stroke's native CSS pixel scale. Keep its 128px tile size fixed during zoom. Wave density fades in over two zoom levels; generation uses the padded camera center and extends beyond the nominal Mercator row range, avoiding an empty strip above the world. 2D minimum zoom follows viewport height with a small margin, preventing the excessively distant overview. Browser checked minimum-zoom top coverage, 32px cursor URL/hotspot, zoom in/out and globe rendering without console errors. Native touch remains unverified.
+
+
+## Cursor integer scaling — 7 December 2026
+
+The 32px display size is superseded by 48px, exactly twice each supplied 24px source. Each source pixel is a uniform 2×2 display block; all source colors and transparency are preserved. Proportional hotspots use the original native coordinates doubled. Verified every output block and palette against the original files. The 32px comparison exports remain, but no active cursor references them.
