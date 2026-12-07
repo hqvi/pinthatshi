@@ -60,7 +60,7 @@ export function oceanWaves(): CustomLayerInterface {
           for (let y = Math.floor(top * n); y <= Math.ceil(bottom * n); y++) for (let x = Math.floor(left * n); x <= Math.ceil(right * n); x++) {
             const wx = ((x % n) + n) % n;
             if (waveHash(wx, y, lod * 89) < .55) continue;
-            points.push((x + .15 + waveHash(wx, y, 17) * .7) / n, (y + .15 + waveHash(wx, y, 53) * .7) / n, lod);
+            points.push((x - .2 + waveHash(wx, y, 17) * 1.4) / n, (y - .2 + waveHash(wx, y, 53) * 1.4) / n, lod);
           }
         }
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points), gl.DYNAMIC_DRAW); count = points.length / 3; key = nextKey;

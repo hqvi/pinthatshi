@@ -499,3 +499,13 @@ The browser reports prefers-reduced-motion: reduce. Full hover transforms remain
 Postcards now render a standalone 800×1000 flat Mercator map from bundled geography, independently of the live globe camera and antique backdrop, with found-country colors and labels. Review uses an explicit red background and cream text; the generic button background previously made its text nearly invisible. Browser verified a globe Southern Africa round with one mistake produced a flat postcard; Review opened exactly Eswatini (1 of 1). Verified Monaco confirmation retained the correct answer read-only, then advanced to a zoomed Switzerland with neighbors visible. Name All accepted France immediately and showed Three in a Row after France/Germany/Belgium.
 
 Validation: 53 tests and the production build pass. Added coastal shared-edge/enclave ownership and typing streak-break checks. Browser console had no errors in the tested flows. Native touch/phone keyboard and complete Farflung visual/audio parity remain unverified. Pause for user review.
+
+## Mode polish milestone — 7 December 2026
+
+Typed results now have mode-specific artifacts: Highlight field observations, Outline silhouette collection, and Name All memory notebook. The target highlight has layered, clipped inner green strokes without blur or outer glow. Wave marks use a much larger deterministic scattered field with position/width/opacity variation; postcard rendering uses the same tile dimensions. The wave field still tiles at a larger scale.
+
+Outline silhouettes are centered and fitted with proportional padding, including tiny countries. Name All frames each accepted country's surrounding region (550ms normally, immediate under reduced motion), retaining immediate answer acceptance. Redundant sidebar view buttons are removed; the map-panel toggle remains. Mode selection uses a blue/cream atlas-paper background with existing four cards.
+
+Globe coordinates remain unchanged: faint graticule. Recommendation offered: optional small pointer latitude/longitude readout rather than crowded rim labels; awaiting user preference.
+
+Browser checked selector, centered Monaco silhouette, Switzerland inner highlight, Austria regional focus, and the Name All completion/review card. No browser console errors. 53 tests passed; production build passed before the final silhouette padding correction, then rechecked below. Pause for milestone review.

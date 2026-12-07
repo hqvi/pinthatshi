@@ -72,7 +72,7 @@ export async function postcardMap(geography: Geography,area:Area,expanded:boolea
   const center=area.level==='world'?0:(area.bounds[0]+area.bounds[2])/2;
   const projection=geoMercator().rotate([-center,0]).fitExtent([[30,30],[770,970]],selected),path=geoPath(projection,ink);
   ink.fillStyle='#a9c3c9';ink.fillRect(0,0,800,1000);
-  const tile=document.createElement('canvas');tile.width=48;tile.height=48;tile.getContext('2d')!.putImageData(waterTile(),0,0);const pattern=ink.createPattern(tile,'repeat');if(pattern){ink.fillStyle=pattern;ink.fillRect(0,0,800,1000);}
+  const tile=document.createElement('canvas');const waves=waterTile();tile.width=waves.width;tile.height=waves.height;tile.getContext('2d')!.putImageData(waves,0,0);const pattern=ink.createPattern(tile,'repeat');if(pattern){ink.fillStyle=pattern;ink.fillRect(0,0,800,1000);}
   ink.beginPath();path(geoGraticule().step([15,15])());ink.strokeStyle='#50696c55';ink.lineWidth=.6;ink.stroke();
   const colors=scopeColors(data,area,expanded),found=new Set(foundIds);
   for(const feature of data.features){ink.beginPath();path(feature);ink.fillStyle=found.has(feature.properties.id)?colors.get(feature.properties.id)??'#ecdfb9':inScope(feature.properties,area,expanded)?'#ecdfb9':'#c6d0c2';ink.fill();ink.strokeStyle='#2b2118';ink.lineWidth=.8;ink.stroke();}

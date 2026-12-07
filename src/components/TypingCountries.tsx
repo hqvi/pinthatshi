@@ -11,6 +11,7 @@ import { freshRound, readRound, type Round } from '../game/typing-round';
 import { writeLearned } from '../game/storage';
 import { InteractiveAtlas } from './InteractiveAtlas';
 import { CountrySilhouette, StreakBanner } from './QuizFeedback';
+import { ModeResultCard } from './ModeResultCard';
 import { SoundButton } from './SoundButton';
 
 
@@ -20,6 +21,8 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
   const [round, setRound] = useState<Round>();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [lastNamedId,setLastNamedId] = useState<string>();
+  const [fitRequest,setFitRequest] = useState(0);
   const [confirmedId,setConfirmedId] = useState<string>();
   const confirming = useRef(false);
   const [answer, setAnswer] = useState('');
@@ -113,6 +116,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
       const now = performance.now(), elapsed = now - lastTick.current;
       lastTick.current = now;
       setRound(current => current ? { ...current, elapsed: current.elapsed + elapsed, found: [...current.found, id] } : current);
+      if(variant === 'all')setLastNamedId(id);
       if(variant !== 'all'){confirming.current=true;setConfirmedId(id);}
       setAnswer(variant === 'all' ? '' : match.properties.name); setFeedback(`${match.properties.name} — correct!`); playSound('correct', round.found.length);
     } else if (explicit && text.trim()) {
@@ -150,13 +154,13 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
   if (!round || !data) return <section className="quiz-loading"><h1>{title}</h1><p role="status">{failed ? 'The atlas could not load.' : 'Unfolding your atlas…'}</p>{failed ? <button onClick={() => setAttempt(value => value + 1)}>Retry</button> : null}<button onClick={onExit}>Back to scopes</button></section>;
   const places = new Map(data.features.map(feature => [feature.properties.id, feature.properties]));
   const chain = targetId && !confirmedId && round.missed.includes(targetId) ? 0 : answerStreak(round.found,round.missed);
-  const restart = (review = false) => { confirming.current=false;setConfirmedId(undefined); setRound(freshRound(review ? round.missed : data.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id), review)); setFeedback(''); setAnswer(''); setPaused(false); };
+  const restart = (review = false) => { setLastNamedId(undefined);setFitRequest(n=>n+1);confirming.current=false;setConfirmedId(undefined); setRound(freshRound(review ? round.missed : data.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id), review)); setFeedback(''); setAnswer(''); setPaused(false); };
   return <section className={`quiz-layout typing-layout${viewport.width < 900 && viewport.height < 600 ? ' compact-input' : ''}`} style={{ '--visible-height': `${viewport.height}px` } as React.CSSProperties} data-variant={variant} aria-label={`${title} round`} data-round-state={complete ? 'complete' : 'playing'}>
     <div className="quiz-map map-stage">
       <button className="atlas-menu-trigger" aria-label="Open menu" onClick={onMenu}>☰</button>
       <StreakBanner count={!complete && isMilestone(chain) ? chain : 0} />
-      {variant === 'outline' ? <div className="outline-stage">{target && !complete ? <CountrySilhouette feature={target} /> : null}</div> : <InteractiveAtlas interaction="typing" area={area} expanded={expanded} selection={null} onSelect={ignoreSelection} easySelection={true} highlightedId={variant === 'highlight' ? targetId : undefined} answered={round.found} mode="quiz" capture={false} onReady={setReady} />}
-      {complete ? <div className="result-surface reveal-card"><article className="typed-result paper"><p className="greetings">Greetings from</p><h1 ref={resultTitle} tabIndex={-1}>{area.name}</h1><h2>{round.found.length === round.order.length ? 'Map complete!' : 'Round complete'}</h2><p>{round.found.length} of {round.order.length} countries · {formatTime(round.elapsed)}</p><p>{round.missed.length} to review · {round.hints} hints</p><button className="button button-navy" onClick={() => restart()}>Play again</button>{round.missed.length ? <button className="button" onClick={() => restart(true)}>Review missed countries</button> : null}<button className="button" disabled={exporting} onClick={() => void exportResult()}>{exporting ? 'Preparing image…' : 'Save result image'}</button><button className="text-action" onClick={onExit}>Choose another map</button></article></div> : null}
+      {variant === 'outline' ? <div className="outline-stage">{target && !complete ? <CountrySilhouette feature={target} /> : null}</div> : <InteractiveAtlas focusId={variant === 'all' ? lastNamedId : undefined} fitRequest={fitRequest} interaction="typing" area={area} expanded={expanded} selection={null} onSelect={ignoreSelection} easySelection={true} highlightedId={variant === 'highlight' ? targetId : undefined} answered={round.found} mode="quiz" capture={false} onReady={setReady} />}
+      {complete ? <div className="result-surface reveal-card"><ModeResultCard variant={variant} area={area} geography={data} expanded={expanded} found={round.found} total={round.order.length} elapsed={round.elapsed} reviewCount={round.missed.length} hints={round.hints} exporting={exporting} titleRef={resultTitle} onReplay={()=>restart()} onReview={()=>restart(true)} onExport={()=>void exportResult()} onExit={onExit}/></div> : null}
       {!complete ? <form className="country-answer paper" onSubmit={event => { event.preventDefault(); if (!composing.current) submit(answer, true); }}><label htmlFor="country-answer">{variant === 'all' ? 'Name any country in this scope' : 'Name this country'}</label><div><input readOnly={!!confirmedId} className={confirmedId ? 'answer-confirmed' : undefined} ref={input} id="country-answer" value={answer} autoComplete="off" autoCapitalize="words" spellCheck={false} enterKeyHint="done" disabled={paused || externallyPaused || !ready} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={event => { composing.current = false; submit(event.currentTarget.value); }} onChange={event => { setAnswer(event.target.value); if (!composing.current) submit(event.target.value); }} /><button type="submit" disabled={paused || externallyPaused || !ready || !!confirmedId}>Enter ↵</button></div></form> : null}
       {paused ? <div className="pause-screen paper"><h2>The round is paused.</h2><button className="button" onClick={() => setPaused(false)}>Resume</button></div> : null}
     </div>

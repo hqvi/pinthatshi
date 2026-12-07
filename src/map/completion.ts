@@ -93,10 +93,21 @@ function resolvedPath(data: Geography, ids: readonly string[]) {
   paths.set(key, { ids: joined, path }); return path;
 }
 
-export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, ids: readonly string[], complete: boolean, exclusions: Rect[] = []) {
+export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, ids: readonly string[], complete: boolean, exclusions: Rect[] = [], highlightedId?: string) {
   const width = map.getContainer().clientWidth, height = map.getContainer().clientHeight;
   const ctx = prepareCanvas(canvas, width, height);
   if (!ctx || !width || !height) return;
+  if(highlightedId){
+    const feature=data.features.find(f=>f.properties.id===highlightedId);
+    if(feature){const path=new Path2D();const center=map.getCenter().lng;
+      for(const polygon of feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates)for(const ring of polygon){
+        ring.forEach(([lng,lat],i)=>{const p=map.project([lng+Math.round((center-lng)/360)*360,lat]);if(i)path.lineTo(p.x,p.y);else path.moveTo(p.x,p.y);});path.closePath();
+      }
+      ctx.save();ctx.clip(path,'evenodd');ctx.lineJoin='round';
+      for(const [width,color] of [[18,'#b2cca0'],[10,'#719a60'],[3,'#315f37']] as const){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke(path);}
+      ctx.restore();
+    }
+  }
   if (complete && map.getProjection().type === 'mercator') {
     const path = resolvedPath(data, ids), scale = 512 * 2 ** map.getZoom(), center = map.getCenter();
     const left = (center.lng + 180) / 360 - width / scale / 2, top = mercatorY(center.lat) - height / scale / 2;

@@ -28,7 +28,7 @@ import pinCursor from '../assets/controls/pinthatshi-pin-48.png';
 import { pickSmallPlace } from '../map/selection';
 
 export type Selection = { place: Place; focus: boolean; revision: number } | null;
-type Props = { reliefIds?: readonly string[]; interaction?: 'pin' | 'typing'; background?: boolean; highlightedId?: string; area: Area; expanded: boolean; selection: Selection; onSelect: (place: Place | null, keyboard?: boolean, pin?: [number, number]) => void; easySelection?: boolean; mode?: 'explore' | 'quiz'; answered?: readonly string[]; assisted?: readonly string[]; wrong?: Session['lastWrong']; targetId?: string; complete?: boolean; capture?: boolean; hintId?: string; fitRequest?: number; onReady?: (ready: boolean) => void; onSnapshot?: (image: string | null) => void };
+type Props = { focusId?: string; reliefIds?: readonly string[]; interaction?: 'pin' | 'typing'; background?: boolean; highlightedId?: string; area: Area; expanded: boolean; selection: Selection; onSelect: (place: Place | null, keyboard?: boolean, pin?: [number, number]) => void; easySelection?: boolean; mode?: 'explore' | 'quiz'; answered?: readonly string[]; assisted?: readonly string[]; wrong?: Session['lastWrong']; targetId?: string; complete?: boolean; capture?: boolean; hintId?: string; fitRequest?: number; onReady?: (ready: boolean) => void; onSnapshot?: (image: string | null) => void };
 const noAnswers: readonly string[] = [];
 setWorkerUrl(workerUrl);
 const style: StyleSpecification = { version: 8, projection: { type: 'vertical-perspective' }, light: { anchor: 'viewport', color: '#fff2d7', intensity: .48, position: [1.4, 310, 42] }, sources: {}, layers: [{ id: 'water', type: 'background', paint: { 'background-color': '#a9c3c9' } }] };
@@ -68,7 +68,7 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
   map.fitBounds([[west, Math.max(-85, south)], [east, Math.min(85, north)]], { padding: small ? 32 : 45, maxZoom: 6, duration: animate ? duration() : 0 });
 }
 
-export const InteractiveAtlas = memo(function InteractiveAtlas({ reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
+export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
   const view = useAtlasView();
   const renderCount = useRef(0); renderCount.current++;
   const container = useRef<HTMLDivElement>(null);
@@ -79,8 +79,8 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ reliefIds, inte
   const gridCanvas = useRef<HTMLCanvasElement>(null);
   const [mapInstance, setMapInstance] = useState<LibreMap | null>(null);
   const [tilesFailed, setTilesFailed] = useState(false);
-  const latest = useRef({ interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot });
-  latest.current = { interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot };
+  const latest = useRef({ highlightedId, interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot });
+  latest.current = { highlightedId, interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot };
   const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
   const [keyboardName, setKeyboardName] = useState('');
@@ -117,7 +117,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ reliefIds, inte
           if (zoomOutButton.current) zoomOutButton.current.disabled = atlas.getZoom() <= atlas.getMinZoom() + .01;
 
           if (gridCanvas.current) { if (atlas.getProjection()?.type === 'mercator') paintFlatGrid(gridCanvas.current, atlas); else paintGlobeFrame(gridCanvas.current, atlas); }
-          if (overlay.current) paintResolved(overlay.current, atlas, dataRef.current ?? data, latest.current.answered, latest.current.complete, feedbackBounds(atlas,data,latest.current.wrong ?? null,latest.current.targetId,!!latest.current.hintId));
+          if (overlay.current) paintResolved(overlay.current, atlas, dataRef.current ?? data, latest.current.answered, latest.current.complete, feedbackBounds(atlas,data,latest.current.wrong ?? null,latest.current.targetId,!!latest.current.hintId),latest.current.highlightedId);
           if (feedbackCanvas.current) paintArrow(feedbackCanvas.current, atlas, data, latest.current.wrong ?? null, latest.current.targetId, !!latest.current.hintId);
           if (container.current) {
             container.current.parentElement!.dataset.mapZoom = atlas.getZoom().toFixed(2);
@@ -316,6 +316,14 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ reliefIds, inte
     const width=map.getContainer().clientWidth,height=map.getContainer().clientHeight;
     map.fitBounds([[cx-dx,Math.max(-85,cy-dy)],[cx+dx,Math.min(85,cy+dy)]],{padding:{top:height*.12,bottom:Math.min(170,height*.28),left:width*.14,right:width*.14},maxZoom:10,bearing:0,duration:duration()});
   }, [highlightedId, phase, view]);
+
+  useEffect(()=>{
+    const map=mapRef.current,feature=dataRef.current?.features.find(f=>f.properties.id===focusId);
+    if(phase!=='ready'||!map||!feature)return;
+    const [w,s,e,n]=shapeMetrics(feature).bounds,cx=(w+e)/2,cy=(s+n)/2;
+    const dx=Math.max(6,(e-w)*1.1),dy=Math.max(4,(n-s)*1.1);
+    map.fitBounds([[cx-dx,Math.max(-85,cy-dy)],[cx+dx,Math.min(85,cy+dy)]],{padding:{top:60,bottom:150,left:50,right:50},maxZoom:4.5,duration:duration()?550:0});
+  },[focusId,phase,view]);
 
   useEffect(() => {
     const map = mapRef.current;

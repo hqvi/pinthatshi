@@ -7,8 +7,10 @@ import { playSound } from '../game/sound';
 export function CountrySilhouette({ feature }: { feature: Geography['features'][number] }) {
   const [w,s,e,n] = shapeMetrics(feature).bounds;
   const polygons = feature.geometry.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+  const width = Math.max(.001, e-w), height = Math.max(.001, (mercatorY(s)-mercatorY(n))*360);
+  const padding = Math.max(width, height)*.06;
   const path = polygons.flatMap(p => p.map(ring => ring.map(([lng,lat], i) => `${i ? 'L':'M'}${lng + Math.round(((w+e)/2-lng)/360)*360},${mercatorY(lat)*360}`).join('')+'Z')).join('');
-  return <svg className="hint-silhouette" viewBox={`${w-1} ${mercatorY(n)*360-1} ${Math.max(2,e-w)+2} ${Math.max(2,(mercatorY(s)-mercatorY(n))*360)+2}`} role="img" aria-label="Shape hint for this country"><path d={path} fill={feature.properties.color} stroke="#2b2118" strokeWidth="1" vectorEffect="non-scaling-stroke" fillRule="evenodd"/></svg>;
+  return <svg className="hint-silhouette" viewBox={`${w-padding} ${mercatorY(n)*360-padding} ${width+padding*2} ${height+padding*2}`} role="img" aria-label="Shape hint for this country"><path d={path} fill={feature.properties.color} stroke="#2b2118" strokeWidth="1" vectorEffect="non-scaling-stroke" fillRule="evenodd"/></svg>;
 }
 export function StreakBanner({ count, animated = true }: { count: number; animated?: boolean }) {
   const [visible, setVisible] = useState(false), previous = useRef(0);
