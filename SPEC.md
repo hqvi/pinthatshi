@@ -484,3 +484,18 @@ Reviewed the supplied 21.74-second recording and revisited Farflung. Started Wes
 Observed Farflung Three in a Row after three unassisted correct answers and verified the existing build's card after three correct keyboard answers. Raised its z-order so it remains above chart overlays. Existing 3/5/10/15… rules are unchanged. Added restrained 120ms button/hover feedback, 2px card lift and pressed feedback, with fine-pointer gating and reduced-motion support. Do not animate the map/pane data as decorative hover motion.
 
 Validation: 50 tests pass, including typed Start Again preserving best time and other scopes; TypeScript and production build pass. Browser verified coastline depth, pixel view icons, black label connector, airplane/game cursor split, streak card and Home/resume/restart flow without console errors. Native touch and exact audio comparison remain unverified.
+
+
+## Correct-answer relief, typing pace and postcard correction — 7 December 2026
+
+This supersedes the previous default coastline-depth treatment. Coastal relief is invisible until the country has been correctly answered, in globe view only. Revealed/skipped countries do not receive it. Country-owned exterior edges exclude shared inland edges and enclave boundaries; the relief layer filters by correct-answer IDs. Neutral/unanswered countries keep ordinary ink outlines.
+
+Variant chooser cards temporarily use their own game cursor while hovered, including their child elements. Other chooser/sidebar/interface surfaces retain the airplane. Card previews show Western Europe with a France sample, a native 24px pin/locator, and a green France outline for Highlight. The original 16px notebook displays at integer 2×/3× sizes; game cursors remain exact 2× supplied artwork.
+
+Highlight automatically fits the target country, with a minimum two-degree context window for tiny islands and nearby neighbors visible. Correct Highlight/Outline answers remain visible in a green, read-only answer box for 700ms; map target/camera and input then advance. The timer excludes the confirmation hold, repeat submissions are locked, completed results save even during that hold, and pause/menu pauses the confirmation. Name All remains immediate. Shared answerStreak and TYPED_CONFIRMATION_MS are reusable for later typing subjects. Capitals, Flags and Regions are not implemented screens yet; their streak integration cannot be claimed complete until built.
+
+The browser reports prefers-reduced-motion: reduce. Full hover transforms remain gated for normal motion; reduced mode keeps an instant 2px card lift rather than hiding the affordance. Normal mode lifts the card 3px and its sample 2px, with 120–150ms transitions. The hover state is an ink-bordered movement, not a colored glow.
+
+Postcards now render a standalone 800×1000 flat Mercator map from bundled geography, independently of the live globe camera and antique backdrop, with found-country colors and labels. Review uses an explicit red background and cream text; the generic button background previously made its text nearly invisible. Browser verified a globe Southern Africa round with one mistake produced a flat postcard; Review opened exactly Eswatini (1 of 1). Verified Monaco confirmation retained the correct answer read-only, then advanced to a zoomed Switzerland with neighbors visible. Name All accepted France immediately and showed Three in a Row after France/Germany/Belgium.
+
+Validation: 53 tests and the production build pass. Added coastal shared-edge/enclave ownership and typing streak-break checks. Browser console had no errors in the tested flows. Native touch/phone keyboard and complete Farflung visual/audio parity remain unverified. Pause for user review.

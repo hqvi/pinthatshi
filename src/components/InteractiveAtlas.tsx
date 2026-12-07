@@ -9,6 +9,7 @@ import { AtlasMap } from './AtlasMap';
 import { captureMap, paintResolved } from '../map/completion';
 import type { Session } from '../game/session';
 import { paintArrow, feedbackBounds } from '../map/feedback';
+import { countryCoastlines } from '../map/coast-relief';
 import { borderLines } from '../map/borders';
 import { paintGlobeFrame, visibleGlobeRadius } from '../map/globe-frame';
 import { mercatorY, oceanWaves } from '../map/cartography';
@@ -27,7 +28,7 @@ import pinCursor from '../assets/controls/pinthatshi-pin-48.png';
 import { pickSmallPlace } from '../map/selection';
 
 export type Selection = { place: Place; focus: boolean; revision: number } | null;
-type Props = { interaction?: 'pin' | 'typing'; background?: boolean; highlightedId?: string; area: Area; expanded: boolean; selection: Selection; onSelect: (place: Place | null, keyboard?: boolean, pin?: [number, number]) => void; easySelection?: boolean; mode?: 'explore' | 'quiz'; answered?: readonly string[]; assisted?: readonly string[]; wrong?: Session['lastWrong']; targetId?: string; complete?: boolean; capture?: boolean; hintId?: string; fitRequest?: number; onReady?: (ready: boolean) => void; onSnapshot?: (image: string | null) => void };
+type Props = { reliefIds?: readonly string[]; interaction?: 'pin' | 'typing'; background?: boolean; highlightedId?: string; area: Area; expanded: boolean; selection: Selection; onSelect: (place: Place | null, keyboard?: boolean, pin?: [number, number]) => void; easySelection?: boolean; mode?: 'explore' | 'quiz'; answered?: readonly string[]; assisted?: readonly string[]; wrong?: Session['lastWrong']; targetId?: string; complete?: boolean; capture?: boolean; hintId?: string; fitRequest?: number; onReady?: (ready: boolean) => void; onSnapshot?: (image: string | null) => void };
 const noAnswers: readonly string[] = [];
 setWorkerUrl(workerUrl);
 const style: StyleSpecification = { version: 8, projection: { type: 'vertical-perspective' }, light: { anchor: 'viewport', color: '#fff2d7', intensity: .48, position: [1.4, 310, 42] }, sources: {}, layers: [{ id: 'water', type: 'background', paint: { 'background-color': '#a9c3c9' } }] };
@@ -67,7 +68,7 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
   map.fitBounds([[west, Math.max(-85, south)], [east, Math.min(85, north)]], { padding: small ? 32 : 45, maxZoom: 6, duration: animate ? duration() : 0 });
 }
 
-export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
+export const InteractiveAtlas = memo(function InteractiveAtlas({ reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
   const view = useAtlasView();
   const renderCount = useRef(0); renderCount.current++;
   const container = useRef<HTMLDivElement>(null);
@@ -142,7 +143,8 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
           atlas.addSource('coast', { type: 'geojson', data: coastline, tolerance: .03 });
           for (const [id, width, color] of [['shallows', 20, '#b7ced1'], ['waterline', 13, '#a9c3c9'], ['coastal-rim', 7, '#c7dad9']] as const) atlas.addLayer({ id, type: 'line', source: 'coast', paint: { 'line-color': color, 'line-width': width }, layout: { 'line-join': 'round' } });
           // Offset the physical coastline under land: shared inland borders never extrude.
-          atlas.addLayer({ id: 'coast-shadow', type: 'line', source: 'coast', layout: { 'line-join': 'round', visibility: 'none' }, paint: { 'line-color': '#b84f3f', 'line-width': 5, 'line-translate': [3,4], 'line-translate-anchor': 'viewport', 'line-opacity': .9 } });
+          atlas.addSource('country-coasts',{type:'geojson',data:countryCoastlines(data)});
+          atlas.addLayer({ id: 'coast-shadow', type: 'line', source: 'country-coasts', filter:['in',['get','id'],['literal',[]]], layout: { 'line-join': 'round', visibility: 'none' }, paint: { 'line-color': '#b84f3f', 'line-width': 5, 'line-translate': [3,4], 'line-translate-anchor': 'viewport', 'line-opacity': .9 } });
           atlas.addLayer({ id: 'land', type: 'fill', source: 'places', paint: { 'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], ['get', 'color']], ['boolean', ['feature-state', 'active'], false], '#ecdfb9', '#b8c8c4'], 'fill-opacity': 1 } });
           atlas.addLayer({ id: 'boundaries', type: 'line', source: 'border-lines', paint: { 'line-color': '#3a2c1d', 'line-width': 1.25, 'line-opacity': .78, 'line-dasharray': [4, 1.6, 1, 1.6] }, layout: { 'line-join': 'round' } });
           atlas.addLayer({ id: 'coast-ink', type: 'line', source: 'coast', paint: { 'line-color': '#3a2c1d', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.2, 6, 1.5, 12, 2.2] } });
@@ -253,12 +255,13 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
       map.setFeatureState({ source: 'places', id: feature.id }, state);
       map.setFeatureState({ source: 'small-places', id: feature.id }, state);
     }
+    map.setFilter('coast-shadow',['in',['get','id'],['literal',[...(reliefIds ?? answered)]]]);
     map.setFilter('raised-countries', ['in', ['get', 'id'], ['literal', mode === 'quiz' ? [...answered] : []]]);
     map.setPaintProperty('land', 'fill-color', ['case', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], ['get', 'color']], ['boolean', ['feature-state', 'active'], false], '#ecdfb9', complete ? '#b2c4c3' : '#bacac5']);
     const coloredData = { ...data, features: data.features.map(f => ({ ...f, properties: { ...f.properties, color: colors.get(f.properties.id) ?? f.properties.color } })) };
     dataRef.current = coloredData;
     map.triggerRepaint();
-  }, [area, expanded, selection, phase, answered, complete, mode, hintId, wrong, assisted,easySelection, highlightedId, view]);
+  }, [area, expanded, selection, phase, answered, complete, mode, hintId, wrong, assisted,easySelection, highlightedId, view, reliefIds]);
 
   useEffect(() => { latest.current.onReady?.(phase === 'ready'); if (phase === 'error' && complete) latest.current.onSnapshot?.(null); }, [phase, complete]);
   useEffect(() => { if (fitRequest && phase === 'ready' && mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }, [fitRequest, phase, area, expanded]);
@@ -306,9 +309,13 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
   useEffect(() => { if (phase === 'ready' && mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded, background); }, [area, phase, expanded, background]);
 
   useEffect(() => {
-    const place = dataRef.current?.features.find(feature => feature.properties.id === highlightedId)?.properties;
-    if (phase === 'ready' && place) mapRef.current?.easeTo({ center: [place.longitude, place.latitude], duration: duration() });
-  }, [highlightedId, phase]);
+    const map = mapRef.current, feature = dataRef.current?.features.find(feature => feature.properties.id === highlightedId);
+    if (phase !== 'ready' || !map || !feature) return;
+    const [w,s,e,n] = shapeMetrics(feature).bounds, cx=(w+e)/2,cy=(s+n)/2;
+    const dx=Math.max(1,(e-w)*.65),dy=Math.max(1,(n-s)*.65);
+    const width=map.getContainer().clientWidth,height=map.getContainer().clientHeight;
+    map.fitBounds([[cx-dx,Math.max(-85,cy-dy)],[cx+dx,Math.min(85,cy+dy)]],{padding:{top:height*.12,bottom:Math.min(170,height*.28),left:width*.14,right:width*.14},maxZoom:10,bearing:0,duration:duration()});
+  }, [highlightedId, phase, view]);
 
   useEffect(() => {
     const map = mapRef.current;

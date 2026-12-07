@@ -469,3 +469,24 @@ button:disabled, .button:disabled {
 .atlas-book button:not(:disabled):active { transform:translateY(2px); box-shadow:none; transition:none; }
 .atlas-book button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) { .atlas-book button { transition:none!important; } .area-card:hover,.variant-choice:hover,.in-play-card:hover { transform:none!important; } }
+
+/* Variant cards preview their game cursor only while that card is hovered. */
+.atlas-book .variant-choice[data-cursor-variant]:hover,.atlas-book .variant-choice[data-cursor-variant]:hover * { cursor:var(--game-cursor)!important; }
+@media(hover:hover) and (pointer:fine) {
+  .atlas-book .variant-choice:not(:disabled):hover { transform:translate(-3px,-3px); box-shadow:5px 5px 0 var(--ink); border-color:var(--ink); background:var(--sheet); }
+  .atlas-book .variant-choice:not(:disabled):hover .variant-preview { transform:translateY(-2px); }
+  .variant-preview { transition:transform 150ms var(--ease-out); }
+}
+@media(prefers-reduced-motion:reduce) { .atlas-book .variant-choice:not(:disabled):hover,.atlas-book .variant-choice:not(:disabled):hover .variant-preview { transform:none; } .variant-preview { transition:none; } }
+.variant-preview .preview-pin { width:24px; height:24px; image-rendering:pixelated; left:48%; top:45%; }
+.view-control img { image-rendering:pixelated; }
+.country-answer input.answer-confirmed { color:#285d32; border-color:#387a43; background:#e8efd7; }
+.result-buttons .button-red,.button.button-red { background-color:#b8322b; color:#f4e9cd; }
+.result-buttons .button-red { border:1px solid #2b2118; font-size:18px; min-height:46px; }
+.postcard-picture { background:#a9c3c9; overflow:hidden; }
+.postcard-picture img { object-fit:cover; }
+
+/* Reduced motion keeps a clear, instant hover affordance instead of suppressing it. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce) {
+  .atlas-book .variant-choice:not(:disabled):hover { transform:translate(-2px,-2px)!important; transition:none!important; }
+}
