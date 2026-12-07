@@ -13,7 +13,7 @@ import { borderLines } from '../map/borders';
 import { paintGlobeFrame, visibleGlobeRadius } from '../map/globe-frame';
 import { mercatorY, oceanWaves } from '../map/cartography';
 import { waterTile } from '../map/waves';
-import highlightCursor from '../assets/controls/farflung-pin.png';
+import highlightCursor from '../assets/controls/farflung-pin-32.png';
 import { gridPainter } from '../map/grid-renderer';
 import { globeGrid } from '../map/globe-grid';
 
@@ -23,7 +23,7 @@ import { scopeColors } from '../map/palette';
 import { addMapDetails } from '../map/details';
 import { Compass } from './Compass';
 import { useAtlasView, ViewButton } from './ViewButton';
-import pinCursor from '../assets/controls/pinthatshi-pin.png';
+import pinCursor from '../assets/controls/pinthatshi-pin-32.png';
 import { pickSmallPlace } from '../map/selection';
 
 export type Selection = { place: Place; focus: boolean; revision: number } | null;
@@ -48,7 +48,8 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
     }
     return;
   }
-  map.setMinZoom(-1); map.setMaxZoom(12);
+  const minimum = Math.max(-1,Math.log2(Math.max(180,map.getContainer().clientHeight)/512)+.12);
+  map.setMinZoom(minimum); map.setMaxZoom(12);
   if (area.level === 'world') {
     const margin = Math.min(map.getContainer().clientWidth,map.getContainer().clientHeight) < 500 ? 24 : 42;
     map.setPadding({top:0,bottom:0,left:0,right:0});
@@ -57,7 +58,7 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
     const middleY = (mercatorY(-60) + mercatorY(85)) / 2;
     // Mercator clamps its camera to the equator when the viewport is taller than
     // the projected world. Offset the optical center to center the land bounds.
-    map.easeTo({center:[0,0],zoom:Math.log2(Math.max(1,scale)/512),padding:{top:Math.max(0,2*scale*(.5-middleY)),bottom:0,left:0,right:0},bearing:0,pitch:0,duration:animate ? duration() : 0});
+    map.easeTo({center:[0,0],zoom:Math.max(minimum,Math.log2(Math.max(1,scale)/512)),padding:{top:Math.max(0,2*scale*(.5-middleY)),bottom:0,left:0,right:0},bearing:0,pitch:0,duration:animate ? duration() : 0});
     return;
   }
   const bounds=data?framing(data,area,new Set(data.features.filter(f=>inScope(f.properties,area,expanded)).map(f=>f.properties.id))):area.bounds;
@@ -154,10 +155,6 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
               'fill-extrusion-vertical-gradient': true
             }
           });
-          const edgeVisible = ['all', ['boolean', ['feature-state', 'active'], false], ['boolean', ['feature-state', 'selected'], false]] as ExpressionSpecification;
-          for (const [id, width, tint] of [['country-depth-wash', 16, 'edgeLight'], ['country-depth-rim', 9, 'edgeMid'], ['country-depth-ink', 2, 'color']] as const) {
-            atlas.addLayer({ id, type: 'line', source: 'places', paint: { 'line-color': ['coalesce', ['feature-state', tint], ['get', 'color']], 'line-width': width, 'line-offset': width / 2, 'line-opacity': ['case', edgeVisible, 1, 0] }, layout: { 'line-join': 'round' } });
-          }
           const points = data.features.map(feature => {
             const metrics = shapeMetrics(feature);
             const opacity = Object.fromEntries(Array.from({ length: 49 }, (_, i) => [`a${i}`, aidOpacity(metrics.selectionSize, i / 4)]));
@@ -250,7 +247,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
       const opacity = assisted.includes(id) ? .5 : id === answered.at(-1) ? .9 : .72;
       const tint = (amount: number) => '#' + [0, 1, 2].map(i => Math.round(parseInt(rawColor.slice(1 + i * 2, 3 + i * 2), 16) * amount + [236, 223, 185][i] * (1 - amount)).toString(16).padStart(2, '0')).join('');
       const composite = tint(opacity);
-      const state = { edgeLight: tint(.3), edgeMid: tint(.6), highlighted: id === highlightedId, easy:easySelection, color: mode === 'quiz' ? composite : rawColor, wrong: id === wrong?.id, active: inScope(feature.properties, area, expanded), selected: mode === 'quiz' ? answered.includes(feature.properties.id) : feature.id === selection?.place.id && inScope(feature.properties, area, expanded), hint: feature.id === hintId };
+      const state = { highlighted: id === highlightedId, easy:easySelection, color: mode === 'quiz' ? composite : rawColor, wrong: id === wrong?.id, active: inScope(feature.properties, area, expanded), selected: mode === 'quiz' ? answered.includes(feature.properties.id) : feature.id === selection?.place.id && inScope(feature.properties, area, expanded), hint: feature.id === hintId };
       map.setFeatureState({ source: 'places', id: feature.id }, state);
       map.setFeatureState({ source: 'small-places', id: feature.id }, state);
     }
@@ -300,7 +297,6 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
     map.setLayoutProperty('ocean-waves', 'visibility', view === 'map' ? 'visible' : 'none');
     map.setLayoutProperty('sea-waves', 'visibility', view === 'globe' ? 'visible' : 'none');
     map.setLayoutProperty('graticule', 'visibility', view === 'globe' ? 'visible' : 'none');
-    for (const id of ['country-depth-wash','country-depth-rim','country-depth-ink']) map.setLayoutProperty(id, 'visibility', view === 'globe' ? 'visible' : 'none');
     fitArea(map, area, false, dataRef.current, expanded, background);
   }, [view, phase, area, expanded, background]);
 
@@ -333,7 +329,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
     return () => { marker.remove(); };
   }, [selection, phase, area, expanded]);
 
-  return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${interaction === 'typing' ? highlightCursor : pinCursor}") 12 ${interaction === 'typing' ? 17 : 19}, crosshair` } as React.CSSProperties}>
+  return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${interaction === 'typing' ? highlightCursor : pinCursor}") 16 ${interaction === 'typing' ? 23 : 25}, crosshair` } as React.CSSProperties}>
     <div className="map-canvas" ref={container} />
     <span className="map-keyboard-status" role="status">{keyboardName}</span>
     <canvas ref={gridCanvas} className="coordinate-grid" aria-hidden="true" />

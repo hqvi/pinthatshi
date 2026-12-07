@@ -1,14 +1,7 @@
-# Editable cursor sprites
+# Updated cursor sprites
 
-All four PNGs are native 24×24 RGBA with transparency. No cursor has been enlarged.
+Your four supplied 24×24 PNGs are preserved unchanged. Files ending -32.png are the displayed 32×32 nearest-neighbor versions. No smoothing or redrawing.
 
-Sheet order, left to right: Find, Highlight, Outline, Name All. Each cell is 24×24.
+Display hotspots: Find 16,25; Highlight 16,23; Outline 16,27; Name All 13,13.
 
-| Game | PNG | Hotspot x,y |
-|---|---|---|
-| Find Countries | pinthatshi-pin.png | 12,19 |
-| Highlight | farflung-pin.png | 12,17 |
-| Outline | outline-cursor.png | 12,20 |
-| Name All | all-cursor.png | 10,10 |
-
-The first two PNGs are unchanged copies of your supplied files. The last two are native pixel exports of the included editable SVG originals. cursor-sheet-preview.png is an 8× nearest-neighbor inspection image only; edit native PNGs or cursor-sheet.png.
+cursor-sheet-32.png contains four 32×32 cells in that order. cursor-sheet-preview.png is an enlarged inspection image. Earlier SVG exports remain for reference; the app now uses your PNG artwork for every cursor.

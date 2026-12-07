@@ -29,7 +29,7 @@ export function oceanWaves(): CustomLayerInterface {
           void main() {
             gl_Position = u_matrix * vec4(a_point.xy, 0., 1.);
             gl_PointSize = 8. * u_ratio;
-            v_alpha = .42 * smoothstep(a_point.z - 6., a_point.z - 5., u_zoom);
+            v_alpha = .42 * smoothstep(a_point.z - 6., a_point.z - 4., u_zoom);
           }`);
         const fragment = shader(gl.FRAGMENT_SHADER, `#version 300 es
           precision highp float;
@@ -47,8 +47,9 @@ export function oceanWaves(): CustomLayerInterface {
       }
       const size = map.getContainer(), scale = 512 * 2 ** zoom, center = map.getCenter();
       const cx = (center.lng + 180) / 360, cy = mercatorY(center.lat);
-      const left = cx - (size.clientWidth / 2 + 96) / scale, right = cx + (size.clientWidth / 2 + 96) / scale;
-      const top = cy - (size.clientHeight / 2 + 96) / scale, bottom = cy + (size.clientHeight / 2 + 96) / scale;
+      const screenCenter = map.project([center.lng,center.lat]);
+      const left = cx - (screenCenter.x + 96) / scale, right = cx + (size.clientWidth - screenCenter.x + 96) / scale;
+      const top = cy - (screenCenter.y + 96) / scale, bottom = cy + (size.clientHeight - screenCenter.y + 96) / scale;
       const level = Math.floor(zoom + 6) + 1, cells = 2 ** level;
       const nextKey = `${level}:${Math.floor(left * cells)}:${Math.ceil(right * cells)}:${Math.floor(top * cells)}:${Math.ceil(bottom * cells)}`;
       gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -56,7 +57,7 @@ export function oceanWaves(): CustomLayerInterface {
         const points: number[] = [];
         for (let lod = 1; lod <= level; lod++) {
           const n = 2 ** lod;
-          for (let y = Math.max(0, Math.floor(top * n)); y <= Math.min(n - 1, Math.ceil(bottom * n)); y++) for (let x = Math.floor(left * n); x <= Math.ceil(right * n); x++) {
+          for (let y = Math.floor(top * n); y <= Math.ceil(bottom * n); y++) for (let x = Math.floor(left * n); x <= Math.ceil(right * n); x++) {
             const wx = ((x % n) + n) % n;
             if (waveHash(wx, y, lod * 89) < .55) continue;
             points.push((x + .15 + waveHash(wx, y, 17) * .7) / n, (y + .15 + waveHash(wx, y, 53) * .7) / n, lod);

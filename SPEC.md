@@ -459,3 +459,10 @@ World previews use symmetric horizontal framing and compensate for Mercator's ve
 Inspected main: its existing oceanWaves GPU renderer differs from the subsequently added raster tile. Reused that renderer for 2D and removed its explicit fade/cutoff at zoom 7–7.75. Detailed water layers get a matching wave overlay rather than hiding all pattern marks at higher zoom. Grain opacity increased. Verified visible waves at zoom 9.44 with no browser errors; globe water retains its projection-compatible pattern.
 
 All four native 24×24 cursor PNGs, two editable SVG originals, a 96×24 transparent sheet, an enlarged inspection sheet and a ZIP are in docs/cursor-sprites. The supplied pin PNGs are byte-for-byte copies. Cursor enlargement is deferred until the user reviews/edits these files.
+
+
+## Supplied cursor update and texture polish — 7 December 2026
+
+Use the user's latest four PNGs, including the updated signpost and magnifier, at 32×32 using nearest-neighbor scaling. Preserve their native 24×24 files. Update hotspots proportionally and refresh the cursor export ZIP and sheets. Remove the three colored country-depth line layers entirely; full answer fills and normal ink/hover borders remain.
+
+Map grain consists of 1 CSS pixel dots, matching each wave stroke's native CSS pixel scale. Keep its 128px tile size fixed during zoom. Wave density fades in over two zoom levels; generation uses the padded camera center and extends beyond the nominal Mercator row range, avoiding an empty strip above the world. 2D minimum zoom follows viewport height with a small margin, preventing the excessively distant overview. Browser checked minimum-zoom top coverage, 32px cursor URL/hotspot, zoom in/out and globe rendering without console errors. Native touch remains unverified.
