@@ -11,6 +11,7 @@ import type { Session } from '../game/session';
 import { paintArrow, feedbackBounds } from '../map/feedback';
 import { borderLines } from '../map/borders';
 import { paintGlobeFrame, visibleGlobeRadius } from '../map/globe-frame';
+import { mercatorY, oceanWaves } from '../map/cartography';
 import { waterTile } from '../map/waves';
 import highlightCursor from '../assets/controls/farflung-pin.png';
 import { gridPainter } from '../map/grid-renderer';
@@ -32,14 +33,14 @@ setWorkerUrl(workerUrl);
 const style: StyleSpecification = { version: 8, projection: { type: 'vertical-perspective' }, light: { anchor: 'viewport', color: '#fff2d7', intensity: .48, position: [1.4, 310, 42] }, sources: {}, layers: [{ id: 'water', type: 'background', paint: { 'background-color': '#a9c3c9' } }] };
 const duration = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350;
 
-function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | null, expanded = false, background = false) {
+function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | null, expanded = false, _background = false) {
   const flat = map.getProjection()?.type === 'mercator';
   if (!flat) {
     const size = Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight);
     const base = Math.log2(Math.max(size, 180) / 196) + .25;
     map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
     map.setMinZoom(-1); map.setMaxZoom(12); map.setMinZoom(base);
-    const center: [number, number] = area.level === 'world' ? [10,15] : [(area.bounds[0] + area.bounds[2]) / 2, (area.bounds[1] + area.bounds[3]) / 2];
+    const center: [number, number] = area.level === 'world' ? [0,15] : [(area.bounds[0] + area.bounds[2]) / 2, (area.bounds[1] + area.bounds[3]) / 2];
     if (area.level === 'world') map.easeTo({ center, zoom: base, duration: animate ? duration() : 0 });
     else {
       const bounds = data ? framing(data, area, new Set(data.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id))) : area.bounds;
@@ -49,15 +50,20 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
   }
   map.setMinZoom(-1); map.setMaxZoom(12);
   if (area.level === 'world') {
-    const size = Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight);
-    const fitZoom = flat ? Math.log2((background ? Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight * .7) : Math.min(map.getContainer().clientWidth, size * 1.8)) / 512) - .25 : Math.log2(Math.max(size, 180) / 196);
-    map.easeTo({center: [10, 15], zoom: fitZoom, duration: animate ? duration() : 0});
+    const margin = Math.min(map.getContainer().clientWidth,map.getContainer().clientHeight) < 500 ? 24 : 42;
+    map.setPadding({top:0,bottom:0,left:0,right:0});
+    const spanY = mercatorY(-60) - mercatorY(85);
+    const scale = Math.min(map.getContainer().clientWidth - margin * 2, (map.getContainer().clientHeight - margin * 2) / spanY);
+    const middleY = (mercatorY(-60) + mercatorY(85)) / 2;
+    // Mercator clamps its camera to the equator when the viewport is taller than
+    // the projected world. Offset the optical center to center the land bounds.
+    map.easeTo({center:[0,0],zoom:Math.log2(Math.max(1,scale)/512),padding:{top:Math.max(0,2*scale*(.5-middleY)),bottom:0,left:0,right:0},bearing:0,pitch:0,duration:animate ? duration() : 0});
     return;
   }
   const bounds=data?framing(data,area,new Set(data.features.filter(f=>inScope(f.properties,area,expanded)).map(f=>f.properties.id))):area.bounds;
   const [west, south, east, north] = bounds;
   const small = map.getContainer().clientWidth < 500;
-  map.fitBounds([[west, Math.max(-85, south)], [east, Math.min(85, north)]], { padding: { top: small ? 60 : 90, left: 35, right: 30, bottom: 45 }, maxZoom: 6, duration: animate ? duration() : 0 });
+  map.fitBounds([[west, Math.max(-85, south)], [east, Math.min(85, north)]], { padding: small ? 32 : 45, maxZoom: 6, duration: animate ? duration() : 0 });
 }
 
 export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
@@ -126,6 +132,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
         atlas.on('load', () => {
           if (disposed) return;
           atlas.addImage('atlas-wave', waterTile());
+          atlas.addLayer(oceanWaves());
           atlas.addLayer({ id: 'sea-waves', type: 'background', paint: { 'background-pattern': 'atlas-wave', 'background-opacity': .65 } });
           atlas.addSource('globe-grid', {type: 'geojson', data: globeGrid()});
           atlas.addLayer({id: 'graticule', type: 'line', source: 'globe-grid', paint: {'line-color': '#50696c', 'line-width': .75, 'line-opacity': .35}});
@@ -290,6 +297,8 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
     if (view === 'globe') { map.touchZoomRotate.enableRotation(); map.dragRotate.enable(); }
     else { map.touchZoomRotate.disableRotation(); map.dragRotate.disable(); map.setBearing(0); }
     map.setLayoutProperty('raised-countries', 'visibility', 'none');
+    map.setLayoutProperty('ocean-waves', 'visibility', view === 'map' ? 'visible' : 'none');
+    map.setLayoutProperty('sea-waves', 'visibility', view === 'globe' ? 'visible' : 'none');
     map.setLayoutProperty('graticule', 'visibility', view === 'globe' ? 'visible' : 'none');
     for (const id of ['country-depth-wash','country-depth-rim','country-depth-ink']) map.setLayoutProperty(id, 'visibility', view === 'globe' ? 'visible' : 'none');
     fitArea(map, area, false, dataRef.current, expanded, background);

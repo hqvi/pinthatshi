@@ -15,7 +15,7 @@ export function oceanWaves(): CustomLayerInterface {
     id: 'ocean-waves', type: 'custom', renderingMode: '2d',
     onAdd(atlas) { map = atlas; map.on('webglcontextrestored', reset); },
     render(gl, input) {
-      const zoom = map.getZoom(); if (zoom >= 7.75) return;
+      const zoom = map.getZoom();
       if (!program) {
         const shader = (type: number, code: string) => {
           const result = gl.createShader(type)!; gl.shaderSource(result, code); gl.compileShader(result);
@@ -29,7 +29,7 @@ export function oceanWaves(): CustomLayerInterface {
           void main() {
             gl_Position = u_matrix * vec4(a_point.xy, 0., 1.);
             gl_PointSize = 8. * u_ratio;
-            v_alpha = .42 * smoothstep(a_point.z - 6., a_point.z - 5., u_zoom) * (1. - smoothstep(7., 7.75, u_zoom));
+            v_alpha = .42 * smoothstep(a_point.z - 6., a_point.z - 5., u_zoom);
           }`);
         const fragment = shader(gl.FRAGMENT_SHADER, `#version 300 es
           precision highp float;

@@ -450,3 +450,12 @@ Revisited https://farflung.game/learn-countries and a Western Europe round at de
 All atlas hovers use a 3px dark ink outline without a colored fill. Green is reserved for the Name the Highlighted Country target, never ordinary hover; the shared atlas rule also applies when future subjects use it. Waves use crisp 1px stepped marks and grain uses darker isolated 1–2px ink specks. The globe's surrounding paper has restrained compass roses, rhumb lines, and a double chart border, clipped outside the actual sphere. No globe stand is restored.
 
 The selected variant cursor follows the full journey, including Home, scope selection and menus. Variant cards preview their own cursor: supplied pin, supplied locator, single signpost, and magnifier. Text input retains its text caret cursor and dragging retains a grabbing cursor. Updated stale help/selection wording from red fill to green outline. Revisited the live reference texture and checked the globe backdrop, Home cursor and all four card cursors in the browser. Native touch remains outside this desktop visual pass.
+
+
+## Centered previews and editable cursors — 7 December 2026
+
+World previews use symmetric horizontal framing and compensate for Mercator's vertical camera clamp so the world land bounds sit in the center of the panel. Globe previews retain zero padding and a centered sphere. Regional fitting now uses symmetric margins.
+
+Inspected main: its existing oceanWaves GPU renderer differs from the subsequently added raster tile. Reused that renderer for 2D and removed its explicit fade/cutoff at zoom 7–7.75. Detailed water layers get a matching wave overlay rather than hiding all pattern marks at higher zoom. Grain opacity increased. Verified visible waves at zoom 9.44 with no browser errors; globe water retains its projection-compatible pattern.
+
+All four native 24×24 cursor PNGs, two editable SVG originals, a 96×24 transparent sheet, an enlarged inspection sheet and a ZIP are in docs/cursor-sprites. The supplied pin PNGs are byte-for-byte copies. Cursor enlargement is deferred until the user reviews/edits these files.
