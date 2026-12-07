@@ -17,10 +17,10 @@ export function StreakBanner({ count, animated = true }: { count: number; animat
   useEffect(() => {
     if (count && count !== previous.current) { setVisible(true); playSound('milestone', count); }
     previous.current = count;
-    const timer = window.setTimeout(() => setVisible(false), 1800);
+    const timer = window.setTimeout(() => setVisible(false), 2600);
     return () => clearTimeout(timer);
   }, [count]);
   if (!visible || !count) return null;
   const text = count === 3 ? 'Three' : count === 5 ? 'Five' : count === 10 ? 'Ten' : count;
-  return <div className={`streak-event${count >= 10 ? ' streak-gold' : ''}${animated ? '' : ' streak-static'}`} role="status"><span>{text} in a row</span>{count >= 10 ? <div className="streak-confetti" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i*47)%100}%`, backgroundColor: ['#ff5e7e','#ffb81c','#00a99d','#4f7cff'][i%4], transform: `rotate(${i*37}deg)`, animationDelay: `${i%4*35}ms` }}/>)}</div> : null}</div>;
+  return <><div className={`streak-event${count >= 10 ? ' streak-gold' : ''}${animated ? '' : ' streak-static'}`} role="status"><span>{text} in a row</span></div>{animated ? <div className="screen-confetti" aria-hidden="true">{Array.from({length:48},(_,i)=><i key={`${count}-${i}`} style={{left:`${(i*37)%100}%`,backgroundColor:['#c0362d','#ffb81c','#00a99d','#4f7cff'][i%4],animationDelay:`${i%9*45}ms`,animationDuration:`${1800+i%5*100}ms`}}/>)}</div>:null}</>;
 }

@@ -509,3 +509,11 @@ Outline silhouettes are centered and fitted with proportional padding, including
 Globe coordinates remain unchanged: faint graticule. Recommendation offered: optional small pointer latitude/longitude readout rather than crowded rim labels; awaiting user preference.
 
 Browser checked selector, centered Monaco silhouette, Switzerland inner highlight, Austria regional focus, and the Name All completion/review card. No browser console errors. 53 tests passed; production build passed before the final silhouette padding correction, then rechecked below. Pause for milestone review.
+
+## Country naming, celebration and map workload — 7 December 2026
+
+Common English display names are normalized once at geography loading, retaining stable country IDs and saved progress. China, Taiwan, Czechia, Micronesia and DR Congo replace long formal labels. Articles are shown for the Philippines, Netherlands, Bahamas, Gambia, United States, United Kingdom, United Arab Emirates, Maldives, Marshall Islands and Solomon Islands. Dominican Republic, Central African Republic and Republic of the Congo retain their distinguishing names. Typed answers accept optional leading “the” and historical/formal aliases.
+
+New correct answers show a native pixel pin with a 280ms drop/settle, removed after 650ms. Streak milestones keep their card and add 48 pointer-transparent pixel confetti pieces across the viewport, lasting up to 2.6s. Reduced-motion hides falling confetti and keeps the pin still. Timers and markers clean up on state changes/unmount.
+
+Map performance: cache country-owned coastal edge derivation across map mounts (local measurement 351.30ms first call, 0.027ms cached); skip canvas overlay redraws when camera and feedback state are unchanged; cache hover scope membership; cap hover picking to about 31Hz and skip picking while the camera moves. Disable preserved WebGL buffers when capture is disabled (current gameplay uses standalone postcard rendering). Geometry/detail resolution is unchanged. These are workload reductions, not a measured end-to-end FPS guarantee. Browser verified optional-article acceptance, updated Philippines label, three-answer streak/48 confetti nodes, ready map, and no console errors. 54 tests pass; production build passes. Pause for review.

@@ -70,6 +70,7 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
 
 export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
   const view = useAtlasView();
+  const previousPin = useRef(answered.at(-1));
   const renderCount = useRef(0); renderCount.current++;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LibreMap | null>(null);
@@ -97,7 +98,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
       if (disposed || !container.current) return;
       dataRef.current = data;
       try {
-        map = new LibreMap({ container: container.current, style, center: [0, 15], zoom: 1, minZoom: -1, maxZoom: 12, attributionControl: false, doubleClickZoom: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, cooperativeGestures: false, canvasContextAttributes: { preserveDrawingBuffer: latest.current.mode === 'quiz', antialias: true } });
+        map = new LibreMap({ container: container.current, style, center: [0, 15], zoom: 1, minZoom: -1, maxZoom: 12, attributionControl: false, doubleClickZoom: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, cooperativeGestures: false, canvasContextAttributes: { preserveDrawingBuffer: capture, antialias: true } });
         mapRef.current = map; setMapInstance(map);
         const atlas = map;
         atlas.touchZoomRotate.disableRotation();
@@ -110,8 +111,13 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
         let ready = false;
         const timings: number[] = [];
         const paintFlatGrid = gridPainter();
+        let painted = '';
+        let paintedState: unknown;
         const updateGrid = () => {
           if (disposed || !ready) return;
+          const camera = `${atlas.getCenter().lng},${atlas.getCenter().lat},${atlas.getZoom()},${atlas.getBearing()},${atlas.getPitch()},${atlas.getContainer().clientWidth},${atlas.getContainer().clientHeight},${atlas.getProjection()?.type}`;
+          if (camera === painted && paintedState === latest.current) return;
+          painted = camera; paintedState = latest.current;
           const started = performance.now();
           if (zoomInButton.current) zoomInButton.current.disabled = atlas.getZoom() >= atlas.getMaxZoom() - .01;
           if (zoomOutButton.current) zoomOutButton.current.disabled = atlas.getZoom() <= atlas.getMinZoom() + .01;
@@ -168,10 +174,12 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           atlas.addSource('small-places', { type: 'geojson', promoteId: 'id', data: { type: 'FeatureCollection', features: points } });
           const ringOpacity = (alpha=1) => ['interpolate', ['linear'], ['zoom'], ...Array.from({ length: 49 }, (_, i) => [i / 4, ['case', ['all',['boolean', ['feature-state', 'active'], false],['boolean',['feature-state','easy'],true]], ['*', alpha, ['case',['boolean',['feature-state','selected'],false],.4,.95], ['get', `a${i}`]], 0]]).flat()] as ExpressionSpecification;
           for (const [id, radius, stroke, width] of [['small-place-halos', 13, '#f8f0dc', 3], ['small-place-dots', 10, '#5b4934', 1.6]] as const) atlas.addLayer({ id, type: 'circle', source: 'small-places', paint: { 'circle-radius': ['interpolate',['linear'],['zoom'],0,radius*.4,2,radius*.6,4,radius], 'circle-color': '#f4e9cd', 'circle-opacity': ringOpacity(.16), 'circle-stroke-color': id === 'small-place-dots' ? ['case', ['boolean', ['feature-state', 'wrong'], false], '#c0362d', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], stroke], stroke] : stroke, 'circle-stroke-width': width, 'circle-stroke-opacity': ringOpacity() } });
+          let scopeArea = latest.current.area, scopeExpanded = latest.current.expanded;
+          let eligible = data.features.filter(f=>inScope(f.properties,scopeArea,scopeExpanded));
           const hitAt = (x: number, y: number) => {
             if (atlas.getProjection()?.type !== 'mercator' && Math.hypot(x - atlas.getContainer().clientWidth / 2, y - atlas.getContainer().clientHeight / 2) > visibleGlobeRadius(atlas)) return null;
             if(latest.current.easySelection){
-              const eligible=data.features.filter(f=>inScope(f.properties,latest.current.area,latest.current.expanded));
+              if(scopeArea !== latest.current.area || scopeExpanded !== latest.current.expanded) { scopeArea = latest.current.area; scopeExpanded = latest.current.expanded; eligible = data.features.filter(f=>inScope(f.properties,scopeArea,scopeExpanded)); }
               const aid=pickSmallPlace(atlas,eligible,{x,y},latest.current.mode==='quiz'?latest.current.answered:[],window.matchMedia('(pointer: coarse)').matches);
               if(aid)return aid;
             }
@@ -208,7 +216,10 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           }, true);
           let hovered: string | number | undefined;
           const clearHover = () => { if (hovered !== undefined) atlas.setFeatureState({ source: 'places', id: hovered }, { hover: false }); hovered = undefined; };
+          let lastHover = 0;
           atlas.on('mousemove', event => {
+            if (atlas.isMoving() || performance.now()-lastHover < 32) return;
+            lastHover = performance.now();
             if (latest.current.background) return;
             const hit = hitAt(event.point.x, event.point.y);
             if (hit?.id !== hovered) { clearHover(); hovered = hit?.id; if (hovered !== undefined) atlas.setFeatureState({ source: 'places', id: hovered }, { hover: true }); }
@@ -346,6 +357,22 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     const marker = new Marker({ element: label, anchor: 'center' }).setLngLat([longitude, place.latitude]).addTo(map);
     return () => { marker.remove(); };
   }, [selection, phase, area, expanded]);
+
+  useEffect(() => {
+    const map = mapRef.current, id = answered.at(-1);
+    const changed = previousPin.current !== id; previousPin.current = id;
+    const feature = dataRef.current?.features.find(f=>f.properties.id===id);
+    if (!changed || phase !== 'ready' || !map || !feature || complete) return;
+    const image = document.createElement('img');
+    image.src = pinCursor; image.width = 48; image.height = 48;
+    image.className = 'answer-pin'; image.alt = '';
+    const marker = new Marker({element:image,anchor:'bottom'}).setLngLat(shapeMetrics(feature).anchor).addTo(map);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) image.animate([
+      {translate:'0 -18px',opacity:0},{translate:'0 0',opacity:1,offset:.65},{translate:'0 -3px',offset:.8},{translate:'0 0',opacity:1}
+    ],{duration:280,easing:'cubic-bezier(0.23,1,0.32,1)'});
+    const timer = window.setTimeout(()=>marker.remove(),650);
+    return ()=>{clearTimeout(timer);marker.remove();};
+  },[answered,phase,complete]);
 
   return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${interaction === 'typing' ? highlightCursor : pinCursor}") 24 ${interaction === 'typing' ? 34 : 38}, crosshair` } as React.CSSProperties}>
     <div className="map-canvas" ref={container} />

@@ -1,5 +1,7 @@
 import { normalizeAnswer } from '../map/scope.ts';
 const aliases: Record<string, readonly string[]> = {
+  CHN: ['China', "People's Republic of China"],
+  CYN: ['Northern Cyprus', 'Turkish Republic of Northern Cyprus'],
   USA: ['USA', 'US', 'United States', 'United States of America', 'America'],
   GBR: ['UK', 'United Kingdom', 'Great Britain', 'Britain'],
   KOR: ['South Korea', 'Republic of Korea'], PRK: ['North Korea', 'DPRK'],
@@ -23,7 +25,7 @@ const aliases: Record<string, readonly string[]> = {
   MDA: ['Moldova', 'Republic of Moldova'], PSE: ['Palestine', 'State of Palestine'],
   TWN: ['Taiwan', 'Republic of China'], MAC: ['Macao', 'Macau'],
 };
-const key = (text: string) => normalizeAnswer(text.replace(/&/g, ' and ')).replace(/ /g, '');
+const key = (text: string) => normalizeAnswer(text.replace(/&/g, ' and ')).replace(/^the /, '').replace(/ /g, '');
 const names = (place: { id: string; name: string }) => [place.name, ...(aliases[place.id] ?? [])];
 export function acceptsAnswer(place: { id: string; name: string }, text: string): boolean {
   const answer = key(text);

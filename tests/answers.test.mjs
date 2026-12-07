@@ -36,3 +36,14 @@ test('auto-submit can distinguish countries that are prefixes of longer names',(
  assert.ok(acceptsAnswer({id:'KNA',name:'Saint Kitts and Nevis'},'St Kitts & Nevis'));
  assert.ok(acceptsAnswer({id:'ARE',name:'United Arab Emirates'},'UAE'));
 });
+
+ test('common display names preserve formal aliases and optional articles', async()=>{
+  const {countryName}=await import('../src/map/names.ts');
+  for(const [id,old,text] of [['PHL','Philippines','Philippines'],['NLD','Netherlands','the Netherlands'],['CZE','Czech Republic','Czech Republic'],['CHN',"People's Republic of China",'China'],['USA','United States of America','USA']]) {
+    const place={id,name:countryName(id,old)};
+    assert.ok(acceptsAnswer(place,text)); assert.ok(acceptsAnswer(place,old));
+  }
+  assert.equal(countryName('PHL','Philippines'),'the Philippines');
+  assert.equal(countryName('CZE','Czech Republic'),'Czechia');
+  assert.equal(countryName('DOM','Dominican Republic'),'Dominican Republic');
+ });
