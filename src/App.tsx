@@ -94,9 +94,9 @@ export function App() {
       onSelect={selected => startRound(false, selected)} />;
   };
 
-  return <>
+  return <div className="game-shell" data-variant={route.variant}>
     <a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('h1[tabindex]')?.focus(); }}>Skip to content</a>
-    <main id="main-content" className={`atlas-book screen-${route.screen}`}>
+    <main id="main-content" data-variant={route.variant} className={`atlas-book screen-${route.screen}`}>
       {route.screen === 'home' ? <HomeScreen onLearn={() => navigate('games')} onMenu={() => setOverlay('menu')} onHelp={() => setOverlay('help')} /> : route.screen === 'games' ? <CountryVariants geography={geography} onBack={() => navigate('home')} onChoose={variant => updateRoute({ ...route, variant, screen: 'areas' })} /> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening your country game…</p>}>{route.variant !== 'find' ? <TypingCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} key={`${route.variant}:${route.area.id}:${route.expanded}`} variant={route.variant} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} /> : <FindCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} easySelection={true} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} />}</Suspense> : <section className="area-layout" aria-labelledby="areas-title">
         <div className="map-stage"><Suspense fallback={<AtlasMap area={world} />}><InteractiveAtlas area={world} expanded={route.expanded} easySelection={false} selection={selection} onSelect={selectPlace} /></Suspense></div>
         <aside className="area-panel paper">
@@ -115,5 +115,5 @@ export function App() {
       {route.screen !== 'home' && route.screen !== 'play' ? <button className="atlas-menu-trigger" aria-label="Open menu" onClick={() => setOverlay('menu')}>☰</button> : null}
     </main>
     <AtlasMenu panel={overlay} onClose={() => setOverlay(null)} onHome={() => navigate('home')} onLearn={() => navigate('games')} onHelp={() => setOverlay('help')} />
-  </>;
+  </div>;
 }

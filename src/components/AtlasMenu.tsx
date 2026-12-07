@@ -14,7 +14,7 @@ export function AtlasMenu({ panel, onClose, onHome, onLearn, onHelp }: { panel: 
     <div className="dialog-heading"><h2 id={titleId} ref={title} tabIndex={-1}>{panel === 'help' ? 'How to play' : 'Field notes'}</h2><button aria-label={panel === 'help' ? 'Close instructions' : 'Close menu'} onClick={onClose}>×</button></div>
     {panel === 'help' ? <>
       <p>Choose a country game, then choose your part of the world.</p>
-      <ol><li><strong>Find Countries:</strong> read the name, then click or tap the country.</li><li><strong>Highlighted Country:</strong> type the name of the red country. Zoom out for context.</li><li><strong>Outline:</strong> identify the country from its silhouette.</li><li><strong>Name All:</strong> type countries in any order. Finish when you’re ready, then review the ones you missed.</li></ol>
+      <ol><li><strong>Find Countries:</strong> read the name, then click or tap the country.</li><li><strong>Highlighted Country:</strong> type the name of the country outlined in green. Zoom out for context.</li><li><strong>Outline:</strong> identify the country from its silhouette.</li><li><strong>Name All:</strong> type countries in any order. Finish when you’re ready, then review the ones you missed.</li></ol>
       <p>Drag to explore. In Find, arrows step through countries and Enter pins the selection. Scroll, pinch, +/−, or right-click to zoom. Find Countries uses Space for hints. In typing games, Space hints while the answer box is empty; spaces inside names work normally.</p>
       <p>Aliases such as USA and UK work. Progress and best times save in this browser.</p>
       <button className="button button-navy" onClick={onClose}>BACK TO THE ATLAS</button>

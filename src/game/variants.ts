@@ -1,6 +1,6 @@
 export const variants = [
   { id: 'find', name: 'Find Countries', description: 'Read the name. Pin it on the map.' },
-  { id: 'highlight', name: 'Name the Highlighted Country', description: 'Explore the map. Name the red country.' },
+  { id: 'highlight', name: 'Name the Highlighted Country', description: 'Explore the map. Name the country outlined in green.' },
   { id: 'outline', name: 'Name the Outline', description: 'One silhouette. Which country is it?' },
   { id: 'all', name: 'Name All', description: 'Name every country from memory, in any order.' },
 ] as const;

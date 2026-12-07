@@ -427,3 +427,17 @@ button:disabled, .button:disabled {
 .typing-layout[data-variant="outline"] .outline-stage { cursor:url('./assets/controls/outline-cursor.svg') 12 20, crosshair; }
 .typing-layout[data-variant="all"] .interactive-atlas .maplibregl-canvas { cursor:url('./assets/controls/all-cursor.svg') 10 10, crosshair; }
 .typing-layout[data-variant="all"] .interactive-atlas .maplibregl-canvas.map-dragging { cursor:grabbing; }
+
+/* Pixel chart ink and cursors apply throughout the selected game's journey. */
+:root { --paper-texture:url('./assets/chart-grain.svg'); }
+.map-stage::after,.expedition-map::after,.home-atlas::after { opacity:.8; }
+.game-shell,.atlas-book { --game-cursor:url('./assets/controls/pinthatshi-pin.png') 12 19, crosshair; }
+.game-shell[data-variant="highlight"],.atlas-book[data-variant="highlight"],[data-cursor-variant="highlight"] { --game-cursor:url('./assets/controls/farflung-pin.png') 12 17, crosshair; }
+.game-shell[data-variant="outline"],.atlas-book[data-variant="outline"],[data-cursor-variant="outline"] { --game-cursor:url('./assets/controls/outline-cursor.svg') 12 20, crosshair; }
+.game-shell[data-variant="all"],.atlas-book[data-variant="all"],[data-cursor-variant="all"] { --game-cursor:url('./assets/controls/all-cursor.svg') 10 10, crosshair; }
+[data-cursor-variant="find"] { --game-cursor:url('./assets/controls/pinthatshi-pin.png') 12 19, crosshair; }
+.atlas-book,.atlas-book button,.atlas-book a,.atlas-book canvas.maplibregl-canvas,.atlas-book .outline-stage,.atlas-book .variant-choice * { cursor:var(--game-cursor)!important; }
+.atlas-book input[type="text"],.atlas-book input:not([type]) { cursor:text; }
+.atlas-book canvas.maplibregl-canvas.map-dragging { cursor:grabbing!important; }
+
+.game-shell .atlas-dialog,.game-shell .atlas-dialog button,.game-shell .atlas-dialog a { cursor:var(--game-cursor)!important; }

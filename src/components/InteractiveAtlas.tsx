@@ -126,7 +126,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
         atlas.on('load', () => {
           if (disposed) return;
           atlas.addImage('atlas-wave', waterTile());
-          atlas.addLayer({ id: 'sea-waves', type: 'background', paint: { 'background-pattern': 'atlas-wave', 'background-opacity': .32 } });
+          atlas.addLayer({ id: 'sea-waves', type: 'background', paint: { 'background-pattern': 'atlas-wave', 'background-opacity': .65 } });
           atlas.addSource('globe-grid', {type: 'geojson', data: globeGrid()});
           atlas.addLayer({id: 'graticule', type: 'line', source: 'globe-grid', paint: {'line-color': '#50696c', 'line-width': .75, 'line-opacity': .35}});
           atlas.addSource('places', { type: 'geojson', data, promoteId: 'id', tolerance: .25, maxzoom: 12 });
@@ -138,7 +138,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ interaction = '
           atlas.addLayer({ id: 'coast-ink', type: 'line', source: 'coast', paint: { 'line-color': '#3a2c1d', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.2, 6, 1.5, 12, 2.2] } });
           atlas.addLayer({ id: 'hover-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#f8f0dc', 'fill-opacity': 0 } });
           atlas.addLayer({ id: 'wrong-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#c0362d', 'fill-opacity': ['case', ['boolean', ['feature-state', 'wrong'], false], .24, 0] } });
-          atlas.addLayer({ id: 'selection-border', type: 'line', source: 'places', paint: { 'line-color': ['case', ['boolean', ['feature-state', 'wrong'], false], '#c0362d', ['any', ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'highlighted'], false]], '#387a43', '#2b2118'], 'line-width': ['case', ['boolean', ['feature-state', 'highlighted'], false], 3, ['boolean', ['feature-state', 'hint'], false], 3, ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 1.6]], 'line-opacity': ['case', ['any', ['boolean', ['feature-state', 'highlighted'], false], ['boolean', ['feature-state', 'selected'], false], ['boolean', ['feature-state', 'keyboard'], false], ['boolean', ['feature-state', 'hint'], false], ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'wrong'], false]], 1, 0] } });
+          atlas.addLayer({ id: 'selection-border', type: 'line', source: 'places', paint: { 'line-color': ['case', ['boolean', ['feature-state', 'wrong'], false], '#c0362d', ['boolean', ['feature-state', 'highlighted'], false], '#387a43', '#2b2118'], 'line-width': ['case', ['boolean', ['feature-state', 'highlighted'], false], 3, ['boolean', ['feature-state', 'hint'], false], 3, ['case', ['boolean', ['feature-state', 'hover'], false], 3, 1.6]], 'line-opacity': ['case', ['any', ['boolean', ['feature-state', 'highlighted'], false], ['boolean', ['feature-state', 'selected'], false], ['boolean', ['feature-state', 'keyboard'], false], ['boolean', ['feature-state', 'hint'], false], ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'wrong'], false]], 1, 0] } });
           atlas.addLayer({ id: 'raised-countries', type: 'fill-extrusion', source: 'places',
             filter: ['in', ['get', 'id'], ['literal', []]],
             paint: {

@@ -14,7 +14,7 @@ export function CountryVariants({ onBack, onChoose, geography }: { geography: Ge
     <aside className="area-panel paper">
       <div className="panel-nav"><button className="back-button" onClick={onBack}>‹ Home</button><ViewButton /><SoundButton /></div>
       <div className="area-scroll"><div className="panel-intro"><h1 id="games-title" tabIndex={-1}>Learn Countries</h1><p>Four ways to get to know your world.</p></div>
-        <div className="variant-choices">{variants.map((variant, index) => <button className="variant-choice" key={variant.id} onClick={() => onChoose(variant.id)}>
+        <div className="variant-choices">{variants.map((variant, index) => <button className="variant-choice" data-cursor-variant={variant.id} key={variant.id} onClick={() => onChoose(variant.id)}>
           <span className="variant-number">0{index + 1}</span><span><strong>{variant.name}</strong><small>{variant.description}</small></span><VariantPreview variant={variant.id} geography={geography} />
         </button>)}</div>
       </div>
