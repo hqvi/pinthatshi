@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { geoArea } from 'd3-geo';
 
-// Offline build: cached Natural Earth 10m countries/map units plus four gbOpen ADM0 files.
+// Offline build: cached Natural Earth 10m countries/map units plus detailed gbOpen ADM0 files.
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const roster = await read('../src/assets/places.geojson');
 const countries = await read('../.preview/ne_10m_admin_0_countries.geojson');
@@ -19,7 +19,7 @@ for (const f of roster.features) {
   if (km2>10000 || f.properties.id==='CYP' || !source.has(f.properties.id)) continue;
   geometries[f.properties.id]=source.get(f.properties.id);
 }
-for (const id of ['MCO','VAT','SMR','LIE']) {
+for (const id of ['MCO','VAT','SMR','LIE','NRU','BLM','MSR','TKL']) {
   const data=await read(`../.preview/outline-${id}.geojson`);
   if (data.features.length!==1) throw Error(`Expected a single ADM0 boundary for ${id}`);
   geometries[id]=data.features[0].geometry;
