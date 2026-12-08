@@ -104,7 +104,7 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
         ring.forEach(([lng,lat],i)=>{const p=map.project([lng+Math.round((center-lng)/360)*360,lat]);if(i)path.lineTo(p.x,p.y);else path.moveTo(p.x,p.y);});path.closePath();
       }
       ctx.save();ctx.clip(path,'evenodd');ctx.lineJoin='round';
-      for(const [width,color] of [[18,'#b2cca0'],[10,'#719a60'],[3,'#315f37']] as const){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke(path);}
+      for(const [width,color] of [[18,'#b5d4a1'],[10,'#65aa78'],[3,'#287650']] as const){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke(path);}
       ctx.restore();
     }
   }

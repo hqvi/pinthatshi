@@ -273,7 +273,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     }
     map.setFilter('coast-shadow',['in',['get','id'],['literal',[...(reliefIds ?? answered)]]]);
     map.setFilter('raised-countries', ['in', ['get', 'id'], ['literal', mode === 'quiz' ? [...answered] : []]]);
-    map.setPaintProperty('land', 'fill-color', ['case', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], ['get', 'color']], ['boolean', ['feature-state', 'active'], false], '#ecdfb9', complete ? '#b2c4c3' : '#bacac5']);
+    map.setPaintProperty('land', 'fill-color', ['case', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], ['get', 'color']], ['boolean', ['feature-state', 'highlighted'], false], '#dfe7ba', ['boolean', ['feature-state', 'active'], false], highlightedId ? '#c4cbbd' : '#ecdfb9', complete ? '#b2c4c3' : '#bacac5']);
     const coloredData = { ...data, features: data.features.map(f => ({ ...f, properties: { ...f.properties, color: colors.get(f.properties.id) ?? f.properties.color } })) };
     dataRef.current = coloredData;
     map.triggerRepaint();

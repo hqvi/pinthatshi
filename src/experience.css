@@ -461,7 +461,6 @@ button:disabled, .button:disabled {
 .streak-event { z-index:16; }
 @media(hover:hover) and (pointer:fine) {
   .atlas-book button:not(:disabled) { transition:background-color 120ms var(--ease-out),box-shadow 120ms var(--ease-out),transform 120ms var(--ease-out); }
-  .atlas-book button:not(:disabled):hover { background-color:var(--sheet-2); }
   .atlas-book .button-red:not(:disabled):hover { background-color:#a82b25; }
   .atlas-book .button-navy:not(:disabled):hover { background-color:#354e5c; }
   .area-card:not(:disabled):hover,.variant-choice:not(:disabled):hover,.in-play-card:hover { transform:translateY(-2px); }
@@ -561,9 +560,6 @@ button:disabled, .button:disabled {
 @keyframes stamp-impact { from { opacity:0;scale:1.6; } 65% { opacity:1;scale:.97; } to { opacity:1;scale:1; } }
 @media(prefers-reduced-motion:no-preference) { .postcard-animate .result-postcard { transform-origin:50% 50%;animation:postcard-unfold 550ms var(--ease-out) both; }.postcard-animate .postcard-stamp { animation:stamp-impact 180ms var(--ease-out) 600ms both; } }
 /* Ink inversion communicates press/selection without a red focus border. */
-.atlas-book button:not(:disabled):active,.atlas-book button[aria-pressed="true"],.postcard-stage button:not(:disabled):active { background:#2b2118!important;color:#f7efd9!important;border-color:#2b2118!important;box-shadow:none; }
-@media(hover:hover) and (pointer:fine) { .atlas-book .button:not(:disabled):hover,.atlas-book .map-controls button:not(:disabled):hover,.atlas-book .view-control:hover,.atlas-book .atlas-menu-trigger:hover,.atlas-book .scope-settings button:hover,.postcard-stage .button:not(:disabled):hover { background:#2b2118!important;color:#f7efd9!important;border-color:#2b2118!important; }.atlas-book .button-navy:hover,.atlas-book .button-red:hover,.postcard-stage .postcard-next:hover { background:#f7efd9!important;color:#2b2118!important; } }
-.variant-layout .area-scroll { min-height:100%; background-size:auto,100% 100%; background-repeat:repeat,no-repeat; }
 .pin-impact { position:absolute; z-index:6; pointer-events:none; width:12px;height:12px;margin:-6px;border:2px solid #2b2118;border-radius:50%;animation:pin-impact 400ms var(--ease-out) both; }
 .pin-impact::after { content:'';position:absolute;inset:-5px;border:1px solid #2b2118;border-radius:50%; }
 @keyframes pin-impact { from { transform:scale(.65);opacity:1; } to { transform:scale(3);opacity:0; } }
@@ -579,7 +575,6 @@ button:disabled, .button:disabled {
 .simple-preview .preview-pin { position:absolute;left:42%;top:34%;image-rendering:pixelated; }
 .simple-preview .preview-passport { image-rendering:pixelated;width:36px;height:48px; }
 .postcard-stage button { cursor:url('./assets/controls/airplane-cursor-48.png') 6 6,pointer; }
-@media(hover:hover) and (pointer:fine) { .atlas-book .variant-choice:hover,.atlas-book .area-card:hover { border-color:var(--ink)!important;background-color:#e5d5af!important; }.atlas-book .text-action:hover,.atlas-book .panel-nav button:hover,.atlas-book .round-topbar button:hover { background:#2b2118!important;color:#f7efd9!important;border-color:#2b2118!important; } }
 .postcard-stage { padding:55px 9vw; }
 .print-sheet { width:min(100%,1000px,calc((100svh - 180px)*1.45));container-type:inline-size; }
 .postcard-stage .result-postcard h2 { font-size:clamp(26px,7cqw,76px); }
@@ -606,3 +601,34 @@ button:disabled, .button:disabled {
 @keyframes postcard-back-flip { from { opacity:1;transform:rotateY(0) rotate(-2deg); } 49% { opacity:1; } 50%,to { opacity:0;transform:rotateY(100deg) rotate(-2deg); } }
 @media(prefers-reduced-motion:no-preference) and (min-width:601px) { .postcard-animate .postcard-back { display:block;animation:postcard-back-flip 550ms var(--ease-out) both; } }
 @media(max-width:899px) { .variant-layout > .map-stage { display:none; }.variant-layout .area-panel { min-height:calc(100svh - 26px); }.variant-layout .panel-nav { padding-left:64px; } }
+
+/* Distinct controls: paper keys depress; cards lift; only caption strips invert. */
+.atlas-book .sound-control,.atlas-book .panel-nav { background:var(--paper-texture),var(--sheet);color:var(--ink); }
+.atlas-book .button:not(:disabled):active,.atlas-book .map-controls button:not(:disabled):active,.atlas-book .view-control:active { transform:translateY(3px);box-shadow:inset 0 1px 0 #2b211833;transition:none; }
+.atlas-book .variant-choice:active { transform:translateY(3px)!important;box-shadow:0 0 0 1px var(--ink)!important; }
+.atlas-book .area-card:active .card-label { background:var(--ink);color:var(--sheet); }
+.atlas-book .area-card:active .card-label span { color:var(--sheet); }
+.atlas-book .difficulty-buttons button[aria-pressed="true"] { background:var(--navy);color:var(--sheet); }
+@media(hover:hover) and (pointer:fine) { .atlas-book .variant-choice:not(:disabled):hover,.atlas-book .area-card:not(:disabled):hover { background:var(--paper-texture),var(--sheet);border-color:var(--ink);transform:translateY(-2px); }.atlas-book .button:not(:disabled):hover,.atlas-book .map-controls button:not(:disabled):hover,.atlas-book .view-control:hover,.atlas-book .atlas-menu-trigger:hover { transform:translateY(-1px); }.atlas-book .button-red:not(:disabled):hover { background:#a82b25; }.atlas-book .button-navy:not(:disabled):hover { background:#354e5c; }.atlas-book .sound-control:hover { background:var(--paper-texture),var(--sheet);color:var(--ink); }.atlas-book .text-action:hover { text-decoration-thickness:2px; } }
+.card-state { box-shadow:2px 3px 0 #2b211855,inset 0 0 0 1px #fff5; }
+.perfect-badge { border:3px double var(--ink);background:#f2c14e;color:var(--ink);transform:rotate(-2deg); }
+.postcard-stage .postcard-stamp { box-shadow:3px 4px 0 #2b211855,inset 0 0 0 1px #fff5; }
+.simple-preview .preview-pin { left:50%;top:50%;transform:translate(-50%,-65%); }
+.simple-preview .preview-passport { width:44px;height:56px;object-fit:contain;image-rendering:pixelated; }
+.variant-layout .area-panel { min-height:0;overflow:hidden;background:var(--paper-texture),url('./assets/atlas-desk.svg') center/100% 100%; }
+.variant-layout .area-scroll { min-height:0;flex:1;position:relative;background:transparent; }
+.variant-layout .area-scroll::after { height:32px; }
+.variant-layout.area-layout { min-height:0;overflow:hidden; }
+.variant-layout .panel-nav { flex-shrink:0; }
+.round-controls { display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%; }
+.quiz-sidebar .round-controls .quiz-tools { display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%; }
+.round-controls .mouse-controls { display:flex;gap:14px;align-items:center; }
+.quiz-sidebar .round-controls .hint-button { width:100%;min-height:58px;display:flex;justify-content:center;align-items:center; }
+.round-controls .round-options { margin:0;position:relative; }
+.round-controls .round-options > div { position:absolute;bottom:28px;right:0;z-index:30;min-width:180px;padding:12px;background:var(--paper-texture),var(--sheet);border:1px solid var(--ink);box-shadow:3px 3px var(--ink);display:grid;gap:12px; }
+.round-controls .round-options:not([open]) > div { display:none; }
+@media(max-width:1100px) { .screen-play .quiz-sidebar .round-controls .quiz-tools { display:flex; }.screen-play .typing-layout .quiz-actions .round-controls .hint-button { width:100%; }.screen-play .quiz-actions { padding:10px 14px; }.screen-play .round-controls { gap:8px; }.screen-play .round-controls .map-controls-guide { font-size:16px; } }
+@media(max-width:899px) { .variant-layout.area-layout { height:calc(100svh - 26px); }.variant-layout .area-panel { min-height:0;height:100%; }.variant-layout .area-scroll { overflow:auto; } }
+.variant-layout .area-panel { background-repeat:repeat,no-repeat; }
+.round-controls .round-options > div { left:auto;right:0;width:220px;min-width:0;max-width:calc(100vw - 48px);box-sizing:border-box; }
+.atlas-book .area-card,.atlas-book .variant-choice,.atlas-book .map-controls button { transition:transform 90ms steps(2),box-shadow 90ms steps(2); }
