@@ -2,7 +2,7 @@ import type { Variant } from '../game/variants';
 import type { Geography } from '../map/geography';
 import { CountrySilhouette } from './QuizFeedback';
 import passport from '../assets/controls/passport-native.png';
-import pin from '../assets/controls/pinthatshi-pin.png';
+import pin from '../assets/controls/pinthatshi-pin-master.png';
 import locator from '../assets/controls/farflung-pin.png';
 export function VariantPreview({variant,geography}:{variant:Variant;geography:Geography|null}) {
  const sample=geography?.features.find(f=>f.properties.id===(variant==='find'?'IND':variant==='highlight'?'AUS':'BRA'));

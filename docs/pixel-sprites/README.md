@@ -11,3 +11,9 @@ The SVGs expose every individual pixel for vector editors. When exporting a chan
 The live 2D map-view icon now uses `map-icon-reference.png`, the exact supplied 61×42 reference at native 1× display size. This is intentionally an exception to the 24×24 source set. No resizing, tracing or redraw has been applied to it.
 
 The supplied map reference is now displayed smaller (40×28) with nearest-neighbor/pixelated rendering; its source PNG remains unchanged. The matching globe has a native 16×16 source displayed at exact 2× (32×32), with the map's ink outline, green land and blue water palette. Editable `globe-map-style.png` and SVG are included; this is a second documented native-size exception.
+
+## Current edited masters
+
+- `pinthatshi-pin-preview-4x.png` is now the user's canonical **96×96 master**, despite the historical filename. It contains fine edits that cannot be represented losslessly at 24×24. Keep this file intact. The app's preview reads the full master; the 48px cursor and 24px compatibility copy are generated using nearest-neighbor sampling, never averaging/smoothing.
+- `globe-map-style.png` is the user's canonical **16×16 globe**, displayed at 32×32 in the app. Its PNG is copied byte-for-byte to the runtime assets; SVG and 4× preview are refreshed.
+- Run `powershell -File scripts/import-user-sprite-edits.ps1` from the repository to apply future edits to those two masters. The original creation/export scripts are reference generators and can overwrite regenerated art; use this importer for your edited masters.
