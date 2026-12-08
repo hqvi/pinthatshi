@@ -9,7 +9,6 @@ import { formatTime } from '../game/session';
 type Props = { area:Area; geography:Geography; expanded:boolean; found:readonly string[]; total:number; score:number; elapsed:number; best?:number|null; reviewCount:number; hints:number; variant:string; exporting:boolean; titleRef:Ref<HTMLHeadingElement>; image?:string|null; animate?:boolean; onReplay:()=>void; onReview:()=>void; onExport:()=>void; onExit:()=>void; onNext?:()=>void; onView?:()=>void };
 /** One print composition for every country mode, independent of the live camera. */
 export function ResultPostcard(p:Props) {
-  useEffect(()=>{const root=document.getElementById('root');if(root)root.inert=true;return()=>{if(root)root.inert=false;};},[]);
   const heading=useRef<HTMLHeadingElement>(null);
   const [imageFailed,setImageFailed]=useState(false);
   const [generated,setGenerated] = useState<string>();
@@ -17,7 +16,7 @@ export function ResultPostcard(p:Props) {
   const image=p.image||generated, perfect=p.score===p.total&&p.reviewCount===0&&p.hints===0;
   useEffect(()=>{if(image||imageFailed)heading.current?.focus({preventScroll:true});},[!!image,imageFailed]);
   useEffect(()=>{if(!image||p.animate===false)return;playSound('paper');const timer=window.setTimeout(()=>playSound('stamp'),600);return()=>clearTimeout(timer);},[!!image,p.animate]);
-  return createPortal(<section className={`postcard-stage${p.animate===false||!image?'':' postcard-animate'}${image||imageFailed?' postcard-ready':''}`} role="dialog" aria-modal="true" aria-labelledby="postcard-title">
+  return createPortal(<section className={`postcard-stage${p.animate===false||!image?'':' postcard-animate'}${image||imageFailed?' postcard-ready':''}`} role="region" aria-labelledby="postcard-title">
     <div className="print-sheet">
       <i className="registration registration-top" aria-hidden="true"/><i className="registration registration-left" aria-hidden="true"/><i className="registration registration-right" aria-hidden="true"/>
       <div className="postcard-back" aria-hidden="true"><span className="postage-mark">PTS<br/>AIR MAIL</span><span className="address-lines"/></div>
@@ -29,5 +28,5 @@ export function ResultPostcard(p:Props) {
           </div></div>
       </article><footer className="print-caption"><span className="printer-colors" aria-hidden="true"/>pinthatshi · {p.variant} · {p.area.name} · {new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date())}</footer>
     </div>
-  </section>,document.body);
+  </section>,document.querySelector('.quiz-map')??document.body);
 }

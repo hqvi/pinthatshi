@@ -632,3 +632,15 @@ button:disabled, .button:disabled {
 .variant-layout .area-panel { background-repeat:repeat,no-repeat; }
 .round-controls .round-options > div { left:auto;right:0;width:220px;min-width:0;max-width:calc(100vw - 48px);box-sizing:border-box; }
 .atlas-book .area-card,.atlas-book .variant-choice,.atlas-book .map-controls button { transition:transform 90ms steps(2),box-shadow 90ms steps(2); }
+.quiz-sidebar .round-controls .hint-button { flex-direction:column;gap:3px; }
+.round-controls .hint-button kbd { display:block;font-size:16px;line-height:18px;padding:1px 5px; }
+.quiz-map .postcard-stage { position:absolute;inset:0;padding:45px 48px; }
+.quiz-map .postcard-stage .print-sheet { width:100%;max-width:950px; }
+.quiz-map .postcard-stage .result-postcard { padding:22px; }
+.quiz-map .postcard-stage .greetings { font-size:clamp(24px,4cqw,40px); }
+.quiz-map .postcard-stage .postcard-actions .button { min-height:44px;font-size:16px; }
+@media(max-width:1100px) { .quiz-map .postcard-stage { position:fixed;inset:10px;padding:40px 5vw; }.quiz-map .postcard-stage .print-sheet { width:min(100%,900px); } }
+.simple-preview .preview-passport { width:48px;height:48px;image-rendering:pixelated; }
+.hint-silhouette image { image-rendering:pixelated; }
+.quiz-map .postcard-stage { overflow-x:hidden; }
+@media(min-width:1101px) { .quiz-map .postcard-stage { padding:35px 58px; }.quiz-map .postcard-stage .registration-top { top:-28px; } }

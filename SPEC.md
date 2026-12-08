@@ -541,3 +541,17 @@ Added small offset/inset shadows to record badges and postcard stamps. Selector 
 The active Highlight target has a pale green interior #dfe7ba and layered green inset strokes, with neighboring unguessed land muted #c4cbbd; no glow. Default hover remains thick ink. RoundControls is shared by all four current country modes and reusable by future subjects: left-mouse pin and right-mouse 1× zoom guides, Round Options above, full-width Hint below. Duplicate Space/Enter guide labels and Hint's Space subtitle are removed; keyboard bindings remain unchanged. Pause/restart/reveal/timer/finish controls are preserved inside the relevant Round Options menu. Popups anchor inward and remain within desktop/phone viewport bounds.
 
 Browser verified the neutral mute background despite aria-pressed=true, green target/gray neighbors, corrected full-pane background, contrasting globe, full-width footer, and Name All options at desktop and 375×812. No console errors. All 54 tests and production build pass. Full native-device interaction and exhaustive reference hover parity remain unverified. Pause for user review.
+
+## Applicable guides, editable sprites and starfield — 8 December 2026
+
+RoundControls now receives the variant. Find displays pin/zoom; Highlight and Name All display type/zoom; Outline displays only typing, with no pin or map-zoom instruction. Touch copy follows the same distinction. [SPACE] is restored beneath the full-width Hint label; shortcut behavior is unchanged.
+
+Preview pins render in the silhouette SVG at shapeMetrics' interior anchor, using the same Mercator transform as the country path. The visible pin head is aligned to that geographic point rather than the preview panel's center. Italy and Australia samples retain their distinct geometry; Brazil remains the outline sample.
+
+Completely replaced the globe exterior's chart: no compass roses, rhumb lines or nested chart borders. Dark ink-blue #172b38 and fixed deterministic 1–2px stars are clipped outside the actual horizon. Stars do not regenerate randomly during rotation, avoiding shimmer.
+
+Desktop postcards now render inside the map pane, preserving the visible summary/sidebar instead of covering the full page. Compact layouts retain their full-screen postcard. The desktop postcard is a nonmodal region and does not make the sidebar inert. Horizontal print overflow is clipped; margins keep the registration marks inside the pane.
+
+Added docs/pixel-sprites.zip and its editable folder: all 12 native PNG sources verified as 24×24, matching per-pixel SVG exports and exact 4× previews. Supplied cursor pixels are untouched. Passport-native is a new crisp 24×24 red/gold interpretation of the supplied passport; the original reference remains available. The live preview displays it at exact 2×. scripts/export-editable-sprites.ps1 documents generation/export and the README explains how user edits go back into src/assets/controls. No Aseprite connector was available, so code-native aligned pixel primitives and exact file exports were used.
+
+Browser verified Outline typing-only guide, Name All typing/zoom, Hint SPACE badge, desktop completion with sidebar, anchored previews and starfield. No console errors. 54 tests and production build pass; all 12 native sprite dimensions verified. Native phone keyboard and exact reference parity remain outside this check. Pause for user review.

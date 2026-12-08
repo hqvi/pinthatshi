@@ -37,26 +37,15 @@ export function paintGlobeFrame(canvas: HTMLCanvasElement, map: LibreMap) {
   if (!rim) return;
   const { x, y } = rim.center;
   ink.beginPath(); ink.rect(0, 0, width, height); ink.moveTo(x + rim.radius, y); ink.arc(x, y, rim.radius, 0, Math.PI * 2);
-  ink.fillStyle = '#344f55'; ink.fill('evenodd');
-  // Antique navigation chart occupies only the paper outside the actual sphere.
+  ink.fillStyle = '#172b38'; ink.fill('evenodd');
+  // Fixed pixel stars replace the old rhumb lines, compass roses and chart frame.
   ink.save(); ink.clip('evenodd');
-  ink.strokeStyle = '#d7c18b40'; ink.lineWidth = .7;
-  for (const [cx, cy] of [[width * .15, height * .2], [width * .85, height * .8]]) {
-    for (let step = 0; step < 16; step++) {
-      const angle = step * Math.PI / 8, length = Math.hypot(width, height);
-      ink.beginPath(); ink.moveTo(cx - Math.cos(angle) * length, cy - Math.sin(angle) * length);
-      ink.lineTo(cx + Math.cos(angle) * length, cy + Math.sin(angle) * length); ink.stroke();
-    }
-    for (const radius of [24, 32, 44]) { ink.beginPath(); ink.arc(cx, cy, radius, 0, Math.PI * 2); ink.stroke(); }
-    for (let step = 0; step < 8; step++) {
-      const angle = step * Math.PI / 4, long = step % 2 === 0 ? 39 : 24;
-      ink.beginPath(); ink.moveTo(cx + Math.cos(angle) * long, cy + Math.sin(angle) * long);
-      ink.lineTo(cx + Math.cos(angle + .5) * 7, cy + Math.sin(angle + .5) * 7);
-      ink.lineTo(cx, cy); ink.closePath(); ink.fillStyle = '#d7c18b55'; ink.fill(); ink.stroke();
-    }
+  let seed=197;
+  for(let i=0;i<Math.ceil(width*height/900);i++) {
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;const sx=seed%Math.max(1,Math.floor(width));
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;const sy=seed%Math.max(1,Math.floor(height));
+    ink.fillStyle=i%13===0?'#ecdfb9bb':'#a9c3c955';const size=i%23===0?2:1;ink.fillRect(sx,sy,size,size);
   }
-  ink.strokeStyle = '#80663c60'; ink.strokeRect(9.5, 9.5, width - 19, height - 19);
-  ink.strokeRect(14.5, 14.5, width - 29, height - 29);
   ink.restore();
   ink.beginPath(); ink.arc(x, y, rim.radius, 0, Math.PI * 2); ink.strokeStyle = '#3a2c1d'; ink.lineWidth = 1; ink.stroke();
 }
