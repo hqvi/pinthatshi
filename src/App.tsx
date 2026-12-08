@@ -50,16 +50,23 @@ export function App() {
     return () => document.removeEventListener('click', click);
   }, []);
   const [route, setRoute] = useState<Route>(readRoute);
+  const [phoneLayout, setPhoneLayout] = useState(() => window.matchMedia('(max-width:899px)').matches);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width:899px)');
+    const change = () => setPhoneLayout(query.matches);
+    query.addEventListener('change', change);
+    return () => query.removeEventListener('change', change);
+  }, []);
   const [geography, setGeography] = useState<Geography | null>(null);
   const [progress, setProgress] = useState(readProgress);
   const [geographyFailed, setGeographyFailed] = useState(false);
   const [geographyAttempt, setGeographyAttempt] = useState(0);
   useEffect(() => {
-    if (!['areas','games'].includes(route.screen) || geography) return;
+    if (!['areas','games'].includes(route.screen)) return;
     let active = true; setGeographyFailed(false);
-    loadGeography().then(data => { if (active) setGeography(data); }).catch(() => { if (active) setGeographyFailed(true); });
+    loadGeography(route.expanded).then(data => { if (active) setGeography(data); }).catch(() => { if (active) setGeographyFailed(true); });
     return () => { active = false; };
-  }, [route.screen, geography, geographyAttempt]);
+  }, [route.screen, route.expanded, geographyAttempt]);
   const [selection, setSelection] = useState<Selection>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -105,7 +112,7 @@ export function App() {
     <a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('h1[tabindex]')?.focus(); }}>Skip to content</a>
     <main id="main-content" data-variant={route.variant} className={`atlas-book screen-${route.screen}`}>
       {route.screen === 'home' ? <HomeScreen onLearn={() => navigate('games')} onMenu={() => setOverlay('menu')} onHelp={() => setOverlay('help')} /> : route.screen === 'games' ? <CountryVariants geography={geography} onBack={() => navigate('home')} onChoose={variant => updateRoute({ ...route, variant, screen: 'areas' })} /> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening your country game…</p>}>{route.variant !== 'find' ? <TypingCountries onNext={area=>startRound(true,area)} onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} key={`${route.variant}:${route.area.id}:${route.expanded}`} variant={route.variant} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} /> : <FindCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} easySelection={true} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} />}</Suspense> : <section className="area-layout" aria-labelledby="areas-title">
-        <div className="map-stage"><Suspense fallback={<AtlasMap area={world} />}><InteractiveAtlas area={world} expanded={route.expanded} easySelection={false} selection={selection} onSelect={selectPlace} /></Suspense></div>
+        {!phoneLayout ? <div className="map-stage"><Suspense fallback={<AtlasMap area={world} />}><InteractiveAtlas area={world} expanded={route.expanded} easySelection={false} selection={selection} onSelect={selectPlace} /></Suspense></div> : null}
         <aside className="area-panel paper">
           <div className="panel-nav"><button className="back-button" onClick={() => navigate('games')}><span className="back-mark" aria-hidden="true">‹</span><span><small>Back to</small>Games</span></button><button className="home-control" aria-label="Home" onClick={() => navigate('home')}>⌂</button><SoundButton /></div>
           <div className="area-scroll">

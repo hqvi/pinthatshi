@@ -94,7 +94,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
 
     let observer: ResizeObserver | undefined;
     setPhase('loading');
-    Promise.all([loadGeography(), loadCoastlines()]).then(([data, coastline]) => {
+    Promise.all([loadGeography(expanded), loadCoastlines()]).then(([data, coastline]) => {
       if (disposed || !container.current) return;
       dataRef.current = data;
       try {
@@ -256,7 +256,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
       } catch { if (!disposed) setPhase('error'); }
     }).catch(() => { if (!disposed) setPhase('error'); });
     return () => { disposed = true; observer?.disconnect(); map?.remove(); mapRef.current = null; };
-  }, [attempt]);
+  }, [attempt, expanded]);
 
   useEffect(() => {
     const map = mapRef.current, data = dataRef.current;

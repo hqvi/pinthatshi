@@ -25,6 +25,7 @@ export async function resultImage(result: Result): Promise<Blob> {
   let seed=197;for(let i=0;i<12000;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const x=100+seed%1000;seed=(Math.imul(seed,1664525)+1013904223)>>>0;ink.fillStyle='#6a583f22';ink.fillRect(x,100+seed%670,1,1);}
   ink.strokeStyle='#2b2118';ink.lineWidth=2;ink.strokeRect(100,100,1000,670);ink.lineWidth=1;ink.strokeRect(112,112,976,646);
   const image=new Image();image.src=await postcardMap(result.geography,result.area,result.expanded,result.found);await image.decode();
+  ink.font='22px VT323';const modeWidth=Math.min(480,ink.measureText(result.variant.toUpperCase()).width+24);ink.fillStyle='#f4e9cd';ink.fillRect(1068-modeWidth,124,modeWidth,30);ink.strokeStyle='#2b2118';ink.strokeRect(1068-modeWidth,124,modeWidth,30);ink.fillStyle='#2b2118';ink.fillText(result.variant.toUpperCase(),1080-modeWidth,146,modeWidth-24);
   ink.fillStyle='#b8322b';ink.font='40px Yellowtail';ink.fillText('Greetings from',132,154);
   const title=result.area.name.toUpperCase();let size=64;do{ink.font=`${size--}px Bungee`;}while(ink.measureText(title).width>930&&size>22);
   ink.fillStyle='#b8322b';ink.fillText(title,136,226);ink.lineWidth=2;ink.strokeText(title,132,222);ink.fillStyle=ink.createPattern(image,'repeat')??'#a9c3c9';ink.fillText(title,132,222);
