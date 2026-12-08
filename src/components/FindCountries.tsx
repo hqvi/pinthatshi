@@ -1,3 +1,4 @@
+import { ResultPostcard } from './ResultPostcard';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { InteractiveAtlas, type Selection } from './InteractiveAtlas';
 import { allAreas, type Area } from '../data/areas';
@@ -133,7 +134,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
   async function exportResult() {
     if (!data || !session || !stats || exporting) return;
     setExporting(true);
-    try { await saveResultImage({ geography: data, area, expanded, found: session.answers.filter(answer => !answer.skipped).map(answer => answer.id), total: session.order.length, elapsed: session.elapsedMs, variant: 'Find Countries', reviewCount: stats.reviewIds.length }); }
+    try { await saveResultImage({ geography: data, area, expanded, found: session.answers.filter(answer => !answer.skipped).map(answer => answer.id), total: session.order.length, elapsed: session.elapsedMs, variant: 'Find Countries', reviewCount: stats.reviewIds.length, score: stats.firstTry, hints: stats.hints }); }
     catch { setFeedback('The image could not save. Your results are still here.'); }
     finally { setExporting(false); }
   }
@@ -172,10 +173,6 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
   useEffect(() => {
     if (session?.status !== 'complete' || snapshot === undefined) return;
     setPreparingCard(false); setShowCard(true);
-    if (animateCard.current) playSound('paper');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const stamp = window.setTimeout(() => { if (animateCard.current) playSound('stamp'); }, reduced ? 0 : 600);
-    return () => clearTimeout(stamp);
   }, [session?.status, snapshot]);
   if (!session || !data || !stats) return <section className="quiz-loading"><h1 ref={prompt} tabIndex={-1}>Find Countries</h1><p role="status">{failed ? 'The place list could not be loaded.' : 'Preparing your map…'}</p>{failed ? <button onClick={() => setAttempt(n => n + 1)}>Try again</button> : null}<button className="text-action" onClick={onExit}>Choose another area</button></section>;
   const complete = session.status === 'complete';
@@ -191,7 +188,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
       {!paused && !showCard ? <StreakBanner count={milestone} animated={animateCard.current} /> : null}
       {!complete && (paused || !visible) ? <div className="pause-screen paper"><h2>Take your time.</h2><p>The round is paused.</p><button className="button" onClick={() => setPaused(false)}>Resume</button></div> : null}
       {complete && preparingCard && !showCard ? <div className="result-surface" role="status">Preparing your postcard…</div> : null}
-      {complete && showCard ? <section className={`result-surface${animateCard.current ? ' reveal-card' : ''}`} aria-labelledby="postcard-title"><article className="result-postcard paper"><p className="greetings">Greetings from</p><h2 style={snapshot ? { backgroundImage: `url(${snapshot})` } : undefined} ref={cardTitle} id="postcard-title" tabIndex={-1}>{area.name}</h2><div className="postcard-columns"><div className="postcard-picture">{snapshot ? <img src={snapshot} alt={`Your completed ${area.name} map`} /> : <p>{snapshot === undefined ? 'Preparing your map image…' : 'Map image unavailable. Your results are saved below.'}</p>}<span className={`postcard-stamp${stats.perfect ? ' stamp-perfect' : ''}`}>{stats.perfect ? 'Perfect' : 'Complete'}</span></div><div className="postcard-details"><p className="postcard-number">{stats.firstTry}<small>/{session.order.length}</small></p><span className="eyebrow">First try, unassisted</span><p className="postcard-time">Time <strong>{formatTime(session.elapsedMs)}</strong></p><p>{stats.found} found · {stats.skipped} revealed<br />{stats.mistakes} {stats.mistakes === 1 ? 'mistake' : 'mistakes'} · {stats.hints} {stats.hints === 1 ? 'hint' : 'hints'}</p><div className="result-buttons"><button className="button" onClick={() => restart()}>Play again</button><button className="button button-navy" onClick={() => onNext(nextArea)}>Next map</button>{stats.reviewIds.length ? <button className="button button-red" onClick={() => restart(true)}>Review {stats.reviewIds.length} places</button> : null}<button className="button" disabled={exporting} onClick={() => void exportResult()}>{exporting ? 'Preparing image…' : 'Save result image'}</button><button className="text-action" onClick={() => setShowCard(false)}>View completed map</button></div></div></div><footer>pinthatshi · {session.review ? 'Review' : 'Find Countries'} · {expanded ? 'Countries & Areas' : 'Countries'}</footer></article></section> : null}
+      {complete && showCard ? <ResultPostcard best={best} area={area} geography={data} expanded={expanded} found={reliefIds} total={session.order.length} score={stats.firstTry} elapsed={session.elapsedMs} reviewCount={stats.reviewIds.length} hints={stats.hints} variant="Learn Countries" exporting={exporting} titleRef={cardTitle} image={snapshot} animate={animateCard.current} onReplay={()=>restart()} onReview={()=>restart(true)} onExport={()=>void exportResult()} onExit={onExit} onNext={()=>onNext(nextArea)} onView={()=>setShowCard(false)}/> : null}
     </div>
     <aside className="quiz-sidebar paper">
       <div className="round-topbar"><button className="round-back" aria-label="Back to areas" onClick={onExit}>‹</button><div className="clock-readout"><span className="eyebrow">{session.review ? 'Review time' : 'Time'}</span><strong>{hideClock ? '—:—' : formatTime(session.elapsedMs)}</strong>{best != null ? <small>best {formatTime(best)}</small> : null}</div><div className="round-progress"><progress value={answered.length} max={session.order.length} aria-label="Places completed" /><span className="progress-ticks" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${session.order.length}, minmax(0, 1fr))`, gap: session.order.length > 80 ? 0 : 2 }}>{session.order.map(id => <i key={id} style={{ backgroundColor: answered.includes(id) ? places.get(id)?.color : undefined, borderWidth: session.order.length > 80 ? 0 : 1 }} />)}</span><span className="eyebrow">{area.name}</span></div><SoundButton /></div>

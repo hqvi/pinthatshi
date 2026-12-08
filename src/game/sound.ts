@@ -36,7 +36,7 @@ export function playSound(cue: Cue, count = 0) {
     if (cue === 'milestone') { [783.99,1046.5,1318.5,1568].slice(0, count >= 10 ? 4 : 3).forEach((n,i) => tone(n,i*.075,.35,.035)); }
     if (cue === 'wrong') { tone(150, 0, .12, .035, 'square'); tone(120, .15, .12, .025, 'triangle'); }
     if (cue === 'hint') [1046.5, 1318.5, 1568].forEach((n, i) => tone(n, i * .065, .2, .025));
-    if (cue === 'paper') noise(.34, .1, 2300);
+    if (cue === 'paper') { noise(.5, .09, 3200); tone(220, .02, .12, .012, 'sine'); }
     if (cue === 'stamp') { noise(.13, .13, 600); tone(85, 0, .15, .08, 'sine'); }
   } catch { /* Sound must never prevent a round from playing. */ }
 }
