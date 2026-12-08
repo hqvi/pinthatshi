@@ -1,3 +1,4 @@
+import { territoryOwner } from '../map/territory-owner';
 import { memo, useEffect, useRef, useState } from 'react';
 import { Map as LibreMap, Marker, setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -358,6 +359,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     label.className = 'country-plaque';
     const dot = document.createElement('i'); dot.style.backgroundColor = place.color;
     label.append(dot, document.createTextNode(place.name));
+    const owner=territoryOwner(place);if(owner){const tag=document.createElement('small');tag.className='territory-owner';tag.textContent=owner;tag.title=place.parent;label.append(tag);}
     const longitude = place.longitude + Math.round((map.getCenter().lng - place.longitude) / 360) * 360;
     const marker = new Marker({ element: label, anchor: 'center' }).setLngLat([longitude, place.latitude]).addTo(map);
     return () => { marker.remove(); };

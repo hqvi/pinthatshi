@@ -36,7 +36,14 @@ export function playSound(cue: Cue, count = 0) {
     if (cue === 'milestone') { [783.99,1046.5,1318.5,1568].slice(0, count >= 10 ? 4 : 3).forEach((n,i) => tone(n,i*.075,.35,.035)); }
     if (cue === 'wrong') { tone(150, 0, .12, .035, 'square'); tone(120, .15, .12, .025, 'triangle'); }
     if (cue === 'hint') [1046.5, 1318.5, 1568].forEach((n, i) => tone(n, i * .065, .2, .025));
-    if (cue === 'paper') { noise(.5, .09, 3200); tone(220, .02, .12, .012, 'sine'); }
+    if (cue === 'paper') {
+      // A short, softly enveloped paper swish without the previous pitched note.
+      const length=.22, buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate), samples=buffer.getChannelData(0);
+      for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/samples.length)**2;
+      const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();
+      source.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(1300,now);filter.frequency.exponentialRampToValueAtTime(500,now+length);filter.Q.value=.6;gain.gain.value=.065;
+      source.connect(filter);filter.connect(gain);gain.connect(audio.destination);source.start();
+    }
     if (cue === 'stamp') { noise(.13, .13, 600); tone(85, 0, .15, .08, 'sine'); }
   } catch { /* Sound must never prevent a round from playing. */ }
 }

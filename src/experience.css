@@ -644,3 +644,8 @@ button:disabled, .button:disabled {
 .hint-silhouette image { image-rendering:pixelated; }
 .quiz-map .postcard-stage { overflow-x:hidden; }
 @media(min-width:1101px) { .quiz-map .postcard-stage { padding:35px 58px; }.quiz-map .postcard-stage .registration-top { top:-28px; } }
+.simple-preview.preview-highlight .hint-silhouette path { fill:#8cbe3b;stroke:#315f37;stroke-width:2; }
+.atlas-book .round-back:active,.atlas-book .panel-nav > button:active,.atlas-book .sound-control:active,.atlas-book .menu-control:active,.atlas-book .atlas-menu-trigger:active { background:#2b2118!important;color:#f8f0dc!important;border-color:#2b2118!important; }
+.atlas-book .sound-control:active svg { stroke:#f8f0dc; }
+.territory-owner,.answer-lists .territory-owner,.question-block .territory-owner { display:inline;margin-left:6px;color:#6a583f;font:20px/1 Yellowtail,cursive;text-transform:none;letter-spacing:0;white-space:nowrap; }
+.question-block .territory-owner { font-size:22px; }

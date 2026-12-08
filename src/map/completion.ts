@@ -1,3 +1,4 @@
+import { territoryOwner } from './territory-owner.ts';
 import type { Map as LibreMap } from 'maplibre-gl';
 import type { Geography } from './geography';
 import { prepareCanvas, drawGrid } from './grid-renderer.ts';
@@ -136,7 +137,8 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
     if (Math.abs(visible.lat - anchor[1]) > .1 || Math.abs(((visible.lng - longitude + 540) % 360) - 180) > .1) continue;
     if (globeRadius && Math.hypot(point.x - width / 2, point.y - height / 2) > globeRadius - 20) continue;
     const measured = widths.get(place.name) ?? ctx.measureText(place.name).width; widths.set(place.name, measured);
-    labels.push({id,x:point.x,y:point.y,width:Math.ceil(measured)+28,height:28,offset:shapeMetrics(feature).size*2**map.getZoom()<24});
+    ctx.save();ctx.font='18px Yellowtail,cursive';const ownerWidth=territoryOwner(place)?ctx.measureText(territoryOwner(place)).width+10:0;ctx.restore();
+    labels.push({id,x:point.x,y:point.y,width:Math.ceil(measured)+28+ownerWidth,height:28,offset:shapeMetrics(feature).size*2**map.getZoom()<24});
   }
   const placements = layoutLabels(labels,width,height,occupied);
   // Paint every connector beneath every plaque, rather than interleaving them.
@@ -154,6 +156,7 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
     ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.strokeRect(rect.x + .5, rect.y + .5, rect.width, rect.height);
     ctx.fillStyle = place.color; ctx.beginPath(); ctx.arc(rect.x + 10, rect.y + 14, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#2b2118'; ctx.fillText(place.name, rect.x + 20, rect.y + 20);
+    const owner=territoryOwner(place);if(owner){const nameWidth=ctx.measureText(place.name).width;ctx.save();ctx.font='18px Yellowtail,cursive';ctx.fillStyle='#6a583f';ctx.fillText(owner,rect.x+26+nameWidth,rect.y+20);ctx.restore();}
   }
   ctx.restore();
 }

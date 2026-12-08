@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from 'react';
 import { world } from '../data/areas';
 import { AtlasMap } from './AtlasMap';
 import { SoundButton } from './SoundButton';
-import { ViewButton } from './ViewButton';
 import notebook from '../../docs/style-guide/sprites/notebook.svg';
 
 const InteractiveAtlas = lazy(() => import('./InteractiveAtlas').then(module => ({ default: module.InteractiveAtlas })));
@@ -15,7 +14,7 @@ export function HomeScreen({ onLearn, onMenu, onHelp }: { onLearn: () => void; o
     <header className="expedition-hud">
       <button className="menu-control" aria-label="Open menu" onClick={onMenu}>☰</button>
       <div className="expedition-date"><small>YOUR PERSONAL ATLAS</small><span>Learn Countries</span></div>
-      <ViewButton /><SoundButton />
+      <SoundButton />
     </header>
     <div className="expedition-surface" onPointerMove={event => {
       if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

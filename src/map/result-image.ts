@@ -1,3 +1,4 @@
+import { territoryOwner } from './territory-owner.ts';
 import { layoutLabels } from './completion';
 import { shapeMetrics } from './geometry';
 import { waterTile } from './waves';
@@ -59,10 +60,10 @@ export async function postcardMap(geography: Geography,area:Area,expanded:boolea
   const colors=scopeColors(data,area,expanded),found=new Set(foundIds);
   for(const feature of data.features){ink.beginPath();path(feature);ink.fillStyle=found.has(feature.properties.id)?colors.get(feature.properties.id)??'#ecdfb9':inScope(feature.properties,area,expanded)?'#ecdfb9':'#c6d0c2';ink.fill();ink.strokeStyle='#2b2118';ink.lineWidth=.8;ink.stroke();}
   ink.font='18px VT323,monospace';
-  const labels=data.features.filter(f=>found.has(f.properties.id)).map(f=>{const p=projection(shapeMetrics(f).anchor)!;return {id:f.properties.id,x:p[0],y:p[1],width:ink.measureText(f.properties.name).width+25,height:24,offset:false};});
+  const labels=data.features.filter(f=>found.has(f.properties.id)).map(f=>{const p=projection(shapeMetrics(f).anchor)!;ink.save();ink.font='16px Yellowtail';const ownerWidth=territoryOwner(f.properties)?ink.measureText(territoryOwner(f.properties)).width+10:0;ink.restore();return {id:f.properties.id,x:p[0],y:p[1],width:ink.measureText(f.properties.name).width+25+ownerWidth,height:24,offset:false};});
   for(const label of layoutLabels(labels,800,1000)) {const f=data.features.find(f=>f.properties.id===label.id)!;const r=label.rect;
     if(label.leader){ink.beginPath();ink.moveTo(label.leader.start.x,label.leader.start.y);ink.lineTo(label.leader.end.x,label.leader.end.y);ink.strokeStyle='#2b2118';ink.lineWidth=1;ink.stroke();}
-    ink.fillStyle='#f4e9cd';ink.fillRect(r.x,r.y,r.width,r.height);ink.strokeStyle='#2b2118';ink.strokeRect(r.x+.5,r.y+.5,r.width,r.height);ink.beginPath();ink.arc(r.x+8,r.y+12,3.5,0,Math.PI*2);ink.fillStyle=colors.get(label.id)??'#2b2118';ink.fill();ink.fillStyle='#2b2118';ink.fillText(f.properties.name,r.x+17,r.y+17);
+    ink.fillStyle='#f4e9cd';ink.fillRect(r.x,r.y,r.width,r.height);ink.strokeStyle='#2b2118';ink.strokeRect(r.x+.5,r.y+.5,r.width,r.height);ink.beginPath();ink.arc(r.x+8,r.y+12,3.5,0,Math.PI*2);ink.fillStyle=colors.get(label.id)??'#2b2118';ink.fill();ink.fillStyle='#2b2118';ink.fillText(f.properties.name,r.x+17,r.y+17);const owner=territoryOwner(f.properties);if(owner){const nameWidth=ink.measureText(f.properties.name).width;ink.save();ink.font='16px Yellowtail';ink.fillStyle='#6a583f';ink.fillText(owner,r.x+23+nameWidth,r.y+17);ink.restore();}
   }
   return canvas.toDataURL('image/png');
 }

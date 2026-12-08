@@ -555,3 +555,15 @@ Desktop postcards now render inside the map pane, preserving the visible summary
 Added docs/pixel-sprites.zip and its editable folder: all 12 native PNG sources verified as 24×24, matching per-pixel SVG exports and exact 4× previews. Supplied cursor pixels are untouched. Passport-native is a new crisp 24×24 red/gold interpretation of the supplied passport; the original reference remains available. The live preview displays it at exact 2×. scripts/export-editable-sprites.ps1 documents generation/export and the README explains how user edits go back into src/assets/controls. No Aseprite connector was available, so code-native aligned pixel primitives and exact file exports were used.
 
 Browser verified Outline typing-only guide, Name All typing/zoom, Hint SPACE badge, desktop completion with sidebar, anchored previews and starfield. No console errors. 54 tests and production build pass; all 12 native sprite dimensions verified. Native phone keyboard and exact reference parity remain outside this check. Pause for user review.
+
+## Final country UI details — 8 December 2026
+
+Highlight chooser artwork is a solid atlas green #8cbe3b with dark green ink border. Find's sample is now India: the wider filled interior accommodates the native pin head. Preview pins remain projected onto the geometry's interior anchor, at a smaller 28% of its maximum geographic span, rather than positioned at the panel center. The redundant Home HUD view switch is removed; the map-panel switch and menu preference remain.
+
+Back/Home header buttons, Mute, and Menu alone invert from paper/ink to ink/paper while actively pressed. Other buttons retain their distinct depression, lift or selected treatments. This does not use aria-pressed to darken the mute button at rest.
+
+Hard-mode territory names now append source-owner abbreviations of at most three letters, in the existing Yellowtail cursive face. Shared territoryOwner/PlaceName handle prompts and found/remaining lists; interactive plaques, resolved labels and postcard exports include the same suffix. Names/aliases and saved IDs are unchanged. The mapping covers the eleven parent names present in the bundled data; unassigned/disputed source entries with no parent remain unsuffixed. Canvas labels measure cursive suffixes separately to reserve sufficient width. Browser checked Aruba NLD on the map and in the sidebar.
+
+The postcard's opening cue is now a softly enveloped 220ms band-pass paper swish with a downward filter sweep. The previous 500ms hiss and pitched 220Hz note are removed; the delayed stamp thud is unchanged. Browser sound playback was triggered through normal interactions, but subjective listening remains for user review.
+
+Validation: TypeScript, 55 tests (including territory-owner mapping boundaries), and production build pass. Browser verified no header view-control, filled previews, Hard-mode owner tags and no console errors. Pause for UI milestone review before starting Capitals.
