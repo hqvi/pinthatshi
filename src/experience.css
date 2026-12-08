@@ -649,3 +649,5 @@ button:disabled, .button:disabled {
 .atlas-book .sound-control:active svg { stroke:#f8f0dc; }
 .territory-owner,.answer-lists .territory-owner,.question-block .territory-owner { display:inline;margin-left:6px;color:#6a583f;font:20px/1 Yellowtail,cursive;text-transform:none;letter-spacing:0;white-space:nowrap; }
 .question-block .territory-owner { font-size:22px; }
+/* Supplied reference at its exact native size: no redraw or fractional scaling. */
+.view-control img.reference-map-icon { width:61px;height:42px;max-width:none;object-fit:contain;image-rendering:pixelated; }

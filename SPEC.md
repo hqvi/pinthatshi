@@ -567,3 +567,7 @@ Hard-mode territory names now append source-owner abbreviations of at most three
 The postcard's opening cue is now a softly enveloped 220ms band-pass paper swish with a downward filter sweep. The previous 500ms hiss and pitched 220Hz note are removed; the delayed stamp thud is unchanged. Browser sound playback was triggered through normal interactions, but subjective listening remains for user review.
 
 Validation: TypeScript, 55 tests (including territory-owner mapping boundaries), and production build pass. Browser verified no header view-control, filled previews, Hard-mode owner tags and no console errors. Pause for UI milestone review before starting Capitals.
+
+## Exact supplied map-view icon — 8 December 2026
+
+Replaced the 2D-view icon with the user's second attached PNG, byte-for-byte (SHA-256 verified identical). Display is its native 61×42 pixels with pixelated rendering; no tracing, redrawing or fractional resampling. The previous map-icon.png remains as an archived editable source but is no longer imported by ViewButton. Added the exact reference to the editable sprite bundle and documented its native-size exception. Production build passes; no broader gameplay changes.

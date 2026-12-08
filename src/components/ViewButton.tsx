@@ -1,4 +1,4 @@
-import mapIcon from '../assets/controls/map-icon.png';
+import mapIcon from '../assets/controls/map-icon-reference.png';
 import globeIcon from '../assets/controls/globe-icon.png';
 import { useSyncExternalStore } from 'react';
 
@@ -22,5 +22,5 @@ export function ViewButton() {
     current = view === 'globe' ? 'map' : 'globe';
     try { localStorage.setItem(event, current); } catch { /* Keep the preference for this visit. */ }
     window.dispatchEvent(new Event(event));
-  }}><img src={view === 'globe' ? mapIcon : globeIcon} width="24" height="24" alt="" /><span>{view === 'globe' ? '2D MAP' : '3D GLOBE'}</span></button>;
+  }}><img src={view === 'globe' ? mapIcon : globeIcon} className={view === 'globe' ? 'reference-map-icon' : undefined} width={view === 'globe' ? 61 : 24} height={view === 'globe' ? 42 : 24} alt="" /><span>{view === 'globe' ? '2D MAP' : '3D GLOBE'}</span></button>;
 }

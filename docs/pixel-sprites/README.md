@@ -7,3 +7,5 @@ Edit the native PNG in Aseprite, Piskel or any pixel editor with smoothing OFF. 
 The SVGs expose every individual pixel for vector editors. When exporting a changed SVG, use a 24×24 transparent PNG with no smoothing. The four supplied game cursors and airplane are preserved exactly.
 
 `passport-native.png` is a new pixel interpretation of the red/gold passport reference; the full-resolution supplied reference remains in `src/assets/controls/passport-reference.png`. `scripts/export-editable-sprites.ps1` recreates the passport and exports the bundle; do not rerun it over a passport edit you want to keep.
+
+The live 2D map-view icon now uses `map-icon-reference.png`, the exact supplied 61×42 reference at native 1× display size. This is intentionally an exception to the 24×24 source set. No resizing, tracing or redraw has been applied to it.
