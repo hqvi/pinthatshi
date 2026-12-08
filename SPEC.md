@@ -571,3 +571,9 @@ Validation: TypeScript, 55 tests (including territory-owner mapping boundaries),
 ## Exact supplied map-view icon — 8 December 2026
 
 Replaced the 2D-view icon with the user's second attached PNG, byte-for-byte (SHA-256 verified identical). Display is its native 61×42 pixels with pixelated rendering; no tracing, redrawing or fractional resampling. The previous map-icon.png remains as an archived editable source but is no longer imported by ViewButton. Added the exact reference to the editable sprite bundle and documented its native-size exception. Production build passes; no broader gameplay changes.
+
+## Control details and QA pass — 8 December 2026
+
+Map reference displays at 40×28; matching globe source is native 16×16 displayed at 32×32. Back/Home/Mute press colors remain, with no positional movement. Difficulty buttons use explicit non-native borders, no exterior shadow, and 12px separation. Editable sprite bundle updated.
+
+Ran the QA matrix in docs/QA-2026-12-08.md. Completed all four modes, tested review/resume, aliases/invalid answers, pause, persistence, owner labels, streak/confetti, export and responsive layouts. Fixed the short-phone typing overlap/overflow found at 375×460. One confirmed remaining issue: Find's hint statistic counts assisted countries while typing counts requests. This is recorded for review, without changing saved-stat meaning. Native touch/keyboard, injected network failure and quantitative FPS/cold-load checks remain unverified. 55 tests and production build pass. Pause for review.

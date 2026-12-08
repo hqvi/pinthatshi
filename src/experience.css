@@ -651,3 +651,25 @@ button:disabled, .button:disabled {
 .question-block .territory-owner { font-size:22px; }
 /* Supplied reference at its exact native size: no redraw or fractional scaling. */
 .view-control img.reference-map-icon { width:61px;height:42px;max-width:none;object-fit:contain;image-rendering:pixelated; }
+.view-control img.reference-map-icon { width:40px;height:28px;image-rendering:pixelated; }
+.view-control img.matching-globe-icon { width:32px;height:32px;max-width:none;image-rendering:pixelated; }
+/* Keep button shadows below their own edge, out of the difficulty gap. */
+.difficulty-buttons button { box-shadow:0 2px 0 var(--ink); }
+.difficulty-buttons button[aria-pressed="true"] { box-shadow:inset 0 0 0 2px var(--sheet),0 2px 0 var(--ink); }
+.atlas-book .round-back,.atlas-book .round-home,.atlas-book .home-control,.atlas-book .back-button,.atlas-book .panel-nav > button,.atlas-book .sound-control { transition:background-color 90ms steps(2),color 90ms steps(2)!important; }
+.atlas-book .round-back:active,.atlas-book .round-home:active,.atlas-book .home-control:active,.atlas-book .back-button:active,.atlas-book .panel-nav > button:active,.atlas-book .sound-control:active { transform:none!important;translate:none!important;box-shadow:none!important; }
+.difficulty-buttons button { box-shadow:none; }
+.difficulty-buttons button[aria-pressed="true"] { box-shadow:inset 0 0 0 2px var(--sheet); }
+/* Reserve the short phone map for the answer field and separate its controls. */
+.screen-play .compact-input .country-answer label { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+.screen-play .compact-input .atlas-menu-trigger { top:2px;left:4px;width:36px;height:36px;min-width:36px;min-height:36px;padding:0; }
+.screen-play .compact-input .map-view-toggle { top:2px;right:4px; }
+.screen-play .compact-input .map-view-toggle .view-control { width:116px;height:36px;min-height:36px;font-size:16px;gap:4px;padding:0 4px; }
+.screen-play .compact-input .round-controls .map-controls-guide { font-size:14px; }
+.screen-play .compact-input .round-controls .mouse-controls { gap:8px; }
+.screen-play .compact-input .round-options summary { font-size:16px; }
+.screen-play .compact-input .round-controls .quiz-tools { gap:6px; }
+/* Explicit borders avoid browser-native button bevels in the difficulty gap. */
+.difficulty-buttons { column-gap:12px;border:0;outline:0;box-shadow:none;background:var(--sheet); }
+.difficulty-buttons button { appearance:none;-webkit-appearance:none; }
+.atlas-book :is(.round-back,.round-home,.home-control,.back-button,.sound-control),.atlas-book .panel-nav > button { transition:none!important; }
