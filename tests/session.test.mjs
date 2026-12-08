@@ -48,7 +48,7 @@ test('perfect records are separate by coverage, saved once, and untouched by rev
   let assisted = { ...fresh(), id: 'round-2' }; assisted = addTime(hint(assisted), 2000);
   for (const id of assisted.order) assisted = answer(assisted, id);
   writeSession(assisted, store);
-  assert.deepEqual(readProgress(store).records[key], { runs: 2, bestMs: 2000, perfectBestMs: 5000 });
+  assert.deepEqual(readProgress(store).records[key], { runs: 2, bestMs: 5000, perfectBestMs: 5000 });
   writeSession({ ...round, id: 'review', review: true, elapsedMs: 100 }, store);
   assert.equal(readProgress(store).records[key].runs, 2);
   assert.notEqual(key, recordKey('example', false));

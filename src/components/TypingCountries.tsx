@@ -1,3 +1,5 @@
+import { RoundOptions } from './RoundOptions';
+import { useRestartConfirmation } from './RestartConfirmation';
 import { ViewButton } from './ViewButton';
 import { PlaceName } from './PlaceName';
 import { RoundControls } from './RoundControls';
@@ -11,8 +13,8 @@ import { answerStreak, TYPED_CONFIRMATION_MS } from '../game/answer-feedback';
 import { formatTime, isMilestone } from '../game/session';
 import { variants, typedRoundKey, type Variant } from '../game/variants';
 import { playSound } from '../game/sound';
-import { freshRound, readRound, type Round } from '../game/typing-round';
-import { writeLearned } from '../game/storage';
+import { freshRound, readRound, postponeTyped, finishTyped, cleanTyped, type Round } from '../game/typing-round';
+import { clearLearned, writeLearned } from '../game/storage';
 import { InteractiveAtlas } from './InteractiveAtlas';
 import { CountrySilhouette, StreakBanner } from './QuizFeedback';
 import { ModeResultCard } from './ModeResultCard';
@@ -63,7 +65,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
       if (!active) return;
       const ids = geography.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id);
       setData(geography); setRound(readRound(key, ids));
-      try { const saved = Number(localStorage.getItem(`${key}.best`)); if (Number.isFinite(saved) && saved > 0) setBest(saved); } catch { /* Optional record. */ }
+      try { const saved = Number(localStorage.getItem(`${key}.clean-best.v1`)); if (Number.isFinite(saved) && saved > 0) setBest(saved); } catch { /* Optional record. */ }
     }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [area, expanded, key, attempt]);
@@ -81,7 +83,6 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
   useEffect(() => {
     if (!round) return;
     try {
-      if (!writeLearned(round.found)) throw new Error('Progress storage unavailable');
       if (round.review) {
         if (finished) localStorage.removeItem(`${key}.active-review`);
         else localStorage.setItem(`${key}.active-review`, JSON.stringify(round));
@@ -89,10 +90,10 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
       }
       localStorage.setItem(key, JSON.stringify(round));
       if (finished) localStorage.setItem(`${key}.review`, JSON.stringify(round.missed));
-      if (finished && round.found.length === round.order.length) {
-        const previous = Number(localStorage.getItem(`${key}.best`)) || Infinity;
+      if (finished && cleanTyped(round)) {
+        const previous = Number(localStorage.getItem(`${key}.clean-best.v1`)) || Infinity;
         const time = Math.min(previous, round.elapsed);
-        localStorage.setItem(`${key}.best`, String(time)); setBest(time);
+        localStorage.setItem(`${key}.clean-best.v1`, String(time)); setBest(time);
         localStorage.setItem(`${key}.review`, JSON.stringify(round.missed));
       }
       setSaveFailed(false);
@@ -104,7 +105,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
     resultTitle.current?.focus({ preventScroll: true });
   }, [complete]);
 
-  useEffect(() => { if (targetId) { setHintDepth(0); setAnswer(''); input.current?.focus({ preventScroll: true }); } }, [targetId, ready]);
+  useEffect(() => { if (targetId) { setHintDepth(round?.hintDepths?.[targetId]??0); setAnswer(''); input.current?.focus({ preventScroll: true }); } }, [targetId, ready]);
   function submit(text: string, explicit = false) {
     if (!round || !data || complete || confirming.current || paused || externallyPaused || !ready) return;
     const match = data.features.find(feature => acceptsAnswer(feature.properties, text));
@@ -112,6 +113,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
       if (explicit) setFeedback(`${match.properties.name} is outside this scope.`);
       return;
     }
+    if(match&&round.found.includes(match.properties.id)){if(explicit)setFeedback('Already found. Try another country.');return;}
     if (match && (variant === 'all' || match.properties.id === targetId)) {
       const id = match.properties.id;
       if (round.found.includes(id)) { if (explicit) setFeedback('Already found. Try another country.'); return; }
@@ -119,6 +121,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
       const now = performance.now(), elapsed = now - lastTick.current;
       lastTick.current = now;
       setRound(current => current ? { ...current, elapsed: current.elapsed + elapsed, found: [...current.found, id] } : current);
+      if(!writeLearned([id]))setSaveFailed(true);
       if(variant === 'all')setLastNamedId(id);
       if(variant !== 'all'){confirming.current=true;setConfirmedId(id);}
       setAnswer(variant === 'all' ? '' : match.properties.name); setFeedback(`${match.properties.name} — correct!`); playSound('correct', round.found.length);
@@ -141,7 +144,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
   }
   function hint() {
     if (!target || !round || complete || paused || externallyPaused || !ready || !!confirmedId || hintDepth >= 2) return;
-    setRound(current => current ? { ...current, hints: current.hints + 1, missed: [...new Set([...current.missed, target.properties.id])] } : current);
+    setRound(current => current ? { ...current, hints: current.hints + 1, hintDepths:{...current.hintDepths,[target.properties.id]:hintDepth+1}, missed: [...new Set([...current.missed, target.properties.id])] } : current);
     setHintDepth(value => value + 1);
     setFeedback(hintDepth === 1 ? `It’s ${target.properties.name}. Type the name to continue.` : `Starts with “${target.properties.name.slice(0, Math.min(3, target.properties.name.length))}…”`);
     playSound('hint'); input.current?.focus();
@@ -154,24 +157,27 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
     document.addEventListener('keydown', keyboard);
     return () => document.removeEventListener('keydown', keyboard);
   });
+  const {requestRestart,confirmation}=useRestartConfirmation(()=>restart());
+  function finishRound(){setRound(current=>current?finishTyped(current):current);setPaused(false);setShowCard(true);setFeedback('Round ended. Unfinished countries are ready for review.');}
+  function skip(){if(paused||externallyPaused||!ready||confirmedId)return;setRound(current=>current?postponeTyped(current):current);setFeedback('Saved for later. This country stays in review.');setAnswer('');playSound('click');}
   if (!round || !data) return <section className="quiz-loading"><h1>{title}</h1><p role="status">{failed ? 'The atlas could not load.' : 'Unfolding your atlas…'}</p>{failed ? <button onClick={() => setAttempt(value => value + 1)}>Retry</button> : null}<button onClick={onExit}>Back to scopes</button></section>;
   const places = new Map(data.features.map(feature => [feature.properties.id, feature.properties]));
-  const chain = targetId && !confirmedId && round.missed.includes(targetId) ? 0 : answerStreak(round.found,round.missed);
-  const restart = (review = false) => { setShowCard(true); setLastNamedId(undefined);setFitRequest(n=>n+1);confirming.current=false;setConfirmedId(undefined); setRound(freshRound(review ? round.missed : data.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id), review)); setFeedback(''); setAnswer(''); setPaused(false); };
+  const chain = targetId && !confirmedId && round.missed.includes(targetId) ? 0 : answerStreak(round.found.slice(round.streakStart??0),round.missed);
+  function restart(review = false) { if(!round||!data)return;if(!review)clearLearned();setShowCard(true); setLastNamedId(undefined);setFitRequest(n=>n+1);confirming.current=false;setConfirmedId(undefined); setRound(freshRound(review ? round.missed : data.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id), review)); setFeedback(''); setAnswer(''); setPaused(false);setHintDepth(0); }
   const answerForm = <form className="country-answer paper" onSubmit={event => { event.preventDefault(); if (!composing.current) submit(answer, true); }}><label htmlFor="country-answer">{variant === 'all' ? 'Name any country in this scope' : 'Name this country'}</label><div><input readOnly={!!confirmedId} className={confirmedId ? 'answer-confirmed' : undefined} ref={input} id="country-answer" value={answer} autoComplete="off" autoCapitalize="words" spellCheck={false} enterKeyHint="done" disabled={paused || externallyPaused || !ready} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={event => { composing.current = false; submit(event.currentTarget.value); }} onChange={event => { setAnswer(event.target.value); if (!composing.current) submit(event.target.value); }} /><button type="submit" disabled={paused || externallyPaused || !ready || !!confirmedId}>Enter ↵</button></div></form>;
-  return <section className={`quiz-layout typing-layout${viewport.width < 900 && viewport.height < 600 ? ' compact-input' : ''}`} style={{ '--visible-height': `${viewport.height}px` } as React.CSSProperties} data-variant={variant} aria-label={`${title} round`} data-round-state={complete ? 'complete' : 'playing'}>
+  return <section className={`quiz-layout typing-layout${viewport.width < 900 && viewport.height < 600 ? ' compact-input' : ''}`} style={{ '--visible-height': `${viewport.height}px` } as React.CSSProperties} data-variant={variant} aria-label={`${title} round`} data-round-state={complete ? 'complete' : 'playing'}>{confirmation}
     <div className="quiz-map map-stage">
       <button className="atlas-menu-trigger" aria-label="Open menu" onClick={onMenu}>☰</button>
       <StreakBanner count={!complete && isMilestone(chain) ? chain : 0} />
       {variant === 'outline' ? <div className="outline-stage">{target && !complete ? <CountrySilhouette feature={target} /> : complete ? <AtlasMap area={area} geography={data} expanded={expanded} colorful resolvedIds={round.found}/> : null}</div> : <InteractiveAtlas focusId={variant === 'all' ? lastNamedId : undefined} fitRequest={fitRequest} interaction="typing" area={area} expanded={expanded} selection={null} onSelect={ignoreSelection} easySelection={true} highlightedId={variant === 'highlight' ? targetId : undefined} answered={round.found} mode="quiz" capture={false} onReady={setReady} />}
-      {complete && showCard ? <ModeResultCard best={best} score={round.found.filter(id=>!round.missed.includes(id)).length} variant={variant} area={area} geography={data} expanded={expanded} found={round.found} total={round.order.length} elapsed={round.elapsed} reviewCount={round.missed.length} hints={round.hints} exporting={exporting} titleRef={resultTitle} onReplay={()=>restart()} onReview={()=>restart(true)} onExport={()=>void exportResult()} onExit={onExit} onView={()=>setShowCard(false)} onNext={()=>onNext(allAreas[(allAreas.findIndex(a=>a.id===area.id)+1)%allAreas.length])}/> : null}
+      {complete && showCard ? <ModeResultCard best={best} score={round.found.filter(id=>!round.missed.includes(id)).length} variant={variant} area={area} geography={data} expanded={expanded} found={round.found} total={round.order.length} elapsed={round.elapsed} reviewCount={round.missed.length} hints={round.hints} exporting={exporting} titleRef={resultTitle} onReplay={requestRestart} onReview={()=>restart(true)} onExport={()=>void exportResult()} onExit={onExit} onView={()=>setShowCard(false)} onNext={()=>onNext(allAreas[(allAreas.findIndex(a=>a.id===area.id)+1)%allAreas.length])}/> : null}
       {!complete && viewport.width >= 900 ? answerForm : null}
       {paused ? <div className="pause-screen paper"><h2>The round is paused.</h2><button className="button" onClick={() => setPaused(false)}>Resume</button></div> : null}
     </div>
-    <aside className="quiz-sidebar paper"><div className="round-topbar"><button className="round-back" aria-label="Back to areas" onClick={onExit}>‹</button><div className="clock-readout"><span>Time</span><strong>{formatTime(round.elapsed)}</strong>{best != null ? <small>best {formatTime(best)}</small> : null}</div><div className="round-progress"><span className="eyebrow">{area.name}</span></div><SoundButton /></div>
+    <aside className="quiz-sidebar paper"><div className="round-topbar"><button className="round-back" aria-label="Back to areas" onClick={onExit}>‹</button><div className="clock-readout"><span>Time</span><strong>{formatTime(round.elapsed)}</strong>{best != null ? <small>best {formatTime(best)}</small> : null}</div><div className="round-progress"><span className="eyebrow">{area.name}</span></div><SoundButton />{!complete?<RoundOptions paused={paused} disabled={externallyPaused||!ready||!!confirmedId} onPause={()=>setPaused(value=>!value)} onFinish={finishRound} onRestart={requestRestart}/>:null}</div>
       <div className="question-block">{variant !== 'outline' ? <div className="prompt-view-toggle"><ViewButton /></div> : null}<span className="eyebrow">{area.name} · {round.review ? 'Review' : `${round.found.length} / ${round.order.length}`}</span><h1>{title}</h1><progress value={round.found.length} max={round.order.length} aria-label="Countries found" /><small>{expanded ? 'Countries & territories' : 'Countries only'}</small></div>
       <p className="round-feedback" role="status">{feedback || (variant === 'all' ? 'Type countries in any order.' : variant === 'highlight' ? 'Name the country outlined in green. Zoom out for context.' : 'Name the country from its outline.')}</p>
-      <div className="quiz-actions">{!complete && feedback ? <p className="mobile-answer-feedback" role="status">{feedback}</p> : null}{!complete && viewport.width < 900 ? answerForm : null}{complete ? <button className="button" onClick={()=>setShowCard(true)}>View postcard</button> : <RoundControls mode={variant} onHint={hint} disabled={paused || externallyPaused || !ready || !!confirmedId || hintDepth >= 2} label={hintDepth === 0 ? 'Hint' : hintDepth === 1 ? 'Show name' : 'Shown'}><details className="round-options"><summary>Round options</summary><div><button className="text-action" onClick={() => setPaused(value=>!value)}>{paused?'Resume':'Pause'}</button><button className="text-action" onClick={()=>restart()}>Start over</button>{variant==='all'?<button className="text-action" onClick={()=>setRound(current=>current?{...current,ended:true,missed:[...new Set([...current.missed,...current.order.filter(id=>!current.found.includes(id))])]}:current)}>Finish round</button>:null}</div></details></RoundControls>}</div>
+      <div className="quiz-actions">{!complete && feedback ? <p className="mobile-answer-feedback" role="status">{feedback}</p> : null}{!complete && viewport.width < 900 ? answerForm : null}{complete ? <button className="button" onClick={()=>setShowCard(true)}>View postcard</button> : <RoundControls mode={variant} onHint={hint} disabled={paused || externallyPaused || !ready || !!confirmedId || hintDepth >= 2} label={hintDepth === 0 ? 'Hint' : hintDepth === 1 ? 'Show name' : 'Shown'} onSecondary={variant==='all'?finishRound:skip} secondaryLabel={variant==='all'?'Finish round':'Skip for now'} secondaryDisabled={paused||externallyPaused||!ready||!!confirmedId||variant!=='all'&&round.order.length-round.found.length<2}/>}</div>
       <div className="answer-lists"><h2>Found {round.found.length}</h2><ul>{[...round.found].sort((a,b) => places.get(a)!.name.localeCompare(places.get(b)!.name)).map(id => <li key={id}><PlaceName place={places.get(id)}/></li>)}</ul><h2>Still to find {round.order.length - round.found.length}</h2><p>{complete ? round.found.length === round.order.length ? 'Every country found.' : 'The remaining countries are ready for review.' : variant === 'all' ? 'Recall the remaining countries from memory.' : 'Keep going, one country at a time.'}</p>{complete ? <ul>{round.order.filter(id => !round.found.includes(id)).map(id => <li key={id}><PlaceName place={places.get(id)}/></li>)}</ul> : null}</div>
       {saveFailed ? <p role="status">Progress could not save. You can keep playing.</p> : null}
     </aside>

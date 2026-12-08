@@ -750,3 +750,31 @@ button:disabled, .button:disabled {
  .screen-home .map-view-toggle .view-control span { display:none; }
  .screen-home .map-view-toggle .view-control img.reference-map-icon { width:34px;height:24px; }
 }
+
+/* Shared round actions stay visible on desktop, tablet and phone. */
+.round-action-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.8fr);gap:8px;width:100%; }
+.round-controls .round-action-row .hint-button { width:100%;min-width:0; }
+.round-action-row .secondary-round-action { min-width:0;min-height:52px;padding:8px;font:22px/1.1 VT323,monospace;text-transform:uppercase; }
+.round-topbar { position:relative; }
+.round-topbar .round-options-menu { display:block;position:relative;flex:0 0 38px;align-self:stretch;border-left:1px solid var(--ink); }
+.round-options-menu > summary { display:grid;place-items:center;list-style:none;width:38px;height:100%;min-height:44px;padding:0;font:30px/1 VT323,monospace; }
+.round-options-menu > summary::-webkit-details-marker { display:none; }
+.round-options-menu > summary::before { content:none; }
+.round-options-menu[open] > summary { background:var(--ink);color:var(--sheet); }
+.round-topbar .round-options-menu > div { position:absolute;z-index:150;top:100%;right:0;bottom:auto;left:auto;display:grid;gap:0;width:220px;padding:5px;border:2px solid var(--ink);background:var(--paper-texture),var(--sheet);box-shadow:4px 4px var(--ink); }
+.round-options-menu > div > button { min-height:44px;padding:8px;border:0;border-bottom:1px solid var(--pencil);background:transparent;color:var(--ink);font:20px/1.2 VT323,monospace;text-align:left; }
+.round-options-menu > div > button:active { background:var(--ink);color:var(--sheet); }
+.restart-confirmation-actions { display:flex;flex-wrap:wrap;gap:12px; }
+.restart-confirmation { max-width:min(500px,calc(100vw - 32px)); }
+@media(max-width:899px) {
+ .screen-play .round-topbar { grid-template-columns:38px minmax(65px,auto) minmax(0,1fr) 38px 34px; }
+ .screen-play .round-topbar .round-back,.screen-play .round-topbar .sound-control { width:38px;min-width:38px; }
+ .screen-play .round-topbar .round-options-menu { display:block!important;width:34px; }
+ .screen-play .round-options-menu > summary { width:34px;min-height:45px; }
+ .screen-play .round-action-row { grid-template-columns:minmax(0,1fr) minmax(100px,.8fr); }
+ .screen-play .round-action-row .secondary-round-action { min-height:48px;height:48px;font-size:21px; }
+ .screen-play .round-topbar .round-progress .eyebrow { font-size:12px; }
+ .screen-play .round-topbar .clock-readout { padding-left:5px;padding-right:5px; }
+ .screen-play .restart-confirmation-actions { flex-direction:column; }
+}
+@media(max-width:899px) and (max-height:520px) { .screen-play .round-action-row .secondary-round-action { height:40px;min-height:40px; } }

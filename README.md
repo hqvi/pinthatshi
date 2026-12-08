@@ -32,7 +32,7 @@ npm run dev
 
 Open the local URL printed in the terminal. `npm run build` checks TypeScript and creates the production files in `dist/`. `npm run preview` serves that build locally. The app uses bundled fonts and atlas illustrations; it needs no account or API key.
 
-The Learn Countries screen keeps the atlas fixed while its paper sidebar scrolls. Region cards fit selected country coastlines and keep neighboring countries visible through the panel edge, with readable context borders. A region card starts or resumes that map directly. Drag to pan or rotate. In Find, arrows select countries and Enter pins the selection; use the wheel without Ctrl, the zoom buttons, or keyboard plus/minus to zoom. Pinch zoom works on touch devices. Space first shows the country silhouette and then its location. RMB zooms three quarters of a level around the pointer; LMB selects without zooming. The compact footer guide uses native pixel mouse indicators with fully colored button areas and only the action labels: pin, zoom, zoom, and pan; touch devices show tap/pinch/drag instructions. Round options contain pause, reveal/skip, hide timer, and restart.
+The Learn Countries screen keeps the atlas fixed while its paper sidebar scrolls. Region cards fit selected country coastlines and keep neighboring countries visible through the panel edge, with readable context borders. A region card starts or resumes that map directly. Drag to pan or rotate. In Find, arrows select countries and Enter pins the selection; use the wheel without Ctrl, the zoom buttons, or keyboard plus/minus to zoom. Pinch zoom works on touch devices. Space first shows the country silhouette and then its location. RMB zooms three quarters of a level around the pointer; LMB selects without zooming. The compact footer guide uses native pixel mouse indicators with fully colored button areas and only the action labels: pin, zoom, zoom, and pan; touch devices show tap/pinch/drag instructions. Round options contain Pause/Resume, Finish round and Restart round; Find also offers Hide timer. Hint and Skip for now sit together on desktop and phones. Skip requeues the current country without revealing it, resets the streak and keeps it flagged for review even after a later correct answer. It is disabled for the last unresolved country. Name All uses Finish round beside Hint instead, since it has no fixed target.
 
 The renderer uses bundled Natural Earth v5.1.2 1:50m country, map-unit, and coastline geometry. Hover and answer checks use the displayed polygons; small places have circular selection aids. This is generalized atlas geometry, rather than street-level or cadastral boundary data. Separate coastlines keep shores solid and inland boundaries dash-dotted. Adaptive coordinate grids draw from the same camera frame as the map, with readable edge labels and spacing crossfades. Cached GPU point sprites render horizontal waves beneath land and coastal bands; existing wave positions persist as more detail fades in. Camera frames do not trigger React state updates.
 
@@ -42,9 +42,9 @@ Region cards, country plaques, sidebar dots, progress ticks, and postcards share
 
 Synthesized sound cues cover UI clicks, entry, correct/wrong answers, hints, streak milestones, paper, and stamps. Sound starts after a user gesture. Mute persists locally and audio suspends when the tab is hidden.
 
-Unfinished rounds save separately by region and coverage, preserving compatible saves and archiving earlier geography sessions. Earlier records stay stored under their original dataset keys; updated geography/rules use new records. Learned totals count actual found places, including assisted answers; revealed/skipped answers do not count as learned. Perfect times require a complete full-scope round without mistakes, hints, or skips. Review cannot replace full-map records. The timer pauses while the tab is hidden, the map is unavailable, or the round is paused. Storage is specific to this browser/origin; no account or cross-device sync exists yet.
+Unfinished rounds save separately by region and coverage, preserving compatible saves and archiving earlier geography sessions. Earlier records stay stored under their original dataset keys; updated geography/rules use new records. Learned totals count actual found places, including assisted answers; a postponed country adds no credit until correctly answered. Start again, Restart round and Play again ask before clearing Learned across the entire atlas. They retain Best records and other saved rounds. Review does not clear Learned. One clean Best is shown: a complete full-scope round without mistakes, hints, skips or reveals. Finish round saves a partial result and sends unfinished countries to review; it cannot earn Perfect or Best. Unrecognized, duplicate and out-of-scope typed submissions remain forgiving. Recognized wrong answers to a targeted prompt count as mistakes. Older unverifiable typing times remain stored but are not presented as clean Best. Review cannot replace full-map records. The timer pauses while the tab is hidden, the map is unavailable, or the round is paused. Storage is specific to this browser/origin; no account or cross-device sync exists yet.
 
-`npm test` runs 48 checks covering geography, adaptive grids, every scope/coverage combination, palette consistency, scoring, review, save migration, independent region saves, records, and label layout. GitHub Actions runs tests and production builds when changes are eventually pushed.
+`npm test` runs 66 checks covering geography, adaptive grids, every scope/coverage combination, palette consistency, scoring, review, save migration, independent region saves, records, and label layout. GitHub Actions runs tests and production builds when changes are eventually pushed.
 
 ## Open the original design previews
 
@@ -66,7 +66,7 @@ The [interaction lab](docs/interaction-lab/index.html) adds a replayable complet
 
 ## First playable milestone
 
-**Available in this alpha:** Find Countries across the whole world, by subregion or continent, with hints, found/remaining lists, reveal/skip, a completed-map postcard, review, and local perfect-time records. Countries & Areas includes overseas places such as French Guiana.
+**Available in this alpha:** Find Countries across the whole world, by subregion or continent, with hints, found/remaining lists, Skip for now, partial Finish round, a completed-map postcard, review, and local perfect-time records. Countries & Areas includes overseas places such as French Guiana.
 
 Later versions add country recall, capitals, flags, mistake review, and country packs. The Philippines comes first, followed by the USA and UK.
 
@@ -74,7 +74,7 @@ Later versions add country recall, capitals, flags, mistake review, and country 
 
 React, TypeScript, and Vite run the application. Shared components render the atlas and area cards; URL state controls navigation and area selection. MapLibre, its worker, and the bundled geographic data load when the area screen is opened. The original plain HTML design previews remain available separately.
 
-Each verified step gets a focused local Git commit. **Do not push development checkpoints.** Remote pushes are reserved for the finished, complete final game, per the project owner’s instruction. See [development workflow](docs/development-workflow.md).
+Each verified step gets a focused local Git commit. The owner explicitly authorized pushing the round-controls checkpoint on 8 December 2026 for phone testing. Push this checkpoint to its review branch; production main stays unchanged until approved. See [development workflow](docs/development-workflow.md).
 
 ## References and data
 

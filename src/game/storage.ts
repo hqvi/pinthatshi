@@ -2,7 +2,7 @@ import { DATASET, isSession, summarize, type Session } from './session.ts';
 
 const KEY = 'pinthatshi.progress.v1';
 type RecordEntry = { bestMs?: number | null; runs: number; perfectBestMs: number | null };
-export type Progress = { version: 1; active: Session | null; records: Record<string, RecordEntry>; recordedIds: string[]; rounds: Record<string, Session>; learned: string[]; archivedRounds: unknown[] };
+export type Progress = { version: 1; learnedEpoch?: number; active: Session | null; records: Record<string, RecordEntry>; recordedIds: string[]; rounds: Record<string, Session>; learned: string[]; archivedRounds: unknown[] };
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 const empty = (): Progress => ({ version: 1, active: null, records: {}, recordedIds: [], rounds: {}, learned: [], archivedRounds: [] });
 export const recordKey = (scopeId: string, expanded: boolean) => `${DATASET}:find-countries:map:${scopeId}:${expanded ? 'areas' : 'countries'}`;
@@ -21,7 +21,7 @@ export function readProgress(store?: Store): Progress {
     for (const [key, round] of Object.entries(parsed.rounds ?? {})) if (isSession(round) && round.status === 'playing' && !round.review && key === recordKey(round.scopeId, round.expanded)) rounds[key] = round;
     if (isSession(parsed.active) && parsed.active.status === 'playing' && !parsed.active.review) rounds[recordKey(parsed.active.scopeId, parsed.active.expanded)] = parsed.active;
     const learned = Array.isArray(parsed.learned) ? parsed.learned.filter(id => typeof id === 'string') : [];
-    return { version: 1, rounds, learned, archivedRounds, active: isSession(parsed.active) ? parsed.active : null, records, recordedIds: parsed.recordedIds.filter(id => typeof id === 'string').slice(-100) };
+    return { version: 1, learnedEpoch: Number.isInteger(parsed.learnedEpoch)&&parsed.learnedEpoch!>=0?parsed.learnedEpoch:0, rounds, learned, archivedRounds, active: isSession(parsed.active) ? parsed.active : null, records, recordedIds: parsed.recordedIds.filter(id => typeof id === 'string').slice(-100) };
   } catch { return empty(); }
 }
 export function writeSession(session: Session | null, store?: Store): boolean {
@@ -32,12 +32,12 @@ export function writeSession(session: Session | null, store?: Store): boolean {
     if (session && !session.review) {
       const slot = recordKey(session.scopeId, session.expanded);
       if (session.status === 'playing') progress.rounds[slot] = session; else delete progress.rounds[slot];
-      progress.learned = [...new Set([...progress.learned, ...session.answers.filter(a => !a.skipped).map(a => a.id)])];
+      progress.learned = [...new Set([...progress.learned, ...session.answers.filter(a => !a.skipped && (a.learnedEpoch??0)===(progress.learnedEpoch??0)).map(a => a.id)])];
     }
     if (session?.status === 'complete' && !session.review && !progress.recordedIds.includes(session.id)) {
       const key = recordKey(session.scopeId, session.expanded);
       const record = progress.records[key] ?? { runs: 0, perfectBestMs: null };
-      progress.records[key] = { runs: record.runs + 1, bestMs: Math.min(record.bestMs ?? Infinity, session.elapsedMs), perfectBestMs: summarize(session).perfect ? Math.min(record.perfectBestMs ?? Infinity, session.elapsedMs) : record.perfectBestMs };
+      progress.records[key] = { runs: record.runs + 1, bestMs: summarize(session).perfect ? Math.min(record.bestMs ?? Infinity, session.elapsedMs) : record.bestMs??null, perfectBestMs: summarize(session).perfect ? Math.min(record.perfectBestMs ?? Infinity, session.elapsedMs) : record.perfectBestMs };
       progress.recordedIds = [...progress.recordedIds, session.id].slice(-100);
     }
     storage.setItem(KEY, JSON.stringify(progress));
@@ -66,4 +66,9 @@ export function writeLearned(ids: readonly string[]): boolean {
     localStorage.setItem(KEY, JSON.stringify(progress));
     return true;
   } catch { return false; }
+}
+
+/** Explicit restarts clear the shared atlas, without deleting records or other saves. */
+export function clearLearned(store?:Store): boolean {
+  try {const storage=store??localStorage;const progress=readProgress(storage);progress.learned=[];progress.learnedEpoch=(progress.learnedEpoch??0)+1;storage.setItem(KEY,JSON.stringify(progress));return true;}catch{return false;}
 }

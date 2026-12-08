@@ -1,3 +1,5 @@
+import { RoundOptions } from './RoundOptions';
+import { useRestartConfirmation } from './RestartConfirmation';
 import { ViewButton } from './ViewButton';
 import { PlaceName } from './PlaceName';
 import { ResultPostcard } from './ResultPostcard';
@@ -5,8 +7,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { InteractiveAtlas, type Selection } from './InteractiveAtlas';
 import { allAreas, type Area } from '../data/areas';
 import { inScope, loadGeography, type Geography, type Place } from '../map/geography';
-import { addTime, answer, canResume, createSession, formatTime, hint, streak, isMilestone, summarize, targetId, type Session } from '../game/session';
-import { readProgress, recordKey, writeSession, savedRound } from '../game/storage';
+import { addTime, answer, postpone, finish, canResume, createSession, formatTime, hint, streak, isMilestone, summarize, targetId, type Session } from '../game/session';
+import { clearLearned, readProgress, recordKey, writeSession, savedRound } from '../game/storage';
 import { scopeColors } from '../map/palette';
 import { saveResultImage } from '../map/result-image';
 import { playSound } from '../game/sound';
@@ -54,8 +56,8 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
       const resumed = canResume(saved, ids, area.id, expanded);
       const colors = scopeColors(geography, area, expanded);
       setData({ ...geography, features: geography.features.map(f => ({ ...f, properties: { ...f.properties, color: colors.get(f.properties.id) ?? f.properties.color } })) });
-      setSession(resumed ? saved : createSession(ids, area.id, expanded, crypto.randomUUID()));
-      setBest(progress.records[recordKey(area.id, expanded)]?.bestMs ?? null);
+      setSession({...resumed ? saved : createSession(ids, area.id, expanded, crypto.randomUUID()),learnedEpoch:readProgress().learnedEpoch??0});
+      setBest(progress.records[recordKey(area.id, expanded)]?.perfectBestMs ?? null);
       if (resumed && saved?.status === 'playing') setFeedback('Resumed your saved round. Find the next place.');
     }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
@@ -82,10 +84,11 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     document.addEventListener('visibilitychange', visibility); window.addEventListener('pagehide', saveOnLeave);
     return () => { saveOnLeave(); document.removeEventListener('visibilitychange', visibility); window.removeEventListener('pagehide', saveOnLeave); };
   }, []);
-  useEffect(() => { if (session) { setSaveFailed(!writeSession(session)); if (session.status === 'complete') setBest(readProgress().records[recordKey(area.id, expanded)]?.bestMs ?? null); } }, [session, area.id, expanded]);
+  useEffect(() => { if (session) { setSaveFailed(!writeSession(session)); if (session.status === 'complete') setBest(readProgress().records[recordKey(area.id, expanded)]?.perfectBestMs ?? null); } }, [session, area.id, expanded]);
   useEffect(() => { if (session) prompt.current?.focus({ preventScroll: true }); }, [!!session]);
   useEffect(() => { if (showCard) cardTitle.current?.focus({ preventScroll: true }); }, [showCard]);
 
+  const {requestRestart,confirmation}=useRestartConfirmation(()=>restart());
   const places = useMemo(() => new Map(data?.features.map(f => [f.properties.id, f.properties]) ?? []), [data]);
   const answered = useMemo(() => session?.answers.map(a => a.id) ?? [], [session?.answers]);
   const stats = session ? summarize(session) : null;
@@ -101,7 +104,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
   }, [session?.answers, transitioning]);
   function change(action: (round: Session) => Session) {
     const now = performance.now(), elapsed = running.current ? now - lastTick.current : 0; lastTick.current = now;
-    setSession(previous => previous ? action(addTime(previous, elapsed)) : null);
+    setSession(previous => previous ? action({...addTime(previous, elapsed),learnedEpoch:readProgress().learnedEpoch??0}) : null);
   }
   function choose(place: Place | null, keyboard = false, pin?: [number, number]) {
     if (!session || session.status !== 'playing' || paused || externallyPaused || inputLocked.current || !visible || !ready) return;
@@ -125,13 +128,13 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     change(hint); setMilestone(0);
     setFeedback(session.hintStage === 0 ? 'Its shape is beside its name. Press Space again to show its location.' : 'Its location is circled in red. This answer is assisted.');
   }
-  function skip(keyboard: boolean) {
-    if (!target || paused || externallyPaused || inputLocked.current || !ready) return;
-    playSound('click');
-    animateCard.current = !keyboard; setFeedback(`Revealed ${target.name}. It will be included in review.`);
-    inputLocked.current = true; setDisplayTarget(target.id); setTransitioning(true);
-    setSelection(null); setMilestone(0);
-    change(round => answer(round, null, true));
+  function skip() {
+    if (!session || paused || externallyPaused || inputLocked.current || !ready) return;
+    change(postpone);setSelection(null);setMilestone(0);setDisplayTarget(null);
+    setFeedback('Saved for later. This country stays in review.');playSound('click');
+  }
+  function finishRound() {
+    change(finish);setSelection(null);setMilestone(0);setPaused(false);setDisplayTarget(null);setTransitioning(false);inputLocked.current=false;
   }
   async function exportResult() {
     if (!data || !session || !stats || exporting) return;
@@ -144,8 +147,9 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     if (!data || !session || !stats) return;
     const ids = review ? stats.reviewIds : data.features.filter(f => inScope(f.properties, area, expanded)).map(f => f.properties.id);
     if (!ids.length) return;
+    if(!review)clearLearned();
     inputLocked.current = false; setDisplayTarget(null); setTransitioning(false);
-    setSession(createSession(ids, area.id, expanded, crypto.randomUUID(), review));
+    setSession({...createSession(ids, area.id, expanded, crypto.randomUUID(), review),learnedEpoch:readProgress().learnedEpoch??0});
     playSound('entry');
     setMilestone(0); setSnapshot(undefined); setPreparingCard(false); setShowCard(false); setSelection(null); setPaused(false); setFitRequest(n => n + 1);
     setFeedback(review ? 'Review the places that needed another look.' : '');
@@ -180,7 +184,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
   const complete = session.status === 'complete';
   const nextArea = allAreas[(allAreas.findIndex(a => a.id === area.id) + 1) % allAreas.length];
   const disabled = !ready || paused || externallyPaused || transitioning || !visible;
-  return <section className="quiz-layout" aria-label="Find Countries round" data-round-state={session.status}>
+  return <section className="quiz-layout" aria-label="Find Countries round" data-round-state={session.status}>{confirmation}
     <div className="quiz-map map-stage">
       <button className="atlas-menu-trigger" aria-label="Open menu" onClick={onMenu}>☰</button>
       <div className="live-quiz-map" inert={showCard || preparingCard || paused || !visible} aria-hidden={showCard || preparingCard || paused || !visible ? true : undefined}>
@@ -190,14 +194,14 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
       {!paused && !showCard ? <StreakBanner count={milestone} animated={animateCard.current} /> : null}
       {!complete && (paused || !visible) ? <div className="pause-screen paper"><h2>Take your time.</h2><p>The round is paused.</p><button className="button" onClick={() => setPaused(false)}>Resume</button></div> : null}
       {complete && preparingCard && !showCard ? <div className="result-surface" role="status">Preparing your postcard…</div> : null}
-      {complete && showCard ? <ResultPostcard best={best} area={area} geography={data} expanded={expanded} found={reliefIds} total={session.order.length} score={stats.firstTry} elapsed={session.elapsedMs} reviewCount={stats.reviewIds.length} hints={stats.hints} variant="Find Countries" exporting={exporting} titleRef={cardTitle} image={snapshot} animate={animateCard.current} onReplay={()=>restart()} onReview={()=>restart(true)} onExport={()=>void exportResult()} onExit={onExit} onNext={()=>onNext(nextArea)} onView={()=>setShowCard(false)}/> : null}
+      {complete && showCard ? <ResultPostcard best={best} area={area} geography={data} expanded={expanded} found={reliefIds} total={session.order.length} score={stats.firstTry} elapsed={session.elapsedMs} reviewCount={stats.reviewIds.length} hints={stats.hints} variant="Find Countries" exporting={exporting} titleRef={cardTitle} image={snapshot} animate={animateCard.current} onReplay={requestRestart} onReview={()=>restart(true)} onExport={()=>void exportResult()} onExit={onExit} onNext={()=>onNext(nextArea)} onView={()=>setShowCard(false)}/> : null}
     </div>
     <aside className="quiz-sidebar paper">
-      <div className="round-topbar"><button className="round-back" aria-label="Back to areas" onClick={onExit}>‹</button><div className="clock-readout"><span className="eyebrow">{session.review ? 'Review time' : 'Time'}</span><strong>{hideClock ? '—:—' : formatTime(session.elapsedMs)}</strong>{best != null ? <small>best {formatTime(best)}</small> : null}</div><div className="round-progress"><progress value={answered.length} max={session.order.length} aria-label="Places completed" /><span className="progress-ticks" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${session.order.length}, minmax(0, 1fr))`, gap: session.order.length > 80 ? 0 : 2 }}>{session.order.map(id => <i key={id} style={{ backgroundColor: answered.includes(id) ? places.get(id)?.color : undefined, borderWidth: session.order.length > 80 ? 0 : 1 }} />)}</span><span className="eyebrow">{area.name}</span></div><SoundButton /></div>
-      <div className="question-block" aria-live="polite"><div className="prompt-view-toggle"><ViewButton /></div><span className="eyebrow">{complete ? session.review ? 'Review complete' : 'Map complete' : `${answered.length + 1} of ${session.order.length}`}</span><h1 ref={prompt} tabIndex={-1}>{complete ? stats.perfect ? 'Perfect map!' : 'A little more learned.' : <>Find <PlaceName place={target}/></>}</h1>{session.hintStage > 0 && target ? <CountrySilhouette feature={data.features.find(f => f.properties.id === target.id)!} /> : null}<small>{expanded ? 'Countries & Areas' : 'Countries'}{session.review ? ' · Review' : ''}</small></div>
+      <div className="round-topbar"><button className="round-back" aria-label="Back to areas" onClick={onExit}>‹</button><div className="clock-readout"><span className="eyebrow">{session.review ? 'Review time' : 'Time'}</span><strong>{hideClock ? '—:—' : formatTime(session.elapsedMs)}</strong>{best != null ? <small>best {formatTime(best)}</small> : null}</div><div className="round-progress"><progress value={answered.length} max={session.order.length} aria-label="Places completed" /><span className="progress-ticks" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${session.order.length}, minmax(0, 1fr))`, gap: session.order.length > 80 ? 0 : 2 }}>{session.order.map(id => <i key={id} style={{ backgroundColor: answered.includes(id) ? places.get(id)?.color : undefined, borderWidth: session.order.length > 80 ? 0 : 1 }} />)}</span><span className="eyebrow">{area.name}</span></div><SoundButton />{!complete?<RoundOptions paused={paused} disabled={externallyPaused||!ready||transitioning} onPause={()=>{change(round=>round);setPaused(value=>!value);}} onFinish={finishRound} onRestart={requestRestart}><button onClick={()=>setHideClock(value=>!value)}>{hideClock?'Show timer':'Hide timer'}</button></RoundOptions>:null}</div>
+      <div className="question-block" aria-live="polite"><div className="prompt-view-toggle"><ViewButton /></div><span className="eyebrow">{complete ? session.review ? 'Review complete' : session.ended?'Round ended':'Map complete' : `${answered.length + 1} of ${session.order.length}`}</span><h1 ref={prompt} tabIndex={-1}>{complete ? stats.perfect ? 'Perfect map!' : 'A little more learned.' : <>Find <PlaceName place={target}/></>}</h1>{session.hintStage > 0 && target ? <CountrySilhouette feature={data.features.find(f => f.properties.id === target.id)!} /> : null}<small>{expanded ? 'Countries & Areas' : 'Countries'}{session.review ? ' · Review' : ''}</small></div>
       {feedback || complete ? <p className="round-feedback" role="status">{complete ? `${stats.firstTry} first try without help. ${stats.reviewIds.length ? `${stats.reviewIds.length} places worth another look.` : 'Every place found without help.'}` : feedback}</p> : null}
-      <div className="quiz-actions">{complete ? <><button className="button" onClick={() => restart()}>Play again</button><button className="button button-navy" onClick={() => onNext(nextArea)}>Next map</button><button className="button button-red" onClick={() => setShowCard(true)}>View postcard</button>{stats.reviewIds.length ? <button className="text-action" onClick={() => restart(true)}>Review {stats.reviewIds.length} places</button> : null}</> : <RoundControls mode="find" onHint={revealHint} disabled={disabled || session.hintStage === 2} label={session.hintStage === 0 ? 'Hint' : session.hintStage === 1 ? 'Show it' : 'Shown'}><details className="round-options"><summary>Round options</summary><div><button className="text-action" onClick={event => skip(event.detail === 0)} disabled={disabled}>Reveal & skip</button><button className="text-action" onClick={() => { change(round => round); setPaused(value => !value); }}>{paused ? 'Resume' : 'Pause'}</button><button className="text-action" onClick={() => setHideClock(value => !value)}>{hideClock ? 'Show timer' : 'Hide timer'}</button><button className="text-action" onClick={() => restart()}>Start over</button></div></details></RoundControls>}</div>
-      <div className="answer-lists"><h2>Found {stats.found}</h2>{!stats.found ? <p className="empty-found">None yet</p> : null}<ul>{session.answers.filter(a => !a.skipped).sort((a, b) => (places.get(a.id)?.name ?? '').localeCompare(places.get(b.id)?.name ?? '')).map(a => <li key={a.id}><i className="place-dot" style={{ backgroundColor: places.get(a.id)?.color }} /><PlaceName place={places.get(a.id)}/>{a.hinted ? <small>hint</small> : a.mistakes ? <small>retry</small> : null}</li>)}</ul>{stats.skipped ? <><h2>Revealed {stats.skipped}</h2><ul>{session.answers.filter(a => a.skipped).map(a => <li key={a.id}><i className="place-dot" style={{ backgroundColor: places.get(a.id)?.color }} /><PlaceName place={places.get(a.id)}/></li>)}</ul></> : null}{!complete ? <><h2>Still to find {session.order.length - answered.length}</h2><ul className="remaining-places">{session.order.slice(answered.length).sort((a, b) => (places.get(a)?.name ?? '').localeCompare(places.get(b)?.name ?? '')).map(id => <li key={id}><i className="unfound-dot" /><PlaceName place={places.get(id)}/></li>)}</ul></> : null}</div>
+      <div className="quiz-actions">{complete ? <><button className="button" onClick={requestRestart}>Play again</button><button className="button button-navy" onClick={() => onNext(nextArea)}>Next map</button><button className="button button-red" onClick={() => setShowCard(true)}>View postcard</button>{stats.reviewIds.length ? <button className="text-action" onClick={() => restart(true)}>Review {stats.reviewIds.length} places</button> : null}</> : <RoundControls mode="find" onHint={revealHint} disabled={disabled || session.hintStage === 2} label={session.hintStage === 0 ? 'Hint' : session.hintStage === 1 ? 'Show it' : 'Shown'} onSecondary={skip} secondaryLabel="Skip for now" secondaryDisabled={disabled||session.order.length-answered.length<2}/>}</div>
+      <div className="answer-lists"><h2>Found {stats.found}</h2>{!stats.found ? <p className="empty-found">None yet</p> : null}<ul>{session.answers.filter(a => !a.skipped).sort((a, b) => (places.get(a.id)?.name ?? '').localeCompare(places.get(b.id)?.name ?? '')).map(a => <li key={a.id}><i className="place-dot" style={{ backgroundColor: places.get(a.id)?.color }} /><PlaceName place={places.get(a.id)}/>{session.postponed?.includes(a.id)?<small>skipped</small>:a.hinted ? <small>hint</small> : a.mistakes ? <small>retry</small> : null}</li>)}</ul>{stats.skipped ? <><h2>Revealed {stats.skipped}</h2><ul>{session.answers.filter(a => a.skipped).map(a => <li key={a.id}><i className="place-dot" style={{ backgroundColor: places.get(a.id)?.color }} /><PlaceName place={places.get(a.id)}/></li>)}</ul></> : null}{!complete ? <><h2>Still to find {session.order.length - answered.length}</h2><ul className="remaining-places">{session.order.slice(answered.length).sort((a, b) => (places.get(a)?.name ?? '').localeCompare(places.get(b)?.name ?? '')).map(id => <li key={id}><i className="unfound-dot" /><PlaceName place={places.get(id)}/></li>)}</ul></> : null}</div>
       {saveFailed ? <p className="save-notice" role="status">Progress couldn’t be saved in this browser. You can keep playing.</p> : null}
     </aside>
   </section>;

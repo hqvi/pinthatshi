@@ -4,7 +4,7 @@ Build pinthatshi in understandable, working increments. Explain the change, chec
 
 ## Git policy
 
-The owner’s instruction on 20 November 2026 supersedes the earlier push-each-checkpoint workflow:
+The owner explicitly authorized the 8 December 2026 round-controls checkpoint to be committed and pushed for phone testing. Use the review branch and Vercel preview; do not merge into main without approval. The earlier default remains applicable when no later push authorization exists:
 
 - Commit completed work locally.
 - Do not push after prompts, checkpoints, alpha releases, or ordinary polish passes.
