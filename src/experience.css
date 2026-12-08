@@ -420,7 +420,7 @@ button:disabled, .button:disabled {
 .round-topbar .round-progress { margin-left:auto; max-width:none; padding-right:16px; }
 .round-topbar > .sound-control { width:45px; min-width:45px; height:45px; }
 .round-topbar .progress-ticks { justify-content:end; }
-.scope-settings p { margin-bottom:0; font-size:18px; }
+.scope-settings p { margin-bottom:0; font-size:18px; border-top:0; }
 .interactive-atlas[data-mode="quiz"][data-interaction="typing"] .maplibregl-canvas { cursor:var(--map-pin); }
 @media(max-width:760px) { .clock-readout { min-width:104px; padding:4px 8px; } .map-view-toggle { top:10px; right:10px; } .map-view-toggle .view-control { width:132px; } }
 

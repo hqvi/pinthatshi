@@ -22,4 +22,5 @@ $globe=Join-Path $docs 'globe-map-style.png'
 Copy-Item -LiteralPath $globe -Destination (Join-Path $assets 'globe-map-style.png') -Force
 Export-PixelSvg $globe (Join-Path $docs 'globe-map-style.svg')
 Scale-Pixels $globe (Join-Path $docs 'globe-map-style-preview-4x.png') 64 64
+Copy-Item -LiteralPath (Join-Path $docs 'map-icon-reference.png') -Destination (Join-Path $assets 'map-icon-reference.png') -Force
 Compress-Archive -Path (Join-Path $docs '*') -DestinationPath (Join-Path $root 'docs/pixel-sprites.zip') -Force
