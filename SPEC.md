@@ -592,3 +592,8 @@ These rules supersede earlier reveal/skip, replay and fastest-time descriptions 
 Explicit Start again / Restart / Play again confirms and clears Learned for the entire atlas, retaining records and other saves. Review never triggers that reset. One clean Best requires a complete normal full-scope round with no hints, mistakes, skips or reveals. Keep unverifiable historical records stored without labeling them clean. Invalid, duplicate and out-of-scope typing stays forgiving. Current country modes share these controls; future subjects must reuse the contract without building those subjects in this change.
 
 Production cursor-trail detection compares the imported airplane asset URL, including Vite-inlined data URLs. Mouse/fine-pointer and reduced-motion restrictions remain. User-edited sprites are unchanged.
+
+
+### Mobile typing correction — 9 December 2026
+
+Remove restart confirmation per owner instruction; reset Learned immediately and retain records. Short labels use Skip and Finish. Mobile typing focus hides header/prompt, retains map/silhouette and a compact input/action dock fitted to visualViewport height and offset. Do not auto-focus mobile inputs on entering a round or changing targets. Footer actions preserve input focus while typing. Remove the red input focus ring across screen sizes; retain field border and caret.

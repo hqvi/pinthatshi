@@ -1,5 +1,4 @@
 import { RoundOptions } from './RoundOptions';
-import { useRestartConfirmation } from './RestartConfirmation';
 import { ViewButton } from './ViewButton';
 import { PlaceName } from './PlaceName';
 import { RoundControls } from './RoundControls';
@@ -40,7 +39,8 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
   const [saveFailed, setSaveFailed] = useState(false);
   const [showCard,setShowCard]=useState(true);
   const [exporting, setExporting] = useState(false);
-  const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.visualViewport?.height ?? window.innerHeight }));
+  const [typing, setTyping] = useState(false);
+  const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.visualViewport?.height ?? window.innerHeight, top: window.visualViewport?.offsetTop ?? 0 }));
   const input = useRef<HTMLInputElement>(null);
   const composing = useRef(false);
   const resultTitle = useRef<HTMLHeadingElement>(null);
@@ -53,9 +53,9 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
   const title = variants.find(item => item.id === variant)!.name;
 
   useEffect(() => {
-    const resize = () => setViewport({ width: window.innerWidth, height: window.visualViewport?.height ?? window.innerHeight });
-    window.addEventListener('resize', resize); window.visualViewport?.addEventListener('resize', resize);
-    return () => { window.removeEventListener('resize', resize); window.visualViewport?.removeEventListener('resize', resize); };
+    const resize = () => setViewport({ width: window.innerWidth, height: window.visualViewport?.height ?? window.innerHeight, top: window.visualViewport?.offsetTop ?? 0 });
+    window.addEventListener('resize', resize); window.visualViewport?.addEventListener('resize', resize); window.visualViewport?.addEventListener('scroll', resize);
+    return () => { window.removeEventListener('resize', resize); window.visualViewport?.removeEventListener('resize', resize); window.visualViewport?.removeEventListener('scroll', resize); };
   }, []);
 
   useEffect(() => {
@@ -105,7 +105,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
     resultTitle.current?.focus({ preventScroll: true });
   }, [complete]);
 
-  useEffect(() => { if (targetId) { setHintDepth(round?.hintDepths?.[targetId]??0); setAnswer(''); input.current?.focus({ preventScroll: true }); } }, [targetId, ready]);
+  useEffect(() => { if (targetId) { setHintDepth(round?.hintDepths?.[targetId]??0); setAnswer(''); if(window.innerWidth>=900)input.current?.focus({ preventScroll: true }); } }, [targetId, ready]);
   function submit(text: string, explicit = false) {
     if (!round || !data || complete || confirming.current || paused || externallyPaused || !ready) return;
     const match = data.features.find(feature => acceptsAnswer(feature.properties, text));
@@ -147,7 +147,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
     setRound(current => current ? { ...current, hints: current.hints + 1, hintDepths:{...current.hintDepths,[target.properties.id]:hintDepth+1}, missed: [...new Set([...current.missed, target.properties.id])] } : current);
     setHintDepth(value => value + 1);
     setFeedback(hintDepth === 1 ? `It’s ${target.properties.name}. Type the name to continue.` : `Starts with “${target.properties.name.slice(0, Math.min(3, target.properties.name.length))}…”`);
-    playSound('hint'); input.current?.focus();
+    playSound('hint'); if(window.innerWidth>=900)input.current?.focus({preventScroll:true});
   }
   useEffect(() => {
     const keyboard = (event: KeyboardEvent) => {
@@ -157,15 +157,15 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
     document.addEventListener('keydown', keyboard);
     return () => document.removeEventListener('keydown', keyboard);
   });
-  const {requestRestart,confirmation}=useRestartConfirmation(()=>restart());
+  const requestRestart=()=>restart();
   function finishRound(){setRound(current=>current?finishTyped(current):current);setPaused(false);setShowCard(true);setFeedback('Round ended. Unfinished countries are ready for review.');}
   function skip(){if(paused||externallyPaused||!ready||confirmedId)return;setRound(current=>current?postponeTyped(current):current);setFeedback('Saved for later. This country stays in review.');setAnswer('');playSound('click');}
-  if (!round || !data) return <section className="quiz-loading"><h1>{title}</h1><p role="status">{failed ? 'The atlas could not load.' : 'Unfolding your atlas…'}</p>{failed ? <button onClick={() => setAttempt(value => value + 1)}>Retry</button> : null}<button onClick={onExit}>Back to scopes</button></section>;
+  if (!round || !data) return <section className="quiz-loading"><h1>{viewport.width<900&&variant==='highlight'?'Name this country':title}</h1><p role="status">{failed ? 'The atlas could not load.' : 'Unfolding your atlas…'}</p>{failed ? <button onClick={() => setAttempt(value => value + 1)}>Retry</button> : null}<button onClick={onExit}>Back to scopes</button></section>;
   const places = new Map(data.features.map(feature => [feature.properties.id, feature.properties]));
   const chain = targetId && !confirmedId && round.missed.includes(targetId) ? 0 : answerStreak(round.found.slice(round.streakStart??0),round.missed);
   function restart(review = false) { if(!round||!data)return;if(!review)clearLearned();setShowCard(true); setLastNamedId(undefined);setFitRequest(n=>n+1);confirming.current=false;setConfirmedId(undefined); setRound(freshRound(review ? round.missed : data.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id), review)); setFeedback(''); setAnswer(''); setPaused(false);setHintDepth(0); }
-  const answerForm = <form className="country-answer paper" onSubmit={event => { event.preventDefault(); if (!composing.current) submit(answer, true); }}><label htmlFor="country-answer">{variant === 'all' ? 'Name any country in this scope' : 'Name this country'}</label><div><input readOnly={!!confirmedId} className={confirmedId ? 'answer-confirmed' : undefined} ref={input} id="country-answer" value={answer} autoComplete="off" autoCapitalize="words" spellCheck={false} enterKeyHint="done" disabled={paused || externallyPaused || !ready} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={event => { composing.current = false; submit(event.currentTarget.value); }} onChange={event => { setAnswer(event.target.value); if (!composing.current) submit(event.target.value); }} /><button type="submit" disabled={paused || externallyPaused || !ready || !!confirmedId}>Enter ↵</button></div></form>;
-  return <section className={`quiz-layout typing-layout${viewport.width < 900 && viewport.height < 600 ? ' compact-input' : ''}`} style={{ '--visible-height': `${viewport.height}px` } as React.CSSProperties} data-variant={variant} aria-label={`${title} round`} data-round-state={complete ? 'complete' : 'playing'}>{confirmation}
+  const answerForm = <form className="country-answer paper" onSubmit={event => { event.preventDefault(); if (!composing.current) submit(answer, true); }}><label htmlFor="country-answer">{variant === 'all' ? 'Name any country in this scope' : 'Name this country'}</label><div><input readOnly={!!confirmedId} className={confirmedId ? 'answer-confirmed' : undefined} ref={input} onFocus={()=>setTyping(true)} onBlur={()=>setTyping(false)} id="country-answer" value={answer} autoComplete="off" autoCapitalize="words" spellCheck={false} enterKeyHint="done" disabled={paused || externallyPaused || !ready} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={event => { composing.current = false; submit(event.currentTarget.value); }} onChange={event => { setAnswer(event.target.value); if (!composing.current) submit(event.target.value); }} /><button type="submit" disabled={paused || externallyPaused || !ready || !!confirmedId}>Enter ↵</button></div></form>;
+  return <section className={`quiz-layout typing-layout${viewport.width < 900 && viewport.height < 600 ? ' compact-input' : ''}${typing && viewport.width < 900 && !complete ? ' keyboard-active' : ''}`} style={{ '--visible-height': `${viewport.height}px`, '--viewport-top': `${viewport.top}px` } as React.CSSProperties} data-variant={variant} aria-label={`${title} round`} data-round-state={complete ? 'complete' : 'playing'}>
     <div className="quiz-map map-stage">
       <button className="atlas-menu-trigger" aria-label="Open menu" onClick={onMenu}>☰</button>
       <StreakBanner count={!complete && isMilestone(chain) ? chain : 0} />
@@ -175,9 +175,9 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
       {paused ? <div className="pause-screen paper"><h2>The round is paused.</h2><button className="button" onClick={() => setPaused(false)}>Resume</button></div> : null}
     </div>
     <aside className="quiz-sidebar paper"><div className="round-topbar"><button className="round-back" aria-label="Back to areas" onClick={onExit}>‹</button><div className="clock-readout"><span>Time</span><strong>{formatTime(round.elapsed)}</strong>{best != null ? <small>best {formatTime(best)}</small> : null}</div><div className="round-progress"><span className="eyebrow">{area.name}</span></div><SoundButton />{!complete?<RoundOptions paused={paused} disabled={externallyPaused||!ready||!!confirmedId} onPause={()=>setPaused(value=>!value)} onFinish={finishRound} onRestart={requestRestart}/>:null}</div>
-      <div className="question-block">{variant !== 'outline' ? <div className="prompt-view-toggle"><ViewButton /></div> : null}<span className="eyebrow">{area.name} · {round.review ? 'Review' : `${round.found.length} / ${round.order.length}`}</span><h1>{title}</h1><progress value={round.found.length} max={round.order.length} aria-label="Countries found" /><small>{expanded ? 'Countries & territories' : 'Countries only'}</small></div>
+      <div className="question-block">{variant !== 'outline' ? <div className="prompt-view-toggle"><ViewButton /></div> : null}<span className="eyebrow">{area.name} · {round.review ? 'Review' : `${round.found.length} / ${round.order.length}`}</span><h1>{viewport.width<900&&variant==='highlight'?'Name this country':title}</h1><progress value={round.found.length} max={round.order.length} aria-label="Countries found" /><small>{expanded ? 'Countries & territories' : 'Countries only'}</small></div>
       <p className="round-feedback" role="status">{feedback || (variant === 'all' ? 'Type countries in any order.' : variant === 'highlight' ? 'Name the country outlined in green. Zoom out for context.' : 'Name the country from its outline.')}</p>
-      <div className="quiz-actions">{!complete && feedback ? <p className="mobile-answer-feedback" role="status">{feedback}</p> : null}{!complete && viewport.width < 900 ? answerForm : null}{complete ? <button className="button" onClick={()=>setShowCard(true)}>View postcard</button> : <RoundControls mode={variant} onHint={hint} disabled={paused || externallyPaused || !ready || !!confirmedId || hintDepth >= 2} label={hintDepth === 0 ? 'Hint' : hintDepth === 1 ? 'Show name' : 'Shown'} onSecondary={variant==='all'?finishRound:skip} secondaryLabel={variant==='all'?'Finish round':'Skip for now'} secondaryDisabled={paused||externallyPaused||!ready||!!confirmedId||variant!=='all'&&round.order.length-round.found.length<2}/>}</div>
+      <div className="quiz-actions">{!complete && feedback ? <p className="mobile-answer-feedback" role="status">{feedback}</p> : null}{!complete && viewport.width < 900 ? answerForm : null}{complete ? <button className="button" onClick={()=>setShowCard(true)}>View postcard</button> : <RoundControls mode={variant} onHint={hint} disabled={paused || externallyPaused || !ready || !!confirmedId || hintDepth >= 2} label={hintDepth === 0 ? 'Hint' : hintDepth === 1 ? 'Show name' : 'Shown'} onSecondary={variant==='all'?finishRound:skip} secondaryLabel={variant==='all'?'Finish':'Skip'} secondaryDisabled={paused||externallyPaused||!ready||!!confirmedId||variant!=='all'&&round.order.length-round.found.length<2}/>}</div>
       <div className="answer-lists"><h2>Found {round.found.length}</h2><ul>{[...round.found].sort((a,b) => places.get(a)!.name.localeCompare(places.get(b)!.name)).map(id => <li key={id}><PlaceName place={places.get(id)}/></li>)}</ul><h2>Still to find {round.order.length - round.found.length}</h2><p>{complete ? round.found.length === round.order.length ? 'Every country found.' : 'The remaining countries are ready for review.' : variant === 'all' ? 'Recall the remaining countries from memory.' : 'Keep going, one country at a time.'}</p>{complete ? <ul>{round.order.filter(id => !round.found.includes(id)).map(id => <li key={id}><PlaceName place={places.get(id)}/></li>)}</ul> : null}</div>
       {saveFailed ? <p role="status">Progress could not save. You can keep playing.</p> : null}
     </aside>

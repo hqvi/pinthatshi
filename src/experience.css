@@ -778,3 +778,21 @@ button:disabled, .button:disabled {
  .screen-play .restart-confirmation-actions { flex-direction:column; }
 }
 @media(max-width:899px) and (max-height:520px) { .screen-play .round-action-row .secondary-round-action { height:40px;min-height:40px; } }
+
+/* Keep focus quiet and mobile actions inside the visible keyboard viewport. */
+.country-answer input:focus,.country-answer input:focus-visible { outline:none;box-shadow:none;border-color:var(--ink); }
+.round-action-row .secondary-round-action { white-space:nowrap; }
+@media(max-width:899px) {
+ .screen-play .round-action-row { grid-template-columns:1fr 1fr;gap:6px;align-items:stretch; }
+ .screen-play .round-action-row .button { height:44px!important;min-height:44px!important;padding:4px 8px!important;line-height:1!important;letter-spacing:.05em;display:flex;align-items:center;justify-content:center; }
+ .screen-play .typing-layout { position:fixed;top:calc(var(--viewport-top,0px) + 8px);left:8px;right:8px;width:auto;height:calc(var(--visible-height) - 16px)!important;max-height:none; }
+ .screen-play .typing-layout.keyboard-active { grid-template-rows:minmax(0,1fr) auto!important; }
+ .screen-play .keyboard-active .round-topbar,.screen-play .keyboard-active .question-block { display:none!important; }
+ .screen-play .quiz-layout.keyboard-active .quiz-map { grid-row:1!important; }
+ .screen-play .keyboard-active .quiz-actions { grid-row:2!important;padding:6px;gap:5px;padding-bottom:max(6px,env(safe-area-inset-bottom)); }
+ .screen-play .keyboard-active .mobile-answer-feedback { font-size:15px;line-height:17px;max-height:34px;overflow:auto; }
+ .screen-play .keyboard-active .country-answer > div { grid-template-columns:minmax(0,1fr) 58px;gap:6px; }
+ .screen-play .keyboard-active .country-answer input { font-size:18px; }
+ .screen-play .keyboard-active .outline-stage { padding:12px; }
+ .screen-play .keyboard-active .outline-stage .hint-silhouette { height:90%;width:90%; }
+}

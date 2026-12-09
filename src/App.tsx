@@ -1,4 +1,3 @@
-import { useRestartConfirmation } from './components/RestartConfirmation';
 import { AirplaneTrail } from './components/AirplaneTrail';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AtlasMap } from './components/AtlasMap';
@@ -91,7 +90,7 @@ export function App() {
   const navigate = (screen: Screen) => updateRoute({ ...route, screen });
   const selectPlace = (place: Place | null) => setSelection(previous => place ? { place, focus: false, revision: (previous?.revision ?? 0) + 1 } : null);
   const startRound = (fresh: boolean, area = route.area) => { if (fresh) { if (route.variant === 'find') clearRound(area.id, route.expanded); else clearTypedRound(route.variant,area.id,route.expanded); } playSound('entry'); updateRoute({ ...route, area, screen: 'play' }); };
-  const {requestRestart:restartScope,confirmation:restartConfirmation}=useRestartConfirmation(()=>{clearLearned();startRound(true,inPlay?.area??route.area);});
+  const restartScope=()=>{clearLearned();startRound(true,inPlay?.area??route.area);};
   const candidates = [route.area, ...allAreas.filter(area => area.id !== route.area.id)];
   const inPlay = candidates.map(area => {
     if (route.variant !== 'find') { const save = typedCardProgress(route.variant,area.id,route.expanded); return save.resume ? {area,found:save.found,total:save.total} : null; }
@@ -110,7 +109,7 @@ export function App() {
       onSelect={selected => startRound(false, selected)} />;
   };
 
-  return <div className="game-shell" data-variant={route.variant}>{restartConfirmation}<AirplaneTrail/>
+  return <div className="game-shell" data-variant={route.variant}><AirplaneTrail/>
     <a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('h1[tabindex]')?.focus(); }}>Skip to content</a>
     <main id="main-content" data-variant={route.variant} className={`atlas-book screen-${route.screen}`}>
       {route.screen === 'home' ? <HomeScreen onLearn={() => navigate('games')} onMenu={() => setOverlay('menu')} onHelp={() => setOverlay('help')} /> : route.screen === 'games' ? <CountryVariants geography={geography} onBack={() => navigate('home')} onChoose={variant => updateRoute({ ...route, variant, screen: 'areas' })} /> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening your country game…</p>}>{route.variant !== 'find' ? <TypingCountries onNext={area=>startRound(true,area)} onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} key={`${route.variant}:${route.area.id}:${route.expanded}`} variant={route.variant} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} /> : <FindCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} easySelection={true} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} />}</Suspense> : <section className="area-layout" aria-labelledby="areas-title">
