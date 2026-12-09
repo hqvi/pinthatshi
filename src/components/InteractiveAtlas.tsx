@@ -25,7 +25,7 @@ import { scopeColors } from '../map/palette';
 import { addMapDetails } from '../map/details';
 import { Compass } from './Compass';
 import { useAtlasView, ViewButton } from './ViewButton';
-import pinCursor from '../assets/controls/pinthatshi-pin-master.png';
+import pinCursor from '../assets/controls/pinthatshi-pin-64.png';
 import { pickSmallPlace } from '../map/selection';
 
 export type Selection = { place: Place; focus: boolean; revision: number } | null;
@@ -39,6 +39,12 @@ function fitHighlight(map:LibreMap,feature:Geography['features'][number],animate
 }
 
 setWorkerUrl(workerUrl);
+function fitRecall(map:LibreMap,feature:Geography['features'][number],animated:boolean) {
+    const [w,s,e,n]=shapeMetrics(feature).bounds,cx=(w+e)/2,cy=(s+n)/2;
+    const dx=Math.max(6,(e-w)*1.1),dy=Math.max(4,(n-s)*1.1);
+    map.fitBounds([[cx-dx,Math.max(-85,cy-dy)],[cx+dx,Math.min(85,cy+dy)]],{padding:{top:map.getContainer().clientHeight*.12,bottom:map.getContainer().clientHeight*(map.getContainer().clientWidth<900?.12:.24),left:map.getContainer().clientWidth*.1,right:map.getContainer().clientWidth*.1},maxZoom:4.5,duration:animated&&duration()?550:0});
+}
+
 const style: StyleSpecification = { version: 8, projection: { type: 'vertical-perspective' }, light: { anchor: 'viewport', color: '#fff2d7', intensity: .48, position: [1.4, 310, 42] }, sources: {}, layers: [{ id: 'water', type: 'background', paint: { 'background-color': '#a9c3c9' } }] };
 const duration = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350;
 
@@ -87,8 +93,8 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
   const gridCanvas = useRef<HTMLCanvasElement>(null);
   const [mapInstance, setMapInstance] = useState<LibreMap | null>(null);
   const [tilesFailed, setTilesFailed] = useState(false);
-  const latest = useRef({ highlightedId, interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot });
-  latest.current = { highlightedId, interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot };
+  const latest = useRef({ focusId, highlightedId, interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot });
+  latest.current = { focusId, highlightedId, interaction, background, area, expanded, onSelect, easySelection, mode, answered, wrong, targetId, hintId, complete, onReady, onSnapshot };
   const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
   const [keyboardName, setKeyboardName] = useState('');
@@ -105,7 +111,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
       if (disposed || !container.current) return;
       dataRef.current = data;
       try {
-        map = new LibreMap({ container: container.current, style, center: [0, 15], zoom: 1, minZoom: -1, maxZoom: 12, attributionControl: false, doubleClickZoom: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, cooperativeGestures: false, canvasContextAttributes: { preserveDrawingBuffer: capture, antialias: true } });
+        map = new LibreMap({ container: container.current, style:{...style,projection:{type:view==='map'?'mercator':'vertical-perspective'}}, pixelRatio:Math.min(devicePixelRatio||1,window.innerWidth<900?2:3), center: [0, 15], zoom: 1, minZoom: -1, maxZoom: 12, attributionControl: false, doubleClickZoom: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, cooperativeGestures: false, canvasContextAttributes: { preserveDrawingBuffer: capture, antialias: true } });
         mapRef.current = map; setMapInstance(map);
         const atlas = map;
         atlas.touchZoomRotate.disableRotation();
@@ -255,7 +261,9 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           if (latest.current.highlightedId) atlas.stop();
           atlas.resize();
           const highlighted=dataRef.current?.features.find(f=>f.properties.id===latest.current.highlightedId);
+          const recalled=dataRef.current?.features.find(f=>f.properties.id===latest.current.focusId);
           if(highlighted)fitHighlight(atlas,highlighted,false);
+          else if(recalled)fitRecall(atlas,recalled,false);
           else if (latest.current.background) fitArea(atlas, latest.current.area, false, dataRef.current, latest.current.expanded, true);
           updateGrid();
         });
@@ -341,9 +349,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
   useEffect(()=>{
     const map=mapRef.current,feature=dataRef.current?.features.find(f=>f.properties.id===focusId);
     if(phase!=='ready'||!map||!feature)return;
-    const [w,s,e,n]=shapeMetrics(feature).bounds,cx=(w+e)/2,cy=(s+n)/2;
-    const dx=Math.max(6,(e-w)*1.1),dy=Math.max(4,(n-s)*1.1);
-    map.fitBounds([[cx-dx,Math.max(-85,cy-dy)],[cx+dx,Math.min(85,cy+dy)]],{padding:{top:60,bottom:150,left:50,right:50},maxZoom:4.5,duration:duration()?550:0});
+    fitRecall(map,feature,true);
   },[focusId,phase,view]);
 
   useEffect(() => {
@@ -369,7 +375,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     return () => { marker.remove(); };
   }, [selection, phase, area, expanded]);
 
-  return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${interaction === 'typing' ? highlightCursor : pinCursor}") ${interaction === 'typing' ? 24 : 48} ${interaction === 'typing' ? 34 : 76}, crosshair` } as React.CSSProperties}>
+  return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${interaction === 'typing' ? highlightCursor : pinCursor}") ${interaction === 'typing' ? 24 : 32} ${interaction === 'typing' ? 34 : 51}, crosshair` } as React.CSSProperties}>
     <div className="map-canvas" ref={container} />
     <span className="map-keyboard-status" role="status">{keyboardName}</span>
     <canvas ref={gridCanvas} className="coordinate-grid" aria-hidden="true" />

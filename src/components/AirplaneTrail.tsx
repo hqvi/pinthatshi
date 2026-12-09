@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import airplaneCursor from '../assets/controls/airplane-cursor-48.png';
+import airplaneCursor from '../assets/controls/airplane-cursor-40.png';
 
 /** The native pixel cursor stays sharp; only its short paper-flight trail animates. */
 export function AirplaneTrail() {
@@ -12,7 +12,7 @@ export function AirplaneTrail() {
     const paint=()=>{
       frame=0;const now=performance.now();while(points.length&&now-points[0].time>180)points.shift();
       ink.clearRect(0,0,element.width,element.height);
-      if(points.length>2){ink.beginPath();points.slice(0,-1).forEach((p,i)=>i?ink.lineTo(p.x+20,p.y+22):ink.moveTo(p.x+20,p.y+22));ink.strokeStyle='#5e513a88';ink.lineWidth=1.5;ink.setLineDash([4,5]);ink.stroke();}
+      if(points.length>2){ink.beginPath();points.slice(0,-1).forEach((p,i)=>i?ink.lineTo(p.x+16,p.y+18):ink.moveTo(p.x+16,p.y+18));ink.strokeStyle='#5e513a88';ink.lineWidth=1.5;ink.setLineDash([4,5]);ink.stroke();}
       if(points.length)frame=requestAnimationFrame(paint);
     };
     const resize=()=>{element.width=innerWidth;element.height=innerHeight;};resize();

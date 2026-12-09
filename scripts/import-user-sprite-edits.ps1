@@ -14,6 +14,8 @@ function Export-PixelSvg($inputPath,$outputPath){
 $pin=Join-Path $docs 'pinthatshi-pin-preview-4x.png'
 Copy-Item -LiteralPath $pin -Destination (Join-Path $assets 'pinthatshi-pin-master.png') -Force
 Scale-Pixels $pin (Join-Path $assets 'pinthatshi-pin-48.png') 48 48
+Scale-Pixels $pin (Join-Path $assets 'pinthatshi-pin-64.png') 64 64
+Scale-Pixels (Join-Path $assets 'airplane-cursor-48.png') (Join-Path $assets 'airplane-cursor-40.png') 40 40
 Scale-Pixels $pin (Join-Path $assets 'pinthatshi-pin.png') 24 24
 Copy-Item -LiteralPath (Join-Path $assets 'pinthatshi-pin.png') -Destination (Join-Path $docs 'pinthatshi-pin.png') -Force
 Export-PixelSvg $pin (Join-Path $docs 'pinthatshi-pin-master.svg')

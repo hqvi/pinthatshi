@@ -431,11 +431,11 @@ button:disabled, .button:disabled {
 /* Pixel chart ink and cursors apply throughout the selected game's journey. */
 :root { --paper-texture:url('./assets/chart-grain.svg'); }
 .map-stage::after,.expedition-map::after,.home-atlas::after { opacity:.8; }
-.game-shell,.atlas-book { --game-cursor:url('./assets/controls/pinthatshi-pin-master.png') 48 76, crosshair; }
+.game-shell,.atlas-book { --game-cursor:url('./assets/controls/pinthatshi-pin-64.png') 32 51, crosshair; }
 .game-shell[data-variant="highlight"],.atlas-book[data-variant="highlight"],[data-cursor-variant="highlight"] { --game-cursor:url('./assets/controls/farflung-pin-48.png') 24 34, crosshair; }
 .game-shell[data-variant="outline"],.atlas-book[data-variant="outline"],[data-cursor-variant="outline"] { --game-cursor:url('./assets/controls/outline-cursor-48.png') 24 40, crosshair; }
 .game-shell[data-variant="all"],.atlas-book[data-variant="all"],[data-cursor-variant="all"] { --game-cursor:url('./assets/controls/all-cursor-48.png') 20 20, crosshair; }
-[data-cursor-variant="find"] { --game-cursor:url('./assets/controls/pinthatshi-pin-master.png') 48 76, crosshair; }
+[data-cursor-variant="find"] { --game-cursor:url('./assets/controls/pinthatshi-pin-64.png') 32 51, crosshair; }
 .atlas-book,.atlas-book button,.atlas-book a,.atlas-book canvas.maplibregl-canvas,.atlas-book .outline-stage,.atlas-book .variant-choice * { cursor:var(--game-cursor)!important; }
 .atlas-book input[type="text"],.atlas-book input:not([type]) { cursor:text; }
 .atlas-book canvas.maplibregl-canvas.map-dragging { cursor:grabbing!important; }
@@ -444,7 +444,7 @@ button:disabled, .button:disabled {
 
 .map-stage::after,.expedition-map::after,.home-atlas::after { background-size:128px 128px; image-rendering:pixelated; }
 
-.game-shell { --ui-cursor:url('./assets/controls/airplane-cursor-48.png') 6 6, default; }
+.game-shell { --ui-cursor:url('./assets/controls/airplane-cursor-40.png') 5 5, default; }
 .game-shell,.atlas-book,.atlas-book button,.atlas-book a,.atlas-book canvas.maplibregl-canvas,.atlas-book .variant-choice *,.game-shell .atlas-dialog,.game-shell .atlas-dialog button,.game-shell .atlas-dialog a { cursor:var(--ui-cursor)!important; }
 .screen-areas .interactive-atlas canvas.maplibregl-canvas,.screen-play .interactive-atlas canvas.maplibregl-canvas,.screen-play .outline-stage { cursor:var(--game-cursor)!important; }
 .atlas-book input,.atlas-book textarea { cursor:text!important; }
@@ -574,7 +574,7 @@ button:disabled, .button:disabled {
 .simple-preview.preview-highlight .hint-silhouette path { fill:#ecdfb9;stroke:#387a43;stroke-width:3; }
 .simple-preview .preview-pin { position:absolute;left:42%;top:34%;image-rendering:pixelated; }
 .simple-preview .preview-passport { image-rendering:pixelated;width:36px;height:48px; }
-.postcard-stage button { cursor:url('./assets/controls/airplane-cursor-48.png') 6 6,pointer; }
+.postcard-stage button { cursor:url('./assets/controls/airplane-cursor-40.png') 5 5,pointer; }
 .postcard-stage { padding:55px 9vw; }
 .print-sheet { width:min(100%,1000px,calc((100svh - 180px)*1.45));container-type:inline-size; }
 .postcard-stage .result-postcard h2 { font-size:clamp(26px,7cqw,76px); }
@@ -837,3 +837,17 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 }
 
 .expedition-links .handwritten { font:26px/1 Yellowtail,cursive; }
+
+/* Keep decorated home buttons in their original, readable layout. */
+.expedition-links .atlas-ticket span { background:none;padding:0;transform:none; }
+.expedition-links .help-ticket small { display:none; }
+.expedition-links .help-ticket::after { right:5px;top:5px;width:9px;height:12px; }
+@media(max-width:899px) {
+ .map-view-toggle,.prompt-view-toggle { display:none!important; }
+ .screen-play .question-block { padding-right:12px; }
+ .expedition-links { grid-template-columns:minmax(0,1fr);gap:8px; }
+ .expedition-links button { height:48px;min-height:48px;white-space:nowrap;font-size:17px; }
+ .expedition-links .atlas-ticket span { white-space:nowrap; }
+ .expedition-links .handwritten { font-size:25px; }
+ .expedition-dock { box-sizing:border-box; }
+}

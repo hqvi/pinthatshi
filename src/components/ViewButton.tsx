@@ -12,12 +12,14 @@ let current = readView();
 function subscribe(callback: () => void) {
   const storage = () => { current = readView(); callback(); };
   window.addEventListener(event, callback);
+  window.addEventListener('resize', callback);
   window.addEventListener('storage', storage);
-  return () => { window.removeEventListener(event, callback); window.removeEventListener('storage', storage); };
+  return () => { window.removeEventListener(event, callback); window.removeEventListener('resize', callback); window.removeEventListener('storage', storage); };
 }
-export function useAtlasView() { return useSyncExternalStore(subscribe, () => current); }
+export function useAtlasView() { return useSyncExternalStore(subscribe, () => window.innerWidth<900?'map':current); }
 export function ViewButton() {
   const view = useAtlasView();
+  if(window.innerWidth<900)return null;
   return <button className="view-control" aria-label={`Switch to ${view === 'globe' ? '2D map' : '3D globe'}`} onClick={() => {
     current = view === 'globe' ? 'map' : 'globe';
     try { localStorage.setItem(event, current); } catch { /* Keep the preference for this visit. */ }

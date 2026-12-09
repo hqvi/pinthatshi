@@ -19,3 +19,5 @@ The supplied map reference is now displayed smaller (40×28) with nearest-neighb
 - Run `powershell -File scripts/import-user-sprite-edits.ps1` from the repository to apply future edits to those two masters. The original creation/export scripts are reference generators and can overwrite regenerated art; use this importer for your edited masters.
 
 9 December: the live Find cursor now imports the untouched 96px master directly (hotspot 48,76), avoiding the detail loss of the former 48px derivative. The master PNG is unchanged; smaller legacy derivatives are retained for compatibility only.
+
+Correction: Find now uses a 64px nearest-neighbor derivative of the untouched 96px master, hotspot 32,51. The airplane uses a 40px derivative of its 48px source, hotspot 5,5. The importer refreshes both display assets without redrawing either master.

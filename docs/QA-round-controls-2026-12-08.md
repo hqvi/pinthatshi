@@ -19,3 +19,8 @@ Browser checked Outline and Highlight at 375×420 and 320×360, and Name All at 
 ## Further phone polish — 9 December
 
 Reviewed the supplied 92-second recording with 12-second samples. Browser verified 320px picker cards and Difficulty inset, Highlight after 375×400 resize with its border attached and Lock in visible, full Central Asia Name All completion with Perfect stamp and final 5/5 accessible score, postcard at 375×812, and distinct Country Atlas / Field Guide home actions. No browser console errors observed. Master and runtime pin PNG SHA256 match; native master now drives the cursor instead of the reduced derivative. 66 tests pass. Reduced-motion branches preserve final score without counting animation. Real handset keyboard pan still requires device confirmation; visuals are reference-inspired, not certified pixel-identical to Farflung.
+
+
+## Flat phone correction — 9 December
+
+At 320×640 Home, shortcut labels fit without overflow and the atlas reports map view. At 375×380 Name All, no view controls are rendered; accepted Namibia and Botswana moved the map center from 18.49,-23.61 to 24.67,-22.68 and zoom from 2.10 to 2.52, with map/input/actions visible and no console errors. Source pin master remains unchanged. Native keyboard and handset FPS remain device-test limits.
