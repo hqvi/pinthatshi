@@ -89,6 +89,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LibreMap | null>(null);
   const dataRef = useRef<Geography | null>(null);
+  const unresolvedIds=useRef<string[]>([]);
   const overlay = useRef<HTMLCanvasElement>(null);
   const feedbackCanvas = useRef<HTMLCanvasElement>(null);
   const gridCanvas = useRef<HTMLCanvasElement>(null);
@@ -137,7 +138,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           if (zoomOutButton.current) zoomOutButton.current.disabled = atlas.getZoom() <= atlas.getMinZoom() + .01;
 
           if (gridCanvas.current) { if (atlas.getProjection()?.type === 'mercator') paintFlatGrid(gridCanvas.current, atlas); else paintGlobeFrame(gridCanvas.current, atlas); }
-          if (overlay.current) paintResolved(overlay.current, atlas, dataRef.current ?? data, latest.current.answered, latest.current.complete, feedbackBounds(atlas,data,latest.current.wrong ?? null,latest.current.targetId,!!latest.current.hintId),latest.current.highlightedId);
+          if (overlay.current) paintResolved(overlay.current, atlas, dataRef.current ?? data, latest.current.answered, latest.current.complete, feedbackBounds(atlas,data,latest.current.wrong ?? null,latest.current.targetId,!!latest.current.hintId),latest.current.highlightedId, unresolvedIds.current);
           if (feedbackCanvas.current) paintArrow(feedbackCanvas.current, atlas, data, latest.current.wrong ?? null, latest.current.targetId, !!latest.current.hintId);
           if (container.current) {
             container.current.parentElement!.dataset.mapZoom = atlas.getZoom().toFixed(2);
@@ -261,7 +262,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           // Keyboard resizing must not compete with the current country camera.
           if (latest.current.highlightedId) atlas.stop();
           atlas.resize();
-          const highlighted=dataRef.current?.features.find(f=>f.properties.id===latest.current.highlightedId);
+          const highlighted=dataRef.current?.features.find(f=>f.properties.id===latest.current.highlightedId, unresolvedIds.current);
           const recalled=dataRef.current?.features.find(f=>f.properties.id===latest.current.focusId);
           if(highlighted)fitHighlight(atlas,highlighted,false);
           else if(recalled)fitRecall(atlas,recalled,false);
@@ -277,6 +278,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
   useEffect(() => {
     const map = mapRef.current, data = dataRef.current;
     if (phase !== 'ready' || !map || !data) return;
+    unresolvedIds.current=mode==='quiz'&&!complete?data.features.filter(f=>inScope(f.properties,area,expanded)&&!answered.includes(f.properties.id)).map(f=>f.properties.id):[];
     const colors = scopeColors(data, area, expanded);
     for (const feature of data.features) {
       const id = feature.properties.id;

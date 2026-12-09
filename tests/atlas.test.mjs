@@ -8,7 +8,7 @@ import { aidOpacity, containsPoint, shapeMetrics, framing, fitThumbnailBox } fro
 import { pickSmallPlace } from '../src/map/selection.ts';
 import { borderLines } from '../src/map/borders.ts';
 import { directionAngle, hintRing, arrowFeedback } from '../src/map/feedback.ts';
-import { layoutLabels, leaderTouchesRect, leadersConflict } from '../src/map/completion.ts';
+import { labelOverlapsLand, layoutLabels, leaderTouchesRect, leadersConflict } from '../src/map/completion.ts';
 import { mercatorY } from '../src/map/cartography.ts';
 import { allAreas, findArea, world, continents } from '../src/data/areas.ts';
 
@@ -255,4 +255,29 @@ test('easy selection keeps tiny targets usable and picks forgiving desktop/touch
   assert.equal(pickSmallPlace(map,[feature,synthetic],anchor,['MDV'])?.id,'other','a found marker must not swallow an unresolved marker at the same point');
   const thin=geography.features.find(f=>f.id==='GMB'),thinMetrics=shapeMetrics(thin);
   assert.ok(thinMetrics.selectionSize<thinMetrics.size,'narrow places use their short dimension for marker eligibility');
+});
+
+
+test('label positions retain a valid offset when another country is found',()=>{
+ const first={id:'A',x:300,y:300,width:110,height:28,offset:true};
+ const original=layoutLabels([first],800,600)[0];
+ const previous=new Map([['A',{x:original.rect.x+55-first.x,y:original.rect.y+14-first.y}]]);
+ const next=layoutLabels([{id:'B',x:400,y:240,width:100,height:28,offset:true},first],800,600,[],previous);
+ assert.deepEqual(next.find(p=>p.id==='A').rect,original.rect);
+});
+test('labels reserve unresolved anchors and unanswered country land',()=>{
+ const input={id:'A',x:300,y:300,width:100,height:28,offset:false};
+ const land={x:250,y:270,width:100,height:60};
+ const blocked=r=>r.x<land.x+land.width&&r.x+r.width>land.x&&r.y<land.y+land.height&&r.y+r.height>land.y;
+ const result=layoutLabels([input],800,600,[],new Map(),[{x:360,y:300}],blocked);
+ assert.equal(result.length,1);
+ assert.equal(blocked(result[0].rect),false);
+ assert.equal(leaderTouchesRect({start:{x:360,y:300},end:{x:360,y:300}},result[0].rect,7),false);
+});
+
+test('land protection catches enclosing polygons and leaves diagonal ocean gaps available',()=>{
+ const rect={x:100,y:100,width:30,height:20};
+ assert.equal(labelOverlapsLand(rect,[{x:0,y:0},{x:500,y:0},{x:500,y:500},{x:0,y:500}]),true);
+ assert.equal(labelOverlapsLand(rect,[{x:0,y:0},{x:500,y:0},{x:0,y:80}]),false);
+ assert.equal(labelOverlapsLand(rect,[{x:95,y:95},{x:115,y:115},{x:140,y:95}]),true);
 });

@@ -31,6 +31,8 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
   const [confirmedId,setConfirmedId] = useState<string>();
   const confirming = useRef(false);
   const [answer, setAnswer] = useState('');
+  const [inputIssue,setInputIssue]=useState(false);
+  function rejectAnswer(message:string){setFeedback(message);setInputIssue(true);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)input.current?.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:220,easing:'ease-out'});}
   const [hintDepth, setHintDepth] = useState(0);
   const [feedback, setFeedback] = useState('');
   const [paused, setPaused] = useState(false);
@@ -110,10 +112,10 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
     if (!round || !data || complete || confirming.current || paused || externallyPaused || !ready) return;
     const match = data.features.find(feature => acceptsAnswer(feature.properties, text));
     if (match && !round.order.includes(match.properties.id)) {
-      if (explicit) setFeedback(`${match.properties.name} is outside this scope.`);
+      if (explicit) rejectAnswer(`${match.properties.name} is outside this scope.`);
       return;
     }
-    if(match&&round.found.includes(match.properties.id)){if(explicit)setFeedback('Already found. Try another country.');return;}
+    if(match&&round.found.includes(match.properties.id)){if(explicit)rejectAnswer('Already found. Try another country.');return;}
     if (match && (variant === 'all' || match.properties.id === targetId)) {
       const id = match.properties.id;
       if (round.found.includes(id)) { if (explicit) setFeedback('Already found. Try another country.'); return; }
@@ -124,12 +126,21 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
       if(!writeLearned([id]))setSaveFailed(true);
       if(variant === 'all')setLastNamedId(id);
       if(variant !== 'all'){confirming.current=true;setConfirmedId(id);}
-      setAnswer(variant === 'all' ? '' : match.properties.name); setFeedback(`${match.properties.name} — correct!`); playSound('correct', round.found.length);
+      setInputIssue(false); setAnswer(variant === 'all' ? '' : match.properties.name); setFeedback(`${match.properties.name} — correct!`); playSound('correct', round.found.length);
     } else if (explicit && text.trim()) {
-      setFeedback(match ? 'Try another name.' : 'Name not recognized. Check the spelling.'); playSound(match ? 'wrong' : 'click');
+      rejectAnswer(match ? 'Try another name.' : 'Name not recognized. Check the spelling.'); playSound(match ? 'wrong' : 'click');
       if (match && variant !== 'all' && targetId) setRound(current => current ? { ...current, missed: [...new Set([...current.missed, targetId])] } : current);
     }
   }
+  useEffect(()=>{setInputIssue(false);},[targetId]);
+  useEffect(()=>{if(complete)setTyping(false);},[complete]);
+  useEffect(()=>{
+    if(!answer.trim()||!data||!round||variant==='all'||confirmedId||paused||externallyPaused||!ready)return;
+    const match=data.features.find(feature=>acceptsAnswer(feature.properties,answer));
+    if(!match||match.properties.id===targetId)return;
+    const timer=window.setTimeout(()=>{if(!composing.current)rejectAnswer('Try another name.');},600);
+    return()=>clearTimeout(timer);
+  },[answer,data,targetId,variant,confirmedId,paused,externallyPaused,ready]);
   useEffect(()=>{
     if(!confirmedId || paused || externallyPaused)return;
     const timer=window.setTimeout(()=>{confirming.current=false;setConfirmedId(undefined);setFeedback('');},TYPED_CONFIRMATION_MS);
@@ -164,7 +175,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
   const places = new Map(data.features.map(feature => [feature.properties.id, feature.properties]));
   const chain = targetId && !confirmedId && round.missed.includes(targetId) ? 0 : answerStreak(round.found.slice(round.streakStart??0),round.missed);
   function restart(review = false) { if(!round||!data)return;if(!review)clearLearned();setShowCard(true); setLastNamedId(undefined);setFitRequest(n=>n+1);confirming.current=false;setConfirmedId(undefined); setRound(freshRound(review ? round.missed : data.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id), review)); setFeedback(''); setAnswer(''); setPaused(false);setHintDepth(0); }
-  const answerForm = <form className="country-answer paper" onSubmit={event => { event.preventDefault(); if (!composing.current) submit(answer, true); }}><label htmlFor="country-answer">{variant === 'all' ? 'Name any country in this scope' : 'Name this country'}</label><div><input readOnly={!!confirmedId} className={confirmedId ? 'answer-confirmed' : undefined} ref={input} onFocus={()=>setTyping(true)} onBlur={()=>setTyping(false)} id="country-answer" value={answer} autoComplete="off" autoCapitalize="words" spellCheck={false} enterKeyHint="done" disabled={paused || externallyPaused || !ready} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={event => { composing.current = false; submit(event.currentTarget.value); }} onChange={event => { setAnswer(event.target.value); if (!composing.current) submit(event.target.value); }} /><button type="submit" disabled={paused || externallyPaused || !ready || !!confirmedId}>{viewport.width<900?'Lock in':'Enter ↵'}</button></div></form>;
+  const answerForm = <form className="country-answer paper" onSubmit={event => { event.preventDefault(); if (!composing.current) submit(answer, true); }}><label htmlFor="country-answer">{variant === 'all' ? 'Name any country in this scope' : 'Name this country'}</label><div><input aria-invalid={inputIssue || undefined} aria-describedby={inputIssue ? "answer-issue" : undefined} readOnly={!!confirmedId} className={confirmedId ? 'answer-confirmed' : undefined} ref={input} onFocus={()=>setTyping(true)} onBlur={()=>setTyping(false)} id="country-answer" value={answer} autoComplete="off" autoCapitalize="words" spellCheck={false} enterKeyHint="done" disabled={paused || externallyPaused || !ready} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={event => { composing.current = false; submit(event.currentTarget.value); }} onChange={event => { setInputIssue(false); setAnswer(event.target.value); if (!composing.current) submit(event.target.value); }} /><button type="submit" disabled={paused || externallyPaused || !ready || !!confirmedId}>{viewport.width<900?'Lock in':'Enter ↵'}</button></div>{inputIssue?<span id="answer-issue" className="answer-issue">{feedback}</span>:null}</form>;
   return <section className={`quiz-layout typing-layout${viewport.width < 900 && viewport.height < 600 ? ' compact-input' : ''}${typing && viewport.width < 900 && !complete ? ' keyboard-active' : ''}`} style={{ '--visible-height': `${viewport.height}px`, '--viewport-top': `${viewport.top}px` } as React.CSSProperties} data-variant={variant} aria-label={`${title} round`} data-round-state={complete ? 'complete' : 'playing'}>
     <div className="quiz-map map-stage">
       <button className="atlas-menu-trigger" aria-label="Open menu" onClick={onMenu}>☰</button>

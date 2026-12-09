@@ -1,6 +1,7 @@
 # Credits
 
 - **[Farflung](https://farflung.game):** inspiration for the country-learning experience, aged atlas style, pixel references and interaction direction. This independent learning project is not affiliated with or endorsed by Farflung. Reference artwork and the Farflung name belong to their respective owners; no ownership is claimed.
+- **Postcard audio:** brief paper, stamp and celebration excerpts from the owner-provided Farflung gameplay recording (9 December 2026), credited to Farflung and its sound creators. Synthesized cues remain as loading/offline fallbacks. No ownership or blanket license over these excerpts is claimed.
 - **[Natural Earth](https://www.naturalearthdata.com/):** public-domain 1:50m country, map-unit and coastline geography. Detailed small-country outline sources are listed in [the source notes](docs/detailed-outlines.md).
 - **[MapLibre GL JS](https://maplibre.org/):** interactive maps, BSD-3-Clause.
 - **[d3-geo](https://github.com/d3/d3-geo):** geographic projection and postcard rendering, ISC.

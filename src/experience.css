@@ -863,3 +863,42 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .area-grid .card-label { flex:1; }
 .atlas-book .difficulty-buttons button:last-child[aria-pressed="true"] { background:var(--paper-texture),#b8322b;color:var(--sheet);border-color:#7f211b;box-shadow:2px 2px var(--ink); }
 .expedition-links button.help-ticket,.expedition-links button.help-ticket:active { transform:none;border:0;border-bottom:0;box-shadow:none;background:var(--paper-texture),url('./assets/field-guide-ticket.svg') center/100% 100% no-repeat;padding:8px; }
+
+/* Selection, validation and the print sequence share one restrained motion language. */
+.atlas-book .difficulty-buttons button:first-child[aria-pressed="true"] { background:var(--paper-texture),#29475d;color:var(--sheet);border-color:#193345; }
+.country-answer input[aria-invalid="true"] { border-color:#b8322b!important;background:#f8e3d8!important;box-shadow:inset 0 -3px #b8322b!important; }
+@keyframes paper-front-turn { from { opacity:0;transform:perspective(1400px) rotateY(-88deg) rotate(-2deg); } 12% { opacity:1; } to { opacity:1;transform:perspective(1400px) rotateY(0) rotate(-2deg); } }
+@keyframes paper-reverse-turn { 0% { opacity:0;transform:translateX(65%) rotateY(-20deg); } 20%,60% { opacity:1; } 100% { opacity:0;transform:translateX(0) rotateY(95deg); } }
+@keyframes paper-image-reveal { from { clip-path:inset(0 0 100%); } to { clip-path:inset(0); } }
+@keyframes panel-arrive { from { opacity:0;transform:translateY(10px); } to { opacity:1;transform:translateY(0); } }
+@keyframes drawer-arrive { from { opacity:0;transform:translateX(-30px); } to { opacity:1;transform:translateX(0); } }
+@keyframes scope-arrive { from { opacity:0;transform:translateX(30px); } to { opacity:1;transform:translateX(0); } }
+@keyframes postcard-confetti { from { opacity:1;translate:0 0;transform:rotate(var(--angle)) translateX(0) rotate(0); } 80% { opacity:1; } to { opacity:0;translate:0 200px;transform:rotate(var(--angle)) translateX(var(--distance)) rotate(540deg); } }
+.postcard-confetti { position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden; }
+.postcard-confetti i { position:absolute;left:48%;top:55%;width:8px;height:4px;animation:postcard-confetti 1700ms ease-out var(--delay) both; }
+@media(prefers-reduced-motion:no-preference) {
+ .postcard-animate .postcard-back { display:block;animation:paper-reverse-turn 750ms var(--ease-out) both; }
+ .postcard-animate .result-postcard { animation:paper-front-turn 500ms var(--ease-out) 550ms both; }
+ .postcard-animate .postcard-picture img { animation:paper-image-reveal 450ms var(--ease-out) 850ms both; }
+ .postcard-animate .postcard-number { animation:postcard-detail-in 200ms var(--ease-out) 950ms both; }
+ .postcard-animate .postcard-stamp { animation:stamp-impact 220ms var(--ease-out) 1550ms both; }
+ .postcard-animate .postcard-time { animation:postcard-detail-in 220ms var(--ease-out) 1770ms both; }
+ .postcard-animate .postcard-review { animation:postcard-detail-in 220ms var(--ease-out) 1930ms both; }
+ .postcard-animate .postcard-actions { animation:postcard-actions-in 250ms var(--ease-out) 2100ms both; }
+ .atlas-dialog[open] { animation:drawer-arrive 230ms var(--ease-out) backwards; }
+ .atlas-dialog[open] .menu-entry { animation:panel-arrive 200ms var(--ease-out) backwards; }
+ .atlas-dialog[open] .menu-entry:nth-of-type(2) { animation-delay:60ms; }
+ .atlas-dialog[open] .menu-entry:nth-of-type(3) { animation-delay:100ms; }
+ .atlas-dialog[open] .menu-entry:nth-of-type(4) { animation-delay:140ms; }
+ .variant-layout .area-panel,.screen-areas .area-panel { animation:scope-arrive 240ms var(--ease-out) backwards; }
+ .variant-choice,.area-card { animation:panel-arrive 210ms var(--ease-out) backwards; }
+ .variant-choice:nth-child(2),.area-card:nth-child(2) { animation-delay:60ms; }
+ .variant-choice:nth-child(3),.area-card:nth-child(3) { animation-delay:100ms; }
+ .variant-choice:nth-child(n+4),.area-card:nth-child(n+4) { animation-delay:140ms; }
+ .quiz-sidebar .question-block,.quiz-sidebar .answer-lists,details[open]>div { animation:panel-arrive 200ms var(--ease-out) backwards; }
+}
+@media(prefers-reduced-motion:reduce) { .postcard-confetti { display:none; } }
+
+.answer-issue { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+
+@keyframes postcard-actions-in { from { opacity:0;visibility:hidden;transform:translateY(8px); } to { opacity:1;visibility:visible;transform:translateY(0); } }

@@ -10,20 +10,31 @@ type Props = { area:Area; geography:Geography; expanded:boolean; found:readonly 
 /** One print composition for every country mode, independent of the live camera. */
 export function ResultPostcard(p:Props) {
   const [displayScore,setDisplayScore]=useState(p.score);
+  const [celebrating,setCelebrating]=useState(false);
   const heading=useRef<HTMLHeadingElement>(null);
   const [imageFailed,setImageFailed]=useState(false);
   const [generated,setGenerated] = useState<string>();
   useEffect(()=>{let active=true;if(!p.image)void postcardMap(p.geography,p.area,p.expanded,p.found).then(url=>{if(active)setGenerated(url);}).catch(()=>{if(active)setImageFailed(true);});return()=>{active=false;};},[p.image,p.geography,p.area,p.expanded,p.found]);
   const image=p.image||generated, perfect=p.score===p.total&&p.reviewCount===0&&p.hints===0;
   useEffect(()=>{if(image||imageFailed)heading.current?.focus({preventScroll:true});},[!!image,imageFailed]);
-  useEffect(()=>{if(!image||p.animate===false)return;playSound('paper');const timer=window.setTimeout(()=>playSound('stamp'),600);return()=>clearTimeout(timer);},[!!image,p.animate]);
+  useEffect(()=>{
+    if(!image||p.animate===false)return;
+    const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const start=window.setTimeout(()=>{if(!reduced)playSound('paper');},0);
+    const turn=window.setTimeout(()=>{if(!reduced)playSound('paper');},450);
+    const stamp=window.setTimeout(()=>{playSound('stamp');if(perfect&&!reduced)setCelebrating(true);},reduced?0:1550);
+    const chime=window.setTimeout(()=>{if(perfect)playSound('perfect',12);},reduced?150:1850);
+    const end=window.setTimeout(()=>setCelebrating(false),4200);
+    return()=>{clearTimeout(start);clearTimeout(turn);clearTimeout(stamp);clearTimeout(chime);clearTimeout(end);};
+  },[!!image,p.animate,perfect]);
   useEffect(()=>{
     if(!image||p.animate===false||matchMedia('(prefers-reduced-motion:reduce)').matches){setDisplayScore(p.score);return;}
     let frame=0;const start=performance.now();setDisplayScore(0);
-    const tick=(now:number)=>{const t=Math.min(1,Math.max(0,(now-start-350)/650));setDisplayScore(Math.round(p.score*(1-(1-t)**3)));if(t<1)frame=requestAnimationFrame(tick);};
+    const tick=(now:number)=>{const t=Math.min(1,Math.max(0,(now-start-950)/550));setDisplayScore(Math.round(p.score*(1-(1-t)**3)));if(t<1)frame=requestAnimationFrame(tick);};
     frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);
   },[!!image,p.score,p.animate]);
   return createPortal(<section className={`postcard-stage${p.animate===false||!image?'':' postcard-animate'}${image||imageFailed?' postcard-ready':''}`} role="region" aria-labelledby="postcard-title">
+    {celebrating?<div className="postcard-confetti" aria-hidden="true">{Array.from({length:40},(_,i)=><i key={i} style={{'--angle':`${i*137.5}deg`,'--distance':`${180+(i%7)*65}px`,'--delay':`${i%5*25}ms`,background:['#efbf4e','#e7788a','#4e9b8a','#8da7b5'][i%4]} as React.CSSProperties}/>)}</div>:null}
     <div className="print-sheet">
       <i className="registration registration-top" aria-hidden="true"/><i className="registration registration-left" aria-hidden="true"/><i className="registration registration-right" aria-hidden="true"/>
       <div className="postcard-back" aria-hidden="true"><span className="postage-mark">PTS<br/>AIR MAIL</span><span className="address-lines"/></div>

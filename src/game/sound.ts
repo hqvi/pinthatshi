@@ -1,17 +1,40 @@
-export type Cue = 'click' | 'entry' | 'correct' | 'wrong' | 'hint' | 'paper' | 'stamp' | 'milestone';
+import foldUrl from '../assets/audio/postcard-fold.ogg';
+import stampUrl from '../assets/audio/postcard-stamp.ogg';
+import perfectUrl from '../assets/audio/postcard-perfect.ogg';
+
+export type Cue = 'click' | 'entry' | 'correct' | 'wrong' | 'hint' | 'paper' | 'stamp' | 'milestone' | 'perfect';
 let context: AudioContext | undefined;
+const recorded = new Map<string,AudioBuffer>();
+const activeRecordings = new Set<AudioBufferSourceNode>();
+let warming = false;
+function warmRecordings(audio:AudioContext) {
+  if(warming)return;
+  warming=true;
+  for(const [cue,url] of [['paper',foldUrl],['stamp',stampUrl],['perfect',perfectUrl]]) {
+    void fetch(url).then(response=>{if(!response.ok)throw new Error('Sound unavailable');return response.arrayBuffer();})
+      .then(bytes=>audio.decodeAudioData(bytes)).then(buffer=>recorded.set(cue,buffer)).catch(()=>{/* Synthesized cues remain available offline. */});
+  }
+}
+function stopRecordings(){for(const source of activeRecordings)source.stop();activeRecordings.clear();}
 let muted = false;
 try { muted = localStorage.getItem('pinthatshi.sound.muted') === 'true'; } catch { /* Browser-local preferences are optional. */ }
 export const soundMuted = () => muted;
 const listeners = new Set<() => void>();
 export function subscribeSound(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; }
-export function setSoundMuted(value: boolean) { muted = value; listeners.forEach(listener => listener()); try { localStorage.setItem('pinthatshi.sound.muted', String(value)); } catch { /* Keep the current session preference. */ } }
+export function setSoundMuted(value: boolean) { muted = value; if(value)stopRecordings(); listeners.forEach(listener => listener()); try { localStorage.setItem('pinthatshi.sound.muted', String(value)); } catch { /* Keep the current session preference. */ } }
 export function playSound(cue: Cue, count = 0) {
   if (muted || document.hidden) return;
   try {
     context ??= new AudioContext();
     const audio = context;
+    warmRecordings(audio);
     if (audio.state === 'suspended') void audio.resume();
+    const recording=recorded.get(cue);
+    if(recording){
+      const source=audio.createBufferSource(),gain=audio.createGain();
+      source.buffer=recording;gain.gain.value=.8;source.connect(gain);gain.connect(audio.destination);
+      activeRecordings.add(source);source.onended=()=>{activeRecordings.delete(source);source.disconnect();gain.disconnect();};source.start();return;
+    }
     const now = audio.currentTime;
     const tone = (frequency: number, delay: number, length: number, level = .05, type: OscillatorType = 'triangle') => {
       const osc = audio.createOscillator(), gain = audio.createGain();
@@ -33,7 +56,7 @@ export function playSound(cue: Cue, count = 0) {
       tone(1150, 0, .025, .018); tone(notes[count % notes.length], .015, .32); tone(notes[(count + 2) % notes.length], .085, .42, .035);
       if ((count + 1) % 3 === 0) tone(3136, .19, .35, .012, 'sine');
     }
-    if (cue === 'milestone') { [783.99,1046.5,1318.5,1568].slice(0, count >= 10 ? 4 : 3).forEach((n,i) => tone(n,i*.075,.35,.035)); }
+    if (cue === 'milestone' || cue === 'perfect') { [783.99,1046.5,1318.5,1568].slice(0, count >= 10 ? 4 : 3).forEach((n,i) => tone(n,i*.075,.35,.035)); }
     if (cue === 'wrong') { tone(150, 0, .12, .035, 'square'); tone(120, .15, .12, .025, 'triangle'); }
     if (cue === 'hint') [1046.5, 1318.5, 1568].forEach((n, i) => tone(n, i * .065, .2, .025));
     if (cue === 'paper') {
@@ -47,4 +70,4 @@ export function playSound(cue: Cue, count = 0) {
     if (cue === 'stamp') { noise(.13, .13, 600); tone(85, 0, .15, .08, 'sine'); }
   } catch { /* Sound must never prevent a round from playing. */ }
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden && context?.state === 'running') void context.suspend(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden)stopRecordings();if (document.hidden && context?.state === 'running') void context.suspend(); });

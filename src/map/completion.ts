@@ -40,16 +40,30 @@ export function leaderTouchesRect(line: Leader, rect: Rect, padding = 3) {
   }
   return true;
 }
-export function findLabelRect(x: number, y: number, width: number, height: number, viewportWidth: number, viewportHeight: number, occupied: Rect[], preferOffset = false, leaders: Leader[] = [], anchors: Point[] = [], anchorIndex?: AnchorIndex): Rect | null {
+/** Reserve land without treating its whole bounding box as occupied water. */
+export function labelOverlapsLand(rect: Rect, ring: readonly Point[]) {
+  if (ring.some(p => p.x >= rect.x && p.x <= rect.x + rect.width && p.y >= rect.y && p.y <= rect.y + rect.height)) return true;
+  if (ring.some((p,i) => leaderTouchesRect({ start:p, end:ring[(i+1)%ring.length] },rect,3))) return true;
+  const corners = [[rect.x,rect.y],[rect.x+rect.width,rect.y],[rect.x+rect.width,rect.y+rect.height],[rect.x,rect.y+rect.height]];
+  return corners.some(([x,y]) => {
+    let inside = false;
+    for (let i=0,j=ring.length-1;i<ring.length;j=i++) {
+      const a=ring[i], b=ring[j];
+      if ((a.y>y)!==(b.y>y) && x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x) inside=!inside;
+    }
+    return inside;
+  });
+}
+export function findLabelRect(x: number, y: number, width: number, height: number, viewportWidth: number, viewportHeight: number, occupied: Rect[], preferOffset = false, leaders: Leader[] = [], anchors: Point[] = [], anchorIndex?: AnchorIndex, preferred?: Point, blocked: (rect:Rect)=>boolean = ()=>false): Rect | null {
   if (x < 0 || y < 0 || x > viewportWidth || y > viewportHeight) return null;
   const near = preferOffset ? [[-width/2-20,0],[width/2+20,0],[-width/2-20,-28],[width/2+20,28],[0,-30],[0,30]] : [[0,0]];
-  for (const [dx, dy] of [...near, ...[28,52,80,112,150].flatMap(d => [[0,-d],[0,d],[d,0],[-d,0],[d,-d],[-d,d],[d,d],[-d,-d]])]) {
+  for (const [dx, dy] of [...(preferred?[[preferred.x,preferred.y]]:[]), ...near, ...[28,52,80,112,150].flatMap(d => Array.from({length:12},(_,i)=>[Math.cos((i-3)*Math.PI/6)*d,Math.sin((i-3)*Math.PI/6)*d]))]) {
     const candidate = { x: x + dx - width / 2, y: y + dy - height / 2, width, height };
     if (candidate.x < 32 || candidate.y < 20 || candidate.x + width > viewportWidth - 15 || candidate.y + height > viewportHeight - 28) continue;
     if (occupied.some(r => candidate.x < r.x + r.width + 5 && candidate.x + width + 5 > r.x && candidate.y < r.y + r.height + 5 && candidate.y + height + 5 > r.y)) continue;
     // Reserve both directions: new labels cannot cover old lines, and new
     // lines cannot pass through old labels or cross an existing connection.
-    if (leaders.some(line => leaderTouchesRect(line,candidate))) continue;
+    if (blocked(candidate) || leaders.some(line => leaderTouchesRect(line,candidate))) continue;
     if (nearbyAnchors(candidate,anchors,anchorIndex).some(p => (p.x !== x || p.y !== y) && p.x > candidate.x-7 && p.x < candidate.x+width+7 && p.y > candidate.y-7 && p.y < candidate.y+height+7)) continue;
     const leader = { start: { x,y }, end: edge({ x,y },candidate) };
     const lineBounds={x:Math.min(x,leader.end.x),y:Math.min(y,leader.end.y),width:Math.abs(x-leader.end.x),height:Math.abs(y-leader.end.y)};
@@ -60,15 +74,15 @@ export function findLabelRect(x: number, y: number, width: number, height: numbe
 }
 
 export type LabelInput = Point & { id: string; width: number; height: number; offset: boolean };
-export function layoutLabels(inputs: LabelInput[], viewportWidth: number, viewportHeight: number, obstacles: Rect[] = []) {
+export function layoutLabels(inputs: LabelInput[], viewportWidth: number, viewportHeight: number, obstacles: Rect[] = [], previous: ReadonlyMap<string,Point> = new Map(), protectedAnchors: Point[] = [], blocked: (rect:Rect)=>boolean = ()=>false) {
   const occupied = [...obstacles], leaders: Leader[] = [];
   const placements: { id: string; rect: Rect; leader?: Leader }[] = [];
   // Geographic order keeps nearby island connections in the same order.
-  const visible = inputs.filter(p => p.x>=0 && p.x<=viewportWidth && p.y>=0 && p.y<=viewportHeight).sort((a,b) => a.y-b.y || a.x-b.x || a.id.localeCompare(b.id));
+  const visible = inputs.filter(p => p.x>=0 && p.x<=viewportWidth && p.y>=0 && p.y<=viewportHeight).sort((a,b) => Number(previous.has(b.id))-Number(previous.has(a.id)) || a.y-b.y || a.x-b.x || a.id.localeCompare(b.id));
   const anchorIndex: AnchorIndex = new Map();
-  for(const point of visible){const key=`${Math.floor(point.x/64)},${Math.floor(point.y/64)}`;const cell=anchorIndex.get(key);if(cell)cell.push(point);else anchorIndex.set(key,[point]);}
+  for(const point of [...visible,...protectedAnchors]){const key=`${Math.floor(point.x/64)},${Math.floor(point.y/64)}`;const cell=anchorIndex.get(key);if(cell)cell.push(point);else anchorIndex.set(key,[point]);}
   for (const input of visible) {
-    const rect = findLabelRect(input.x,input.y,input.width,input.height,viewportWidth,viewportHeight,occupied,input.offset,leaders,visible,anchorIndex);
+    const rect = findLabelRect(input.x,input.y,input.width,input.height,viewportWidth,viewportHeight,occupied,input.offset,leaders,[...visible,...protectedAnchors],anchorIndex,previous.get(input.id),blocked);
     if (!rect) continue;
     const line = { start: { x:input.x,y:input.y }, end: edge(input,rect) };
     const leader = Math.hypot(line.start.x-line.end.x,line.start.y-line.end.y)>5 ? line : undefined;
@@ -78,6 +92,7 @@ export function layoutLabels(inputs: LabelInput[], viewportWidth: number, viewpo
   return placements;
 }
 
+const labelPositions = new WeakMap<HTMLCanvasElement,Map<string,Point>>();
 const paths = new WeakMap<object, { ids: string; path: Path2D }>();
 const widths = new Map<string, number>();
 if (typeof document !== 'undefined') void document.fonts.ready.then(() => widths.clear());
@@ -94,7 +109,7 @@ function resolvedPath(data: Geography, ids: readonly string[]) {
   paths.set(key, { ids: joined, path }); return path;
 }
 
-export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, ids: readonly string[], complete: boolean, exclusions: Rect[] = [], highlightedId?: string) {
+export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Geography, ids: readonly string[], complete: boolean, exclusions: Rect[] = [], highlightedId?: string, unresolvedIds: readonly string[] = []) {
   const width = map.getContainer().clientWidth, height = map.getContainer().clientHeight;
   const ctx = prepareCanvas(canvas, width, height);
   if (!ctx || !width || !height) return;
@@ -140,13 +155,33 @@ export function paintResolved(canvas: HTMLCanvasElement, map: LibreMap, data: Ge
     ctx.save();ctx.font='18px Yellowtail,cursive';const ownerWidth=territoryOwner(place)?ctx.measureText(territoryOwner(place)).width+10:0;ctx.restore();
     labels.push({id,x:point.x,y:point.y,width:Math.ceil(measured)+28+ownerWidth,height:28,offset:shapeMetrics(feature).size*2**map.getZoom()<24});
   }
-  const placements = layoutLabels(labels,width,height,occupied);
+  if(!labels.length){labelPositions.delete(canvas);ctx.restore();return;}
+  const protectedAnchors = unresolvedIds.flatMap(id=>{const f=places.get(id);if(!f)return [];const a=shapeMetrics(f).anchor;const lng=a[0]+Math.round((map.getCenter().lng-a[0])/360)*360;const p=map.project([lng,a[1]]);const back=map.unproject(p);return Math.abs(back.lat-a[1])<.1?[{x:p.x,y:p.y}]:[];});
+  // Screen-space outlines reserve unanswered land, including long narrow islands.
+  const center=map.getCenter().lng;
+  const protectedRings=unresolvedIds.flatMap(id=>{
+    const feature=places.get(id);if(!feature)return [];
+    const metrics=shapeMetrics(feature), middle=(metrics.bounds[0]+metrics.bounds[2])/2;
+    if(globeRadius){const p=map.project(metrics.anchor),back=map.unproject(p);if(Math.abs(back.lat-metrics.anchor[1])>.1||Math.abs(((back.lng-metrics.anchor[0]+540)%360)-180)>.1)return [];}
+    const offset=Math.round((center-middle)/360)*360;
+    const polygons=feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates;
+    return polygons.map(polygon=>polygon[0]
+      .filter((_,i,ring)=>i%Math.max(1,Math.floor(ring.length/80))===0)
+      .map(([lng,lat])=>map.project([lng+Math.round((middle-lng)/360)*360+offset,lat])));
+  }).map(points=>({points,left:Math.min(...points.map(p=>p.x)),right:Math.max(...points.map(p=>p.x)),top:Math.min(...points.map(p=>p.y)),bottom:Math.max(...points.map(p=>p.y))}))
+    .filter(ring=>ring.right>=0&&ring.left<=width&&ring.bottom>=0&&ring.top<=height);
+  const blocked=(rect:Rect)=>protectedRings.some(({points,left,right,top,bottom})=>
+    rect.x<=right+3&&rect.x+rect.width>=left-3&&rect.y<=bottom+3&&rect.y+rect.height>=top-3&&labelOverlapsLand(rect,points));
+  const previous=labelPositions.get(canvas)??new Map<string,Point>();
+  if(!ids.length)previous.clear();
+  const placements = layoutLabels(labels,width,height,occupied,previous,protectedAnchors,blocked);
+  for(const placement of placements){const anchor=labels.find(p=>p.id===placement.id)!;previous.set(placement.id,{x:placement.rect.x+placement.rect.width/2-anchor.x,y:placement.rect.y+placement.rect.height/2-anchor.y});}
+  labelPositions.set(canvas,previous);
   // Paint every connector beneath every plaque, rather than interleaving them.
-  for (const {id,leader} of placements) if (leader) {
-      const place = places.get(id)!.properties;
+  for (const {leader} of placements) if (leader) {
       ctx.beginPath(); ctx.moveTo(leader.start.x,leader.start.y); ctx.lineTo(leader.end.x,leader.end.y);
       ctx.strokeStyle = '#f4e9cd'; ctx.lineWidth = 3.5; ctx.stroke(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.beginPath(); ctx.arc(leader.start.x,leader.start.y,3.5,0,Math.PI*2); ctx.fillStyle = place.color; ctx.fill(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(leader.start.x,leader.start.y,2.5,0,Math.PI*2); ctx.fillStyle = '#2b2118'; ctx.fill(); ctx.strokeStyle = '#2b2118'; ctx.lineWidth = 1; ctx.stroke();
   }
   for (const {id,rect} of placements) {
     if (globeRadius && [[rect.x,rect.y],[rect.x+rect.width,rect.y],[rect.x,rect.y+rect.height],[rect.x+rect.width,rect.y+rect.height]].some(([x,y]) => Math.hypot(x-width/2,y-height/2)>globeRadius-2)) continue;
