@@ -1,3 +1,4 @@
+import { applyPlaceState } from '../map/feature-state';
 import { territoryOwner } from '../map/territory-owner';
 import { memo, useEffect, useRef, useState } from 'react';
 import { Map as LibreMap, Marker, setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
@@ -25,7 +26,7 @@ import { scopeColors } from '../map/palette';
 import { addMapDetails } from '../map/details';
 import { Compass } from './Compass';
 import { useAtlasView, ViewButton } from './ViewButton';
-import pinCursor from '../assets/controls/pinthatshi-pin-42.png';
+import pinCursor from '../assets/controls/pinthatshi-pin-48.png';
 import { pickSmallPlace } from '../map/selection';
 
 export type Selection = { place: Place; focus: boolean; revision: number } | null;
@@ -284,8 +285,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
       const tint = (amount: number) => '#' + [0, 1, 2].map(i => Math.round(parseInt(rawColor.slice(1 + i * 2, 3 + i * 2), 16) * amount + [236, 223, 185][i] * (1 - amount)).toString(16).padStart(2, '0')).join('');
       const composite = tint(opacity);
       const state = { highlighted: id === highlightedId, easy:easySelection, color: mode === 'quiz' ? composite : rawColor, wrong: id === wrong?.id, active: inScope(feature.properties, area, expanded), selected: mode === 'quiz' ? answered.includes(feature.properties.id) : feature.id === selection?.place.id && inScope(feature.properties, area, expanded), hint: feature.id === hintId };
-      map.setFeatureState({ source: 'places', id: feature.id }, state);
-      map.setFeatureState({ source: 'small-places', id: feature.id }, state);
+      applyPlaceState(map,feature.id??id,state);
     }
     map.setFilter('coast-shadow',['in',['get','id'],['literal',[...(reliefIds ?? answered)]]]);
     map.setFilter('raised-countries', ['in', ['get', 'id'], ['literal', mode === 'quiz' ? [...answered] : []]]);
@@ -375,7 +375,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     return () => { marker.remove(); };
   }, [selection, phase, area, expanded]);
 
-  return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${interaction === 'typing' ? highlightCursor : pinCursor}") ${interaction === 'typing' ? 24 : 21} ${interaction === 'typing' ? 34 : 33}, crosshair` } as React.CSSProperties}>
+  return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${interaction === 'typing' ? highlightCursor : pinCursor}") ${interaction === 'typing' ? 24 : 24} ${interaction === 'typing' ? 34 : 38}, crosshair` } as React.CSSProperties}>
     <div className="map-canvas" ref={container} />
     <span className="map-keyboard-status" role="status">{keyboardName}</span>
     <canvas ref={gridCanvas} className="coordinate-grid" aria-hidden="true" />

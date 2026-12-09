@@ -8,9 +8,9 @@ The user explicitly wants a **1:1 visual match to Farflung's Learn Countries exp
 
 Use the [measured design inspection](farflung-design-audit.md) as the starting specification. Inspect public rendered screens and styles where information is missing. Compare matching viewport sizes and map framing before claiming a match. Exact fonts and sampled colors are measurable; a pixel-perfect full interface has not yet been demonstrated.
 
-The [visual reference sheet](style-guide/index.html) previews the measured fonts and palette, recreated surface effects, and original grid-based sprite examples. It is a design reference, not v0.2's finished application.
+The [visual reference sheet](../style-guide/index.html) previews the measured fonts and palette, recreated surface effects, and original grid-based sprite examples. It is a design reference, not v0.2's finished application.
 
-The user also approved that appearance and requested the Farflung-style completion/postcard flow. The [UX and motion specification](ux-motion.md) and [interaction lab](interaction-lab/index.html) cover completion, map depth, and clean flag images clipped into country shapes. The later explicit choice of normal flag images supersedes the earlier pixel-flag experiment.
+The user also approved that appearance and requested the Farflung-style completion/postcard flow. The [UX and motion specification](ux-motion.md) and [interaction lab](../interaction-lab/index.html) cover completion, map depth, and clean flag images clipped into country shapes. The later explicit choice of normal flag images supersedes the earlier pixel-flag experiment.
 
 ## What changes after the wireframes
 

@@ -1,4 +1,4 @@
-# Find Countries: first playable roster
+# Country learning roster
 
 Dataset ID: `natural-earth-5.1.2-pinthatshi-2`. The [complete checklist](geography-checklist.md) publishes every stable source ID, display name, grouping, subregion, relationship, and original source type. Tests assert 197 Countries and 56 additional Areas, with 253 entries in expanded coverage. Every one has source geometry and a selectable boundary or small-place aid.
 
@@ -19,7 +19,7 @@ Source political boundaries reflect the pinned cartographic dataset. Changes to 
 ## First playable session rules
 
 - Each round shuffles its selected pool. A correct place is colored, labeled, and added to Found; a wrong selectable place adds a mistake to the current target and allows another try. Water/context clicks and already resolved places do not add mistakes.
-- The first Hint/Space shows a silhouette beside the prompt. The second circles the location and pans it into view at the current zoom if necessary. Wrong guesses keep a red fill and a short eight-direction arrow; the third mistake automatically enables the location hint. These hints mark the answer assisted. Reveal & Skip adds it to Revealed and review. Both remain visible on the final map, distinct from correctly found counts.
+- The first Hint/Space shows a silhouette beside the prompt. The second circles the location and pans it into view at the current zoom if necessary. Wrong guesses keep a red fill and a short eight-direction arrow; the third mistake automatically enables the location hint. These hints mark the answer assisted. Skip postpones the prompt without revealing it or granting Found credit. It resets the streak and keeps the place flagged for review even if it is answered later. Finish ends a partial round and adds unfinished places to review.
 - First-try score requires no mistake, hint, or skip for that place. A perfect run requires every place on first try without assistance. Only perfect full rounds set a speed record.
 - A visible, ready, unpaused round uses a count-up timer. Hidden tabs and unavailable/loading maps pause it. Timer visibility is optional; hiding it does not stop timing. No lives or forced countdown.
 - Compatible unfinished rounds, including hint stage and last wrong pin, resume after refresh and from Home. Earlier geography sessions are archived; their records are retained under the original dataset keys. Completed perfect records persist, while returning to a completed scope begins another round. Local records are separated by mode, interaction, scope, expanded coverage, and dataset ID. Results are saved once per round ID. Review rounds use their own subset and cannot replace a full-map best.
@@ -27,3 +27,5 @@ Source political boundaries reflect the pinned cartographic dataset. Changes to 
 - Completed maps use collision-aware plaques and the hard 5/7 CSS-pixel red exterior offset. The postcard captures the actual rendered map, coordinate grid, labels, depth, and real session statistics. If image capture fails, results remain usable. Snapshots and geometry are not put in local progress storage.
 
 This is an early playable checkpoint. The broader flags, capitals, country recall, and country packs remain later milestones. Full visual matching, additional device/performance checks, broader persistent practice history, and finer data refinements remain open.
+
+The four current country modes share this roster. Easy combines Cyprus into one country; Hard includes the source’s separate Northern Cyprus area. Israel is included as a country. Current player controls and global Learned reset behavior are documented in the [README](../README.md).

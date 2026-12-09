@@ -1,12 +1,12 @@
 # pinthatshi: game design
 
-Status: v0.4.0-alpha.1 is the first playable Find Countries checkpoint. All 28 scopes support Countries/Countries & Areas, real answers, hints/skips, saved rounds, local perfect records, review, and completion postcards. The [roster policy](game-roster.md) freezes this version's coverage. Other game modes and remaining visual/device refinements are future work.
+Status: v0.4.0-alpha.1 is the first playable Find Countries checkpoint. All 28 scopes support Countries/Countries & Areas, real answers, hints/skips, saved rounds, local perfect records, review, and completion postcards. The [roster policy](../game-roster.md) freezes this version's coverage. Other game modes and remaining visual/device refinements are future work.
 
 ## The idea
 
 A map-first geography playground that makes it enjoyable to learn where places are, what they're called, their capitals, and their flags. Keep the Farflung Learn Countries visual direction: parchment panels, pixel text, blue oceans, fine coastlines, textured surfaces, and region cards.
 
-**Visual requirement:** target a 1:1 match to Farflung's Learn Countries interface, not a generic retro reinterpretation. The approved wireframes establish layout only. Replace their placeholder colors and fonts with the measured system. Use souvenir-style pixel sprites for small objects; flags use normal full-detail images. Preserve detailed map geometry and the hard offset completed-map depth layer. See the [visual direction](visual-direction.md) and [reference sheet](style-guide/index.html).
+**Visual requirement:** target a 1:1 match to Farflung's Learn Countries interface, not a generic retro reinterpretation. The approved wireframes establish layout only. Replace their placeholder colors and fonts with the measured system. Use souvenir-style pixel sprites for small objects; flags use normal full-detail images. Preserve detailed map geometry and the hard offset completed-map depth layer. See the [visual direction](visual-direction.md) and [reference sheet](../style-guide/index.html).
 
 The first playable version covers Find Countries worldwide. Everything is freely selectable, with suggested learning paths from smaller regions to larger challenges.
 

@@ -14,7 +14,7 @@ The approved appearance includes behavior as well as colors. Completion should f
 | Silhouette answer | Reveal surrounding geography so the shape is connected to its real location. |
 | Flag answer | Confirm the correct place and reveal the flag inside its boundary while retaining a complete rectangular flag reference. |
 
-The [interaction lab](interaction-lab/index.html) preserves the original completion and flag-fill experiments. Find Countries now uses real answer state, collision-aware map labels, a hard 5/7 CSS-pixel red exterior depth layer, and a captured-map postcard with actual results. Answer feedback is immediate; the pointer-triggered postcard uses the approved 500ms transform/opacity entry, with a 160ms fade under reduced motion and no entry animation after a keyboard completion. Other game modes remain future work. This implementation is not a claim that every Farflung timing or camera detail has been matched.
+The [interaction lab](../interaction-lab/index.html) preserves the original completion and flag-fill experiments. Find Countries now uses real answer state, collision-aware map labels, a hard 5/7 CSS-pixel red exterior depth layer, and a captured-map postcard with actual results. Answer feedback is immediate; the pointer-triggered postcard uses the approved 500ms transform/opacity entry, with a 160ms fade under reduced motion and no entry animation after a keyboard completion. Other game modes remain future work. This implementation is not a claim that every Farflung timing or camera detail has been matched.
 
 ## Motion requirements
 

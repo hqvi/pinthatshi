@@ -431,11 +431,11 @@ button:disabled, .button:disabled {
 /* Pixel chart ink and cursors apply throughout the selected game's journey. */
 :root { --paper-texture:url('./assets/chart-grain.svg'); }
 .map-stage::after,.expedition-map::after,.home-atlas::after { opacity:.8; }
-.game-shell,.atlas-book { --game-cursor:url('./assets/controls/pinthatshi-pin-42.png') 21 33, crosshair; }
+.game-shell,.atlas-book { --game-cursor:url('./assets/controls/pinthatshi-pin-48.png') 24 38, crosshair; }
 .game-shell[data-variant="highlight"],.atlas-book[data-variant="highlight"],[data-cursor-variant="highlight"] { --game-cursor:url('./assets/controls/farflung-pin-48.png') 24 34, crosshair; }
 .game-shell[data-variant="outline"],.atlas-book[data-variant="outline"],[data-cursor-variant="outline"] { --game-cursor:url('./assets/controls/outline-cursor-48.png') 24 40, crosshair; }
 .game-shell[data-variant="all"],.atlas-book[data-variant="all"],[data-cursor-variant="all"] { --game-cursor:url('./assets/controls/all-cursor-48.png') 20 20, crosshair; }
-[data-cursor-variant="find"] { --game-cursor:url('./assets/controls/pinthatshi-pin-42.png') 21 33, crosshair; }
+[data-cursor-variant="find"] { --game-cursor:url('./assets/controls/pinthatshi-pin-48.png') 24 38, crosshair; }
 .atlas-book,.atlas-book button,.atlas-book a,.atlas-book canvas.maplibregl-canvas,.atlas-book .outline-stage,.atlas-book .variant-choice * { cursor:var(--game-cursor)!important; }
 .atlas-book input[type="text"],.atlas-book input:not([type]) { cursor:text; }
 .atlas-book canvas.maplibregl-canvas.map-dragging { cursor:grabbing!important; }
@@ -855,3 +855,11 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .expedition-links .atlas-ticket { position:relative;overflow:hidden;background:var(--paper-texture),#abc4c9; }
 .ticket-contours { position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
 .expedition-links .atlas-ticket > img,.expedition-links .atlas-ticket > span { position:relative;z-index:1; }
+
+/* Card rows may have different label heights; keep every image flush with its top. */
+.area-grid .area-card { display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch; }
+.area-grid .card-map { flex:none;position:relative; }
+.area-grid .card-map > .atlas-map { position:absolute;inset:0;width:100%;height:100%;background:var(--sea); }
+.area-grid .card-label { flex:1; }
+.atlas-book .difficulty-buttons button:last-child[aria-pressed="true"] { background:var(--paper-texture),#b8322b;color:var(--sheet);border-color:#7f211b;box-shadow:2px 2px var(--ink); }
+.expedition-links button.help-ticket,.expedition-links button.help-ticket:active { transform:none;border:0;border-bottom:0;box-shadow:none;background:var(--paper-texture),url('./assets/field-guide-ticket.svg') center/100% 100% no-repeat;padding:8px; }

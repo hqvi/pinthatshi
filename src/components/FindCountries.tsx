@@ -69,7 +69,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     const tick = window.setInterval(() => {
       const now = performance.now(), elapsed = now - lastTick.current; lastTick.current = now;
       setSession(previous => previous ? addTime(previous, elapsed) : null);
-    }, 250);
+    }, 1000);
     return () => { clearInterval(tick); running.current = false; };
   }, [activeClock]);
   useEffect(() => {

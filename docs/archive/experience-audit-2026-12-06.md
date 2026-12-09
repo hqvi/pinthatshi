@@ -1,6 +1,6 @@
 # Experience audit — 6 December 2026
 
-This ledger supports [SPEC.md](../SPEC.md). It records evidence, not an approval to implement.
+This ledger supports [SPEC.md](historical-SPEC.md). It records evidence, not an approval to implement.
 
 ## Reference inspection
 

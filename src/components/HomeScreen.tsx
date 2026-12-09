@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useRef, useEffect } from 'react';
 import { world } from '../data/areas';
 import { AtlasMap } from './AtlasMap';
 import { SoundButton } from './SoundButton';
@@ -9,7 +9,8 @@ const ignoreSelection = () => {};
 
 /** Independently drawn atlas home: a map, printed title plaque and ticket dock. */
 export function HomeScreen({ onLearn, onAtlas, onMenu, onHelp }: { onLearn: () => void; onAtlas: () => void; onMenu: () => void; onHelp: () => void }) {
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const panFrame=useRef(0);
+  useEffect(()=>()=>cancelAnimationFrame(panFrame.current),[]);
   return <section className="expedition-home" aria-labelledby="home-title">
     <header className="expedition-hud">
       <button className="menu-control" aria-label="Open menu" onClick={onMenu}>☰</button>
@@ -19,9 +20,12 @@ export function HomeScreen({ onLearn, onAtlas, onMenu, onHelp }: { onLearn: () =
     <div className="expedition-surface" onPointerMove={event => {
       if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const box = event.currentTarget.getBoundingClientRect();
-      setPointer({ x: (event.clientX - box.left) / box.width - .5, y: (event.clientY - box.top) / box.height - .5 });
-    }} onPointerLeave={() => setPointer({ x: 0, y: 0 })}>
-      <div className="expedition-map" style={{ transform: `translate(${pointer.x * 4}px, ${pointer.y * 3}px)` }}>
+      const element=event.currentTarget,x=((event.clientX-box.left)/box.width-.5)*4,y=((event.clientY-box.top)/box.height-.5)*3;
+      cancelAnimationFrame(panFrame.current);
+      panFrame.current=requestAnimationFrame(()=>{element.style.setProperty('--home-pan-x',`${x}px`);element.style.setProperty('--home-pan-y',`${y}px`);});
+    }} onPointerLeave={event=>{cancelAnimationFrame(panFrame.current);event.currentTarget.style.setProperty('--home-pan-x','0px');event.currentTarget.style.setProperty('--home-pan-y','0px');}}>
+
+      <div className="expedition-map" style={{transform:'translate(var(--home-pan-x,0px),var(--home-pan-y,0px))'}}>
         <Suspense fallback={<AtlasMap area={world} decorative />}><InteractiveAtlas background area={world} expanded={false} easySelection={false} selection={null} onSelect={ignoreSelection} /></Suspense>
       </div>
       <div className="expedition-title paper">

@@ -1,0 +1,11 @@
+# Credits
+
+- **[Farflung](https://farflung.game):** inspiration for the country-learning experience, aged atlas style, pixel references and interaction direction. This independent learning project is not affiliated with or endorsed by Farflung. Reference artwork and the Farflung name belong to their respective owners; no ownership is claimed.
+- **[Natural Earth](https://www.naturalearthdata.com/):** public-domain 1:50m country, map-unit and coastline geography. Detailed small-country outline sources are listed in [the source notes](docs/detailed-outlines.md).
+- **[MapLibre GL JS](https://maplibre.org/):** interactive maps, BSD-3-Clause.
+- **[d3-geo](https://github.com/d3/d3-geo):** geographic projection and postcard rendering, ISC.
+- **[OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright):** optional close-zoom detail tiles.
+- **Fonts:** VT323, Bungee, Newsreader, Oswald and Yellowtail. Original notices are retained in [public/licenses](public/licenses) and shipped with the game.
+- **Sprites:** owner-supplied edits are preserved. The runtime Find cursor is the owner’s edited `src/assets/controls/pinthatshi-pin-48.png`.
+
+Runtime attribution is also shipped in [public/attribution.txt](public/attribution.txt). No blanket license over third-party artwork or fonts is implied.
