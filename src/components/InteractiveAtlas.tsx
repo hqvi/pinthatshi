@@ -25,12 +25,19 @@ import { scopeColors } from '../map/palette';
 import { addMapDetails } from '../map/details';
 import { Compass } from './Compass';
 import { useAtlasView, ViewButton } from './ViewButton';
-import pinCursor from '../assets/controls/pinthatshi-pin-48.png';
+import pinCursor from '../assets/controls/pinthatshi-pin-master.png';
 import { pickSmallPlace } from '../map/selection';
 
 export type Selection = { place: Place; focus: boolean; revision: number } | null;
 type Props = { focusId?: string; reliefIds?: readonly string[]; interaction?: 'pin' | 'typing'; background?: boolean; highlightedId?: string; area: Area; expanded: boolean; selection: Selection; onSelect: (place: Place | null, keyboard?: boolean, pin?: [number, number]) => void; easySelection?: boolean; mode?: 'explore' | 'quiz'; answered?: readonly string[]; assisted?: readonly string[]; wrong?: Session['lastWrong']; targetId?: string; complete?: boolean; capture?: boolean; hintId?: string; fitRequest?: number; onReady?: (ready: boolean) => void; onSnapshot?: (image: string | null) => void };
 const noAnswers: readonly string[] = [];
+function fitHighlight(map:LibreMap,feature:Geography['features'][number],animated:boolean) {
+  const [w,s,e,n]=shapeMetrics(feature).bounds,cx=(w+e)/2,cy=(s+n)/2;
+  const dx=Math.max(1,(e-w)*.65),dy=Math.max(1,(n-s)*.65);
+  const width=map.getContainer().clientWidth,height=map.getContainer().clientHeight;
+  map.fitBounds([[cx-dx,Math.max(-85,cy-dy)],[cx+dx,Math.min(85,cy+dy)]],{padding:{top:height*.12,bottom:width<900?height*.12:Math.min(170,height*.28),left:width*.14,right:width*.14},maxZoom:10,bearing:0,duration:animated?duration():0});
+}
+
 setWorkerUrl(workerUrl);
 const style: StyleSpecification = { version: 8, projection: { type: 'vertical-perspective' }, light: { anchor: 'viewport', color: '#fff2d7', intensity: .48, position: [1.4, 310, 42] }, sources: {}, layers: [{ id: 'water', type: 'background', paint: { 'background-color': '#a9c3c9' } }] };
 const duration = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350;
@@ -154,7 +161,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           atlas.addLayer({ id: 'land', type: 'fill', source: 'places', paint: { 'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], ['get', 'color']], ['boolean', ['feature-state', 'active'], false], '#ecdfb9', '#b8c8c4'], 'fill-opacity': 1 } });
           atlas.addLayer({ id: 'boundaries', type: 'line', source: 'border-lines', paint: { 'line-color': '#3a2c1d', 'line-width': 1.25, 'line-opacity': .78, 'line-dasharray': [4, 1.6, 1, 1.6] }, layout: { 'line-join': 'round' } });
           atlas.addLayer({ id: 'coast-ink', type: 'line', source: 'coast', paint: { 'line-color': '#3a2c1d', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.2, 6, 1.5, 12, 2.2] } });
-          atlas.addLayer({ id: 'hover-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#f8f0dc', 'fill-opacity': 0 } });
+          atlas.addLayer({ id: 'hover-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#fffaf0', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], .38, 0] } });
           atlas.addLayer({ id: 'wrong-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#c0362d', 'fill-opacity': ['case', ['boolean', ['feature-state', 'wrong'], false], .24, 0] } });
           atlas.addLayer({ id: 'selection-border', type: 'line', source: 'places', paint: { 'line-color': ['case', ['boolean', ['feature-state', 'wrong'], false], '#c0362d', ['boolean', ['feature-state', 'highlighted'], false], '#387a43', '#2b2118'], 'line-width': ['case', ['boolean', ['feature-state', 'highlighted'], false], 3, ['boolean', ['feature-state', 'hint'], false], 3, ['case', ['boolean', ['feature-state', 'hover'], false], 3, 1.6]], 'line-opacity': ['case', ['any', ['boolean', ['feature-state', 'highlighted'], false], ['boolean', ['feature-state', 'selected'], false], ['boolean', ['feature-state', 'keyboard'], false], ['boolean', ['feature-state', 'hint'], false], ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'wrong'], false]], 1, 0] } });
           atlas.addLayer({ id: 'raised-countries', type: 'fill-extrusion', source: 'places',
@@ -244,12 +251,12 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           updateGrid();
         });
         observer = new ResizeObserver(() => {
-          const center = atlas.getCenter(), relativeZoom = atlas.getZoom() - atlas.getMinZoom();
+          // Keyboard resizing must not compete with the current country camera.
+          if (latest.current.highlightedId) atlas.stop();
           atlas.resize();
-          if (atlas.getProjection()?.type !== 'mercator') {
-            fitArea(atlas, latest.current.area, false, dataRef.current, latest.current.expanded, latest.current.background);
-            atlas.jumpTo({ center, zoom: Math.min(atlas.getMaxZoom(), atlas.getMinZoom() + Math.max(0, relativeZoom)) });
-          } else if (latest.current.background) fitArea(atlas, latest.current.area, false, dataRef.current, latest.current.expanded, true);
+          const highlighted=dataRef.current?.features.find(f=>f.properties.id===latest.current.highlightedId);
+          if(highlighted)fitHighlight(atlas,highlighted,false);
+          else if (latest.current.background) fitArea(atlas, latest.current.area, false, dataRef.current, latest.current.expanded, true);
           updateGrid();
         });
         observer.observe(container.current);
@@ -323,15 +330,12 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     fitArea(map, area, false, dataRef.current, expanded, background);
   }, [view, phase, area, expanded, background]);
 
-  useEffect(() => { if (phase === 'ready' && mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded, background); }, [area, phase, expanded, background]);
+  useEffect(() => { if (phase === 'ready' && mapRef.current && !highlightedId) fitArea(mapRef.current, area, true, dataRef.current, expanded, background); }, [area, phase, expanded, background]);
 
   useEffect(() => {
     const map = mapRef.current, feature = dataRef.current?.features.find(feature => feature.properties.id === highlightedId);
     if (phase !== 'ready' || !map || !feature) return;
-    const [w,s,e,n] = shapeMetrics(feature).bounds, cx=(w+e)/2,cy=(s+n)/2;
-    const dx=Math.max(1,(e-w)*.65),dy=Math.max(1,(n-s)*.65);
-    const width=map.getContainer().clientWidth,height=map.getContainer().clientHeight;
-    map.fitBounds([[cx-dx,Math.max(-85,cy-dy)],[cx+dx,Math.min(85,cy+dy)]],{padding:{top:height*.12,bottom:Math.min(170,height*.28),left:width*.14,right:width*.14},maxZoom:10,bearing:0,duration:duration()});
+    fitHighlight(map,feature,true);
   }, [highlightedId, phase, view]);
 
   useEffect(()=>{
@@ -365,7 +369,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     return () => { marker.remove(); };
   }, [selection, phase, area, expanded]);
 
-  return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${interaction === 'typing' ? highlightCursor : pinCursor}") 24 ${interaction === 'typing' ? 34 : 38}, crosshair` } as React.CSSProperties}>
+  return <div className="interactive-atlas" data-view={view} data-mode={mode} data-interaction={interaction} data-map-state={phase} data-easy-selection={easySelection} data-react-renders={renderCount.current} data-map-zoom={zoom.toFixed(2)} style={{ '--map-pin': `url("${interaction === 'typing' ? highlightCursor : pinCursor}") ${interaction === 'typing' ? 24 : 48} ${interaction === 'typing' ? 34 : 76}, crosshair` } as React.CSSProperties}>
     <div className="map-canvas" ref={container} />
     <span className="map-keyboard-status" role="status">{keyboardName}</span>
     <canvas ref={gridCanvas} className="coordinate-grid" aria-hidden="true" />

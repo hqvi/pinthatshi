@@ -17,3 +17,5 @@ The supplied map reference is now displayed smaller (40×28) with nearest-neighb
 - `pinthatshi-pin-preview-4x.png` is now the user's canonical **96×96 master**, despite the historical filename. It contains fine edits that cannot be represented losslessly at 24×24. Keep this file intact. The app's preview reads the full master; the 48px cursor and 24px compatibility copy are generated using nearest-neighbor sampling, never averaging/smoothing.
 - `globe-map-style.png` is the user's canonical **16×16 globe**, displayed at 32×32 in the app. Its PNG is copied byte-for-byte to the runtime assets; SVG and 4× preview are refreshed.
 - Run `powershell -File scripts/import-user-sprite-edits.ps1` from the repository to apply future edits to those two masters. The original creation/export scripts are reference generators and can overwrite regenerated art; use this importer for your edited masters.
+
+9 December: the live Find cursor now imports the untouched 96px master directly (hotspot 48,76), avoiding the detail loss of the former 48px derivative. The master PNG is unchanged; smaller legacy derivatives are retained for compatibility only.

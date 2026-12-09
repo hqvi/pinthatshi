@@ -14,3 +14,8 @@
 Reviewed supplied 151-second phone recording, including keyboard-open frames. Removed restart dialog; immediate reset semantics unchanged. Shortened Skip/Finish. Fixed conflicting mobile button heights. Mobile typing focus hides header/prompt, pins the map/input/action layout to visualViewport height and offset, and avoids automatic keyboard opening. Hint/Skip preserve input focus; red input focus outline removed on desktop too.
 
 Browser checked Outline and Highlight at 375×420 and 320×360, and Name All at 320×360: visible map/silhouette, actions inside viewport, no horizontal overflow. Name All retained 236px map height at 320×360. Hint kept input focus. Find footer checked at 375×667. 66 tests and production build pass. Real phone keyboard behavior still needs handset verification; viewport simulation does not reproduce every mobile browser's keyboard pan.
+
+
+## Further phone polish — 9 December
+
+Reviewed the supplied 92-second recording with 12-second samples. Browser verified 320px picker cards and Difficulty inset, Highlight after 375×400 resize with its border attached and Lock in visible, full Central Asia Name All completion with Perfect stamp and final 5/5 accessible score, postcard at 375×812, and distinct Country Atlas / Field Guide home actions. No browser console errors observed. Master and runtime pin PNG SHA256 match; native master now drives the cursor instead of the reduced derivative. 66 tests pass. Reduced-motion branches preserve final score without counting animation. Real handset keyboard pan still requires device confirmation; visuals are reference-inspired, not certified pixel-identical to Farflung.

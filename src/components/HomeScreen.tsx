@@ -8,7 +8,7 @@ const InteractiveAtlas = lazy(() => import('./InteractiveAtlas').then(module => 
 const ignoreSelection = () => {};
 
 /** Independently drawn atlas home: a map, printed title plaque and ticket dock. */
-export function HomeScreen({ onLearn, onMenu, onHelp }: { onLearn: () => void; onMenu: () => void; onHelp: () => void }) {
+export function HomeScreen({ onLearn, onAtlas, onMenu, onHelp }: { onLearn: () => void; onAtlas: () => void; onMenu: () => void; onHelp: () => void }) {
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   return <section className="expedition-home" aria-labelledby="home-title">
     <header className="expedition-hud">
@@ -30,11 +30,11 @@ export function HomeScreen({ onLearn, onMenu, onHelp }: { onLearn: () => void; o
         <p>Find a country. Learn its name. Unfold your world.</p>
       </div>
       <div className="expedition-dock paper">
-        <button className="how-to-control" onClick={onHelp}><span>?</span> HOW TO PLAY</button>
+        <a className="design-credit" href="https://farflung.game" target="_blank" rel="noreferrer">Inspired by Farflung ↗</a>
         <button className="learn-ticket" onClick={onLearn}><span>LEARN COUNTRIES</span><small>№ 01</small></button>
         <div className="expedition-links">
-          <button onClick={onLearn}><img src={notebook} width="48" height="48" alt="" /><span>COUNTRY ATLAS</span></button>
-          <button onClick={onMenu}><span className="handwritten">Your</span><strong>NOTEBOOK</strong></button>
+          <button className="atlas-ticket" onClick={onAtlas}><img src={notebook} width="48" height="48" alt="" /><span>COUNTRY ATLAS</span></button>
+          <button className="help-ticket" onClick={onHelp}><span className="handwritten">Field</span><strong>GUIDE</strong><small>HOW TO PLAY</small></button>
         </div>
       </div>
     </div>

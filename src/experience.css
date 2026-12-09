@@ -431,11 +431,11 @@ button:disabled, .button:disabled {
 /* Pixel chart ink and cursors apply throughout the selected game's journey. */
 :root { --paper-texture:url('./assets/chart-grain.svg'); }
 .map-stage::after,.expedition-map::after,.home-atlas::after { opacity:.8; }
-.game-shell,.atlas-book { --game-cursor:url('./assets/controls/pinthatshi-pin-48.png') 24 38, crosshair; }
+.game-shell,.atlas-book { --game-cursor:url('./assets/controls/pinthatshi-pin-master.png') 48 76, crosshair; }
 .game-shell[data-variant="highlight"],.atlas-book[data-variant="highlight"],[data-cursor-variant="highlight"] { --game-cursor:url('./assets/controls/farflung-pin-48.png') 24 34, crosshair; }
 .game-shell[data-variant="outline"],.atlas-book[data-variant="outline"],[data-cursor-variant="outline"] { --game-cursor:url('./assets/controls/outline-cursor-48.png') 24 40, crosshair; }
 .game-shell[data-variant="all"],.atlas-book[data-variant="all"],[data-cursor-variant="all"] { --game-cursor:url('./assets/controls/all-cursor-48.png') 20 20, crosshair; }
-[data-cursor-variant="find"] { --game-cursor:url('./assets/controls/pinthatshi-pin-48.png') 24 38, crosshair; }
+[data-cursor-variant="find"] { --game-cursor:url('./assets/controls/pinthatshi-pin-master.png') 48 76, crosshair; }
 .atlas-book,.atlas-book button,.atlas-book a,.atlas-book canvas.maplibregl-canvas,.atlas-book .outline-stage,.atlas-book .variant-choice * { cursor:var(--game-cursor)!important; }
 .atlas-book input[type="text"],.atlas-book input:not([type]) { cursor:text; }
 .atlas-book canvas.maplibregl-canvas.map-dragging { cursor:grabbing!important; }
@@ -796,3 +796,44 @@ button:disabled, .button:disabled {
  .screen-play .keyboard-active .outline-stage { padding:12px; }
  .screen-play .keyboard-active .outline-stage .hint-silhouette { height:90%;width:90%; }
 }
+
+/* Quiet polished timber, rather than high-contrast repeated scratches. */
+body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px 12px),linear-gradient(95deg,#392b22,#5c4330 45%,#493425); }
+.design-credit { display:block;width:fit-content;margin:0 auto 12px;padding:2px 8px;border:1px solid var(--pencil);color:var(--ink);font:14px/1.2 VT323,monospace;text-underline-offset:3px; }
+.learn-ticket { clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px)); }
+.expedition-links .atlas-ticket { background:var(--paper-texture),linear-gradient(165deg,#abc4c9 55%,#ecdfb9 55.5%);border:3px double var(--ink); }
+.expedition-links .atlas-ticket span { background:var(--paper-texture),var(--sheet);padding:4px 8px;transform:rotate(-2deg); }
+.expedition-links .help-ticket { position:relative;border:4px double var(--ink);gap:5px; }
+.help-ticket::after { content:'';position:absolute;right:7px;top:6px;width:12px;height:15px;border:2px dotted var(--sheet);background:#00a89c;transform:rotate(8deg); }
+.expedition-links .help-ticket small { font:12px/1 VT323,monospace;position:absolute;bottom:3px; }
+.scope-settings { box-sizing:border-box;width:100%;max-width:100%;min-inline-size:0;padding:16px;border:1px solid var(--ink);background:var(--paper-texture),var(--sheet); }
+.difficulty-buttons { gap:12px;background:none; }
+.atlas-book .difficulty-buttons button { position:relative;font:22px/1.2 VT323,monospace;color:var(--ink);background:var(--paper-texture),var(--sheet);border:1px solid var(--ink);box-shadow:2px 2px var(--ink);padding:10px 8px; }
+.atlas-book .difficulty-buttons button[aria-pressed="true"] { color:var(--ink);background:var(--paper-texture),#e2d4ad;border:3px double var(--ink);box-shadow:2px 2px var(--ink);padding:8px 6px; }
+.atlas-book .difficulty-buttons button:active { transform:translate(2px,2px);box-shadow:none; }
+.postcard-stage .postcard-stamp { max-width:88%;box-sizing:border-box;white-space:nowrap;left:10%;bottom:28px;background:#f4e9cd55;font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.08em;box-shadow:3px 4px #2b211844,inset 0 0 0 1px #b8322b; }
+.postcard-stage .postcard-stamp.stamp-perfect { background:#f2c14e;color:var(--ink);border-color:var(--ink);box-shadow:4px 5px #a52b26,inset 0 0 0 1px #9b7019; }
+@keyframes postcard-detail-in { from { opacity:0;transform:translateY(10px); } to { opacity:1;transform:translateY(0); } }
+@media(prefers-reduced-motion:no-preference) {
+ .postcard-animate .postcard-time { animation:postcard-detail-in 300ms var(--ease-out) 450ms both; }
+ .postcard-animate .postcard-review { animation:postcard-detail-in 300ms var(--ease-out) 550ms both; }
+ .postcard-animate .postcard-actions { animation:postcard-detail-in 300ms var(--ease-out) 700ms both; }
+}
+@media(max-width:899px) {
+ .variant-layout .panel-intro { margin:16px;padding:16px; }
+ .variant-layout .variant-choices { padding:16px;gap:14px; }
+ .variant-layout .variant-choice { box-sizing:border-box;width:100%;min-width:0;grid-template-columns:18px minmax(0,1fr) 64px;gap:8px;padding:14px 10px; }
+ .variant-layout .variant-choice > span { min-width:0; }
+ .variant-layout .variant-choice strong { font-size:14px;overflow-wrap:normal; }
+ .variant-layout .variant-choice small { font-size:16px;line-height:1.3; }
+ .variant-layout .variant-preview { width:64px;height:60px;box-sizing:border-box; }
+ .screen-areas .panel-intro .scope-settings { margin:18px 0 0; }
+ .screen-play .country-answer > div { grid-template-columns:minmax(0,1fr) 70px; }
+ .screen-play .keyboard-active .country-answer > div { grid-template-columns:minmax(0,1fr) 70px; }
+ .screen-play .country-answer button { font-size:18px;letter-spacing:0;padding:4px;white-space:nowrap; }
+ .postcard-stage .postcard-stamp { font-size:clamp(25px,8vw,38px);border-width:5px;padding:6px 9px; }
+ .expedition-links button { font-size:15px;min-width:0; }
+ .expedition-links .handwritten { font-size:23px; }
+}
+
+.expedition-links .handwritten { font:26px/1 Yellowtail,cursive; }

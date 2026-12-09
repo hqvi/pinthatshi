@@ -597,3 +597,10 @@ Production cursor-trail detection compares the imported airplane asset URL, incl
 ### Mobile typing correction — 9 December 2026
 
 Remove restart confirmation per owner instruction; reset Learned immediately and retain records. Short labels use Skip and Finish. Mobile typing focus hides header/prompt, retains map/silhouette and a compact input/action dock fitted to visualViewport height and offset. Do not auto-focus mobile inputs on entering a round or changing targets. Footer actions preserve input focus while typing. Remove the red input focus ring across screen sizes; retain field border and caret.
+
+
+### Hover, camera and print polish — 9 December 2026
+
+The shared country renderer adds a pale hover wash while retaining the thick ink boundary. Keyboard/map resizing stops the current highlighted-country camera transition, then fits that same country without animation instead of resetting globe min zoom and fitting the region. Phone framing uses symmetric padding since the answer dock is outside the map. User pin master remains byte-identical and is used directly for the Find cursor, preserving fine pixels.
+
+Mobile picker cards and coverage fieldset have safe inset/width constraints. Difficulty uses paper/ink ticket states. Mobile typing submit says Lock in (automatic correct-name acceptance remains). Postcard first-try score counts up, time/review/actions enter in sequence; Complete/Perfect stamps retain ink/gold identity with heavier print framing, all respecting reduced motion. Home has smoother timber, a Farflung inspiration link, a decorated Learn ticket, Country Atlas shortcut to scope selection, and Field Guide to instructions. Future Capitals/Flags/Regions are planned for the game picker; they are not implemented here.
