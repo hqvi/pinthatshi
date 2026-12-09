@@ -47,7 +47,10 @@ export const AtlasMap = memo(function AtlasMap({ area, colorful = false, decorat
       return <circle key={f.properties.id} cx={left + (anchor[0] + 180) * Math.PI / 180 * scale} cy={inset + (top - mercator(anchor[1])) * scale} r={Math.max(.5, (bounds[2] - bounds[0]) * Math.PI / 180 * scale * (area.level === 'world' ? 1.8 : 3.5) / (area.level === 'region' ? 220 : 440))} fill={colors.get(f.properties.id)} stroke="#3a2c1d" strokeWidth=".7" vectorEffect="non-scaling-stroke"/>;
     }) };
   }, [geography, area, colorful, expanded, highlightedId, resolvedIds]);
-  const box = fitThumbnailBox(viewBox(area,art?.bounds).split(' ').map(Number),aspect).join(' ');
+  const rawBox=viewBox(area,art?.bounds).split(' ').map(Number);
+  // Leave breathing room for the Caribbean island chain in narrow phone cards.
+  if(area.id==='caribbean'){const margin=Math.max(rawBox[2],rawBox[3])*.1;rawBox[0]-=margin;rawBox[1]-=margin;rawBox[2]+=margin*2;rawBox[3]+=margin*2;}
+  const box = fitThumbnailBox(rawBox,aspect).join(' ');
   // Fit the selected geography, but clip only at the physical panel edge.
   // Clipping at the geographic viewBox cuts surrounding countries off inside
   // the SVG's letterboxed margins and leaves empty strips in region cards.

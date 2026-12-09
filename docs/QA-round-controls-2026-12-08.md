@@ -24,3 +24,5 @@ Reviewed the supplied 92-second recording with 12-second samples. Browser verifi
 ## Flat phone correction — 9 December
 
 At 320×640 Home, shortcut labels fit without overflow and the atlas reports map view. At 375×380 Name All, no view controls are rendered; accepted Namibia and Botswana moved the map center from 18.49,-23.61 to 24.67,-22.68 and zoom from 2.10 to 2.52, with map/input/actions visible and no console errors. Source pin master remains unchanged. Native keyboard and handset FPS remain device-test limits.
+
+Latest correction: matched pin visible height to the highlight cursor (29px versus 30px), added SVG shoreline outlines behind the Atlas shortcut without changing its label/layout, and expanded Caribbean thumbnail margins. Browser checked the complete island chain at 375×667 and the decorated Home button. 66 tests and build pass.
