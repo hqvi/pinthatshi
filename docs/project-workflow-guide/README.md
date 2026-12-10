@@ -10,6 +10,8 @@ A practical guide for turning an idea into a tested, maintainable project with c
 2. [Prompt templates](prompts.md): copy the prompt for your current phase.
 3. [Checklists and templates](checklists.md): define done and keep short project records.
 4. [Agents and cost](agents-and-cost.md): models, skills, delegation and context.
+5. [Sessions and handoffs](sessions-and-handoffs.md): when to restart, what to save and continuation prompts.
+6. [Improvement habits](improvement-habits.md): small practices for better judgment and prompting.
 
 For a new project, begin with the Discovery prompt. For an existing project, begin with Orientation. Keep the first session read-only until the agent understands the code and you agree on scope.
 

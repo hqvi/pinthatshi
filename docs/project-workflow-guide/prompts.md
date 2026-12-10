@@ -120,3 +120,7 @@ Separate bugs, design adjustments and new features. Propose the smallest
 working checkpoint. Preserve my work; do not discard changes automatically.
 Finish that checkpoint only after we agree on its boundary.
 ```
+
+## Session changes and recovery
+
+Use the [session guide](sessions-and-handoffs.md) for end-of-session, continuation and mid-task recovery prompts. Use [improvement habits](improvement-habits.md) for assumption checks, diagnosis after failed fixes and guided diff review.

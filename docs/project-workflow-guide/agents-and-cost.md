@@ -35,3 +35,5 @@ Use current official installation instructions. Do not enable hooks, proxies or 
 - [Software Is Changing (Again), Andrej Karpathy](https://www.youtube.com/watch?v=LCEmiRjPEtQ).
 
 Apply one lesson to your current project before collecting more tools or tutorials.
+
+For session timing and context recovery, follow [sessions and handoffs](sessions-and-handoffs.md). There is no fixed message limit that guarantees quality; checkpoint around meaningful work boundaries.
