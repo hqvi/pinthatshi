@@ -15,3 +15,5 @@
 - [Editable sprites](pixel-sprites/README.md)
 
 Historical decisions and previous QA are kept in [archive](archive/README.md). `style-guide/` contains fonts, tokens and textures still required by the app. `wireframes/`, `interaction-lab/` and `logo-concepts/` are historical design previews, not the live game.
+
+- [Portable skills and installation sources](skill-toolkit.md)

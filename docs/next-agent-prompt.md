@@ -3,7 +3,8 @@
 ```text
 You are continuing pinthatshi (GeoGame). Read AGENTS.md, docs/agent-context.md,
 docs/remaining-games-plan.md and .agents/skills/geogame-development/SKILL.md.
-Load only the skill references relevant to today's task.
+Also read .agents/skills/geogame-working-style/SKILL.md and docs/skill-toolkit.md.
+Use concise replies and small complete changes. Load only relevant references.
 
 First inspect git status, current version and the actual code. Summarize the
 working baseline and the next requested milestone briefly. Do not rebuild the

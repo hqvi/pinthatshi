@@ -31,4 +31,4 @@ Subagents help with independent research or a separate review, but add context a
 
 Keep replies concise, read relevant references on demand, and update context at the end of each milestone. Prefer tests and browser evidence over asking several models to agree. Start a new chat at a clean milestone with the starter prompt, not the entire old transcript.
 
-The personal Caveman, Ponytail and other Codex skill packages were **not copied or installed**. Concise communication and small-change practices are captured here and in AGENTS.md. Those personal packages are optional and must be checked for availability, license and compatibility before reuse. The complete project-specific skill is geogame-development plus its six linked references.
+The original Caveman and Ponytail packages are not bundled. See the [skill toolkit](skill-toolkit.md) for verified upstream installation pointers and the included portable working-style skill. Load geogame-development and geogame-working-style together.
