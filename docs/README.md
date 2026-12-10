@@ -1,5 +1,10 @@
 # Documentation
 
+- [Agent handoff and current context](agent-context.md)
+- [Approved future games roadmap](remaining-games-plan.md)
+- [Antigravity / OpenCode setup](agent-setup.md)
+- [Next-agent starter prompt](next-agent-prompt.md)
+
 - [How to play and run](../README.md)
 - [Development and repository layout](development.md)
 - [Current QA and limits](QA.md)

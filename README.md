@@ -8,6 +8,10 @@ Some of the pixel sprites were created by [hqvi](https://github.com/hqvi).
 
 [Play the game](https://pinthatshi.vercel.app) · [Credits](CREDITS.md) · [Development](docs/development.md) · [QA](docs/QA.md)
 
+## Continue development
+
+Start with [the agent handoff](docs/agent-context.md), [approved roadmap](docs/remaining-games-plan.md) and [agent setup](docs/agent-setup.md).
+
 ## Play
 
 Choose a mode, a map and a difficulty.
