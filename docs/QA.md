@@ -1,12 +1,12 @@
 # Release QA — 9 December 2026
 
-Release: `0.6.0-alpha.3`, Learn Countries only.
+Release: `0.6.0-alpha.4`, Learn Countries only.
 
 ## Checks
 
 Automated tests cover country/territory coverage, aliases, detailed outlines, scoring, skip/review, saves and clean Best records. Rendering regression checks cover unchanged GPU state updates and thumbnail culling at edges/world wrap. TypeScript and the Vite production build are required before release.
 
-72 automated tests pass; TypeScript and production build pass. Current documentation links were checked for missing local targets.
+76 automated tests pass; TypeScript and production build pass. Current documentation links were checked for missing local targets.
 
 | Browser check | Result |
 | --- | --- |
@@ -42,3 +42,16 @@ Production deployment is triggered by the authorized main push and checked separ
 - New regression checks cover stable label offsets, protected unresolved anchors/land, enclosing polygons and diagonal gaps. Owner-edited 48px pin SHA256 unchanged.
 
 The animation is a recreation from the supplied recordings, not a claim of frame-identical timing on every device. Native keyboard/audio listening and physical handset performance still need real-device confirmation.
+
+## 10 December: viewport and record follow-up
+
+- Resume cards show an existing clean Best in all four modes, including Everything / The World. Typing reads the Best independently of missing/corrupt round data and accepts valid sub-second records consistently with Find. Records remain separate by mode, scope and difficulty.
+- Elapsed and Best share tabular numbers and a baseline. Regression checks exercise every typing mode with world, Caribbean and Europe scopes in both difficulties; existing Find record tests still pass.
+- Name All centers the country's interior anchor, reserves the actual desktop typing panel, and recenters after viewport resizing. Browser checks: Bhutan on desktop and Brazil in a 390×380 focused-typing viewport; both remained clear of the input dock. The dock ended 10px above the viewport edge, with 6px below its buttons.
+- Desktop postcard sizing is height-limited, its mode label no longer steals title width, and short-screen typography/actions are compact. A 1180×590 CSS viewport (equivalent available size to the supplied 150% screenshot) displayed the postcard and actions without clipping.
+- Android uses `interactive-widget=resizes-content`; the VisualViewport fallback remains for other browsers. The keyboard-only safe-area padding was removed. Browser viewport checks cannot reproduce a physical phone keyboard's accessory bar; native-device confirmation remains necessary.
+- General pixel-sprite credit for hqvi appears in README, Credits and runtime attribution, without listing particular sprites.
+
+## Postcard image saving
+
+The PNG is 1000×670 and contains only the postcard border, artwork and results, without the surrounding print-proof grid, sidebar or controls. The image is prepared before enabling Save. File-capable browsers can open native sharing directly from the tap; unsupported/blocked sharing falls back to a PNG download, and cancelling sharing does not trigger a download. Unit checks cover immediate share invocation, cancellation and fallback. The downloaded PNG was opened and visually checked: postcard-only, complete border, 1000×670. Native phone share sheets still require real-device confirmation.

@@ -4,6 +4,8 @@ A personal geography project for learning countries, inspired by [Farflung](http
 
 **This release includes Learn Countries only.** Capitals, flags and regional divisions are planned, not playable yet.
 
+Some of the pixel sprites were created by [hqvi](https://github.com/hqvi).
+
 [Play the game](https://pinthatshi.vercel.app) · [Credits](CREDITS.md) · [Development](docs/development.md) · [QA](docs/QA.md)
 
 ## Play
@@ -18,6 +20,8 @@ Choose a mode, a map and a difficulty.
 | Name All | Recall countries in any order. |
 
 Easy uses countries; Hard adds territories. Small-place selection aids are standard. Phones use the flat map; desktop also offers a globe.
+
+Completed rounds can save a postcard-only PNG; supported phones open the native share sheet.
 
 Correct typed names submit automatically. **Lock in** on phones / **Enter** on desktop submits manually. Common aliases work. Unknown, duplicate and out-of-scope names are forgiving.
 

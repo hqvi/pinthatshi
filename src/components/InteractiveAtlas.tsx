@@ -41,9 +41,15 @@ function fitHighlight(map:LibreMap,feature:Geography['features'][number],animate
 
 setWorkerUrl(workerUrl);
 function fitRecall(map:LibreMap,feature:Geography['features'][number],animated:boolean) {
-    const [w,s,e,n]=shapeMetrics(feature).bounds,cx=(w+e)/2,cy=(s+n)/2;
+    const metrics=shapeMetrics(feature),[w,s,e,n]=metrics.bounds;
+    const [lng,lat]=metrics.anchor, center:[number,number]=[lng+Math.round((map.getCenter().lng-lng)/360)*360,lat];
     const dx=Math.max(6,(e-w)*1.1),dy=Math.max(4,(n-s)*1.1);
-    map.fitBounds([[cx-dx,Math.max(-85,cy-dy)],[cx+dx,Math.min(85,cy+dy)]],{padding:{top:map.getContainer().clientHeight*.12,bottom:map.getContainer().clientHeight*(map.getContainer().clientWidth<900?.12:.24),left:map.getContainer().clientWidth*.1,right:map.getContainer().clientWidth*.1},maxZoom:4.5,duration:animated&&duration()?550:0});
+    const width=map.getContainer().clientWidth,height=map.getContainer().clientHeight;
+    const answer=map.getContainer().closest('.quiz-map')?.querySelector('.country-answer');
+    const covered=answer?Math.max(0,map.getContainer().getBoundingClientRect().bottom-answer.getBoundingClientRect().top)+16:0;
+    const padding={top:Math.min(24,height*.1),bottom:Math.min(covered+24,height*.4),left:width*.1,right:width*.1};
+    const camera=map.cameraForBounds([[center[0]-dx,Math.max(-85,lat-dy)],[center[0]+dx,Math.min(85,lat+dy)]],{padding,maxZoom:4.5});
+    map.easeTo({center,zoom:camera?.zoom??map.getZoom(),padding,bearing:0,pitch:0,duration:animated&&duration()?550:0});
 }
 
 const style: StyleSpecification = { version: 8, projection: { type: 'vertical-perspective' }, light: { anchor: 'viewport', color: '#fff2d7', intensity: .48, position: [1.4, 310, 42] }, sources: {}, layers: [{ id: 'water', type: 'background', paint: { 'background-color': '#a9c3c9' } }] };
@@ -260,9 +266,9 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
         });
         observer = new ResizeObserver(() => {
           // Keyboard resizing must not compete with the current country camera.
-          if (latest.current.highlightedId) atlas.stop();
+          if (latest.current.highlightedId || latest.current.focusId) atlas.stop();
           atlas.resize();
-          const highlighted=dataRef.current?.features.find(f=>f.properties.id===latest.current.highlightedId, unresolvedIds.current);
+          const highlighted=dataRef.current?.features.find(f=>f.properties.id===latest.current.highlightedId);
           const recalled=dataRef.current?.features.find(f=>f.properties.id===latest.current.focusId);
           if(highlighted)fitHighlight(atlas,highlighted,false);
           else if(recalled)fitRecall(atlas,recalled,false);

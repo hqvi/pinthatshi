@@ -19,3 +19,5 @@ Farflung (https://farflung.game): country-learning and visual inspiration. Indep
 Newsreader font notice is included in /licenses/Newsreader-OFL.txt.
 
 Postcard paper, stamp and celebration sound excerpts: Farflung (https://farflung.game), from owner-provided gameplay reference recorded 9 December 2026. Rights remain with their respective creators.
+
+Some of the pixel sprites were created by hqvi (https://github.com/hqvi).

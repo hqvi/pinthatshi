@@ -10,7 +10,7 @@ import { saveResultImage } from '../map/result-image';
 import { acceptsAnswer, hasLongerAnswer } from '../game/aliases';
 import { answerStreak, TYPED_CONFIRMATION_MS } from '../game/answer-feedback';
 import { formatTime, isMilestone } from '../game/session';
-import { variants, typedRoundKey, type Variant } from '../game/variants';
+import { variants, typedRoundKey, readTypedBest, type Variant } from '../game/variants';
 import { playSound } from '../game/sound';
 import { freshRound, readRound, postponeTyped, finishTyped, cleanTyped, type Round } from '../game/typing-round';
 import { clearLearned, writeLearned } from '../game/storage';
@@ -67,7 +67,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
       if (!active) return;
       const ids = geography.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id);
       setData(geography); setRound(readRound(key, ids));
-      try { const saved = Number(localStorage.getItem(`${key}.clean-best.v1`)); if (Number.isFinite(saved) && saved > 0) setBest(saved); } catch { /* Optional record. */ }
+      setBest(readTypedBest(key));
     }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [area, expanded, key, attempt]);
@@ -93,7 +93,7 @@ export function TypingCountries({ externallyPaused = false, onMenu, area, expand
       localStorage.setItem(key, JSON.stringify(round));
       if (finished) localStorage.setItem(`${key}.review`, JSON.stringify(round.missed));
       if (finished && cleanTyped(round)) {
-        const previous = Number(localStorage.getItem(`${key}.clean-best.v1`)) || Infinity;
+        const previous = readTypedBest(key) ?? Infinity;
         const time = Math.min(previous, round.elapsed);
         localStorage.setItem(`${key}.clean-best.v1`, String(time)); setBest(time);
         localStorage.setItem(`${key}.review`, JSON.stringify(round.missed));
