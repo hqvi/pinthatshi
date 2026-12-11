@@ -7,6 +7,6 @@
 - **[d3-geo](https://github.com/d3/d3-geo):** geographic projection and postcard rendering, ISC.
 - **[OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright):** optional close-zoom detail tiles.
 - **Fonts:** VT323, Bungee, Newsreader, Oswald and Yellowtail. Original notices are retained in [public/licenses](public/licenses) and shipped with the game.
-- **Pixel sprites:** [hqvi](https://github.com/hqvi) created some of the pixel sprites.
+- **Pixel sprites:** [hqvi](https://github.com/hqvi) created some of the pixel sprites himself.
 
 Runtime attribution is also shipped in [public/attribution.txt](public/attribution.txt). No blanket license over third-party artwork or fonts is implied.
