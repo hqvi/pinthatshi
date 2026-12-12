@@ -1,6 +1,6 @@
 import type { Area } from '../data/areas';
 export type SubjectStore = Pick<Storage,'getItem'|'setItem'|'removeItem'>;
-export const PHILIPPINES_DATASET = 'ph-psgc-2026q3-med-1';
+export const PHILIPPINES_DATASET = 'ph-psgc-2026q3-med-2';
 /** Countries keep their exact existing keys. Subdivision history is isolated. */
 export function subjectStorage(area: Pick<Area,'subject'>, underlying?: SubjectStore): SubjectStore {
   const storage = () => underlying ?? localStorage;

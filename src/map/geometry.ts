@@ -25,9 +25,9 @@ export function shapeMetrics(feature: PlaceShape) {
   const largest = rings.reduce((best, ring) => area(ring) > area(best) ? ring : best, rings[0]);
   const vertices = rings.flat();
   const [west, east] = longitudeInterval(vertices.map(p => p[0]));
-  const south = Math.min(...vertices.map(p => p[1])), north = Math.max(...vertices.map(p => p[1]));
+  const south = vertices.reduce((n,p) => Math.min(n,p[1]),Infinity), north = vertices.reduce((n,p) => Math.max(n,p[1]),-Infinity);
   const [lw, le] = longitudeInterval(largest.map(p => p[0]));
-  const ls = Math.min(...largest.map(p => p[1])), ln = Math.max(...largest.map(p => p[1]));
+  const ls = largest.reduce((n,p) => Math.min(n,p[1]),Infinity), ln = largest.reduce((n,p) => Math.max(n,p[1]),-Infinity);
   let anchor: [number, number] = [feature.properties.longitude, feature.properties.latitude];
   if (!containsPoint(feature, anchor)) {
     let distance = Infinity; anchor = [largest[0][0], largest[0][1]];
@@ -70,6 +70,7 @@ export function framing(data: Geography, area: Area, ids: ReadonlySet<string>): 
   });
   if (!points.length) return area.bounds;
   const [w,e] = longitudeInterval(points.map(p => p[0]));
-  const s = Math.min(...points.map(p => p[1])), n = Math.max(...points.map(p => p[1]));
-  return [w-2,Math.max(-85,s-2),e+2,Math.min(85,n+2)];
+  const s = points.reduce((n,p) => Math.min(n,p[1]),Infinity), n = points.reduce((n,p) => Math.max(n,p[1]),-Infinity);
+  const margin=area.subject?.25:2;
+  return [w-margin,Math.max(-85,s-margin),e+margin,Math.min(85,n+margin)];
 }

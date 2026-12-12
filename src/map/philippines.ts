@@ -37,3 +37,8 @@ export function divisionBounds(features: readonly Division[]): [[number, number]
   if (![west, south, east, north].every(Number.isFinite)) throw new Error('Cannot frame an empty division set');
   return [[west, south], [east, north]];
 }
+
+let detailMask: Promise<MultiPolygon> | undefined;
+export function loadPhilippinesDetailMask() {
+ return detailMask ??= fetch(new URL('../data/philippines/detail-mask.json',import.meta.url)).then(async r=>{if(!r.ok)throw new Error('Could not load detail mask');return r.json() as Promise<MultiPolygon>;}).catch(error=>{detailMask=undefined;throw error;});
+}

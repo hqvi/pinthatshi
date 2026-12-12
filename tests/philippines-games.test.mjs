@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {loadPhilippinesGeography,philippinesAreas} from '../src/map/philippines-game.ts';
+import {containsPoint,framing} from '../src/map/geometry.ts';
 import {inScope} from '../src/map/scope.ts';
 import {acceptsAnswer} from '../src/game/aliases.ts';
 import {subjectStorage} from '../src/game/subject-storage.ts';
@@ -50,5 +51,18 @@ test('typing modes and subdivision levels retain separate resume and Best slots'
   const key=typedRoundKey(variant,r.id,false),round=freshRound(r.ids);round.found=[round.order[0]];ph.setItem(key,JSON.stringify(round));ph.setItem(key+'.clean-best.v1','2500');
   assert.deepEqual(readRound(key,r.ids,ph).found,round.found);assert.equal(readTypedBest(key,ph),2500);assert.equal(readTypedBest(key,country),null);
   assert.notEqual(typedRoundKey(variant,p.id,false),key);
+ }
+});
+
+test('detailed archipelago framing handles more vertices than a function argument limit',()=>{
+ const area=philippinesAreas(regions,'regions')[0];
+ const bounds=framing(regions,area,new Set(area.ids));
+ assert.ok(bounds.every(Number.isFinite));assert.ok(bounds[0]<118&&bounds[3]>20);
+});
+test('independent cities are context and cannot be answered as provinces',()=>{
+ for(const [id,point] of [['0730600000',[123.895,10.32]],['1130700000',[125.50,7.20]],['0105518000',[120.34,16.04]],['0501724000',[123.21,13.62]]]){
+  const city=provinces.features.find(f=>f.properties.id==='PH-C-'+id);assert.ok(city,id);
+  assert.equal(city.properties.kind,'area');assert.ok(containsPoint(city,point),id);
+  assert.equal(provinces.features.filter(f=>f.properties.kind==='country').some(f=>containsPoint(f,point)),false,id);
  }
 });

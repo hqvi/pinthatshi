@@ -7,7 +7,7 @@ const read = async name => JSON.parse(await readFile(new URL(`../src/data/philip
 const [regions, provinces, context] = await Promise.all(['regions', 'provinces', 'context'].map(read));
 
 test('Philippines pack keeps 18 regions, 82 provinces and non-provinces separate', () => {
-  assert.equal(regions.features.length,18); assert.equal(provinces.features.length,82); assert.equal(context.features.length,6);
+  assert.equal(regions.features.length,18); assert.equal(provinces.features.length,82); assert.equal(context.features.length,28);
   const ids=new Set(); const parents=new Set(regions.features.map(f=>f.id));
   for(const [data,kind] of [[regions,'region'],[provinces,'province'],[context,'context']]) for(const f of data.features){
     assert.match(f.id,/^\d{10}$/); assert.equal(f.id,f.properties.id); assert.ok(!ids.has(f.id)); ids.add(f.id);
