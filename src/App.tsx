@@ -19,16 +19,18 @@ const InteractiveAtlas = lazy(() => import('./components/InteractiveAtlas').then
 const TypingCountries = lazy(() => import('./components/TypingCountries').then(module => ({ default: module.TypingCountries })));
 const FindCountries = lazy(() => import('./components/FindCountries').then(module => ({ default: module.FindCountries })));
 
-type Screen = 'home' | 'games' | 'areas' | 'play';
+const PhilippinesPreview = lazy(() => import('./components/PhilippinesPreview').then(module => ({ default: module.PhilippinesPreview })));
+
+type Screen = 'home' | 'games' | 'areas' | 'play' | 'philippines';
 type Route = { screen: Screen; area: Area; expanded: boolean; variant: Variant };
 function readCoverage() { try { return localStorage.getItem('pinthatshi.coverage') === 'areas'; } catch { return false; } }
 function readRoute(): Route {
   const [path, query = ''] = window.location.hash.slice(1).split('?');
   const params = new URLSearchParams(query);
-  return { variant: readVariant(params.get('variant')), screen: path === '/play' ? 'play' : path === '/games' ? 'games' : path === '/learn-countries' ? 'areas' : 'home', area: findArea(params.get('area') ?? undefined), expanded: params.has('coverage') ? params.get('coverage') === 'areas' : readCoverage() };
+  return { variant: readVariant(params.get('variant')), screen: path === '/philippines' ? 'philippines' : path === '/play' ? 'play' : path === '/games' ? 'games' : path === '/learn-countries' ? 'areas' : 'home', area: findArea(params.get('area') ?? undefined), expanded: params.has('coverage') ? params.get('coverage') === 'areas' : readCoverage() };
 }
 function makeHash(route: Route) {
-  const path = route.screen === 'play' ? '/play' : route.screen === 'areas' ? '/learn-countries' : route.screen === 'games' ? '/games' : '/';
+  const path = route.screen === 'philippines' ? '/philippines' : route.screen === 'play' ? '/play' : route.screen === 'areas' ? '/learn-countries' : route.screen === 'games' ? '/games' : '/';
   return `#${path}?area=${route.area.id}&variant=${route.variant}&coverage=${route.expanded ? 'areas' : 'countries'}`;
 }
 
@@ -78,7 +80,7 @@ export function App() {
   }, []);
   useEffect(() => {
     setProgress(readProgress());
-    document.title = `${route.screen === 'home' ? 'A little more of the world' : route.screen === 'games' ? 'Play & Learn' : `Learn Countries · ${route.area.name}`} · pinthatshi`;
+    document.title = `${route.screen === 'philippines' ? 'Philippines map preview' : route.screen === 'home' ? 'A little more of the world' : route.screen === 'games' ? 'Play & Learn' : `Learn Countries · ${route.area.name}`} · pinthatshi`;
     if (!firstRender.current && previousScreen.current !== route.screen) {
       (heading.current ?? document.querySelector<HTMLElement>('h1[tabindex]'))?.focus();
       window.scrollTo(0, 0);
@@ -112,7 +114,7 @@ export function App() {
   return <div className="game-shell" data-variant={route.variant}><AirplaneTrail/>
     <a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('h1[tabindex]')?.focus(); }}>Skip to content</a>
     <main id="main-content" data-variant={route.variant} className={`atlas-book screen-${route.screen}`}>
-      {route.screen === 'home' ? <HomeScreen onAtlas={()=>updateRoute({...route,variant:'find',screen:'areas'})} onLearn={() => navigate('games')} onMenu={() => setOverlay('menu')} onHelp={() => setOverlay('help')} /> : route.screen === 'games' ? <CountryVariants geography={geography} onBack={() => navigate('home')} onChoose={variant => updateRoute({ ...route, variant, screen: 'areas' })} /> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening your country game…</p>}>{route.variant !== 'find' ? <TypingCountries onNext={area=>startRound(true,area)} onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} key={`${route.variant}:${route.area.id}:${route.expanded}`} variant={route.variant} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} /> : <FindCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} easySelection={true} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} />}</Suspense> : <section className="area-layout" aria-labelledby="areas-title">
+      {route.screen === 'philippines' ? <Suspense fallback={<p className="quiz-loading">Opening the Philippines atlas…</p>}><PhilippinesPreview onBack={() => navigate('home')} /></Suspense> : route.screen === 'home' ? <HomeScreen onAtlas={()=>updateRoute({...route,variant:'find',screen:'areas'})} onLearn={() => navigate('games')} onMenu={() => setOverlay('menu')} onHelp={() => setOverlay('help')} /> : route.screen === 'games' ? <CountryVariants geography={geography} onBack={() => navigate('home')} onChoose={variant => updateRoute({ ...route, variant, screen: 'areas' })} /> : route.screen === 'play' ? <Suspense fallback={<p className="quiz-loading">Opening your country game…</p>}>{route.variant !== 'find' ? <TypingCountries onNext={area=>startRound(true,area)} onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} key={`${route.variant}:${route.area.id}:${route.expanded}`} variant={route.variant} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} /> : <FindCountries onMenu={() => setOverlay('menu')} externallyPaused={overlay !== null} onHome={() => navigate('home')} easySelection={true} key={`${route.area.id}:${route.expanded}`} area={route.area} expanded={route.expanded} onExit={() => navigate('areas')} onNext={area => startRound(true, area)} />}</Suspense> : <section className="area-layout" aria-labelledby="areas-title">
         {!phoneLayout ? <div className="map-stage"><Suspense fallback={<AtlasMap area={world} />}><InteractiveAtlas area={world} expanded={route.expanded} easySelection={false} selection={selection} onSelect={selectPlace} /></Suspense></div> : null}
         <aside className="area-panel paper">
           <div className="panel-nav"><button className="back-button" onClick={() => navigate('games')}><span className="back-mark" aria-hidden="true">‹</span><span><small>Back to</small>Games</span></button><button className="home-control" aria-label="Home" onClick={() => navigate('home')}>⌂</button><SoundButton /></div>
@@ -128,8 +130,8 @@ export function App() {
         </aside>
       </section>}
 
-      {route.screen !== 'home' && route.screen !== 'play' ? <button className="atlas-menu-trigger" aria-label="Open menu" onClick={() => setOverlay('menu')}>☰</button> : null}
+      {route.screen !== 'home' && route.screen !== 'play' && route.screen !== 'philippines' ? <button className="atlas-menu-trigger" aria-label="Open menu" onClick={() => setOverlay('menu')}>☰</button> : null}
     </main>
-    <AtlasMenu panel={overlay} onClose={() => setOverlay(null)} onHome={() => navigate('home')} onLearn={() => navigate('games')} onHelp={() => setOverlay('help')} />
+    <AtlasMenu onPhilippines={() => navigate('philippines')} panel={overlay} onClose={() => setOverlay(null)} onHome={() => navigate('home')} onLearn={() => navigate('games')} onHelp={() => setOverlay('help')} />
   </div>;
 }
