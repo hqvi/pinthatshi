@@ -2,7 +2,7 @@
 
 A personal geography project for learning countries, inspired by [Farflung](https://farflung.game). I love Farflung’s style of learning and am building this to practise geography and game development.
 
-**Learn Countries is playable.** A [Philippines map preview](https://pinthatshi.vercel.app/#/philippines) now lets you explore regions and provinces. Capitals, flags and subdivision games remain planned.
+**Learn Countries and [Learn the Philippines](https://pinthatshi.vercel.app/#/philippines) are playable.** Philippine Regions and Provinces reuse the four Countries modes. Capitals, flags and other countries’ subdivisions remain planned.
 
 Some of the pixel sprites were created by [hqvi](https://github.com/hqvi).
 
@@ -24,6 +24,8 @@ Choose a mode, a map and a difficulty.
 | Name All | Recall countries in any order. |
 
 Easy uses countries; Hard adds territories. Small-place selection aids are standard. Phones use the flat map; desktop also offers a globe.
+
+For the Philippines, choose **Regions or Provinces → game mode → scope** (All Philippines, Luzon, Visayas or Mindanao). There are 18 region and 82 province targets. Independent cities and other non-province areas are neutral context. Philippines uses the flat map, with separate progress and records from Countries. Restart clears only the current subject’s Learned history.
 
 Completed rounds can save a postcard-only PNG; supported phones open the native share sheet.
 

@@ -68,3 +68,11 @@ The PNG is 1000×670 and contains only the postcard border, artwork and results,
 ### Philippines appearance alignment
 
 Replaced the preview photo texture and separate cartography with the existing Learn Countries styles. Shared layer definitions retain Countries paint values; shared geometry helpers only broaden their TypeScript input type. 81 tests and production build passed after extraction. Browser checks: both Countries globe/setup and Philippines map render without console errors; 390x844 and 320x568 preview fits, and computed styles confirm chart-grain panels, the edited 48px pin on the map and 40px airplane on controls. No sprite files changed. Native device checks remain outstanding.
+
+## Philippines four-mode release — 12 December 2026
+
+- 87 automated tests passed, including 18/82 roster/scopes, aliases, independent-city masks, detailed framing, subject storage isolation, clean Best and mode/level/scope resume slots. TypeScript and production build passed. Existing large MapLibre chunk warning remains.
+- Local browser: Regions → Find → Visayas accepts a map pin; zoom button changes zoom without the preview’s repeated camera reset. Region Highlight accepts Eastern Visayas with the existing confirmation delay; region Outline accepts Central Visayas.
+- Phone viewports: 390×844 province Name All accepts Cebu/Bohol and frames the named area, then Finish opens the shared mode-labelled postcard with review and prepared image-save link. 320×568 province scope picker and outline round remain usable. At 390×420, hint, rejected typing, Lock in and Skip remain reachable with visible silhouette. Back preserves the round and exposes Resume.
+- Province geometry excludes 22 independent cities, with 28 unscored context shapes in total. Optional close-up tiles use a smaller country-only clip; local medium geometry is sufficient offline. Foreign countries are absent.
+- No physical-device keyboard, pinch latency, audio or native share-sheet claim is made. Production smoke/CI status is reported separately at release. The original Countries save namespace and owner-edited pin asset are unchanged.

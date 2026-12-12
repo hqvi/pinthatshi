@@ -38,7 +38,7 @@ React / TypeScript / Vite, MapLibre and d3-geo; local browser persistence. No ac
 
 Correct typing submits automatically. Desktop Enter and phone Lock in provide manual submission. Unknown, duplicate and out-of-scope entries are forgiving. Sequential typing holds correct feedback about 700 ms; Name All progresses immediately. Skip returns later, resets the streak and stays flagged even after a later correct answer. Last unresolved prompt cannot Skip. Name All uses Finish. Early Finish sends unfinished places to review and cannot earn Best.
 
-Restart / Start again / Play again immediately clears Learned across the **current country atlas**, preserves Best records and other saved rounds, and has no warning dialog. Review does not clear Learned. Future subjects will have independent Learned histories; this separation is planned, not already implemented.
+Restart / Start again / Play again immediately clears Learned across the **current country atlas**, preserves Best records and other saved rounds, and has no warning dialog. Review does not clear Learned. Philippines now has separate Learned history and records; future subjects must keep their own storage too.
 
 One clean Best requires a complete normal round with no mistakes, hints or skips. Read Best independently from saved round validity; Everything must show records too. Preserve elapsed time across pause/resume and consistent formatting. Find and typing hint statistics differ; inspect each implementation before unifying them.
 
@@ -69,3 +69,9 @@ Runtime style resources under docs/style-guide are required by the app. Do not d
 The Philippines preview now shares Learn Countries cartographic layer definitions through `src/map/atlas-style.ts`, the existing chart-grain/panel/button/map-control styles and cursor assets. Keep preview CSS limited to layout; do not restore its earlier photo texture or separate palette/hover theme.
 
 Owner directive, 12 December 2026: Learn Countries was polished specifically to serve as the shared base for every future game and mode. Reuse its components and established details rather than redesigning or approximating them. Subject data, prompts and necessary mechanics may differ; a parallel visual/interaction system is not authorized.
+
+## Philippines games — 12 December 2026
+
+`#/philippines`: Regions/Provinces → four existing modes → All/Luzon/Visayas/Mindanao → play. `PhilippinesLearning` adapts the versioned local geography into the Countries components; no parallel renderer or theme. Country keys remain unchanged; PH storage is isolated by dataset prefix, with separate mode/level/scope Best and resume slots. Regions and Provinces share only PH Learned history. See [data and architecture](philippines-map.md).
+
+Medium-detail boundaries include neutral independent-city masks, optional clipped OpenFreeMap detail, cached lazy level loads and subdivision-scale camera framing. Preserve the existing Countries behavior when extending these shared components. Future country packs and Capitals/Flags remain unimplemented.

@@ -73,3 +73,7 @@ The owner authorized preparation of this handoff. Future implementation and prod
 ## Authorized Philippines preview milestone — 12 December 2026
 
 The owner requested the isolated map foundation ahead of the original implementation order. Its versioned 18-region/82-province pack and browseable preview are now implemented; see [details](philippines-map.md). This does not complete subdivision gameplay or the full country/level/mode/scope flow. Independent-city masks and higher-detail silhouettes remain prerequisites for affected quiz behavior. The shared subject foundation and other collections remain unimplemented.
+
+## Authorized Philippines gameplay milestone — 12 December 2026
+
+The owner advanced Philippines gameplay. All four modes now reuse the Countries components for both levels and all four scopes. Medium-detail silhouettes and independent-city masks replace the preview prerequisites above. PH progress/records are separate from Countries; shared foundations for Capitals/Flags are still not a blanket authorization. See [implementation and limitations](philippines-map.md).
