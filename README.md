@@ -2,7 +2,7 @@
 
 A personal geography project for learning countries, inspired by [Farflung](https://farflung.game). I love Farflung’s style of learning and am building this to practise geography and game development.
 
-**This release includes Learn Countries only.** Capitals, flags and regional divisions are planned, not playable yet.
+**Learn Countries is playable.** A [Philippines map preview](https://pinthatshi.vercel.app/#/philippines) now lets you explore regions and provinces. Capitals, flags and subdivision games remain planned.
 
 Some of the pixel sprites were created by [hqvi](https://github.com/hqvi).
 

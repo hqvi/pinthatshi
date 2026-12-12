@@ -55,3 +55,12 @@ The animation is a recreation from the supplied recordings, not a claim of frame
 ## Postcard image saving
 
 The PNG is 1000×670 and contains only the postcard border, artwork and results, without the surrounding print-proof grid, sidebar or controls. The image is prepared before enabling Save. File-capable browsers can open native sharing directly from the tap; unsupported/blocked sharing falls back to a PNG download, and cancelling sharing does not trigger a download. Unit checks cover immediate share invocation, cancellation and fallback. The downloaded PNG was opened and visually checked: postcard-only, complete border, 1000×670. Native phone share sheets still require real-device confirmation.
+
+## Philippines preview — 12 December 2026
+
+- 81 automated tests pass (76 existing + 5 Philippines data/loader checks); TypeScript and production build pass.
+- Browser: 390x844 and 320x568 phone viewports, 844x390 landscape and 1180x590 short desktop. After fixes, no page overflow at 320x568, 844x390 or 1180x590; map remains visible. Compact detail panes scroll internally when needed.
+- Regions/Provinces switching, Visayas filtering (16 provinces), full-country fit, Batanes/Siquijor/Guimaras lookup, NCR/NIR selection, hover, actual map click and menu/Home return checked. Promoted IDs keep leading-zero PSGC features selectable and highlighted.
+- Console: no preview application errors or warnings observed after interaction. Owner pin SHA256 unchanged. Country routing and menu entry were smoke-checked; all existing automated Countries tests pass. A full manual replay of every Countries mode was not repeated.
+- Data payloads load only on the preview: approximately 600 kB regions, 605 kB provinces and 12 kB context before HTTP compression. No new dependency or upstream runtime requests. Existing large MapLibre chunk warning remains; no hardware FPS claim.
+- Native phone touch gestures, physical-device performance and exhaustive visual inspection of every boundary remain unverified. Community-derived geometry is for learning; limitations and city-envelope distinctions are documented in the preview and provenance guide.

@@ -69,3 +69,7 @@ Use versioned official IDs, names, memberships and boundaries. Derive counts fro
 Order: shared support -> Capitals -> Flags -> Philippines subdivisions. Prefer small vertical slices, not a framework rewrite. New external data must have provenance, terms, version and a local correctness fallback. Unsettled capital exceptions, flag associations and administrative membership details require source review and owner decisions when material; do not invent answers or silently exclude places.
 
 The owner authorized preparation of this handoff. Future implementation and production publication need a corresponding user request; this roadmap alone grants neither.
+
+## Authorized Philippines preview milestone — 12 December 2026
+
+The owner requested the isolated map foundation ahead of the original implementation order. Its versioned 18-region/82-province pack and browseable preview are now implemented; see [details](philippines-map.md). This does not complete subdivision gameplay or the full country/level/mode/scope flow. Independent-city masks and higher-detail silhouettes remain prerequisites for affected quiz behavior. The shared subject foundation and other collections remain unimplemented.

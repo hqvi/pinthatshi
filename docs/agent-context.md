@@ -4,9 +4,17 @@ Baseline recorded 10 December 2026: version **0.6.0-alpha.4**, main commit `a96e
 
 [Production](https://pinthatshi.vercel.app) · [Repository](https://github.com/hqvi/pinthatshi) · [Roadmap](remaining-games-plan.md) · [Agent setup](agent-setup.md) · [Starter prompt](next-agent-prompt.md)
 
+## Philippines preview update — 12 December 2026
+
+Owner authorized the Philippines map foundation ahead of the original sequence. Data milestone `6829041`; interactive preview `d310678`. Open `#/philippines` or Home menu → Philippines map preview. Regions/Provinces, island-group filtering, hover/tap names, focused lookup and phone layout are implemented. No subdivision gameplay or persistence was added; subject foundation and Capitals remain pending.
+
+See [Philippines map provenance and limits](philippines-map.md). The local pack has 18 regions, 82 provinces and six non-province context shapes; provider geographic envelopes are not city jurisdiction. Independent-city treatment and higher-detail silhouettes need review before games ship. New files: `src/components/PhilippinesPreview.tsx`, its scoped CSS, `src/map/philippines.ts`, `src/data/philippines/`, `scripts/import-philippines.py`, `tests/philippines.test.mjs`. MapLibre uses a promoted string render ID to preserve leading-zero PSGC identity. The preview is lazy-loaded and does not touch Countries storage.
+
+81 tests and production build passed; phone viewport and desktop checks are recorded in QA. Native device testing remains outstanding.
+
 ## Shipped versus planned
 
-Learn Countries is shipped: Find Countries, Name the Highlighted Country, Name the Outline, Name All; 22 scopes; Easy countries and Hard expanded coverage. Capitals, Flags and Subdivisions are **not implemented**. The approved order is shared subject support, Capitals, Flags, Philippines subdivisions. The current assignment prepared this handoff only.
+Learn Countries is shipped: Find Countries, Name the Highlighted Country, Name the Outline, Name All; 22 scopes; Easy countries and Hard expanded coverage. Capitals, Flags and Subdivisions are **not implemented**. The approved order is shared subject support, Capitals, Flags, Philippines subdivisions. The handoff assignment is complete; the later Philippines preview update above is implemented.
 
 The audited roster has 197 countries and 56 expanded areas. Follow [roster policy](game-roster.md), not an assumed universal country count. Israel is included in applicable modes. Easy uses combined Cyprus; Hard separates northern Cyprus. Keep common English names and applicable articles; aliases accept familiar/formal variants. Preserve attribution for detailed small-country geometry.
 

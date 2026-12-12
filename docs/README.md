@@ -19,3 +19,5 @@ Historical decisions and previous QA are kept in [archive](archive/README.md). `
 - [Portable skills and installation sources](skill-toolkit.md)
 
 - [Reusable project workflow and prompt templates](project-workflow-guide/README.md)
+
+- [Philippines map preview and data provenance](philippines-map.md)

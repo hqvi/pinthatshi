@@ -45,7 +45,7 @@ def main():
         for path, raw in pool.map(read, paths):
             checksums[path] = hashlib.sha256(raw).hexdigest()
             if path == "LICENSE":
-                (ROOT / "public/licenses/philippines-json-maps-MIT.txt").write_bytes(raw)
+                (ROOT / "public/licenses/philippines-json-maps-MIT.txt").write_bytes(raw.rstrip() + b"\n")
             elif path == "latest/manifest.json":
                 upstream = json.loads(raw)
             else:
