@@ -37,7 +37,7 @@ Approved during implementation on 12 December 2026. These are learning conventio
 
 233 local SVG files in `public/flags`. Associations/design equivalences: `src/data/flags/associations.json`; exact source revision and SHA256 hashes: `source.json` beside it. Run `python scripts/import-flags.py` to reproduce checked assets. A source hash mismatch stops the importer for review. Sources: [country-flags](https://github.com/hampusborgos/country-flags), [Azores](https://commons.wikimedia.org/wiki/File:Flag_of_the_Azores.svg), [Madeira](https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg). See [flag artwork licenses](../public/licenses/flags.md).
 
-Flags remain full-detail SVGs in prompts. Only the new cursor is pixel art: editable `docs/pixel-sprites/flag-cursor.svg`, 16×16 logical pixels at 3×, runtime `src/assets/controls/flag-cursor-48.png` (48×48, hotspot 22,43). Existing owner-edited sprites are untouched.
+Flags remain full-detail SVGs in prompts. Only the new cursor is pixel art: editable `docs/pixel-sprites/flag-cursor.svg`, 16×16 logical pixels at 3×, runtime `src/assets/controls/flag-cursor-48.png` (48×48, hotspot 25,44). Existing owner-edited sprites are untouched.
 
 ## Persistence and implementation
 

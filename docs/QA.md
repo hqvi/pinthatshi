@@ -104,3 +104,7 @@ The Match-choice fix gives the flex child explicit full width and images explici
 100 tests and the production build passed. Alaska now registers the original SVG artwork against its own mainland bounds, including a wrapped source copy for Aleutian islands across the date line. Both map textures and postcards use this correction. A geometry regression verifies that this registration includes Alaska and excludes the contiguous US/Hawaii. A file-rendered Alaska sample confirmed full coverage; interactive browser/device verification remains unavailable.
 
 The Flags cursor now follows the owner's second reference: pole leaning from upper left to lower right, wavy parchment cloth and a low-resolution round-pin emblem. The editable 16×16 grid renders to 48×48 with hard pixel edges; hotspot 22,43 follows the pole tip. Existing Countries sprites are unchanged.
+
+## Cursor pole and sidebar flag icons — 12 December 2026
+
+100 tests and production build passed. Cursor pole now stays visible in front of the cloth and slopes from upper left to lower right, following the owner's second reference; 16×16 logical grid, 48×48 PNG, hotspot 25,44. Flags Found/Revealed rows use 18×12 flag images instead of color dots; Name the Flag Found rows use the same icons. Countries/Philippines row markers are unchanged. Sprite was inspected enlarged with hard pixel edges. Browser/device layout testing remains unperformed.
