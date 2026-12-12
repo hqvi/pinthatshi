@@ -86,3 +86,9 @@ The shared mode-selector shell removes scroll-content padding, so the subdivisio
 96 tests and TypeScript/production build passed locally. New checks cover all 197 Countries plus 251 supported expanded places, 233 checked SVG assets, explicit unavailable associations, equivalent unfinished answers, one correct design among four stable Match options, repeated/completed answer protection, deferred Skip/hint penalties, wrong out-of-scope Match choices, isolated progress/Best keys, retained Countries/Philippines data, merged Easy Somalia and focal-point placement without flag distortion. Existing owner pin SHA256 is unchanged.
 
 Browser tools were unavailable during this milestone. No new interactive desktop, phone keyboard, globe texture, native image share, sound or animation validation is claimed. Test the branch preview before approving main. Full-world resolved texture memory/performance on real phones remains unmeasured. The existing large MapLibre chunk warning remains.
+
+## Flags visual review corrections — 12 December 2026
+
+98 tests and the production build passed. Added real-source USA date-line regression checks (canonical contiguous source bounds), main-body checks for USA/Canada (remote land cannot enlarge the emblem), and bounded aspect-preserving flag placement. Flag fill margins continue edge colours rather than stretching central details. Postcards now render the existing red coastal depth for resolved places in every subject.
+
+Removed duplicate per-card Resume/Start again controls and their stretching wrappers, restored grain-only scope backgrounds, removed flag preview letterboxing, aligned completed-round actions and replaced only the newly created Flags cursor with a rectangular version. Existing owner-edited Countries assets were not changed. Verification is automated/source-based plus the owner's screenshots; browser/device tools remain unavailable, so no fresh interactive visual verification is claimed.

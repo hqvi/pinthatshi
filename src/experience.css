@@ -935,8 +935,6 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 /* Scope cards retain the Countries gutters inside the shared mode-selector shell. */
 :is(.screen-philippines,.screen-flags) .continent-section { padding:0 24px; }
 :is(.screen-philippines,.screen-flags) .overview-note { margin:0;padding:0 24px 24px; }
-:is(.screen-philippines,.screen-flags) .scope-card { min-width:0;display:flex;flex-direction:column; }
-:is(.screen-philippines,.screen-flags) .scope-card > .area-card { flex:1; }
 @media(max-width:899px) {
  :is(.screen-philippines,.screen-flags) .continent-section { padding:0 16px; }
  :is(.screen-philippines,.screen-flags) .overview-note { padding:0 16px 16px; }
@@ -964,3 +962,16 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 }
 
 .screen-flags .keyboard-active .quiz-actions { position:relative!important; }
+
+/* Setup and completed-round controls reuse the Countries paper and button grid. */
+.scope-layout .area-panel { background:var(--paper-texture),var(--sheet); }
+.quiz-actions.completed-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;justify-content:normal; }
+.quiz-actions.completed-actions > .button { width:100%;min-width:0; }
+.quiz-actions.completed-actions > :nth-child(n+3),.quiz-actions.completed-actions > :only-child { grid-column:1 / -1; }
+.quiz-actions.completed-actions > .text-action { justify-self:center; }
+.variant-choice .flag-preview { height:auto;min-height:0;padding:0;border:0;background:none;box-shadow:none;aspect-ratio:auto; }
+.variant-choice .flag-preview .quiz-flag { width:100%;height:auto;max-height:none; }
+@media(max-width:899px){
+ .screen-play .quiz-layout[data-round-state="complete"] .quiz-actions { max-height:min(45dvh,200px); }
+ .screen-play .quiz-actions.completed-actions { display:grid;gap:7px; }
+}

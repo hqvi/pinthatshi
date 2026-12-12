@@ -10,7 +10,7 @@ Reuse Countries setup, scopes, Easy/Hard, controls, cursor scale, paper, fonts, 
 - **Name the Flag:** one shuffled flag at a time; type its country or territory. Correct names accept automatically with the existing confirmation delay. Everything is the full-world scope here; there is no extra Name All Flags mode.
 - **Match the Flag:** read a place name; choose one of four distinct designs. Near-identical Monaco/Indonesia and Romania/Chad flags are not offered together as distractors.
 
-Modes precede scope selection. Easy has all 197 Countries. Hard has 251 of the 253 expanded places, with the two unavailable associations explained on setup. Correctly resolved places receive flag fills on the map and postcard. Flag emblems/cantons are positioned on an interior country anchor; aspect ratios are preserved. The supplied SVG is a visual reference, not a replacement geographic dataset. Small islands retain the existing selection aids. Prompt/choice image loading gates the round timer and answers, so slow flag images do not consume active quiz time.
+Modes precede scope selection. Easy has all 197 Countries. Hard has 251 of the 253 expanded places, with the two unavailable associations explained on setup. Correctly resolved places receive flag fills on the map and postcard. Flag emblems/cantons fit the main landmass and sit on an interior anchor; aspect ratios are preserved. Edge colours/stripes extend over outlying land without enlarging the emblem. Texture sources split at the date line, including the United States. The supplied SVG is a visual reference, not a replacement geographic dataset. Small islands retain the existing selection aids. Prompt/choice image loading gates the round timer and answers, so slow flag images do not consume active quiz time.
 
 Equivalent designs accept any matching unfinished in-scope place in Map/Name. Only that place scores. Completed names cannot score again. Match offers one correct design, never two equivalent alternatives. Skip and hints retain review/clean-Best penalties; wrong Match choices count even when their distractor is outside the round's scope. Unknown typed spellings remain forgiving.
 
@@ -48,3 +48,7 @@ Easy Somalia now includes Somaliland. Only affected Easy Country scope identitie
 ## Verification limits
 
 See QA.md for actual automated checks. Browser control was unavailable during this implementation: no fresh interactive phone/globe/export/audio verification is claimed. Review the branch preview before production promotion. Native keyboard/share-sheet behavior and many simultaneous flag textures need device testing; the existing MapLibre bundle-size warning remains.
+
+## Review corrections
+
+Scope cards now use the original Countries grid directly. Continue cards resume their saved round; Restart remains in Round options, without duplicated Resume/Start again rows. Scope selectors use parchment grain only. Flag mode previews contain just the flag image without a padded map frame. Completed-round actions share a compact two-column arrangement with full-width postcard/review rows. The shared postcard renderer includes resolved-country coastal depth for Countries, Philippines and Flags. The Flags cursor is now a rectangular flag in the same 48×48 pixel grid.
