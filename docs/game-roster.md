@@ -29,3 +29,7 @@ Source political boundaries reflect the pinned cartographic dataset. Changes to 
 This is an early playable checkpoint. The broader flags, capitals, country recall, and country packs remain later milestones. Full visual matching, additional device/performance checks, broader persistent practice history, and finer data refinements remain open.
 
 The four current country modes share this roster. Easy combines Cyprus into one country; Hard includes the source’s separate Northern Cyprus area. Israel is included as a country. Current player controls and global Learned reset behavior are documented in the [README](../README.md).
+
+## Easy Somalia correction — Flags review branch
+
+Owner directive, 12 December 2026: Easy Somalia includes Somaliland instead of leaving that land outside the country target. `coverageGeography` unifies the existing SOM/SOL shapes; Hard retains both. The count remains 197 Countries / 253 expanded places. The affected Easy scope identities (world, africa, eastern-africa) gain `somalia-unified-v1` for timing/resume compatibility. Previous records and saves remain stored/archived; learned IDs, unrelated Easy scopes, Hard and Philippines remain unchanged. Flags uses the same boundary policy and a Somalia flag for both Hard shapes, as approved by the owner.

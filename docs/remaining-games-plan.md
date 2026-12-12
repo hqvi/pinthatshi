@@ -77,3 +77,7 @@ The owner requested the isolated map foundation ahead of the original implementa
 ## Authorized Philippines gameplay milestone — 12 December 2026
 
 The owner advanced Philippines gameplay. All four modes now reuse the Countries components for both levels and all four scopes. Medium-detail silhouettes and independent-city masks replace the preview prerequisites above. PH progress/records are separate from Countries; shared foundations for Capitals/Flags are still not a blanket authorization. See [implementation and limitations](philippines-map.md).
+
+## Authorized Flags review branch — 12 December 2026
+
+Owner advanced all Flags milestones and requested a branch preview first. Implementation is on `codex/learn-flags`, using the existing Countries flow and round engines. Includes Map/Name/Match, Easy/Hard, shared-design behavior, country flag fills, cursor, results and isolated history. The owner approved explicit conventions and unavailable Western Sahara/Siachen associations; details in [Flags](flags.md). Interactive device/globe checks remain a release gate. Do not merge to main under this branch-only request.

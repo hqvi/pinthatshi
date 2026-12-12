@@ -14,3 +14,7 @@ Runtime attribution is also shipped in [public/attribution.txt](public/attributi
 ## Philippines boundaries
 
 Philippine boundaries: NAMRIA and PSA via OCHA COD-AB (CC BY 3.0 IGO), adapted and PSGC-aligned by James Faeldon / philippines-json-maps (MIT). See [provenance and limitations](docs/philippines-map.md) and the [MIT notice](public/licenses/philippines-json-maps-MIT.txt).
+
+## Flags
+
+Flag artwork: [Hampus Nilsson and contributors / country-flags](https://github.com/hampusborgos/country-flags), pinned revision and asset hashes in `src/data/flags/source.json`; provider-declared public domain. Azores: Tonyjeff/Xrmap, public domain. Madeira: original Brian Boru, vector Nuno Tavares, [CC BY-SA 1.0](https://creativecommons.org/licenses/by-sa/1.0/), SVG unchanged; country-fill adaptations retain that license. See [full flag notices](public/licenses/flags.md) and [learning conventions](docs/flags.md). The owner-provided world flag-map reference is not redistributed.

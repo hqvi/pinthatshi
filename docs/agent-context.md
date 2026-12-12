@@ -75,3 +75,9 @@ Owner directive, 12 December 2026: Learn Countries was polished specifically to 
 `#/philippines`: Regions/Provinces → four existing modes → All/Luzon/Visayas/Mindanao → play. `PhilippinesLearning` adapts the versioned local geography into the Countries components; no parallel renderer or theme. Country keys remain unchanged; PH storage is isolated by dataset prefix, with separate mode/level/scope Best and resume slots. Regions and Provinces share only PH Learned history. See [data and architecture](philippines-map.md).
 
 Medium-detail boundaries include neutral independent-city masks, optional clipped OpenFreeMap detail, cached lazy level loads and subdivision-scale camera framing. Preserve the existing Countries behavior when extending these shared components. Future country packs and Capitals/Flags remain unimplemented.
+
+## Flags review branch — 12 December 2026
+
+The owner requested complete Flags on `codex/learn-flags`, before production approval. `#/flags` offers Map, Name and Match using shared Countries engines, setup controls, map, phone CSS and postcards. Full-detail assets and approved convention exceptions are described in [Flags](flags.md). Flags Learned/records are isolated. Do not merge or promote this branch until the owner reviews it.
+
+Owner also requested Somaliland included in Somalia for Easy. The Easy geometry is now unified; Hard remains separate. Only affected Easy Country record/resume identities gain `somalia-unified-v1`; earlier values remain stored and other scopes/subjects are unchanged. See [roster](game-roster.md).

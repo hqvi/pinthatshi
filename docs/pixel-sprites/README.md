@@ -7,3 +7,7 @@ Other active cursors live in `src/assets/controls/`: `farflung-pin-48.png` (High
 `globe-map-style.png` is the owner-edited 16×16 globe, shown at 32×32. `map-icon-reference.png` is the supplied map icon. `scripts/import-user-sprite-edits.ps1` refreshes the globe and airplane without changing the edited Find cursor.
 
 The PNG/SVG editing sheets here preserve earlier artwork. `pinthatshi-pin-preview-4x.png` is an earlier 96×96 master despite its historical filename; it is not the current runtime cursor. Alternate owner-edited/generated pins are preserved in [archive/control-assets](../archive/control-assets). Do not run older sprite creation scripts over edits you want to keep.
+
+## Flags cursor
+
+New Flags-only cursor: `src/assets/controls/flag-cursor-48.png` (48×48). Editable vector grid: `docs/pixel-sprites/flag-cursor.svg` (16×16 logical pixels displayed at 3×; crisp edges). Hotspot is 12,38. It matches the existing cursor's visible scale. Editing this cursor does not replace any owner-edited Countries asset.

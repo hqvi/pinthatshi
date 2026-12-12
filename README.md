@@ -61,3 +61,7 @@ The main branch deploys to Vercel production. Other branches receive previews. S
 ## Inspiration
 
 This is an independent fan-made study project, not an official Farflung game and not affiliated with or endorsed by Farflung. No ownership of Farflung’s name or creative work is claimed. Third-party names, reference artwork, data and fonts remain their respective owners’ work. See [credits and licenses](CREDITS.md).
+
+## Flags review branch
+
+`codex/learn-flags` adds Map the Flag, Name the Flag and Match the Flag at `#/flags`, reusing Countries setup and game components. Correct answers reveal country flag fills and shared postcards. Easy covers 197 countries; Hard covers 251 supported places with two explicitly documented exceptions. See [Flags conventions, assets and review limits](docs/flags.md). This branch is for testing; it has not been promoted to main.

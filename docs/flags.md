@@ -1,0 +1,50 @@
+# Learn Flags — review branch
+
+Branch: `codex/learn-flags`. Do not promote to main without the owner's review. Open `#/flags`, or Menu → Learn Flags.
+
+## Modes and flow
+
+Reuse Countries setup, scopes, Easy/Hard, controls, cursor scale, paper, fonts, phone layout, round engines, feedback, streaks, timing, resume, review and postcards.
+
+- **Map the Flag:** see a proportion-preserving flag picture, select its place on the map.
+- **Name the Flag:** one shuffled flag at a time; type its country or territory. Correct names accept automatically with the existing confirmation delay. Everything is the full-world scope here; there is no extra Name All Flags mode.
+- **Match the Flag:** read a place name; choose one of four distinct designs. Near-identical Monaco/Indonesia and Romania/Chad flags are not offered together as distractors.
+
+Modes precede scope selection. Easy has all 197 Countries. Hard has 251 of the 253 expanded places, with the two unavailable associations explained on setup. Correctly resolved places receive flag fills on the map and postcard. Flag emblems/cantons are positioned on an interior country anchor; aspect ratios are preserved. The supplied SVG is a visual reference, not a replacement geographic dataset. Small islands retain the existing selection aids. Prompt/choice image loading gates the round timer and answers, so slow flag images do not consume active quiz time.
+
+Equivalent designs accept any matching unfinished in-scope place in Map/Name. Only that place scores. Completed names cannot score again. Match offers one correct design, never two equivalent alternatives. Skip and hints retain review/clean-Best penalties; wrong Match choices count even when their distractor is outside the round's scope. Unknown typed spellings remain forgiving.
+
+## Owner-approved conventions
+
+Approved during implementation on 12 December 2026. These are learning conventions, not sovereignty determinations or a claim that the UN certifies every flag.
+
+| Place | Convention |
+| --- | --- |
+| Afghanistan | [Former republic tricolour associated with its UN representation](https://afghanmission-un.org/wp-content/uploads/2026/12/AFG-Statement-UNSC-10-Dec.pdf); not the de facto authority's white flag. |
+| New Caledonia | French national flag. |
+| Northern Cyprus | Cyprus flag in Hard, sharing its design with Cyprus. Easy uses unified Cyprus. |
+| Somaliland | Somalia flag in Hard. Easy merges its geometry into Somalia, in Countries and Flags. |
+| French overseas areas | French national flag where applicable. |
+| Azores / Madeira | Their regional flags. |
+| Caribbean Netherlands | Dutch national flag. |
+| Saint Helena | British national flag convention for the ISO area. |
+| Jan Mayen / Svalbard | Norwegian national flag. |
+| Ashmore and Cartier / Heard and McDonald | Australian national flag. |
+| Taiwan | Its familiar flag, retaining the established Countries learning roster. |
+| Western Sahara / Siachen Glacier | Unavailable in Flags under the selected convention, explicitly explained. Remain in Countries Hard. |
+
+## Assets and provenance
+
+233 local SVG files in `public/flags`. Associations/design equivalences: `src/data/flags/associations.json`; exact source revision and SHA256 hashes: `source.json` beside it. Run `python scripts/import-flags.py` to reproduce checked assets. A source hash mismatch stops the importer for review. Sources: [country-flags](https://github.com/hampusborgos/country-flags), [Azores](https://commons.wikimedia.org/wiki/File:Flag_of_the_Azores.svg), [Madeira](https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg). See [flag artwork licenses](../public/licenses/flags.md).
+
+Flags remain full-detail SVGs in prompts. Only the new cursor is pixel art: editable `docs/pixel-sprites/flag-cursor.svg`, 16×16 logical pixels at 3×, runtime `src/assets/controls/flag-cursor-48.png` (48×48, hotspot 12,38). Existing owner-edited sprites are untouched.
+
+## Persistence and implementation
+
+`FlagsLearning` supplies flag Areas and IDs to existing FindCountries / TypingCountries. Areas encode dataset + mode + scope; coverage remains part of the existing storage key. `subjectStorage` isolates Flags Learned and records from Countries and Philippines. Restart clears only Flags Learned; Best records remain. `flags.ts` handles equivalent designs, prompt swaps and distinct choices. `flag-fill.ts` makes cached geographic masks; MapLibre image sources project them with the atlas. Postcards use the same source flags and existing composition/export flow.
+
+Easy Somalia now includes Somaliland. Only affected Easy Country scope identities (Everything, Africa, Eastern Africa) gain the `somalia-unified-v1` suffix. Old records and saves remain stored/archived; Hard, unrelated country scopes and Philippines keys are unchanged. Learned history remains intact. The union comes solely from the two existing Natural Earth shapes.
+
+## Verification limits
+
+See QA.md for actual automated checks. Browser control was unavailable during this implementation: no fresh interactive phone/globe/export/audio verification is claimed. Review the branch preview before production promotion. Native keyboard/share-sheet behavior and many simultaneous flag textures need device testing; the existing MapLibre bundle-size warning remains.

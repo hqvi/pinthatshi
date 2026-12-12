@@ -80,3 +80,9 @@ Replaced the preview photo texture and separate cartography with the existing Le
 ## Philippines scope spacing correction — 12 December 2026
 
 The shared mode-selector shell removes scroll-content padding, so the subdivision scope heading/cards previously touched the panel edges. Restored Countries-sized 24px desktop / 16px phone gutters, kept card wrappers flexible for aligned rows, and inset the footer note. The Regions footer now describes region practice instead of province context. All 87 tests and the production build passed. This follow-up was inspected against the owner’s screenshot and CSS; fresh browser visual verification was unavailable in this tool session.
+
+## Flags branch — 12 December 2026
+
+96 tests and TypeScript/production build passed locally. New checks cover all 197 Countries plus 251 supported expanded places, 233 checked SVG assets, explicit unavailable associations, equivalent unfinished answers, one correct design among four stable Match options, repeated/completed answer protection, deferred Skip/hint penalties, wrong out-of-scope Match choices, isolated progress/Best keys, retained Countries/Philippines data, merged Easy Somalia and focal-point placement without flag distortion. Existing owner pin SHA256 is unchanged.
+
+Browser tools were unavailable during this milestone. No new interactive desktop, phone keyboard, globe texture, native image share, sound or animation validation is claimed. Test the branch preview before approving main. Full-world resolved texture memory/performance on real phones remains unmeasured. The existing large MapLibre chunk warning remains.
