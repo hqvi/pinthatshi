@@ -10,3 +10,7 @@
 - **Pixel sprites:** [hqvi](https://github.com/hqvi) created some of the pixel sprites.
 
 Runtime attribution is also shipped in [public/attribution.txt](public/attribution.txt). No blanket license over third-party artwork or fonts is implied.
+
+## Philippines preview boundaries
+
+Philippine boundaries: NAMRIA and PSA via OCHA COD-AB (CC BY 3.0 IGO), adapted and PSGC-aligned by James Faeldon / philippines-json-maps (MIT). See [provenance and limitations](docs/philippines-map.md) and the [MIT notice](public/licenses/philippines-json-maps-MIT.txt).
