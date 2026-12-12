@@ -76,3 +76,7 @@ Replaced the preview photo texture and separate cartography with the existing Le
 - Phone viewports: 390×844 province Name All accepts Cebu/Bohol and frames the named area, then Finish opens the shared mode-labelled postcard with review and prepared image-save link. 320×568 province scope picker and outline round remain usable. At 390×420, hint, rejected typing, Lock in and Skip remain reachable with visible silhouette. Back preserves the round and exposes Resume.
 - Province geometry excludes 22 independent cities, with 28 unscored context shapes in total. Optional close-up tiles use a smaller country-only clip; local medium geometry is sufficient offline. Foreign countries are absent.
 - No physical-device keyboard, pinch latency, audio or native share-sheet claim is made. Production smoke/CI status is reported separately at release. The original Countries save namespace and owner-edited pin asset are unchanged.
+
+## Philippines scope spacing correction — 12 December 2026
+
+The shared mode-selector shell removes scroll-content padding, so the subdivision scope heading/cards previously touched the panel edges. Restored Countries-sized 24px desktop / 16px phone gutters, kept card wrappers flexible for aligned rows, and inset the footer note. The Regions footer now describes region practice instead of province context. All 87 tests and the production build passed. This follow-up was inspected against the owner’s screenshot and CSS; fresh browser visual verification was unavailable in this tool session.

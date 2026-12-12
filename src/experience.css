@@ -931,3 +931,13 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .in-play-best { font:18px/1.2 VT323,monospace;font-variant-numeric:tabular-nums; }
 
 @media(max-width:899px) { .screen-philippines .variant-layout > .map-stage { display:none; } .screen-philippines:not(.screen-play) .area-layout { display:block; } .screen-philippines:not(.screen-play) .area-panel { min-height:calc(100dvh - 28px); } }
+
+/* Scope cards retain the Countries gutters inside the shared mode-selector shell. */
+.screen-philippines .continent-section { padding:0 24px; }
+.screen-philippines .overview-note { margin:0;padding:0 24px 24px; }
+.screen-philippines .scope-card { min-width:0;display:flex;flex-direction:column; }
+.screen-philippines .scope-card > .area-card { flex:1; }
+@media(max-width:899px) {
+ .screen-philippines .continent-section { padding:0 16px; }
+ .screen-philippines .overview-note { padding:0 16px 16px; }
+}
