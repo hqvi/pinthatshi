@@ -1,7 +1,8 @@
+import { coverageRule } from './coverage-rule.ts';
 export const DATASET = 'natural-earth-5.1.2-pinthatshi-2';
 export type Answer = { id: string; mistakes: number; hinted: boolean; skipped: boolean; learnedEpoch?: number };
 export type Session = {
-  version: 2; dataset: string; id: string; scopeId: string; expanded: boolean; review: boolean;
+  ruleVersion?:string; version: 2; dataset: string; id: string; scopeId: string; expanded: boolean; review: boolean;
   postponed?: string[]; streakStart?: number; ended?: boolean; learnedEpoch?: number; deferred?: Record<string,{ mistakes:number;hinted:boolean;hintStage:0|1|2 }>;
   order: string[]; answers: Answer[]; mistakes: number; hinted: boolean; elapsedMs: number;
   wrongIds?: string[]; status: 'playing' | 'complete'; hintStage: 0 | 1 | 2; lastWrong: { id: string; point: [number, number] } | null;
@@ -11,7 +12,7 @@ export function createSession(ids: string[], scopeId: string, expanded: boolean,
   const order = [...new Set(ids)];
   if (!order.length) throw new Error('A round needs at least one place');
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  return { version: 2, wrongIds: [], hintStage: 0, lastWrong: null, dataset: DATASET, id, scopeId, expanded, review, order, answers: [], mistakes: 0, hinted: false, elapsedMs: 0, status: 'playing' };
+  return { ruleVersion:coverageRule(scopeId,expanded), version: 2, wrongIds: [], hintStage: 0, lastWrong: null, dataset: DATASET, id, scopeId, expanded, review, order, answers: [], mistakes: 0, hinted: false, elapsedMs: 0, status: 'playing' };
 }
 export const targetId = (session: Session) => session.order[session.answers.length];
 export function answer(session: Session, id: string | null, skip = false, point?: [number, number]): Session {
@@ -48,6 +49,7 @@ export function isSession(value: unknown): value is Session {
   const s = value as Session;
   const count = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
   if (s.version !== 2 || s.dataset !== DATASET || typeof s.id !== 'string' || typeof s.scopeId !== 'string' || typeof s.expanded !== 'boolean' || typeof s.review !== 'boolean' || !count(s.elapsedMs) || !Number.isInteger(s.mistakes) || s.mistakes < 0 || typeof s.hinted !== 'boolean') return false;
+  if(s.ruleVersion!==coverageRule(s.scopeId,s.expanded))return false;
   if (![0,1,2].includes(s.hintStage) || s.hinted !== (s.hintStage > 0) || (s.lastWrong !== null && (!s.lastWrong || typeof s.lastWrong.id !== 'string' || !Array.isArray(s.lastWrong.point) || s.lastWrong.point.length !== 2 || !s.lastWrong.point.every(Number.isFinite) || Math.abs(s.lastWrong.point[1]) > 90))) return false;
   if (!Array.isArray(s.order) || !s.order.length || s.order.length > 500 || s.order.some(id => typeof id !== 'string') || new Set(s.order).size !== s.order.length || !Array.isArray(s.answers) || s.answers.length > s.order.length) return false;
   if (s.ended!==undefined&&typeof s.ended!=='boolean')return false;

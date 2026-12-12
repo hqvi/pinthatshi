@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {countryCoastlines} from '../src/map/coast-relief.ts';
+import {borderLines} from '../src/map/borders.ts';
+import {readFile,readdir} from 'node:fs/promises';
+import {flagAsset,flagUrl,sameFlag,flagChoices,retargetFlag,answerFlagMatch,flagPlacement} from '../src/game/flags.ts';
+import {createSession,answer,hint,postpone,targetId,isSession,summarize} from '../src/game/session.ts';
+import {subjectStorage} from '../src/game/subject-storage.ts';
+import {recordKey,writeSession,readProgress,clearLearned} from '../src/game/storage.ts';
+import {typedRoundKey} from '../src/game/variants.ts';
+import {coverageGeography} from '../src/map/coverage.ts';
+import {inScope} from '../src/map/scope.ts';
+import {containsPoint} from '../src/map/geometry.ts';
+const manifest=JSON.parse(await readFile(new URL('../src/data/flags/source.json',import.meta.url),'utf8'));
+const associations=JSON.parse(await readFile(new URL('../src/data/flags/associations.json',import.meta.url),'utf8'));
+const source=JSON.parse(await readFile(new URL('../src/assets/places.geojson',import.meta.url),'utf8'));
+const ids=Object.keys(associations).filter(flagAsset);
+const memory=()=>{const values=new Map();return {getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};};
+test('Flags covers every country and explicitly documents two unavailable expanded places',async()=>{
+ assert.equal(Object.keys(associations).length,253);assert.equal(ids.length,251);
+ const unavailable=Object.entries(associations).filter(([,a])=>!a.asset);assert.deepEqual(unavailable.map(([id])=>id).sort(),['KAS','SAH']);assert.ok(unavailable.every(([,a])=>a.note));
+ const countries=coverageGeography(source,false).features.filter(f=>inScope(f.properties,{id:'world',level:'world'},false));assert.equal(countries.length,197);assert.ok(countries.every(f=>flagAsset(f.properties.id)));
+ for(const asset of new Set(ids.map(flagAsset))){const svg=await readFile(new URL(`../public/flags/${asset}.svg`,import.meta.url),'utf8');assert.equal(createHash('sha256').update(svg).digest('hex'),manifest.assets[asset+'.svg']);assert.match(svg,/<svg[\s>]/);assert.match(svg,/viewBox=|width=/);assert.doesNotMatch(svg,/<script\b/i);}
+ assert.equal(flagUrl('PHL'),'/flags/ph.svg');assert.equal(flagUrl('KAS'),undefined);
+});
+test('every flag prompt gets four distinct non-equivalent choices with one correct design',()=>{
+ for(const id of ids)for(const seed of [0,9]){const choices=flagChoices(id,ids,seed);assert.equal(choices.length,4);assert.ok(choices.includes(id));assert.equal(new Set(choices.map(flagAsset)).size,4);assert.equal(choices.filter(x=>sameFlag(x,id)).length,1);assert.deepEqual(flagChoices(id,ids,seed),choices);}
+ assert.ok(!flagChoices('IDN',ids).includes('MCO'));assert.ok(!flagChoices('ROU',ids).includes('TCD'));
+});
+test('shared flag answers score only the selected unfinished place and remain resumable',()=>{
+ let s=createSession(['FRA','GUF','DEU'],'flags:map:world',true,'shared',false,()=>.99);
+ assert.equal(targetId(s),'FRA');assert.ok(sameFlag('FRA','GUF'));assert.ok(sameFlag('CYP','CYN'));assert.ok(sameFlag('SOM','SOL'));assert.equal(sameFlag('MCO','IDN'),false);
+ s=answer(retargetFlag(s,'GUF'),'GUF');assert.equal(s.answers.length,1);assert.equal(s.answers[0].id,'GUF');assert.ok(isSession(s));assert.ok(s.order.slice(1).includes('FRA'));
+ const before=s;assert.equal(retargetFlag(s,'GUF'),s);assert.equal(answer(s,'GUF'),before);
+ s=answer(retargetFlag(s,'FRA'),'FRA');assert.ok(isSession(s));assert.equal(s.answers.length,2);
+});
+test('shared flag retargeting preserves prior Skip and hint penalties',()=>{
+ let s=createSession(['FRA','GUF','DEU'],'flags:map:world',true,'deferred',false,()=>.99);
+ s=postpone(hint(s));assert.ok(s.postponed.includes('FRA'));s=retargetFlag(s,'FRA');s=answer(s,'FRA');assert.ok(isSession(s));assert.ok(s.answers[0].hinted);assert.ok(summarize(s).reviewIds.includes('FRA'));
+});
+test('wrong Match distractors outside the round still cost a mistake and clean Best',()=>{
+ let s=createSession(['PHL'],'flags:match:oceania',false,'match');s=answerFlagMatch(s,'DEU');assert.equal(s.mistakes,1);assert.ok(isSession(s));s=answerFlagMatch(s,'PHL');assert.equal(s.status,'complete');assert.equal(summarize(s).perfect,false);assert.equal(s.answers[0].mistakes,1);
+});
+test('Flags Learned, mode records and restart cannot overwrite Countries or Philippines',()=>{
+ const raw=memory(),country=subjectStorage({},raw),flags=subjectStorage({subject:'flags'},raw),ph=subjectStorage({subject:'philippines'},raw);
+ let c=createSession(['USA'],'world',false,'country');writeSession(c,country);const before=country.getItem('pinthatshi.progress.v1');
+ let s=createSession(['PHL'],'flags-2026-12-v1:map:world',false,'flags');s=answer(s,'PHL');s.elapsedMs=5000;writeSession(s,flags);
+ assert.equal(readProgress(flags).records[recordKey(s.scopeId,false)].perfectBestMs,5000);assert.equal(readProgress(ph).learned.length,0);clearLearned(flags);assert.equal(readProgress(flags).learned.length,0);assert.equal(country.getItem('pinthatshi.progress.v1'),before);
+ assert.notEqual(recordKey(s.scopeId,false),recordKey(s.scopeId.replace(':map:',':match:'),false));assert.notEqual(typedRoundKey('highlight','flags-2026-12-v1:name:world',false),typedRoundKey('highlight','world',false));
+});
+test('Easy Somalia includes Somaliland; Hard keeps both shapes and old records stay stored',()=>{
+ const easy=coverageGeography(source,false),hard=coverageGeography(source,true);assert.ok(!easy.features.some(f=>f.properties.id==='SOL'));assert.ok(hard.features.some(f=>f.properties.id==='SOL'));
+ const somalia=easy.features.find(f=>f.properties.id==='SOM');assert.ok(containsPoint(somalia,[45,9.5]));assert.ok(containsPoint(somalia,[45,4]));
+ const raw=memory();raw.setItem('pinthatshi.progress.v1',JSON.stringify({version:1,recordedIds:[],records:{'old-somalia-record':{runs:1,perfectBestMs:123}},rounds:{},learned:['SOM']}));
+ const p=readProgress(raw);assert.equal(p.records['old-somalia-record'].perfectBestMs,123);assert.deepEqual(p.learned,['SOM']);
+ assert.ok(recordKey('world',false).endsWith(':somalia-unified-v1'));assert.ok(!recordKey('world',true).includes('somalia-unified'));assert.ok(!recordKey('caribbean',false).includes('somalia-unified'));
+ const old={...createSession(['SOM'],'world',false,'old'),ruleVersion:undefined};assert.equal(isSession(old),false);
+});
+
+test('flag placement covers narrow and wide shapes without stretching or losing the focal point',()=>{
+ for(const box of [[0,0,10,400],[0,0,500,25],[20,30,100,80]])for(const focal of [[.5,.5],[.25,.25]]){
+  const anchor=[box[0]+box[2]*.4,box[1]+box[3]*.6],p=flagPlacement(900,600,box,anchor,focal);
+  assert.ok(Math.abs(p.width/p.height-1.5)<1e-9);assert.ok(p.x<=box[0]+1e-9&&p.y<=box[1]+1e-9);assert.ok(p.x+p.width>=box[0]+box[2]-1e-9&&p.y+p.height>=box[1]+box[3]-1e-9);
+  assert.ok(Math.abs(p.x+p.width*focal[0]-anchor[0])<1e-9);assert.ok(Math.abs(p.y+p.height*focal[1]-anchor[1])<1e-9);
+ }
+});
+
+test('Easy and Hard boundary caches cannot reuse each other’s merged geometry',()=>{
+ const easy=coverageGeography(source,false),hard=coverageGeography(source,true);
+ const ec=countryCoastlines(easy),hc=countryCoastlines(hard);assert.notEqual(ec,hc);assert.equal(countryCoastlines(easy),ec);assert.ok(!ec.features.some(f=>f.properties.id==='SOL'));assert.ok(hc.features.some(f=>f.properties.id==='SOL'));
+ assert.notEqual(borderLines(easy),borderLines(hard));
+});

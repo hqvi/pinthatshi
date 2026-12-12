@@ -7,7 +7,7 @@ const cached = new WeakMap<object, FeatureCollection<LineString,{id:string}>>();
 /** Country-owned exterior edges allow correct-answer-only coastal relief.
  * Shared inland edges are excluded before assigning the owner ID. */
 export function countryCoastlines(data: AtlasGeometry): FeatureCollection<LineString,{id:string}> {
-  const saved = cached.get(data.features[0].geometry); if (saved) return saved;
+  const saved = cached.get(data); if (saved) return saved;
   const key = (a:number[],b:number[]) => { const x=a.map(n=>n.toFixed(5)).join(','),y=b.map(n=>n.toFixed(5)).join(','); return x<y?`${x}/${y}`:`${y}/${x}`; };
   const counts = new Map<string,number>();
   for (const f of data.features) for (const p of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates) for(const ring of p) for(let i=1;i<ring.length;i++){const k=key(ring[i-1],ring[i]);counts.set(k,(counts.get(k)??0)+1);}
@@ -19,6 +19,6 @@ export function countryCoastlines(data: AtlasGeometry): FeatureCollection<LineSt
     flush();
   }
   const result = {type:'FeatureCollection' as const,features};
-  cached.set(data.features[0].geometry,result);
+  cached.set(data,result);
   return result;
 }

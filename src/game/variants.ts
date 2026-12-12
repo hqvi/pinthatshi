@@ -1,3 +1,4 @@
+import { coverageSuffix } from './coverage-rule.ts';
 export const variants = [
   { id: 'find', name: 'Find Countries', description: 'Read the name. Pin it on the map.' },
   { id: 'highlight', name: 'Name the Highlighted Country', description: 'Explore the map. Name the country outlined in green.' },
@@ -7,7 +8,7 @@ export const variants = [
 export type Variant = typeof variants[number]['id'];
 export function readVariant(value: string | null): Variant { return variants.find(variant => variant.id === value)?.id ?? 'find'; }
 import { DATASET } from './session.ts';
-export const typedRoundKey = (variant: Variant, scope: string, expanded: boolean) => `pinthatshi.typed.${DATASET}.${variant}.${scope}.${expanded}`;
+export const typedRoundKey = (variant: Variant, scope: string, expanded: boolean) => `pinthatshi.typed.${DATASET}.${variant}.${scope}.${expanded}${coverageSuffix(scope,expanded)}`;
 export function readTypedBest(key:string, store?:Pick<Storage,'getItem'>):number|null {
   try {const raw=(store??localStorage).getItem(`${key}.clean-best.v1`);if(raw===null||!raw.trim())return null;const time=Number(raw);return Number.isFinite(time)&&time>=0?time:null;}catch{return null;}
 }

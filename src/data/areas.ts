@@ -1,5 +1,5 @@
 export type Bounds = readonly [west: number, south: number, east: number, north: number];
-export type Area = { id: string; name: string; bounds: Bounds; level: 'region' | 'continent' | 'world'; subject?: 'philippines'; divisionLevel?: 'regions' | 'provinces'; ids?: readonly string[] };
+export type Area = { id: string; name: string; bounds: Bounds; level: 'region' | 'continent' | 'world'; subject?: 'philippines' | 'flags'; flagMode?: 'map' | 'name' | 'match'; divisionLevel?: 'regions' | 'provinces'; ids?: readonly string[] };
 export type Continent = { name: string; area: Area; regions: Area[] };
 const region = (id: string, name: string, bounds: Bounds): Area => ({ id, name, bounds, level: 'region' });
 const continent = (id: string, name: string, bounds: Bounds, regions: Area[]): Continent => ({ name, area: { id, name, bounds, level: 'continent' }, regions });

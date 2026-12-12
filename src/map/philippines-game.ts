@@ -26,5 +26,5 @@ export function philippinesAreas(data:Geography,level:DivisionLevel):Area[]{
  });
 }
 export function areaNoun(area:Area){return area.subject==='philippines'?(area.divisionLevel==='regions'?'region':'province'):'country';}
-export function modeName(variant:string,area:Area){const noun=areaNoun(area);return variant==='find'?`Find ${noun==='country'?'Countries':noun==='region'?'Regions':'Provinces'}`:variant==='highlight'?`Name the Highlighted ${noun[0].toUpperCase()+noun.slice(1)}`:variant==='outline'?'Name the Outline':'Name All';}
+export function modeName(variant:string,area:Area){if(area.subject==='flags')return area.flagMode==='map'?'Map the Flag':area.flagMode==='match'?'Match the Flag':'Name the Flag';const noun=areaNoun(area);return variant==='find'?`Find ${noun==='country'?'Countries':noun==='region'?'Regions':'Provinces'}`:variant==='highlight'?`Name the Highlighted ${noun[0].toUpperCase()+noun.slice(1)}`:variant==='outline'?'Name the Outline':'Name All';}
 export function areaPlural(area:Area){const noun=areaNoun(area);return noun==='country'?'countries':`${noun}s`;}

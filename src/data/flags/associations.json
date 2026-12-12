@@ -1,0 +1,1267 @@
+{
+  "AFG": {
+    "asset": "af",
+    "design": "af",
+    "note": "UN-displayed former republic tricolour; not the de facto authority flag."
+  },
+  "ALD": {
+    "asset": "ax",
+    "design": "ax",
+    "note": ""
+  },
+  "ALB": {
+    "asset": "al",
+    "design": "al",
+    "note": ""
+  },
+  "DZA": {
+    "asset": "dz",
+    "design": "dz",
+    "note": ""
+  },
+  "ASM": {
+    "asset": "as",
+    "design": "as",
+    "note": ""
+  },
+  "AND": {
+    "asset": "ad",
+    "design": "ad",
+    "note": ""
+  },
+  "AGO": {
+    "asset": "ao",
+    "design": "ao",
+    "note": ""
+  },
+  "AIA": {
+    "asset": "ai",
+    "design": "ai",
+    "note": ""
+  },
+  "ATG": {
+    "asset": "ag",
+    "design": "ag",
+    "note": ""
+  },
+  "ARG": {
+    "asset": "ar",
+    "design": "ar",
+    "note": ""
+  },
+  "ARM": {
+    "asset": "am",
+    "design": "am",
+    "note": ""
+  },
+  "ABW": {
+    "asset": "aw",
+    "design": "aw",
+    "note": ""
+  },
+  "ATC": {
+    "asset": "au",
+    "design": "au",
+    "note": ""
+  },
+  "AUS": {
+    "asset": "au",
+    "design": "au",
+    "note": ""
+  },
+  "AUT": {
+    "asset": "at",
+    "design": "at",
+    "note": ""
+  },
+  "AZE": {
+    "asset": "az",
+    "design": "az",
+    "note": ""
+  },
+  "PAZ": {
+    "asset": "azores",
+    "design": "azores",
+    "note": "Official regional flag."
+  },
+  "BHR": {
+    "asset": "bh",
+    "design": "bh",
+    "note": ""
+  },
+  "BGD": {
+    "asset": "bd",
+    "design": "bd",
+    "note": ""
+  },
+  "BRB": {
+    "asset": "bb",
+    "design": "bb",
+    "note": ""
+  },
+  "BLR": {
+    "asset": "by",
+    "design": "by",
+    "note": ""
+  },
+  "BEL": {
+    "asset": "be",
+    "design": "be",
+    "note": ""
+  },
+  "BLZ": {
+    "asset": "bz",
+    "design": "bz",
+    "note": ""
+  },
+  "BEN": {
+    "asset": "bj",
+    "design": "bj",
+    "note": ""
+  },
+  "BMU": {
+    "asset": "bm",
+    "design": "bm",
+    "note": ""
+  },
+  "BTN": {
+    "asset": "bt",
+    "design": "bt",
+    "note": ""
+  },
+  "BOL": {
+    "asset": "bo",
+    "design": "bo",
+    "note": ""
+  },
+  "BIH": {
+    "asset": "ba",
+    "design": "ba",
+    "note": ""
+  },
+  "BWA": {
+    "asset": "bw",
+    "design": "bw",
+    "note": ""
+  },
+  "BRA": {
+    "asset": "br",
+    "design": "br",
+    "note": ""
+  },
+  "IOT": {
+    "asset": "io",
+    "design": "io",
+    "note": ""
+  },
+  "VGB": {
+    "asset": "vg",
+    "design": "vg",
+    "note": ""
+  },
+  "BRN": {
+    "asset": "bn",
+    "design": "bn",
+    "note": ""
+  },
+  "BGR": {
+    "asset": "bg",
+    "design": "bg",
+    "note": ""
+  },
+  "BFA": {
+    "asset": "bf",
+    "design": "bf",
+    "note": ""
+  },
+  "BDI": {
+    "asset": "bi",
+    "design": "bi",
+    "note": ""
+  },
+  "KHM": {
+    "asset": "kh",
+    "design": "kh",
+    "note": ""
+  },
+  "CMR": {
+    "asset": "cm",
+    "design": "cm",
+    "note": ""
+  },
+  "CAN": {
+    "asset": "ca",
+    "design": "ca",
+    "note": ""
+  },
+  "CPV": {
+    "asset": "cv",
+    "design": "cv",
+    "note": ""
+  },
+  "NLY": {
+    "asset": "nl",
+    "design": "nl",
+    "note": "Uses the national flag of the administering country."
+  },
+  "CYM": {
+    "asset": "ky",
+    "design": "ky",
+    "note": ""
+  },
+  "CAF": {
+    "asset": "cf",
+    "design": "cf",
+    "note": ""
+  },
+  "TCD": {
+    "asset": "td",
+    "design": "td",
+    "note": ""
+  },
+  "CHL": {
+    "asset": "cl",
+    "design": "cl",
+    "note": ""
+  },
+  "CXR": {
+    "asset": "cx",
+    "design": "cx",
+    "note": ""
+  },
+  "CCK": {
+    "asset": "cc",
+    "design": "cc",
+    "note": ""
+  },
+  "COL": {
+    "asset": "co",
+    "design": "co",
+    "note": ""
+  },
+  "COM": {
+    "asset": "km",
+    "design": "km",
+    "note": ""
+  },
+  "COK": {
+    "asset": "ck",
+    "design": "ck",
+    "note": ""
+  },
+  "CRI": {
+    "asset": "cr",
+    "design": "cr",
+    "note": ""
+  },
+  "HRV": {
+    "asset": "hr",
+    "design": "hr",
+    "note": ""
+  },
+  "CUB": {
+    "asset": "cu",
+    "design": "cu",
+    "note": ""
+  },
+  "CUW": {
+    "asset": "cw",
+    "design": "cw",
+    "note": ""
+  },
+  "CYP": {
+    "asset": "cy",
+    "design": "cy",
+    "note": ""
+  },
+  "CZE": {
+    "asset": "cz",
+    "design": "cz",
+    "note": ""
+  },
+  "COD": {
+    "asset": "cd",
+    "design": "cd",
+    "note": ""
+  },
+  "DNK": {
+    "asset": "dk",
+    "design": "dk",
+    "note": ""
+  },
+  "DJI": {
+    "asset": "dj",
+    "design": "dj",
+    "note": ""
+  },
+  "DMA": {
+    "asset": "dm",
+    "design": "dm",
+    "note": ""
+  },
+  "DOM": {
+    "asset": "do",
+    "design": "do",
+    "note": ""
+  },
+  "ECU": {
+    "asset": "ec",
+    "design": "ec",
+    "note": ""
+  },
+  "EGY": {
+    "asset": "eg",
+    "design": "eg",
+    "note": ""
+  },
+  "SLV": {
+    "asset": "sv",
+    "design": "sv",
+    "note": ""
+  },
+  "GNQ": {
+    "asset": "gq",
+    "design": "gq",
+    "note": ""
+  },
+  "ERI": {
+    "asset": "er",
+    "design": "er",
+    "note": ""
+  },
+  "EST": {
+    "asset": "ee",
+    "design": "ee",
+    "note": ""
+  },
+  "SWZ": {
+    "asset": "sz",
+    "design": "sz",
+    "note": ""
+  },
+  "ETH": {
+    "asset": "et",
+    "design": "et",
+    "note": ""
+  },
+  "FLK": {
+    "asset": "fk",
+    "design": "fk",
+    "note": ""
+  },
+  "FRO": {
+    "asset": "fo",
+    "design": "fo",
+    "note": ""
+  },
+  "FSM": {
+    "asset": "fm",
+    "design": "fm",
+    "note": ""
+  },
+  "FJI": {
+    "asset": "fj",
+    "design": "fj",
+    "note": ""
+  },
+  "FIN": {
+    "asset": "fi",
+    "design": "fi",
+    "note": ""
+  },
+  "FRA": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "GUF": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "PYF": {
+    "asset": "pf",
+    "design": "pf",
+    "note": ""
+  },
+  "ATF": {
+    "asset": "tf",
+    "design": "tf",
+    "note": ""
+  },
+  "GAB": {
+    "asset": "ga",
+    "design": "ga",
+    "note": ""
+  },
+  "GEO": {
+    "asset": "ge",
+    "design": "ge",
+    "note": ""
+  },
+  "DEU": {
+    "asset": "de",
+    "design": "de",
+    "note": ""
+  },
+  "GHA": {
+    "asset": "gh",
+    "design": "gh",
+    "note": ""
+  },
+  "GRC": {
+    "asset": "gr",
+    "design": "gr",
+    "note": ""
+  },
+  "GRL": {
+    "asset": "gl",
+    "design": "gl",
+    "note": ""
+  },
+  "GRD": {
+    "asset": "gd",
+    "design": "gd",
+    "note": ""
+  },
+  "GLP": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "GUM": {
+    "asset": "gu",
+    "design": "gu",
+    "note": ""
+  },
+  "GTM": {
+    "asset": "gt",
+    "design": "gt",
+    "note": ""
+  },
+  "GGY": {
+    "asset": "gg",
+    "design": "gg",
+    "note": ""
+  },
+  "GIN": {
+    "asset": "gn",
+    "design": "gn",
+    "note": ""
+  },
+  "GNB": {
+    "asset": "gw",
+    "design": "gw",
+    "note": ""
+  },
+  "GUY": {
+    "asset": "gy",
+    "design": "gy",
+    "note": ""
+  },
+  "HTI": {
+    "asset": "ht",
+    "design": "ht",
+    "note": ""
+  },
+  "HMD": {
+    "asset": "au",
+    "design": "au",
+    "note": "Uses the national flag of the administering country."
+  },
+  "HND": {
+    "asset": "hn",
+    "design": "hn",
+    "note": ""
+  },
+  "HKG": {
+    "asset": "hk",
+    "design": "hk",
+    "note": ""
+  },
+  "HUN": {
+    "asset": "hu",
+    "design": "hu",
+    "note": ""
+  },
+  "ISL": {
+    "asset": "is",
+    "design": "is",
+    "note": ""
+  },
+  "IND": {
+    "asset": "in",
+    "design": "in",
+    "note": ""
+  },
+  "IDN": {
+    "asset": "id",
+    "design": "id",
+    "note": ""
+  },
+  "IRN": {
+    "asset": "ir",
+    "design": "ir",
+    "note": ""
+  },
+  "IRQ": {
+    "asset": "iq",
+    "design": "iq",
+    "note": ""
+  },
+  "IRL": {
+    "asset": "ie",
+    "design": "ie",
+    "note": ""
+  },
+  "IMN": {
+    "asset": "im",
+    "design": "im",
+    "note": ""
+  },
+  "ISR": {
+    "asset": "il",
+    "design": "il",
+    "note": ""
+  },
+  "ITA": {
+    "asset": "it",
+    "design": "it",
+    "note": ""
+  },
+  "CIV": {
+    "asset": "ci",
+    "design": "ci",
+    "note": ""
+  },
+  "JAM": {
+    "asset": "jm",
+    "design": "jm",
+    "note": ""
+  },
+  "NJM": {
+    "asset": "no",
+    "design": "no",
+    "note": ""
+  },
+  "JPN": {
+    "asset": "jp",
+    "design": "jp",
+    "note": ""
+  },
+  "JEY": {
+    "asset": "je",
+    "design": "je",
+    "note": ""
+  },
+  "JOR": {
+    "asset": "jo",
+    "design": "jo",
+    "note": ""
+  },
+  "KAZ": {
+    "asset": "kz",
+    "design": "kz",
+    "note": ""
+  },
+  "KEN": {
+    "asset": "ke",
+    "design": "ke",
+    "note": ""
+  },
+  "KIR": {
+    "asset": "ki",
+    "design": "ki",
+    "note": ""
+  },
+  "KOS": {
+    "asset": "xk",
+    "design": "xk",
+    "note": ""
+  },
+  "KWT": {
+    "asset": "kw",
+    "design": "kw",
+    "note": ""
+  },
+  "KGZ": {
+    "asset": "kg",
+    "design": "kg",
+    "note": ""
+  },
+  "LAO": {
+    "asset": "la",
+    "design": "la",
+    "note": ""
+  },
+  "LVA": {
+    "asset": "lv",
+    "design": "lv",
+    "note": ""
+  },
+  "LBN": {
+    "asset": "lb",
+    "design": "lb",
+    "note": ""
+  },
+  "LSO": {
+    "asset": "ls",
+    "design": "ls",
+    "note": ""
+  },
+  "LBR": {
+    "asset": "lr",
+    "design": "lr",
+    "note": ""
+  },
+  "LBY": {
+    "asset": "ly",
+    "design": "ly",
+    "note": ""
+  },
+  "LIE": {
+    "asset": "li",
+    "design": "li",
+    "note": ""
+  },
+  "LTU": {
+    "asset": "lt",
+    "design": "lt",
+    "note": ""
+  },
+  "LUX": {
+    "asset": "lu",
+    "design": "lu",
+    "note": ""
+  },
+  "MAC": {
+    "asset": "mo",
+    "design": "mo",
+    "note": ""
+  },
+  "MDG": {
+    "asset": "mg",
+    "design": "mg",
+    "note": ""
+  },
+  "PMD": {
+    "asset": "madeira",
+    "design": "madeira",
+    "note": "Official regional flag."
+  },
+  "MWI": {
+    "asset": "mw",
+    "design": "mw",
+    "note": ""
+  },
+  "MYS": {
+    "asset": "my",
+    "design": "my",
+    "note": ""
+  },
+  "MDV": {
+    "asset": "mv",
+    "design": "mv",
+    "note": ""
+  },
+  "MLI": {
+    "asset": "ml",
+    "design": "ml",
+    "note": ""
+  },
+  "MLT": {
+    "asset": "mt",
+    "design": "mt",
+    "note": ""
+  },
+  "MHL": {
+    "asset": "mh",
+    "design": "mh",
+    "note": ""
+  },
+  "MTQ": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "MRT": {
+    "asset": "mr",
+    "design": "mr",
+    "note": ""
+  },
+  "MUS": {
+    "asset": "mu",
+    "design": "mu",
+    "note": ""
+  },
+  "MYT": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "MEX": {
+    "asset": "mx",
+    "design": "mx",
+    "note": ""
+  },
+  "MDA": {
+    "asset": "md",
+    "design": "md",
+    "note": ""
+  },
+  "MCO": {
+    "asset": "mc",
+    "design": "mc",
+    "note": ""
+  },
+  "MNG": {
+    "asset": "mn",
+    "design": "mn",
+    "note": ""
+  },
+  "MNE": {
+    "asset": "me",
+    "design": "me",
+    "note": ""
+  },
+  "MSR": {
+    "asset": "ms",
+    "design": "ms",
+    "note": ""
+  },
+  "MAR": {
+    "asset": "ma",
+    "design": "ma",
+    "note": ""
+  },
+  "MOZ": {
+    "asset": "mz",
+    "design": "mz",
+    "note": ""
+  },
+  "MMR": {
+    "asset": "mm",
+    "design": "mm",
+    "note": ""
+  },
+  "NAM": {
+    "asset": "na",
+    "design": "na",
+    "note": ""
+  },
+  "NRU": {
+    "asset": "nr",
+    "design": "nr",
+    "note": ""
+  },
+  "NPL": {
+    "asset": "np",
+    "design": "np",
+    "note": ""
+  },
+  "NLD": {
+    "asset": "nl",
+    "design": "nl",
+    "note": ""
+  },
+  "NCL": {
+    "asset": "fr",
+    "design": "fr",
+    "note": "French national flag convention."
+  },
+  "NZL": {
+    "asset": "nz",
+    "design": "nz",
+    "note": ""
+  },
+  "NIC": {
+    "asset": "ni",
+    "design": "ni",
+    "note": ""
+  },
+  "NER": {
+    "asset": "ne",
+    "design": "ne",
+    "note": ""
+  },
+  "NGA": {
+    "asset": "ng",
+    "design": "ng",
+    "note": ""
+  },
+  "NIU": {
+    "asset": "nu",
+    "design": "nu",
+    "note": ""
+  },
+  "NFK": {
+    "asset": "nf",
+    "design": "nf",
+    "note": ""
+  },
+  "PRK": {
+    "asset": "kp",
+    "design": "kp",
+    "note": ""
+  },
+  "MKD": {
+    "asset": "mk",
+    "design": "mk",
+    "note": ""
+  },
+  "MNP": {
+    "asset": "mp",
+    "design": "mp",
+    "note": ""
+  },
+  "NOR": {
+    "asset": "no",
+    "design": "no",
+    "note": ""
+  },
+  "OMN": {
+    "asset": "om",
+    "design": "om",
+    "note": ""
+  },
+  "PAK": {
+    "asset": "pk",
+    "design": "pk",
+    "note": ""
+  },
+  "PLW": {
+    "asset": "pw",
+    "design": "pw",
+    "note": ""
+  },
+  "PSX": {
+    "asset": "ps",
+    "design": "ps",
+    "note": ""
+  },
+  "PAN": {
+    "asset": "pa",
+    "design": "pa",
+    "note": ""
+  },
+  "PNG": {
+    "asset": "pg",
+    "design": "pg",
+    "note": ""
+  },
+  "PRY": {
+    "asset": "py",
+    "design": "py",
+    "note": ""
+  },
+  "CHN": {
+    "asset": "cn",
+    "design": "cn",
+    "note": ""
+  },
+  "PER": {
+    "asset": "pe",
+    "design": "pe",
+    "note": ""
+  },
+  "PHL": {
+    "asset": "ph",
+    "design": "ph",
+    "note": ""
+  },
+  "PCN": {
+    "asset": "pn",
+    "design": "pn",
+    "note": ""
+  },
+  "POL": {
+    "asset": "pl",
+    "design": "pl",
+    "note": ""
+  },
+  "PRT": {
+    "asset": "pt",
+    "design": "pt",
+    "note": ""
+  },
+  "PRI": {
+    "asset": "pr",
+    "design": "pr",
+    "note": ""
+  },
+  "QAT": {
+    "asset": "qa",
+    "design": "qa",
+    "note": ""
+  },
+  "COG": {
+    "asset": "cg",
+    "design": "cg",
+    "note": ""
+  },
+  "REU": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "ROU": {
+    "asset": "ro",
+    "design": "ro",
+    "note": ""
+  },
+  "RUS": {
+    "asset": "ru",
+    "design": "ru",
+    "note": ""
+  },
+  "RWA": {
+    "asset": "rw",
+    "design": "rw",
+    "note": ""
+  },
+  "BLM": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "SHN": {
+    "asset": "gb",
+    "design": "gb",
+    "note": "British national flag convention for the ISO Saint Helena area."
+  },
+  "KNA": {
+    "asset": "kn",
+    "design": "kn",
+    "note": ""
+  },
+  "LCA": {
+    "asset": "lc",
+    "design": "lc",
+    "note": ""
+  },
+  "MAF": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "SPM": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "VCT": {
+    "asset": "vc",
+    "design": "vc",
+    "note": ""
+  },
+  "WSM": {
+    "asset": "ws",
+    "design": "ws",
+    "note": ""
+  },
+  "SMR": {
+    "asset": "sm",
+    "design": "sm",
+    "note": ""
+  },
+  "STP": {
+    "asset": "st",
+    "design": "st",
+    "note": ""
+  },
+  "SAU": {
+    "asset": "sa",
+    "design": "sa",
+    "note": ""
+  },
+  "SEN": {
+    "asset": "sn",
+    "design": "sn",
+    "note": ""
+  },
+  "SRB": {
+    "asset": "rs",
+    "design": "rs",
+    "note": ""
+  },
+  "SYC": {
+    "asset": "sc",
+    "design": "sc",
+    "note": ""
+  },
+  "KAS": {
+    "asset": null,
+    "design": null,
+    "note": "No single uncontested flag association under the selected convention; unavailable in Flags only."
+  },
+  "SLE": {
+    "asset": "sl",
+    "design": "sl",
+    "note": ""
+  },
+  "SGP": {
+    "asset": "sg",
+    "design": "sg",
+    "note": ""
+  },
+  "SXM": {
+    "asset": "sx",
+    "design": "sx",
+    "note": ""
+  },
+  "SVK": {
+    "asset": "sk",
+    "design": "sk",
+    "note": ""
+  },
+  "SVN": {
+    "asset": "si",
+    "design": "si",
+    "note": ""
+  },
+  "SLB": {
+    "asset": "sb",
+    "design": "sb",
+    "note": ""
+  },
+  "SOM": {
+    "asset": "so",
+    "design": "so",
+    "note": ""
+  },
+  "SOL": {
+    "asset": "so",
+    "design": "so",
+    "note": "Somalia flag; internationally recognised sovereignty convention."
+  },
+  "ZAF": {
+    "asset": "za",
+    "design": "za",
+    "note": ""
+  },
+  "SGS": {
+    "asset": "gs",
+    "design": "gs",
+    "note": ""
+  },
+  "KOR": {
+    "asset": "kr",
+    "design": "kr",
+    "note": ""
+  },
+  "SDS": {
+    "asset": "ss",
+    "design": "ss",
+    "note": ""
+  },
+  "ESP": {
+    "asset": "es",
+    "design": "es",
+    "note": ""
+  },
+  "LKA": {
+    "asset": "lk",
+    "design": "lk",
+    "note": ""
+  },
+  "SDN": {
+    "asset": "sd",
+    "design": "sd",
+    "note": ""
+  },
+  "SUR": {
+    "asset": "sr",
+    "design": "sr",
+    "note": ""
+  },
+  "NSV": {
+    "asset": "no",
+    "design": "no",
+    "note": ""
+  },
+  "SWE": {
+    "asset": "se",
+    "design": "se",
+    "note": ""
+  },
+  "CHE": {
+    "asset": "ch",
+    "design": "ch",
+    "note": ""
+  },
+  "SYR": {
+    "asset": "sy",
+    "design": "sy",
+    "note": ""
+  },
+  "TWN": {
+    "asset": "tw",
+    "design": "tw",
+    "note": ""
+  },
+  "TJK": {
+    "asset": "tj",
+    "design": "tj",
+    "note": ""
+  },
+  "TZA": {
+    "asset": "tz",
+    "design": "tz",
+    "note": ""
+  },
+  "THA": {
+    "asset": "th",
+    "design": "th",
+    "note": ""
+  },
+  "BHS": {
+    "asset": "bs",
+    "design": "bs",
+    "note": ""
+  },
+  "GMB": {
+    "asset": "gm",
+    "design": "gm",
+    "note": ""
+  },
+  "TLS": {
+    "asset": "tl",
+    "design": "tl",
+    "note": ""
+  },
+  "TGO": {
+    "asset": "tg",
+    "design": "tg",
+    "note": ""
+  },
+  "TKL": {
+    "asset": "tk",
+    "design": "tk",
+    "note": ""
+  },
+  "TON": {
+    "asset": "to",
+    "design": "to",
+    "note": ""
+  },
+  "TTO": {
+    "asset": "tt",
+    "design": "tt",
+    "note": ""
+  },
+  "TUN": {
+    "asset": "tn",
+    "design": "tn",
+    "note": ""
+  },
+  "TUR": {
+    "asset": "tr",
+    "design": "tr",
+    "note": ""
+  },
+  "CYN": {
+    "asset": "cy",
+    "design": "cy",
+    "note": "Cyprus flag; internationally recognised sovereignty convention."
+  },
+  "TKM": {
+    "asset": "tm",
+    "design": "tm",
+    "note": ""
+  },
+  "TCA": {
+    "asset": "tc",
+    "design": "tc",
+    "note": ""
+  },
+  "TUV": {
+    "asset": "tv",
+    "design": "tv",
+    "note": ""
+  },
+  "UGA": {
+    "asset": "ug",
+    "design": "ug",
+    "note": ""
+  },
+  "UKR": {
+    "asset": "ua",
+    "design": "ua",
+    "note": ""
+  },
+  "ARE": {
+    "asset": "ae",
+    "design": "ae",
+    "note": ""
+  },
+  "GBR": {
+    "asset": "gb",
+    "design": "gb",
+    "note": ""
+  },
+  "USA": {
+    "asset": "us",
+    "design": "us",
+    "note": ""
+  },
+  "VIR": {
+    "asset": "vi",
+    "design": "vi",
+    "note": ""
+  },
+  "URY": {
+    "asset": "uy",
+    "design": "uy",
+    "note": ""
+  },
+  "UZB": {
+    "asset": "uz",
+    "design": "uz",
+    "note": ""
+  },
+  "VUT": {
+    "asset": "vu",
+    "design": "vu",
+    "note": ""
+  },
+  "VAT": {
+    "asset": "va",
+    "design": "va",
+    "note": ""
+  },
+  "VEN": {
+    "asset": "ve",
+    "design": "ve",
+    "note": ""
+  },
+  "VNM": {
+    "asset": "vn",
+    "design": "vn",
+    "note": ""
+  },
+  "WLF": {
+    "asset": "fr",
+    "design": "fr",
+    "note": ""
+  },
+  "SAH": {
+    "asset": null,
+    "design": null,
+    "note": "No single uncontested flag association under the selected convention; unavailable in Flags only."
+  },
+  "YEM": {
+    "asset": "ye",
+    "design": "ye",
+    "note": ""
+  },
+  "ZMB": {
+    "asset": "zm",
+    "design": "zm",
+    "note": ""
+  },
+  "ZWE": {
+    "asset": "zw",
+    "design": "zw",
+    "note": ""
+  }
+}
