@@ -27,3 +27,7 @@ Use the provider's topology-preserving low-resolution map for a lightweight over
 Automated checks cover counts, stable IDs, parent references, current membership cases, valid closed finite geometry, archipelago bounds, disjoint island-group assignment and loader retry/cache behavior. UI and release evidence is recorded when completed. Native-device testing is distinct from browser viewport checks.
 
 Open `#/philippines` directly, or choose **Philippines map preview** under More atlases in the Home menu. Both levels offer All Philippines, Luzon, Visayas and Mindanao; out-of-group Philippine areas remain muted for context. Use the name picker to focus tiny areas; Fit area and compass restore the chosen scope. See [QA results](QA.md) for verified sizes and remaining limits.
+
+## Shared Learn Countries appearance
+
+The preview reuses Learn Countries paper/area-panel/button/map-control CSS, chart-grain overlay, owner-edited Find cursor and airplane UI cursor. `src/map/atlas-style.ts` holds the existing Countries wave, shore, boundary, hover and selection layer definitions for both renderers. The coordinate grid and geometry edge helpers are also shared. Default land is parchment, outside-scope/context land is muted, and selected divisions use the existing Countries palette. Preview CSS contains layout adaptations rather than a separate visual theme.

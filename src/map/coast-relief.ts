@@ -1,11 +1,12 @@
 import type { FeatureCollection, LineString } from 'geojson';
-import type { Geography } from './geography';
+import type { MultiPolygon, Polygon } from 'geojson';
+type AtlasGeometry = FeatureCollection<Polygon | MultiPolygon, { id: string }>;
 
 const cached = new WeakMap<object, FeatureCollection<LineString,{id:string}>>();
 
 /** Country-owned exterior edges allow correct-answer-only coastal relief.
  * Shared inland edges are excluded before assigning the owner ID. */
-export function countryCoastlines(data: Geography): FeatureCollection<LineString,{id:string}> {
+export function countryCoastlines(data: AtlasGeometry): FeatureCollection<LineString,{id:string}> {
   const saved = cached.get(data.features[0].geometry); if (saved) return saved;
   const key = (a:number[],b:number[]) => { const x=a.map(n=>n.toFixed(5)).join(','),y=b.map(n=>n.toFixed(5)).join(','); return x<y?`${x}/${y}`:`${y}/${x}`; };
   const counts = new Map<string,number>();

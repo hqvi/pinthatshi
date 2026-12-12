@@ -64,3 +64,7 @@ The PNG is 1000×670 and contains only the postcard border, artwork and results,
 - Console: no preview application errors or warnings observed after interaction. Owner pin SHA256 unchanged. Country routing and menu entry were smoke-checked; all existing automated Countries tests pass. A full manual replay of every Countries mode was not repeated.
 - Data payloads load only on the preview: approximately 600 kB regions, 605 kB provinces and 12 kB context before HTTP compression. No new dependency or upstream runtime requests. Existing large MapLibre chunk warning remains; no hardware FPS claim.
 - Native phone touch gestures, physical-device performance and exhaustive visual inspection of every boundary remain unverified. Community-derived geometry is for learning; limitations and city-envelope distinctions are documented in the preview and provenance guide.
+
+### Philippines appearance alignment
+
+Replaced the preview photo texture and separate cartography with the existing Learn Countries styles. Shared layer definitions retain Countries paint values; shared geometry helpers only broaden their TypeScript input type. 81 tests and production build passed after extraction. Browser checks: both Countries globe/setup and Philippines map render without console errors; 390x844 and 320x568 preview fits, and computed styles confirm chart-grain panels, the edited 48px pin on the map and 40px airplane on controls. No sprite files changed. Native device checks remain outstanding.

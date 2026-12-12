@@ -1,8 +1,9 @@
 import type { FeatureCollection, LineString } from 'geojson';
-import type { Geography } from './geography';
+import type { MultiPolygon, Polygon } from 'geojson';
+type AtlasGeometry = FeatureCollection<Polygon | MultiPolygon, { id: string }>;
 const cached = new WeakMap<object, FeatureCollection<LineString>>();
 /** Draw a shared edge only once, otherwise dash phases overlap into solid lines. */
-export function borderLines(data: Geography): FeatureCollection<LineString> {
+export function borderLines(data: AtlasGeometry): FeatureCollection<LineString> {
   const saved = cached.get(data.features[0].geometry); if (saved) return saved;
   const seen = new Set<string>(), lines: number[][][] = [];
   const pointKey = (p: number[]) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`;

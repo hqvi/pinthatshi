@@ -65,3 +65,5 @@ Map module is lazy-loaded and still has a large bundle warning. Preserve geometr
 The baseline release passed 76 tests, TypeScript/build and CI. This is historical evidence, not a promise that new changes pass. Native phone keyboard, audio and share-sheet behavior still need real-device verification. See [QA](QA.md), [development](development.md), [geography checklist](geography-checklist.md) and [detailed outlines](detailed-outlines.md).
 
 Runtime style resources under docs/style-guide are required by the app. Do not delete them as unused documentation. docs/archive contains superseded proposals. Local `.preview/user-references/` captures are private/ignored evidence; do not publish them wholesale. Update this context after significant changes instead of adding a full chat transcript.
+
+The Philippines preview now shares Learn Countries cartographic layer definitions through `src/map/atlas-style.ts`, the existing chart-grain/panel/button/map-control styles and cursor assets. Keep preview CSS limited to layout; do not restore its earlier photo texture or separate palette/hover theme.

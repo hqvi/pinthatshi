@@ -446,7 +446,7 @@ button:disabled, .button:disabled {
 
 .game-shell { --ui-cursor:url('./assets/controls/airplane-cursor-40.png') 5 5, default; }
 .game-shell,.atlas-book,.atlas-book button,.atlas-book a,.atlas-book canvas.maplibregl-canvas,.atlas-book .variant-choice *,.game-shell .atlas-dialog,.game-shell .atlas-dialog button,.game-shell .atlas-dialog a { cursor:var(--ui-cursor)!important; }
-.screen-areas .interactive-atlas canvas.maplibregl-canvas,.screen-play .interactive-atlas canvas.maplibregl-canvas,.screen-play .outline-stage { cursor:var(--game-cursor)!important; }
+.screen-philippines .interactive-atlas canvas.maplibregl-canvas,.screen-areas .interactive-atlas canvas.maplibregl-canvas,.screen-play .interactive-atlas canvas.maplibregl-canvas,.screen-play .outline-stage { cursor:var(--game-cursor)!important; }
 .atlas-book input,.atlas-book textarea { cursor:text!important; }
 .atlas-book canvas.maplibregl-canvas.map-dragging { cursor:grabbing!important; }
 .view-control img { flex:none; width:24px; height:24px; image-rendering:pixelated; }

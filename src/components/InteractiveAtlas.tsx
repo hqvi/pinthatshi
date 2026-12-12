@@ -14,8 +14,8 @@ import { paintArrow, feedbackBounds } from '../map/feedback';
 import { countryCoastlines } from '../map/coast-relief';
 import { borderLines } from '../map/borders';
 import { paintGlobeFrame, visibleGlobeRadius } from '../map/globe-frame';
-import { mercatorY, oceanWaves } from '../map/cartography';
-import { waterTile } from '../map/waves';
+import { mercatorY } from '../map/cartography';
+import { addAtlasWater, atlasShoreLayers, atlasBoundaryLayer, atlasCoastInk, atlasHoverWash, atlasSelectionBorder } from '../map/atlas-style';
 import highlightCursor from '../assets/controls/farflung-pin-48.png';
 import { gridPainter } from '../map/grid-renderer';
 import { globeGrid } from '../map/globe-grid';
@@ -160,24 +160,22 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
         atlas.on('error', event => { if (!disposed && 'sourceId' in event && event.sourceId === 'openfreemap') setTilesFailed(true); });
         atlas.on('load', () => {
           if (disposed) return;
-          atlas.addImage('atlas-wave', waterTile());
-          atlas.addLayer(oceanWaves());
-          atlas.addLayer({ id: 'sea-waves', type: 'background', paint: { 'background-pattern': 'atlas-wave', 'background-opacity': .65 } });
+          addAtlasWater(atlas);
           atlas.addSource('globe-grid', {type: 'geojson', data: globeGrid()});
           atlas.addLayer({id: 'graticule', type: 'line', source: 'globe-grid', paint: {'line-color': '#50696c', 'line-width': .75, 'line-opacity': .35}});
           atlas.addSource('places', { type: 'geojson', data, promoteId: 'id', tolerance: .25, maxzoom: 12 });
           atlas.addSource('border-lines', { type: 'geojson', data: borderLines(data), tolerance: .25 });
           atlas.addSource('coast', { type: 'geojson', data: coastline, tolerance: .03 });
-          for (const [id, width, color] of [['shallows', 20, '#b7ced1'], ['waterline', 13, '#a9c3c9'], ['coastal-rim', 7, '#c7dad9']] as const) atlas.addLayer({ id, type: 'line', source: 'coast', paint: { 'line-color': color, 'line-width': width }, layout: { 'line-join': 'round' } });
+          for (const layer of atlasShoreLayers('coast')) atlas.addLayer(layer);
           // Offset the physical coastline under land: shared inland borders never extrude.
           atlas.addSource('country-coasts',{type:'geojson',data:countryCoastlines(data)});
           atlas.addLayer({ id: 'coast-shadow', type: 'line', source: 'country-coasts', filter:['in',['get','id'],['literal',[]]], layout: { 'line-join': 'round', visibility: 'none' }, paint: { 'line-color': '#b84f3f', 'line-width': 5, 'line-translate': [3,4], 'line-translate-anchor': 'viewport', 'line-opacity': .9 } });
           atlas.addLayer({ id: 'land', type: 'fill', source: 'places', paint: { 'fill-color': ['case', ['boolean', ['feature-state', 'selected'], false], ['coalesce', ['feature-state', 'color'], ['get', 'color']], ['boolean', ['feature-state', 'active'], false], '#ecdfb9', '#b8c8c4'], 'fill-opacity': 1 } });
-          atlas.addLayer({ id: 'boundaries', type: 'line', source: 'border-lines', paint: { 'line-color': '#3a2c1d', 'line-width': 1.25, 'line-opacity': .78, 'line-dasharray': [4, 1.6, 1, 1.6] }, layout: { 'line-join': 'round' } });
-          atlas.addLayer({ id: 'coast-ink', type: 'line', source: 'coast', paint: { 'line-color': '#3a2c1d', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.2, 6, 1.5, 12, 2.2] } });
-          atlas.addLayer({ id: 'hover-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#fffaf0', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], .38, 0] } });
+          atlas.addLayer(atlasBoundaryLayer('border-lines'));
+          atlas.addLayer(atlasCoastInk('coast'));
+          atlas.addLayer(atlasHoverWash('places'));
           atlas.addLayer({ id: 'wrong-wash', type: 'fill', source: 'places', paint: { 'fill-color': '#c0362d', 'fill-opacity': ['case', ['boolean', ['feature-state', 'wrong'], false], .24, 0] } });
-          atlas.addLayer({ id: 'selection-border', type: 'line', source: 'places', paint: { 'line-color': ['case', ['boolean', ['feature-state', 'wrong'], false], '#c0362d', ['boolean', ['feature-state', 'highlighted'], false], '#387a43', '#2b2118'], 'line-width': ['case', ['boolean', ['feature-state', 'highlighted'], false], 3, ['boolean', ['feature-state', 'hint'], false], 3, ['case', ['boolean', ['feature-state', 'hover'], false], 3, 1.6]], 'line-opacity': ['case', ['any', ['boolean', ['feature-state', 'highlighted'], false], ['boolean', ['feature-state', 'selected'], false], ['boolean', ['feature-state', 'keyboard'], false], ['boolean', ['feature-state', 'hint'], false], ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'wrong'], false]], 1, 0] } });
+          atlas.addLayer(atlasSelectionBorder('places'));
           atlas.addLayer({ id: 'raised-countries', type: 'fill-extrusion', source: 'places',
             filter: ['in', ['get', 'id'], ['literal', []]],
             paint: {
