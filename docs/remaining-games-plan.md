@@ -4,7 +4,7 @@ Approved by the owner on 10 December 2026. This file is the portable implementat
 
 ## Shared foundation
 
-Retain Learn Countries' setup, scopes, familiar controls, hints, skip/review, streaks, local resume, one clean Best and mode-labelled postcards. Keep current country saves compatible. Separate Learned history by Countries, Capitals, Flags and Subdivisions: restarting Capitals clears only Capitals, and similarly for other subjects; Best records remain. Do not add a destructive confirmation dialog back into the established restart flow.
+Retain Learn Countries' setup, scopes, familiar controls, hints, skip/review, streaks, local resume, one clean Best and mode-labelled postcards. Learn Countries is the implementation and design source of truth: reuse its components and every established visual/interaction detail, including textures, fonts, cursors, button states, animations, audio, results and responsive behavior. Do not create separate themes or redo polished details for new subjects. Change only the subject data, prompts and necessary mechanics; explicit subdivision flow differences do not authorize a new visual design. Keep current country saves compatible. Separate Learned history by Countries, Capitals, Flags and Subdivisions: restarting Capitals clears only Capitals, and similarly for other subjects; Best records remain. Do not add a destructive confirmation dialog back into the established restart flow.
 
 Records must distinguish subject, interaction, scope, coverage, dataset/rule version and country pack where applicable. Never compare different quizzes. Keep the current stack and local storage; native packaging, backend accounts and sync are later work. Phone map and keyboard usability is a release requirement.
 
