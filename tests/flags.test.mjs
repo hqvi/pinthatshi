@@ -4,14 +4,15 @@ import {createHash} from 'node:crypto';
 import {countryCoastlines} from '../src/map/coast-relief.ts';
 import {borderLines} from '../src/map/borders.ts';
 import {readFile,readdir} from 'node:fs/promises';
-import {flagAsset,flagUrl,sameFlag,flagChoices,retargetFlag,answerFlagMatch,flagPlacement} from '../src/game/flags.ts';
+import {flagAsset,flagUrl,sameFlag,flagChoices,retargetFlag,answerFlagMatch,flagPlacement,flagSlices} from '../src/game/flags.ts';
 import {createSession,answer,hint,postpone,targetId,isSession,summarize} from '../src/game/session.ts';
 import {subjectStorage} from '../src/game/subject-storage.ts';
 import {recordKey,writeSession,readProgress,clearLearned} from '../src/game/storage.ts';
 import {typedRoundKey} from '../src/game/variants.ts';
 import {coverageGeography} from '../src/map/coverage.ts';
 import {inScope} from '../src/map/scope.ts';
-import {containsPoint} from '../src/map/geometry.ts';
+import {flagBody} from '../src/map/flag-fill.ts';
+import {shapeMetrics,containsPoint} from '../src/map/geometry.ts';
 const manifest=JSON.parse(await readFile(new URL('../src/data/flags/source.json',import.meta.url),'utf8'));
 const associations=JSON.parse(await readFile(new URL('../src/data/flags/associations.json',import.meta.url),'utf8'));
 const source=JSON.parse(await readFile(new URL('../src/assets/places.geojson',import.meta.url),'utf8'));
@@ -58,10 +59,10 @@ test('Easy Somalia includes Somaliland; Hard keeps both shapes and old records s
  const old={...createSession(['SOM'],'world',false,'old'),ruleVersion:undefined};assert.equal(isSession(old),false);
 });
 
-test('flag placement covers narrow and wide shapes without stretching or losing the focal point',()=>{
+test('flag placement fits the main body without stretching or losing the focal point',()=>{
  for(const box of [[0,0,10,400],[0,0,500,25],[20,30,100,80]])for(const focal of [[.5,.5],[.25,.25]]){
   const anchor=[box[0]+box[2]*.4,box[1]+box[3]*.6],p=flagPlacement(900,600,box,anchor,focal);
-  assert.ok(Math.abs(p.width/p.height-1.5)<1e-9);assert.ok(p.x<=box[0]+1e-9&&p.y<=box[1]+1e-9);assert.ok(p.x+p.width>=box[0]+box[2]-1e-9&&p.y+p.height>=box[1]+box[3]-1e-9);
+  assert.ok(Math.abs(p.width/p.height-1.5)<1e-9);assert.ok(p.width<=box[2]*.9+1e-9&&p.height<=box[3]*.9+1e-9);
   assert.ok(Math.abs(p.x+p.width*focal[0]-anchor[0])<1e-9);assert.ok(Math.abs(p.y+p.height*focal[1]-anchor[1])<1e-9);
  }
 });
@@ -70,4 +71,15 @@ test('Easy and Hard boundary caches cannot reuse each other’s merged geometry'
  const easy=coverageGeography(source,false),hard=coverageGeography(source,true);
  const ec=countryCoastlines(easy),hc=countryCoastlines(hard);assert.notEqual(ec,hc);assert.equal(countryCoastlines(easy),ec);assert.ok(!ec.features.some(f=>f.properties.id==='SOL'));assert.ok(hc.features.some(f=>f.properties.id==='SOL'));
  assert.notEqual(borderLines(easy),borderLines(hard));
+});
+
+test('USA date-line flag textures split into canonical, gap-free image-source bounds',()=>{
+ const usa=source.features.find(f=>f.properties.id==='USA'),[west,,east]=shapeMetrics(usa).bounds;
+ const slices=flagSlices(west,east);assert.equal(slices.length,2);assert.equal(slices[0].from,0);assert.equal(slices.at(-1).to,1);assert.equal(slices[0].to,slices[1].from);
+ assert.ok(slices.every(s=>s.west>=-180&&s.east<=180&&s.west<s.east));
+ assert.deepEqual(flagSlices(-140,-50),[{west:-140,east:-50,from:0,to:1}]);
+});
+test('Canadian islands and Alaska cannot inflate the main-body emblem fit',()=>{
+ for(const id of ['CAN','USA']){const f=source.features.find(f=>f.properties.id===id),all=shapeMetrics(f),body=shapeMetrics(flagBody(f));assert.ok((body.bounds[2]-body.bounds[0])*(body.bounds[3]-body.bounds[1])<(all.bounds[2]-all.bounds[0])*(all.bounds[3]-all.bounds[1]));assert.ok(containsPoint(flagBody(f),body.anchor));}
+ const us=shapeMetrics(flagBody(source.features.find(f=>f.properties.id==='USA')));assert.ok(us.bounds[0]<-120&&us.bounds[2]>-80&&us.bounds[3]<55);
 });

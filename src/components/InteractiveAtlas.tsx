@@ -314,9 +314,9 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
   useEffect(()=>{
     const map=mapRef.current,data=dataRef.current;if(area.subject!=='flags'||phase!=='ready'||!map||!data)return;
     let active=true;const found=new Set(answered);
-    for(const layer of map.getStyle().layers??[])if(layer.id.startsWith('flag-fill-')&&!found.has(layer.id.slice(10))){map.removeLayer(layer.id);map.removeSource(layer.id);}
-    for(const id of found){const name=`flag-fill-${id}`,feature=data.features.find(f=>f.properties.id===id);if(!feature?.properties.flagDesign||map.getSource(name))continue;
-      void flagTexture(feature).then(texture=>{if(!active||map.getSource(name))return;map.addSource(name,{type:'image',url:texture.url,coordinates:texture.coordinates});map.addLayer({id:name,type:'raster',source:name,paint:{'raster-opacity':1,'raster-fade-duration':0}},'boundaries');}).catch(()=>{/* Local coloured fill and labels remain available if an image fails. */});
+    for(const layer of map.getStyle().layers??[])if(layer.id.startsWith('flag-fill-')&&!found.has(layer.id.split('-').at(-1)!)){map.removeLayer(layer.id);map.removeSource(layer.id);}
+    for(const id of found){const name=`flag-fill-0-${id}`,feature=data.features.find(f=>f.properties.id===id);if(!feature?.properties.flagDesign||map.getSource(name))continue;
+      void flagTexture(feature).then(parts=>{if(!active||map.getSource(name))return;parts.forEach((texture,index)=>{const key=`flag-fill-${index}-${id}`;map.addSource(key,{type:'image',url:texture.url,coordinates:texture.coordinates});map.addLayer({id:key,type:'raster',source:key,paint:{'raster-opacity':1,'raster-fade-duration':0}},'boundaries');});}).catch(()=>{/* Local coloured fill and labels remain available if an image fails. */});
     }
     return()=>{active=false;};
   },[answered,phase,area.subject]);

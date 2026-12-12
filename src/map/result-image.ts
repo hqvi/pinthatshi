@@ -1,4 +1,5 @@
-import { loadFlagImage,paintFlag } from './flag-fill';
+import {countryCoastlines} from './coast-relief';
+import { loadFlagImage,paintFlag,flagBody } from './flag-fill';
 import { saveImageBlob } from '../game/save-image';
 import { territoryOwner } from './territory-owner.ts';
 import { layoutLabels } from './completion';
@@ -65,8 +66,9 @@ export async function postcardMap(geography: Geography,area:Area,expanded:boolea
   const tile=document.createElement('canvas');const waves=waterTile();tile.width=waves.width;tile.height=waves.height;tile.getContext('2d')!.putImageData(waves,0,0);const pattern=ink.createPattern(tile,'repeat');if(pattern){ink.fillStyle=pattern;ink.fillRect(0,0,800,1000);}
   ink.beginPath();path(geoGraticule().step([15,15])());ink.strokeStyle='#50696c55';ink.lineWidth=.6;ink.stroke();
   const colors=scopeColors(data,area,expanded),found=new Set(foundIds);
+  ink.save();ink.translate(4,5);ink.strokeStyle='#b84f3f';ink.lineWidth=7;ink.lineJoin='round';for(const coast of countryCoastlines(data).features)if(found.has(coast.properties.id)){ink.beginPath();path(coast);ink.stroke();}ink.restore();
   for(const feature of data.features){ink.beginPath();path(feature);ink.fillStyle=found.has(feature.properties.id)?colors.get(feature.properties.id)??'#ecdfb9':inScope(feature.properties,area,expanded)?'#ecdfb9':'#c6d0c2';ink.fill();ink.strokeStyle='#2b2118';ink.lineWidth=.8;ink.stroke();}
-  for(const feature of data.features){const design=feature.properties.flagDesign;if(!design||!found.has(feature.properties.id))continue;const image=await loadFlagImage(design);const outline=geoPath(projection)(feature);if(!outline)continue;const [[x,y],[right,bottom]]=path.bounds(feature),anchor=projection(shapeMetrics(feature).anchor);if(anchor)paintFlag(ink,image,design,new Path2D(outline),[x,y,right-x,bottom-y],anchor);ink.beginPath();path(feature);ink.strokeStyle='#2b2118';ink.lineWidth=.8;ink.stroke();}
+  for(const feature of data.features){const design=feature.properties.flagDesign;if(!design||!found.has(feature.properties.id))continue;const image=await loadFlagImage(design);const outline=geoPath(projection)(feature);if(!outline)continue;const [[x,y],[right,bottom]]=path.bounds(feature),body=flagBody(feature),anchor=projection(shapeMetrics(body).anchor),[[bx,by],[be,bs]]=path.bounds(body);if(anchor)paintFlag(ink,image,design,new Path2D(outline),[x,y,right-x,bottom-y],anchor,[bx,by,be-bx,bs-by]);ink.beginPath();path(feature);ink.strokeStyle='#2b2118';ink.lineWidth=.8;ink.stroke();}
   ink.font='18px VT323,monospace';
   const labels=data.features.filter(f=>found.has(f.properties.id)).map(f=>{const p=projection(shapeMetrics(f).anchor)!;ink.save();ink.font='16px Yellowtail';const ownerWidth=territoryOwner(f.properties)?ink.measureText(territoryOwner(f.properties)).width+10:0;ink.restore();return {id:f.properties.id,x:p[0],y:p[1],width:ink.measureText(f.properties.name).width+25+ownerWidth,height:24,offset:false};});
   for(const label of layoutLabels(labels,800,1000)) {const f=data.features.find(f=>f.properties.id===label.id)!;const r=label.rect;

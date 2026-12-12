@@ -31,9 +31,15 @@ export function answerFlagMatch(session:Session,id:string):Session{
  return {...session,mistakes,hinted:session.hinted||mistakes>=3,hintStage:mistakes>=3?2:session.hintStage};
 }
 
-/** Preserve aspect ratio and cover a clipped shape while centering its flag focal point. */
+/** Fit the recognisable flag in the main landmass; edge colours extend over remote land. */
 export function flagPlacement(iw:number,ih:number,bounds:readonly number[],anchor:readonly number[],focal:readonly number[]){
- const [x,y,w,h]=bounds,[fx,fy]=focal,ax=Math.max(x+.01,Math.min(x+w-.01,anchor[0])),ay=Math.max(y+.01,Math.min(y+h-.01,anchor[1]));
- const scale=Math.max((ax-x)/(iw*fx),(x+w-ax)/(iw*(1-fx)),(ay-y)/(ih*fy),(y+h-ay)/(ih*(1-fy)));
- const width=iw*scale,height=ih*scale;return {x:ax-width*fx,y:ay-height*fy,width,height};
+ const [x,y,w,h]=bounds,[fx,fy]=focal,ax=Math.max(x,Math.min(x+w,anchor[0])),ay=Math.max(y,Math.min(y+h,anchor[1]));
+ const scale=Math.min(w/iw,h/ih)*.9,width=iw*scale,height=ih*scale;
+ return {x:ax-width*fx,y:ay-height*fy,width,height};
+}
+/** Image sources need canonical longitudes on each side of the date line. */
+export function flagSlices(west:number,east:number){
+ const parts:{west:number;east:number;from:number;to:number}[]=[];let left=west;
+ while(left<east){const wrap=Math.floor((left+180)/360),right=Math.min(east,180+wrap*360);parts.push({west:left-wrap*360,east:right-wrap*360,from:(left-west)/(east-west),to:(right-west)/(east-west)});left=right;}
+ return parts;
 }
