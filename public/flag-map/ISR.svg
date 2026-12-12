@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1331.421630859375 413.0469055175781 9.6031494140625 28.281280517578125" width="512" height="1507.8402928726691" preserveAspectRatio="none"><defs><polygon id="de" points="-25.237 14.571 25.237 14.571 0 -29.141" fill-opacity="0" stroke="#0038b8" stroke-width="5.5" />
+  </defs><g><g transform="matrix(.17988 0 0 .17988 1316.5 412.8)">
+  <rect width="220" height="160" fill="#fff" />
+  <rect y="15" width="220" height="25" fill="#0038b8" />
+  <rect y="120" width="220" height="25" fill="#0038b8" />
+  <g transform="matrix(.44133 0 0 .44133 61.453 44.693)">
+   <use transform="translate(110,80)" width="1" height="1" xlink:href="#de" />
+   <use transform="matrix(-1,0,0,-1,110,80)" width="1" height="1" xlink:href="#de" />
+  </g>
+ </g>
+ </g></svg>

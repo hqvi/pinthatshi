@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="2350.098876953125 760.843017578125 8.802001953125 4.386962890625" width="512" height="255.18342440296232" preserveAspectRatio="none"><defs /><g><g transform="matrix(.0033938 0 0 .0033938 2349.6 760.59)">
+  <rect width="2880" height="1440" fill="#ce1126" />
+  <rect width="1440" height="720" fill="#002b7f" />
+  <g fill="#fff">
+   <polygon transform="matrix(105.15 0 0 105.15 720 604.93)" points="-0.58779 0.80902 0 -1 0 -1 0.58779 0.80902 -0.95106 -0.30902 0.95106 -0.30902" />
+   <polygon id="ja" transform="matrix(84.117 0 0 82.918 500 292.92)" points="-0.58779 0.80902 0 -1 0 -1 0.58779 0.80902 -0.95106 -0.30902 0.95106 -0.30902" fill="#fff" />
+   <polygon transform="matrix(78.86 0 0 77.39 945 257.39)" points="-0.58779 0.80902 0 -1 0 -1 0.58779 0.80902 -0.95106 -0.30902 0.95106 -0.30902" />
+  </g>
+  <use transform="translate(220,-180)" width="288" height="144" xlink:href="#ja" />
+  <polygon transform="matrix(52.573 0 0 52.573 830 417.47)" points="-0.58779 0.80902 0 -1 0 -1 0.58779 0.80902 -0.95106 -0.30902 0.95106 -0.30902" fill="#fff" />
+ </g>
+ </g></svg>

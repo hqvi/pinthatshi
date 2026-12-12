@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1476.2890625 322.614990234375 114.0247802734375 61.307525634765625" width="512" height="275.28624084805443" preserveAspectRatio="none"><defs><g id="hk" fill="#fff">
+   <g id="bk">
+    <polygon id="gq" transform="matrix(.95106 .30902 -.30902 .95106 0 -1)" points="0 1 0.5 1 0 0" />
+    <use transform="scale(-1,1)" width="500" height="250" xlink:href="#gq" />
+   </g>
+   <use transform="matrix(.30902 .95106 -.95106 .30902 0 0)" width="500" height="250" xlink:href="#bk" />
+   <use transform="matrix(.30902 -.95106 .95106 .30902 0 0)" width="500" height="250" xlink:href="#bk" />
+   <use transform="matrix(-.80902 .58779 -.58779 -.80902 0 0)" width="500" height="250" xlink:href="#bk" />
+   <use transform="matrix(-.80902 -.58779 .58779 -.80902 0 0)" width="500" height="250" xlink:href="#bk" />
+  </g>
+  <polygon id="gq" transform="matrix(.95106 .30902 -.30902 .95106 0 -1)" points="0 1 0.5 1 0 0" />
+    <g id="bk">
+    <polygon id="gq" transform="matrix(.95106 .30902 -.30902 .95106 0 -1)" points="0 1 0.5 1 0 0" />
+    <use transform="scale(-1,1)" width="500" height="250" xlink:href="#gq" />
+   </g>
+   </defs><g><g transform="matrix(.49446 0 0 .49446 1476 322.36)">
+  <rect width="250" height="40" fill="#3081f7" />
+  <rect y="40" width="250" height="45" fill="#ee162e" />
+  <rect y="42.5" width="250" height="40" fill="#fff" />
+  <rect y="85" width="250" height="40" fill="#308738" />
+  <circle transform="scale(.5)" cx="70" cy="40" r="30" fill="#fff" />
+  <circle transform="matrix(.6 0 0 .6 -10.1 -4)" cx="83.5" cy="40" r="25" fill="#3081f7" />
+  <use id="i" transform="matrix(3.1544 0 0 3.3167 44 32.317)" width="500" height="250" xlink:href="#hk" />
+  <use transform="translate(12 -4.3333e-7)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(24 -4.3333e-7)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(36 -4.3333e-7)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(48 -4.3333e-7)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(12,-12)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(24,-12)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(36,-12)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(48,-12)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(24,-24)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(36,-24)" width="250" height="125" xlink:href="#i" />
+  <use transform="translate(48,-24)" width="250" height="125" xlink:href="#i" />
+ </g>
+ </g></svg>

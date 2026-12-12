@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1045.7999267578125 384.89385986328125 137.4501953125 134.3487548828125" width="512" height="500.4471790208101" preserveAspectRatio="none"><defs /><g><g transform="matrix(2.2992 0 0 2.2992 1114.5 452.07)">
+  <rect x="-30" y="-32.758" width="60" height="65.515" fill="#fff" />
+  <rect x="-30" y="-31.618" width="30" height="63.237" fill="#006233" />
+  <g fill="#d21034">
+   <path d="m8.6603 5a10 10 0 1 1 0-10 8 8 0 1 0 0 10" />
+   <g transform="matrix(5 0 0 5 4.0451 0)">
+    <g id="br">
+     <polygon id="gp" transform="matrix(.95106 .30902 -.30902 .95106 1 0)" points="-1 0 -1 0.5 0 0" />
+     <use transform="scale(1,-1)" width="1" height="1" xlink:href="#gp" />
+    </g>
+    <use transform="matrix(.30902 .95106 -.95106 .30902 0 0)" width="1" height="1" xlink:href="#br" />
+    <use transform="matrix(.30902 -.95106 .95106 .30902 0 0)" width="1" height="1" xlink:href="#br" />
+    <use transform="matrix(-.80902 .58779 -.58779 -.80902 0 0)" width="1" height="1" xlink:href="#br" />
+    <use transform="matrix(-.80902 -.58779 .58779 -.80902 0 0)" width="1" height="1" xlink:href="#br" />
+   </g>
+  </g>
+ </g>
+ </g></svg>

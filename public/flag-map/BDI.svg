@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1296.834228515625 677.8270263671875 12.125244140625 15.96875" width="512" height="674.2957011980268" preserveAspectRatio="none"><defs><g id="z">
+   <g id="gf">
+    <g id="dw">
+     <path id="ns" transform="matrix(.86603 .5 -.5 .86603 0 -10)" d="m0 0v10h10" />
+     <use transform="scale(-1,1)" width="2400" height="1200" xlink:href="#ns" />
+    </g>
+    <use transform="matrix(-.5 .86603 -.86603 -.5 0 0)" width="2400" height="1200" xlink:href="#dw" />
+    <use transform="matrix(-.5 -.86603 .86603 -.5 0 0)" width="2400" height="1200" xlink:href="#dw" />
+   </g>
+   <use transform="scale(-1)" width="2400" height="1200" xlink:href="#gf" />
+  </g>
+  <path id="ns" transform="matrix(.86603 .5 -.5 .86603 0 -10)" d="m0 0v10h10" />
+     <g id="gf">
+    <g id="dw">
+     <path id="ns" transform="matrix(.86603 .5 -.5 .86603 0 -10)" d="m0 0v10h10" />
+     <use transform="scale(-1,1)" width="2400" height="1200" xlink:href="#ns" />
+    </g>
+    <use transform="matrix(-.5 .86603 -.86603 -.5 0 0)" width="2400" height="1200" xlink:href="#dw" />
+    <use transform="matrix(-.5 -.86603 .86603 -.5 0 0)" width="2400" height="1200" xlink:href="#dw" />
+   </g>
+   <g id="dw">
+     <path id="ns" transform="matrix(.86603 .5 -.5 .86603 0 -10)" d="m0 0v10h10" />
+     <use transform="scale(-1,1)" width="2400" height="1200" xlink:href="#ns" />
+    </g>
+    <clipPath id="uh">
+   <rect x="-125" y="-75" width="250" height="150" />
+  </clipPath>
+  </defs><g><g transform="matrix(.03431 0 0 .03431 1298.4 698.74)">
+  <path d="m129.31-376.79-400-240h800zm0 0 400 240h-800z" fill="#ce1126" />
+  <path d="m129.31-376.79-400-240v480zm0 0 400 240v-480z" fill="#1eb53a" />
+  <g transform="matrix(3.2 0 0 3.2 129.31 -376.79)" clip-path="url(#uh)" stroke="#fff" stroke-width="20">
+   <line x1="-150" x2="150" y1="-90" y2="90" />
+   <line x1="-150" x2="150" y1="90" y2="-90" />
+  </g>
+  <circle transform="matrix(3.2 0 0 3.2 129.31 -376.79)" r="42.5" fill="#fff" />
+  <g transform="matrix(3.2 0 0 3.2 129.31 -376.79)" fill="#1eb53a">
+   <use transform="translate(0,-22)" width="1" height="1" xlink:href="#z" />
+   <use transform="matrix(-.5 .86603 -.86603 -.5 19.053 11)" width="1" height="1" xlink:href="#z" />
+   <use transform="matrix(-.5 -.86603 .86603 -.5 -19.053 11)" width="1" height="1" xlink:href="#z" />
+  </g>
+  <g transform="matrix(3.2 0 0 3.2 129.31 -376.79)" fill="#ce1126">
+   <use transform="matrix(.82 0 0 .82 0 -22)" width="1" height="1" xlink:href="#z" />
+   <use transform="matrix(-.41 .71014 -.71014 -.41 19.053 11)" width="1" height="1" xlink:href="#z" />
+   <use transform="matrix(-.41 -.71014 .71014 -.41 -19.053 11)" width="1" height="1" xlink:href="#z" />
+  </g>
+ </g>
+ </g></svg>

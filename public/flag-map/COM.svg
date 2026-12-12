@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1391.389404296875 745.225830078125 8.7537841796875 7.55780029296875" width="512" height="442.0481097739538" preserveAspectRatio="none"><defs /><g><g transform="matrix(.02686 0 0 .02686 1389 744.98)">
+  <rect width="500" height="300" fill="#ffc61e" />
+  <rect y="75" width="500" height="225" fill="#fff" />
+  <rect y="150" width="500" height="150" fill="#ce1126" />
+  <rect y="225" width="500" height="75" fill="#3a75c4" />
+  <path d="m0 300 250-150-250-150v300z" fill="#3d8e33" />
+  <path d="m152.5 150c0 37.279-30.221 67.5-67.5 67.5s-67.5-30.221-67.5-67.5 30.221-67.5 67.5-67.5 67.5 30.221 67.5 67.5z" fill="#fff" />
+  <path d="m182.5 150c0 37.279-30.221 67.5-67.5 67.5s-67.5-30.221-67.5-67.5 30.221-67.5 67.5-67.5 67.5 30.221 67.5 67.5h9e-5v2e-5h-1e-4z" fill="#3d8e33" />
+  <use transform="translate(0,96.625)" width="1" height="1" xlink:href="#cp" />
+  <path id="cp" d="m88.112 97.825h9.0821l2.8055-8.6375 2.8055 8.6375h9.0821l-7.3465 5.3375 2.8055 8.6375-7.3465-5.3375-7.3465 5.3375 2.8055-8.6375-7.3465-5.3375z" fill="#fff" />
+  <use transform="translate(0 32.208)" width="1" height="1" xlink:href="#cp" />
+  <use transform="translate(0 64.417)" width="1" height="1" xlink:href="#cp" />
+ </g>
+ </g></svg>

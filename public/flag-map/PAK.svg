@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1508.800048828125 385.1821594238281 112.868408203125 98.72894287109375" width="512" height="447.85976478935083" preserveAspectRatio="none"><defs /><g><g transform="matrix(.94474 0 0 .94474 1579.4 434.55)">
+  <rect x="-75" y="-55.524" width="120" height="111.05" fill="#fff" />
+  <rect x="-45" y="-55.524" width="90" height="111.05" fill="#01411C" />
+  <g transform="matrix(.5959 0 0 .5959 -.55057 -5.1331)">
+   <circle r="24" fill="#fff" />
+   <circle transform="matrix(.74741 -.66436 .66436 .74741 37.941 19.793)" cx="-7" cy="-40" r="22" fill="#01411C" />
+   <g transform="matrix(.74741 -.66436 .66436 .74741 11.959 -10.63)" fill="#fff">
+    <g id="bs">
+     <polygon id="gb" transform="matrix(.95106 .30902 -.30902 .95106 8 0)" points="-8 4 0 0 -8 0" />
+     <use transform="scale(1,-1)" width="1" height="1" xlink:href="#gb" />
+    </g>
+    <use transform="matrix(.30902 .95106 -.95106 .30902 0 0)" width="1" height="1" xlink:href="#bs" />
+    <use transform="matrix(.30902 -.95106 .95106 .30902 0 0)" width="1" height="1" xlink:href="#bs" />
+    <use transform="matrix(-.80902 .58779 -.58779 -.80902 0 0)" width="1" height="1" xlink:href="#bs" />
+    <use transform="matrix(-.80902 -.58779 .58779 -.80902 0 0)" width="1" height="1" xlink:href="#bs" />
+   </g>
+  </g>
+ </g>
+ </g></svg>

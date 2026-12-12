@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1321.8590087890625 730.6068725585938 20.5447998046875 57.50750732421875" width="512" height="1433.1531107585724" preserveAspectRatio="none"><defs /><g><g transform="matrix(.098333 0 0 .098333 1194.7 683.41)">
+  <rect x="910.05" y="472.45" width="900" height="600" />
+  <g transform="matrix(2 0 0 2 1360 700.45)" fill="#ce1126">
+   <circle r="64.5" />
+   <rect x="-225" y="-14" width="450" height="100" />
+   <g id="iv">
+    <g id="ir">
+     <g id="it">
+      <g id="iu">
+       <path id="iw" d="m0-102c-2.2 0-3 3.3-3 6.5 0 8 1 12 3 23.5 2.04-11.5 3-15.6 3-23.5 0-3.3-1-6.5-3-6.5" />
+       <use transform="matrix(.99619 .087156 -.087156 .99619 0 0)" width="744.09448" height="1052.3622" xlink:href="#iw" />
+      </g>
+      <use transform="matrix(.98481 .17365 -.17365 .98481 0 0)" width="744.09448" height="1052.3622" xlink:href="#iu" />
+     </g>
+     <use transform="matrix(.93969 .34202 -.34202 .93969 0 0)" width="744.09448" height="1052.3622" xlink:href="#it" />
+    </g>
+    <use transform="matrix(.76604 .64279 -.64279 .76604 0 0)" width="744.09448" height="1052.3622" xlink:href="#ir" />
+   </g>
+   <use transform="matrix(.17365 -.98481 .98481 .17365 0 0)" width="744.09448" height="1052.3622" xlink:href="#iv" />
+  </g>
+  <rect x="910.05" y="657.45" width="900" height="15" />
+  <rect x="910.05" y="872.45" width="900" height="200" fill="#339e35" />
+ </g>
+ </g></svg>

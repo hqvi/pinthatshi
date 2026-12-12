@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="2145.263671875 709.8343505859375 69.678466796875 38.864501953125" width="512" height="285.57782504038147" preserveAspectRatio="none"><defs><clipPath id="qm">
+   <use width="1" height="1" xlink:href="#id" />
+  </clipPath>
+  </defs><g><g transform="matrix(1.1723 0 0 1.1723 -568.52 -84.001)">
+  <rect id="id" x="2311" y="676.92" width="67.156" height="33.578" fill="#215b33" />
+  <path d="m2311 710.5v-33.578h67.156" fill="#0051ba" />
+  <path d="m2378.1 676.92-67.156 33.578" clip-path="url(#qm)" stroke="#fcd116" stroke-width="3.022" />
+  <g id="av" transform="matrix(3.3578 0 0 3.3578 2322.7 686.99)" fill="#fff">
+   <g id="bl">
+    <polygon id="gk" transform="matrix(.95106 .30902 -.30902 .95106 0 -1)" points="0 1 0.5 1 0 0" />
+    <use transform="scale(-1,1)" width="1" height="1" xlink:href="#gk" />
+   </g>
+   <use transform="matrix(.30902 .95106 -.95106 .30902 0 0)" width="1" height="1" xlink:href="#bl" />
+   <use transform="matrix(.30902 -.95106 .95106 .30902 0 0)" width="1" height="1" xlink:href="#bl" />
+   <use transform="matrix(-.80902 .58779 -.58779 -.80902 0 0)" width="1" height="1" xlink:href="#bl" />
+   <use transform="matrix(-.80902 -.58779 .58779 -.80902 0 0)" width="1" height="1" xlink:href="#bl" />
+  </g>
+  <use transform="translate(6.6286 -5.6814)" width="1" height="1" xlink:href="#av" />
+  <use transform="translate(6.6286 5.6814)" width="1" height="1" xlink:href="#av" />
+  <use transform="translate(-6.6286 5.6814)" width="1" height="1" xlink:href="#av" />
+  <use transform="translate(-6.6286 -5.6814)" width="1" height="1" xlink:href="#av" />
+ </g>
+ </g></svg>

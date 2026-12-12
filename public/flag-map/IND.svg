@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1557.5328369140625 396.8315734863281 194.2613525390625 213.53250122070312" width="583" height="640.834867998962" preserveAspectRatio="none"><defs /><g><g transform="matrix(1.3601 0 0 1.3601 1474.7 396.58)">
+  <rect width="225" height="150" fill="#FF6820" />
+  <rect y="50" width="225" height="50" fill="#fff" />
+  <rect y="100" width="225" height="60.783" fill="#046A38" />
+  <g transform="matrix(2.37 0 0 2.37 117.5,75)" fill="#07038D">
+  	<circle r="9.25" />
+			<circle fill="#FFF" r="8" />
+			<circle r="1.6" />
+			<g id="jc_d">
+				<g id="jc_c">
+					<g id="jc_b">
+						<g id="jc_a">
+							<path d="m0-8 .3 4.81409L0-.80235-.3-3.18591z" />
+							<circle transform="rotate(7.5)" r="0.35" cy="-8" />
+						</g>
+						<use xlink:href="#jc_a" transform="scale(-1)" />
+					</g>
+					<use xlink:href="#jc_b" transform="rotate(15)" />
+				</g>
+				<use xlink:href="#jc_c" transform="rotate(30)" />
+			</g>
+			<use xlink:href="#jc_d" transform="rotate(60)" />
+			<use xlink:href="#jc_d" transform="rotate(120)" />
+		</g>
+ </g>
+ </g></svg>

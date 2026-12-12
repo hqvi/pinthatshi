@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="581.429931640625 523.033935546875 14.55859375 5.87298583984375" width="512" height="206.54252750201235" preserveAspectRatio="none"><defs><clipPath id="sm">
+   <use width="1" height="1" xlink:href="#nv" />
+  </clipPath>
+  </defs><g><g transform="matrix(.025098 0 0 .021243 596.37 513.25)">
+  <rect id="nv" x="-605.36" y="448.94" width="600" height="300" fill="#308a2a" />
+  <path d="m-605.36 448.94 600 300v-300l-600 300" />
+  <path d="m-605.36 448.94 600 300m0-300-600 300" clip-path="url(#sm)" stroke="#f9da00" stroke-width="50" />
+ </g>
+ </g></svg>

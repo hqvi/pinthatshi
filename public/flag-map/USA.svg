@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-29.442235946655273 146.02359008789062 2398.796142578125 383.1363830566406" width="4096" height="654.214252368004" preserveAspectRatio="none"><defs><rect id="q" width="1235" height="50" fill="#b31942" />
+  <g id="fv">
+   <use y="-0.21600001" width="2400" height="1200" xlink:href="#db" />
+   <use width="2400" height="1200" xlink:href="#db" />
+   <use y="0.21600001" width="2400" height="1200" xlink:href="#cj" />
+  </g>
+  <g id="db">
+   <use width="2400" height="1200" xlink:href="#cj" />
+   <use y="0.054000001" width="2400" height="1200" xlink:href="#ck" />
+   <use y="0.108" width="2400" height="1200" xlink:href="#cj" />
+   <use y="0.162" width="2400" height="1200" xlink:href="#ck" />
+  </g>
+  <g id="ck">
+   <use x="-0.252" width="2400" height="1200" xlink:href="#c" />
+   <use x="-0.126" width="2400" height="1200" xlink:href="#c" />
+   <use width="2400" height="1200" xlink:href="#c" />
+   <use x="0.126" width="2400" height="1200" xlink:href="#c" />
+   <use x="0.252" width="2400" height="1200" xlink:href="#c" />
+  </g>
+  <g id="c">
+   <use transform="matrix(-.80902 -.58779 .58779 -.80902 0 0)" width="2400" height="1200" xlink:href="#ah" />
+   <use transform="matrix(.30902 -.95106 .95106 .30902 0 0)" width="2400" height="1200" xlink:href="#ah" />
+   <use width="2400" height="1200" xlink:href="#ah" />
+   <use transform="matrix(.30902 .95106 -.95106 .30902 0 0)" width="2400" height="1200" xlink:href="#ah" />
+   <use transform="matrix(-.80902 .58779 -.58779 -.80902 0 0)" width="2400" height="1200" xlink:href="#ah" />
+  </g>
+  <polygon id="ah" transform="scale(.0616)" points="0 -0.5 0.16246 0 -0.16246 0" fill="#fff" />
+  <g id="cj">
+   <use x="-0.063000001" width="2400" height="1200" xlink:href="#ck" />
+   <use x="0.315" width="2400" height="1200" xlink:href="#c" />
+  </g>
+  </defs><g><g>
+  <g id="ay" transform="matrix(.29113 0 0 .29113 272.42 294.55)">
+   <rect width="1545.7" height="650" fill="#fff" />
+   <use transform="scale(1.2516 1)" width="1" height="1" fill="#bb133e" xlink:href="#q" />
+   <use transform="scale(1.2516 1)" y="100" width="1" height="1" fill="#bb133e" xlink:href="#q" />
+   <use transform="scale(1.2516 1)" y="200" width="1" height="1" fill="#bb133e" xlink:href="#q" />
+   <use transform="scale(1.2516 1)" y="300" width="1" height="1" fill="#bb133e" xlink:href="#q" />
+   <use transform="scale(1.2516 1)" y="400" width="1" height="1" fill="#bb133e" xlink:href="#q" />
+   <use transform="scale(1.2516 1)" y="500" width="1" height="1" fill="#bb133e" xlink:href="#q" />
+   <use transform="scale(1.2516 1)" y="600" width="1" height="1" fill="#bb133e" xlink:href="#q" />
+   <rect width="494" height="350" fill="#0a3161" />
+   <use transform="matrix(650,0,0,650,247,175)" width="1" height="1" xlink:href="#fv" />
+  </g>
+  <use transform="matrix(.13089 0 0 .13089 .29331 456.46)" width="2400" height="1200" xlink:href="#ay" />
+  <use transform="matrix(.65777 0 0 .65777 -208.89 -47.973)" width="2400" height="1200" xlink:href="#ay" />
+  <use transform="matrix(.0261 0 0 .0261 648.11 514.9)" width="2400" height="1200" xlink:href="#ay" />
+  <use transform="matrix(.45514 0 0 .45514 2128.3 60.548)" width="2400" height="1200" xlink:href="#ay" />
+ </g>
+ </g></svg>

@@ -52,3 +52,11 @@ See QA.md for actual automated checks. Browser control was unavailable during th
 ## Review corrections
 
 Scope cards now use the original Countries grid directly. Continue cards resume their saved round; Restart remains in Round options, without duplicated Resume/Start again rows. Scope selectors use parchment grain only. Flag mode previews contain just the flag image without a padded map frame. Completed-round actions share a compact two-column arrangement with full-width postcard/review rows. The shared postcard renderer includes resolved-country coastal depth for Countries, Philippines and Flags. The Flags cursor is now a rectangular flag in the same 48×48 pixel grid.
+
+## SVG map artwork correction — 12 December 2026
+
+Live fills and postcards now use 175 extracted country artworks from the owner's supplied `Flag_map_of_the_World.svg`, preserving its paths, emblems and original transforms. `src/data/flags/map-art.json` records the reference checksum, source element indices, geographic body bounds and generated asset hashes. `python scripts/import-flag-map.py <reference.svg>` reproduces `public/flag-map/` without drawing new flag emblems. Editor-only foreignObject fallbacks are removed; SVG alternatives remain. The original full reference/captures are not committed.
+
+The atlas still supplies its own geography and projection, so artwork coordinates are registered against each mainland and clipped to the existing country geometry. This is source artwork reuse, not an identical copy of the reference's geographic outlines. Approved quiz associations take precedence: Greenland, Northern Cyprus, Somaliland and dependencies do not inherit the reference's incompatible parent/older flag conventions. Omitted places and older Kyrgyzstan/Mauritania/Syria designs use the separately checked quiz SVGs. No nine-slice edge-extension or emblem-fitting heuristic remains. The source-map author's attribution/license was not embedded in the supplied file and still needs provenance review before promoting these extracted assets to production.
+
+Match choices now occupy the full actions-panel width, with explicit image heights on desktop and phone, preventing flex/grid intrinsic-size collapse. Existing cursors are unchanged in this correction. Postcard coastal shadows remain shared across subjects.

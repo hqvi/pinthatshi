@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="992.2000122070312 566.3152465820312 20.322998046875 12.97906494140625" width="512" height="326.9833139122809" preserveAspectRatio="none"><defs /><g><g transform="matrix(2.2465 0 0 2.2465 991.95 566.06)">
+  <rect width="4" height="6" fill="#ce1126" />
+  <rect x="4" width="8" height="3" fill="#fcd116" />
+  <rect x="4" y="3" width="8" height="3" fill="#009e49" />
+  <g transform="translate(2,3)">
+   <g id="bd">
+    <polygon id="gu" transform="matrix(.95106 .30902 -.30902 .95106 0 -1)" points="0 0 0 1 0.5 1" />
+    <use transform="scale(-1,1)" width="1" height="1" xlink:href="#gu" />
+   </g>
+   <use transform="matrix(.30902 .95106 -.95106 .30902 0 0)" width="1" height="1" xlink:href="#bd" />
+   <use transform="matrix(.30902 -.95106 .95106 .30902 0 0)" width="1" height="1" xlink:href="#bd" />
+   <use transform="matrix(-.80902 .58779 -.58779 -.80902 0 0)" width="1" height="1" xlink:href="#bd" />
+   <use transform="matrix(-.80902 -.58779 .58779 -.80902 0 0)" width="1" height="1" xlink:href="#bd" />
+  </g>
+ </g>
+ </g></svg>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="934.8688354492188 532.7469482421875 17.555419921875 17.76568603515625" width="512" height="518.1323654164407" preserveAspectRatio="none"><defs /><g><g transform="matrix(.060873 0 0 .060873 934.6 532.5)">
+  <rect width="510" height="300" fill="#003893" />
+  <rect y="150" width="510" height="75" fill="#fff" />
+  <rect y="175" width="510" height="25" fill="#ce1126" />
+  <path id="l" d="m191.25 97.5-3.367 10.363h-10.896l8.8151 6.4045-3.3671 10.363 8.8151-6.4045 8.8151 6.4045-3.3671-10.363 8.8151-6.4045h-10.896l-3.3671-10.363z" fill="#fc0" />
+  <use transform="translate(-44.08 14.32)" width="1" height="1" xlink:href="#l" />
+  <use transform="translate(44.08 14.32)" width="1" height="1" xlink:href="#l" />
+  <use transform="translate(71.33 51.82)" width="1" height="1" xlink:href="#l" />
+  <use transform="translate(71.33 98.18)" width="1" height="1" xlink:href="#l" />
+  <use transform="translate(44.08 135.68)" width="1" height="1" xlink:href="#l" />
+  <use transform="translate(0 150)" width="1" height="1" xlink:href="#l" />
+  <use transform="translate(-44.08 135.68)" width="1" height="1" xlink:href="#l" />
+  <use transform="translate(-71.33 98.18)" width="1" height="1" xlink:href="#l" />
+  <use transform="translate(-71.33 51.82)" width="1" height="1" xlink:href="#l" />
+ </g>
+ </g></svg>

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1370 337.0664978027344 44.5589599609375 18.1341552734375" width="512" height="208.36858643333233" preserveAspectRatio="none"><defs><g id="ax">
+   <clipPath id="el">
+    <path d="m-109 104a104 104 0 0 0 0-208h218a104 104 0 0 0 0 208z" />
+   </clipPath>
+   <path id="en" d="m-55 74a55 55 0 0 1 110 0v-148a55 55 0 0 1-110 0z" clip-path="url(#el)" />
+   <use transform="rotate(90)" width="2400" height="1200" xlink:href="#en" />
+  </g>
+  <path id="en" d="m-55 74a55 55 0 0 1 110 0v-148a55 55 0 0 1-110 0z" clip-path="url(#el)" />
+   <clipPath id="el">
+    <path d="m-109 104a104 104 0 0 0 0-208h218a104 104 0 0 0 0 208z" />
+   </clipPath>
+   </defs><g><g>
+  <rect x="1367.2" y="336.38" width="49.497" height="22.13" fill="#fff" />
+  <path d="m1391.1 338.99v7.7766h-15.731v2.3824h15.731v6.4671h2.3824v-6.4671h21.492v-2.3824h-21.492v-7.7766h-2.3824z" fill="#f00" />
+  <g fill="#ff0000">
+   <use transform="matrix(.059561 0 0 .059561 1387.2 344.36)" width="1" height="1" xlink:href="#ax" />
+   <use transform="matrix(.059561 0 0 .059561 1397.4 351.57)" width="1" height="1" xlink:href="#ax" />
+   <use transform="matrix(.059561 0 0 .059561 1397.4 344.36)" width="1" height="1" xlink:href="#ax" />
+   <use transform="matrix(.059561 0 0 .059561 1387.2 351.57)" width="1" height="1" xlink:href="#ax" />
+  </g>
+ </g>
+ </g></svg>

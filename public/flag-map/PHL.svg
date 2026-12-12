@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1882.4844970703125 508.35699462890625 64.15625 114.74847412109375" width="512" height="915.7520701412567" preserveAspectRatio="none"><defs /><g><g transform="matrix(.25612 0 0 .25612 1873.2 508.11)">
+  <rect width="900" height="450" fill="#0038a8" />
+  <rect y="225" width="900" height="225" fill="#ce1126" />
+  <path d="M 389.983,225 0,450 0,0 389.983,225 z" fill="#fff" />
+  <use transform="matrix(1,0,0,-1,0,450)" width="1" height="1" xlink:href="#ky" />
+  <path id="cq" d="m151.92 182.54 8.084-30.988-5.3877-6.71-6.6436 37.698h3.9472zm-16.79 0-4.6853-41.998 9.4504-10.54 9.3263 10.54-4.7058 41.998h-9.3855zm-7.4104 0-7.7159-30.988 5.475-6.71 6.1943 37.698h-3.9534z" fill="#fcd116" />
+  <circle cx="140" cy="225" r="45" fill="#fcd116" />
+  <use transform="matrix(1,0,0,-1,0,450)" width="1" height="1" xlink:href="#cq" />
+  <use transform="matrix(0 1 -1 0 365 85)" width="1" height="1" xlink:href="#cq" />
+  <use transform="matrix(0 -1 1 0 -85 365)" width="1" height="1" xlink:href="#cq" />
+  <path id="cs" d="m118.4 186.55-16.196-27.628-8.5544-0.93501 21.959 31.354 2.7911-2.7911zm-11.872 11.872-33.01-26.384-0.7705-14.135 14.048 0.85823 26.37 33.025-6.6366 6.6366zm-5.2399 5.2399-27.368-16.456-0.87324-8.6161 31.037 22.276-2.7955 2.7955z" fill="#fcd116" />
+  <use transform="matrix(-1 0 0 1 279.85 0)" width="1" height="1" xlink:href="#cs" />
+  <use transform="matrix(-1 0 0 -1 280 450)" width="1" height="1" xlink:href="#cs" />
+  <use transform="matrix(1 0 0 -1 0 450.15)" width="1" height="1" xlink:href="#cs" />
+  <path d="m295.51 241.27 11.918-16.249-11.95-16.225 19.136 6.3131 11.738-16.379-0.0792 20.151 19.205 6.1019-19.192 6.1407 0.11873 20.15-11.771-16.355-19.124 6.3517z" fill="#fcd116" />
+  <path id="ky" d="m60.743 376.85-20.031 2.1964-8.0759-18.462-4.1009 19.729-20.054 1.9757 17.491 10.007-4.318 19.683 14.914-13.551 17.391 10.178-8.2789-18.371 15.063-13.386z" fill="#fcd116" />
+ </g>
+ </g></svg>

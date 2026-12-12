@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1794.132568359375 650.03564453125 1.8370361328125 0.940185546875" width="512" height="262.0389394644162" preserveAspectRatio="none"><defs /><g><g transform="matrix(5e-4 0 0 5e-4 1793.9 649.78)">
+  <rect width="4320" height="1440" fill="#ed2939" />
+  <rect y="1440" width="4320" height="1440" fill="#fff" />
+  <path d="m1481.7 720a541.5 541.5 0 1 1-1083 0 541.5 541.5 0 1 1 1083 0z" fill="#fff" />
+  <path d="m1651.8 720a511.74 511.74 0 1 1-1023.5 0 511.74 511.74 0 1 1 1023.5 0z" fill="#ed2939" />
+  <path id="aw" d="m1007.2 733.06-73.56-56.43-73.542 56.457 28.313-90.994-73.794-56.092 91.059 0.1928 27.934-91.123 27.964 91.113 91.059-0.22552-73.776 56.118 28.343 90.984z" fill="#fff" />
+  <use transform="translate(577.19)" width="1" height="1" xlink:href="#aw" />
+  <use transform="translate(288.89 -214.21)" width="1" height="1" xlink:href="#aw" />
+  <use transform="translate(108 342.75)" width="1" height="1" xlink:href="#aw" />
+  <use transform="translate(469.19 342.75)" width="1" height="1" xlink:href="#aw" />
+ </g>
+ </g></svg>

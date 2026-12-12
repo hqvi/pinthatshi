@@ -31,12 +31,6 @@ export function answerFlagMatch(session:Session,id:string):Session{
  return {...session,mistakes,hinted:session.hinted||mistakes>=3,hintStage:mistakes>=3?2:session.hintStage};
 }
 
-/** Fit the recognisable flag in the main landmass; edge colours extend over remote land. */
-export function flagPlacement(iw:number,ih:number,bounds:readonly number[],anchor:readonly number[],focal:readonly number[]){
- const [x,y,w,h]=bounds,[fx,fy]=focal,ax=Math.max(x,Math.min(x+w,anchor[0])),ay=Math.max(y,Math.min(y+h,anchor[1]));
- const scale=Math.min(w/iw,h/ih)*.9,width=iw*scale,height=ih*scale;
- return {x:ax-width*fx,y:ay-height*fy,width,height};
-}
 /** Image sources need canonical longitudes on each side of the date line. */
 export function flagSlices(west:number,east:number){
  const parts:{west:number;east:number;from:number;to:number}[]=[];let left=west;

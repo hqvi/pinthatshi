@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="692.1799926757812 569.6361083984375 0.9466552734375 1.73388671875" width="512" height="937.7753707285622" preserveAspectRatio="none"><defs /><g><g transform="matrix(.002894 0 0 .002894 691.93 570.07)">
+  <rect y="-352.41" width="500" height="1004.8" fill="#ce1126" />
+  <rect x="42" y="42" width="416" height="216" fill="#007a5e" />
+  <use transform="matrix(1,0,0,-1,0,300)" width="500" height="300" xlink:href="#lh" />
+  <path id="lh" d="m42 258 208-108 208 108h-416z" fill="#fcd116" />
+  <path d="m286 150a36 36 0 1 1-72 0 36 36 0 1 1 72 0z" fill="#ce1126" />
+  <path d="m218.62 139.8h23.978l7.4069-22.804 7.4069 22.804h23.978l-19.396 14.092 7.4069 22.804-19.396-14.092-19.396 14.092 7.4069-22.804-19.396-14.092z" fill="#fcd116" />
+  <use id="fk" transform="translate(-100)" width="500" height="300" xlink:href="#fl" />
+  <use id="fl" transform="translate(-100)" width="500" height="300" xlink:href="#fm" />
+  <use id="fm" transform="translate(200,-258)" width="500" height="300" xlink:href="#jl" />
+  <path id="jl" d="m131.46 272.98h14.168l4.3766-13.476 4.3766 13.476h14.168l-11.461 8.3276 4.3766 13.476-11.461-8.3276-11.461 8.3276 4.3766-13.476-11.461-8.3276z" fill="#fcd116" />
+  <use transform="translate(-100)" width="500" height="300" xlink:href="#fj" />
+  <use id="fj" transform="translate(200,258)" width="500" height="300" xlink:href="#fk" />
+  <path d="m67.749 150.41c4.5041 8.3912 13.266 17.523 20.916 20.731 0.1234-8.5146-2.8999-19.436-7.0338-28.135l-13.883 7.404z" fill="#ce1126" />
+  <path d="m60.112 121.63c6.5284 13.612-16.934 46.076 22.156 53.69-4.8222-6.5794-7.9306-17.443-6.7547-26.165 8.2004 3.126 16.829 12.25 20.317 19.232 10.23-37.15-26.24-34.885-35.718-46.757z" fill="#fcd116" />
+ </g>
+ </g></svg>

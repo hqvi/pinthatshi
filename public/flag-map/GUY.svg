@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="694.7098999023438 597.1798095703125 32.7421875 54.3587646484375" width="512" height="850.0252922930089" preserveAspectRatio="none"><defs /><g><g transform="matrix(.066484 0 0 .18286 694.46 596.93)">
+  <rect transform="translate(-125 -377.36)" x="125" y="377.36" width="500" height="300" fill="#009e49" />
+  <g fill-rule="evenodd">
+   <path transform="translate(-125 -377.36)" d="m125 377.36 500 150-500 150v-300z" fill="#fff" />
+   <path transform="translate(-125 -377.36)" d="m125 390.41 456.5 136.95-456.5 136.95v-273.9z" fill="#fcd116" />
+   <path transform="translate(-125 -377.36)" d="m125 377.36 250 150-250 150v-300z" />
+   <path transform="translate(-125 -377.36)" d="m125 394.86 220.85 132.51-220.85 132.51v-265.01z" fill="#ce1126" />
+  </g>
+ </g>
+ </g></svg>

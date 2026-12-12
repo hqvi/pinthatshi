@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1027.0997314453125 597.1445922851562 27.238525390625 31.13739013671875" width="512" height="585.2865939463471" preserveAspectRatio="none"><defs /><g><g transform="translate(68.377)">
+  <rect x="958.43" y="596.9" width="60.11" height="31.637" fill="#bf0a30" />
+  <path d="m958.44 599.78v2.875h60.094v-2.875h-60.094zm0 5.75v2.875h60.094v-2.875h-60.094zm0 5.75v2.875h60.094v-2.875h-60.094zm0 5.75v2.875h60.094v-2.875h-60.094zm0 5.75v2.875h60.094v-2.875h-60.094z" color="#000000" fill="#fff" style="block-progression:tb;text-indent:0;text-transform:none" />
+  <rect x="958.43" y="596.9" width="14.38" height="14.38" fill="#002868" />
+  <g transform="matrix(4.3141 0 0 4.3141 965.62 604.09)">
+   <g id="ce">
+    <polygon id="af" transform="matrix(.95106 .30902 -.30902 .95106 0 -1)" points="0 0 0 1 0.5 1" fill="#fff" />
+    <use transform="scale(-1,1)" width="1" height="1" xlink:href="#af" />
+   </g>
+   <use transform="matrix(.30902 .95106 -.95106 .30902 0 0)" width="1" height="1" xlink:href="#ce" />
+   <use transform="matrix(.30902 -.95106 .95106 .30902 0 0)" width="1" height="1" xlink:href="#ce" />
+   <use transform="matrix(-.80902 .58779 -.58779 -.80902 0 0)" width="1" height="1" xlink:href="#ce" />
+   <use transform="matrix(-.80902 -.58779 .58779 -.80902 0 0)" width="1" height="1" xlink:href="#ce" />
+  </g>
+ </g>
+ </g></svg>

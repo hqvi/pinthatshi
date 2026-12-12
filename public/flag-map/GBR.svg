@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="696.8947143554688 214.77072143554688 418.18621826171875 891.8330078125" width="1255" height="2676.440245824201" preserveAspectRatio="none"><defs><clipPath id="xf">
+   <path d="m30 15h30v15zm0 0v15h-30zm0 0h-30v-15zm0 0v-15h30z" />
+  </clipPath>
+  <clipPath id="ru">
+   <use width="1" height="1" xlink:href="#dm" />
+  </clipPath>
+  <clipPath id="dx">
+   <use width="1" height="1" xlink:href="#dm" />
+  </clipPath>
+  </defs><g><g transform="translate(.00033283 -.00039497)">
+  <use transform="matrix(.22894 0 0 .090131 609.67 1040.3)" width="2400" height="1200" xlink:href="#cw" />
+  <use transform="matrix(.091711 0 0 .029166 700.93 1098.3)" width="2400" height="1200" xlink:href="#cw" />
+  <use transform="matrix(.34678 0 0 .106 332.88 1017.1)" width="2400" height="1200" xlink:href="#cw" />
+  <g id="cw" transform="matrix(1.1055 0 0 2.5315 1049 214.5)">
+   <path id="dm" d="m0 0v30h60v-30z" fill="#00247d" />
+   <path d="m0 0 60 30m0-30-60 30" clip-path="url(#ru)" stroke="#fff" stroke-width="6" />
+   <path d="m0 0 60 30m0-30-60 30" clip-path="url(#xf)" stroke="#cf142b" stroke-width="4" />
+   <path d="m30 0v30m-30-15h60" clip-path="url(#dx)" stroke="#fff" stroke-width="10" />
+   <path d="m30 0v30m-30-15h60" clip-path="url(#dx)" stroke="#cf142b" stroke-width="6" />
+  </g>
+ </g>
+ </g></svg>

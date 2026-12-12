@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1136.061279296875 93.53616333007812 191.29150390625 140.11643981933594" width="574" height="420.4412366150626" preserveAspectRatio="none"><defs /><g><g>
+  <use transform="matrix(.35907 0 0 .35907 800.27 28.765)" width="2400" height="1200" xlink:href="#of" />
+  <g id="of" transform="matrix(.079255 0 0 .079255 1133.8 180.88)">
+   <rect x="-1520" y="-535.31" width="5718.7" height="1983" fill="#ba0c2f" />
+   <rect x="300" width="200" height="800" fill="#fff" />
+   <rect x="-1665.4" y="300" width="4430.8" height="200" fill="#fff" />
+   <rect x="350" width="100" height="800" fill="#00205b" />
+   <rect x="-1619.2" y="350" width="4338.3" height="100" fill="#00205b" />
+  </g>
+ </g>
+ </g></svg>

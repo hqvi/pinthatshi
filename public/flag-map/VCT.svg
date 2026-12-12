@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="695.4227294921875 561.0921020507812 0.882080078125 1.91790771484375" width="512" height="1113.2421810130086" preserveAspectRatio="none"><defs /><g><g transform="matrix(.0030711 0 0 .0030711 695.17 561.59)" fill-rule="evenodd">
+  <rect y="-257.92" width="450" height="815.83" fill="#0072c6" />
+  <rect x="112.5" y="-261.77" width="337.5" height="823.53" fill="#fcd116" />
+  <g fill="#009e60">
+   <rect x="337.5" y="-265.61" width="112.5" height="831.23" />
+   <path transform="matrix(5 0 0 5 -625 -3086.8)" d="m165 659.86 5 10 5-10-5-10-5 10z" />
+   <path transform="matrix(5 0 0 5 -625 -3086.8)" d="m171.25 647.36 5 10 5-10-5-10-5 10z" />
+   <path transform="matrix(5 0 0 5 -625 -3086.8)" d="m158.75 647.36 5 10 5-10-5-10-5 10z" />
+  </g>
+ </g>
+ </g></svg>

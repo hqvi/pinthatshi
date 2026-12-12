@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="550.879150390625 589.2507934570312 38.45928955078125 17.83477783203125" width="512" height="237.43044545695483" preserveAspectRatio="none"><defs><g id="dh" transform="scale(3)">
+   <g id="bz">
+    <path id="hd" transform="matrix(.95106 .30902 -.30902 .95106 0 -1)" d="m0 0v1h0.5z" />
+    <use transform="scale(-1,1)" width="2400" height="1200" xlink:href="#hd" />
+   </g>
+   <use transform="matrix(.30902 .95106 -.95106 .30902 0 0)" width="2400" height="1200" xlink:href="#bz" />
+   <use transform="matrix(.30902 -.95106 .95106 .30902 0 0)" width="2400" height="1200" xlink:href="#bz" />
+   <use transform="matrix(-.80902 .58779 -.58779 -.80902 0 0)" width="2400" height="1200" xlink:href="#bz" />
+   <use transform="matrix(-.80902 -.58779 .58779 -.80902 0 0)" width="2400" height="1200" xlink:href="#bz" />
+  </g>
+  <path id="hd" transform="matrix(.95106 .30902 -.30902 .95106 0 -1)" d="m0 0v1h0.5z" />
+    <g id="bz">
+    <path id="hd" transform="matrix(.95106 .30902 -.30902 .95106 0 -1)" d="m0 0v1h0.5z" />
+    <use transform="scale(-1,1)" width="2400" height="1200" xlink:href="#hd" />
+   </g>
+   </defs><g><g transform="matrix(.76396 0 0 .76396 556.36 589)">
+   <path d="m-11.205 0h58.41v24h-58.41z" fill="#fff" />
+   <use x="9" y="6" width="1" height="1" fill="#011E56" xlink:href="#dh" />
+   <path d="m-9.9795 12h27.979v12h-27.979z" fill="#011E56" />
+   <path d="m18 0h29.03v12h-29.03z" fill="#DB0A13" />
+   <use x="27" y="18" width="1" height="1" fill="#DB0A13" xlink:href="#dh" />
+  </g>
+  </g></svg>

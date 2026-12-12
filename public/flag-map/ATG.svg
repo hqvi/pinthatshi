@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="691.41943359375 529.1597290039062 1.13128662109375 5.130859375" width="512" height="2322.134772052873" preserveAspectRatio="none"><defs /><g><g transform="translate(.00033283 -.00039497)">
+  <g id="om" transform="matrix(.002116 0 0 .002116 692.24 532.54)">
+   <rect x="-484.13" y="285.51" width="750" height="234.83" />
+   <rect x="-484.13" y="550.68" width="750" height="234.83" fill="#fff" />
+   <g transform="matrix(163.04 0 0 163.04 -109.13 481.16)" fill="#fcd116">
+    <g id="df">
+     <g id="dv">
+      <polygon id="gj" transform="matrix(.98079 .19509 -.19509 .98079 0 -1)" points="0.25 1 0 0 0 1" />
+      <use transform="scale(-1,1)" width="744.09448" height="1052.3622" xlink:href="#gj" />
+     </g>
+     <use transform="matrix(.92388 .38268 -.38268 .92388 0 0)" width="744.09448" height="1052.3622" xlink:href="#dv" />
+     <use transform="matrix(.92388 -.38268 .38268 .92388 0 0)" width="744.09448" height="1052.3622" xlink:href="#dv" />
+    </g>
+    <use transform="matrix(.38268 .92388 -.92388 .38268 0 0)" width="744.09448" height="1052.3622" xlink:href="#df" />
+    <use transform="matrix(.38268 -.92388 .92388 .38268 0 0)" width="744.09448" height="1052.3622" xlink:href="#df" />
+   </g>
+   <rect x="-484.13" y="481.16" width="750" height="108.7" fill="#0072c6" />
+   <path d="m-484.13 285.51v500h750v-500l-375 500z" fill="#ce1126" />
+  </g>
+  <use transform="matrix(.88406 0 0 .88406 80.096 57.888)" width="2400" height="1200" xlink:href="#om" />
+ </g>
+ </g></svg>

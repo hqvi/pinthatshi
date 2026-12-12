@@ -4,6 +4,10 @@ Baseline recorded 10 December 2026: version **0.6.0-alpha.4**, main commit `a96e
 
 [Production](https://pinthatshi.vercel.app) · [Repository](https://github.com/hqvi/pinthatshi) · [Roadmap](remaining-games-plan.md) · [Agent setup](agent-setup.md) · [Starter prompt](next-agent-prompt.md)
 
+## Active Flags review branch — 12 December 2026
+
+`codex/learn-flags` contains Flags gameplay (Map the Flag, Name the Flag, Match the Flag), isolated subject saves/Best, approved country/territory flag associations and Easy Somalia unification. This is a preview, not production promotion. Main remains unchanged during this review. See [Flags implementation and exceptions](flags.md). Current correction replaces generated emblem fitting with extracted owner-supplied SVG artwork, fixes collapsed Match choices and preserves user cursors/shared postcard depth. Source-map provenance and native phone/browser review remain open. Later historical baseline sections describe earlier states, not the current branch.
+
 ## Philippines preview update — 12 December 2026
 
 Owner authorized the Philippines map foundation ahead of the original sequence. Data milestone `6829041`; interactive preview `d310678`. Open `#/philippines` or Home menu → Philippines map preview. Regions/Provinces, island-group filtering, hover/tap names, focused lookup and phone layout are implemented. No subdivision gameplay or persistence was added; subject foundation and Capitals remain pending.
