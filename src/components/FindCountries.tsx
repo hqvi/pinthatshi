@@ -1,6 +1,8 @@
 import { RoundOptions } from './RoundOptions';
 import { ViewButton } from './ViewButton';
 import { PlaceName } from './PlaceName';
+import { FlagImage } from './FlagImage';
+import { sameFlag, retargetFlag, flagChoices,answerFlagMatch,flagAsset } from '../game/flags';
 import { ResultPostcard } from './ResultPostcard';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { InteractiveAtlas, type Selection } from './InteractiveAtlas';
@@ -21,6 +23,7 @@ import { RoundControls } from './RoundControls';
 
 export function FindCountries({ externallyPaused = false, onMenu, area, expanded, easySelection, onExit, onNext, onHome: _onHome, scopeList = allAreas }: { onMenu: () => void; externallyPaused?: boolean; onHome: () => void; area: Area; expanded: boolean; easySelection:boolean; onExit: () => void; onNext: (area: Area) => void; scopeList?: readonly Area[] }) {
   const storage = useMemo(() => subjectStorage(area), [area.subject]);
+  const flags=area.subject==='flags', matching=flags&&area.flagMode==='match';
   const title = modeName('find',area), plural = areaPlural(area);
   const [data, setData] = useState<Geography | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -29,12 +32,17 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
   const inputLocked = useRef(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [ready, setReady] = useState(false);
+  const [mapReady,setReady]=useState(false),[loadedFlags,setLoadedFlags]=useState<ReadonlySet<string>>(()=>new Set());
+  const choices=useMemo(()=>matching&&session?.status==='playing'&&data?flagChoices(targetId(session),data.features.map(f=>f.properties.id),session.answers.length):[],[matching,session?.order,session?.answers.length,session?.status,data]);
+  const flagLoaded=(id:string)=>{const asset=flagAsset(id);if(asset)setLoadedFlags(previous=>previous.has(asset)?previous:new Set([...previous,asset]));};
+  const ready=mapReady&&(!flags||(matching?choices.every(id=>loadedFlags.has(flagAsset(id)!)):!!session&&loadedFlags.has(flagAsset(targetId(session))!)));
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(!document.hidden);
   const [hideClock, setHideClock] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [selection, setSelection] = useState<Selection>(null);
+  const [wrongChoices,setWrongChoices]=useState<string[]>([]);
+  useEffect(()=>{setWrongChoices([]);},[session?.answers.length,session?.order[session?.answers.length??0]]);
   const [milestone, setMilestone] = useState(0);
   const [fitRequest, setFitRequest] = useState(0);
   const [snapshot, setSnapshot] = useState<string | null>();
@@ -116,13 +124,14 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     if (answered.includes(place.id)) { playSound('click'); setFeedback(`${place.name} is already on your completed map.`); return; }
     if (session.wrongIds?.includes(place.id)) { setFeedback(`That is still ${place.name}. Try another place.`); return; }
     animateCard.current = !keyboard;
-    const correct = place.id === targetId(session);
+    const correct = place.id === targetId(session) || flags && !matching && sameFlag(place.id,targetId(session));
     playSound(correct ? 'correct' : 'wrong', session.answers.length);
-    if (correct) { const count = streak(answer(session, place.id)); if (isMilestone(count) && session.answers.length + 1 < session.order.length) setMilestone(count); } else setMilestone(0);
+    if(matching&&!correct){setWrongChoices(previous=>[...previous,place.id]);change(round=>answerFlagMatch(round,place.id));setMilestone(0);setFeedback('Try another flag.');return;}
+    if (correct) { const count = streak(answer(flags&&!matching?retargetFlag(session,place.id):session, place.id)); if (isMilestone(count) && session.answers.length + 1 < session.order.length) setMilestone(count); } else setMilestone(0);
     setFeedback(correct ? `Correct — ${place.name}.` : session.hintStage === 2 || session.mistakes + 1 >= 3 ? `That is ${place.name}. ${target?.name} is circled in red.` : `That is ${place.name}. Follow the arrow toward ${target?.name}.`);
     if (correct) { inputLocked.current = true; setDisplayTarget(targetId(session)); setTransitioning(true); setSelection(null); }
     const shape = data?.features.find(f => f.properties.id === place.id);
-    change(round => answer(round, place.id, false, pin ?? (shape ? shapeMetrics(shape).anchor : [place.longitude,place.latitude])));
+    change(round => answer(flags&&!matching?retargetFlag(round,place.id):round, place.id, false, pin ?? (shape ? shapeMetrics(shape).anchor : [place.longitude,place.latitude])));
   }
   const chooseRef = useRef(choose); chooseRef.current = choose;
   const selectCountry = useCallback((place: Place | null, keyboard = false, pin?: [number, number]) => chooseRef.current(place, keyboard, pin), []);
@@ -130,7 +139,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     if (!target || !session || session.hintStage >= 2 || paused || externallyPaused || inputLocked.current || !ready) return;
     playSound('hint');
     change(hint); setMilestone(0);
-    setFeedback(session.hintStage === 0 ? 'Its shape is beside its name. Press Space again to show its location.' : 'Its location is circled in red. This answer is assisted.');
+    setFeedback(flags ? session.hintStage===0 ? matching?'The correct flag is shown above. Choose its matching option.':`It’s in ${target.continent}.` : `It’s ${target.name}. This answer is assisted.` : session.hintStage === 0 ? 'Its shape is beside its name. Press Space again to show its location.' : 'Its location is circled in red. This answer is assisted.');
   }
   function skip() {
     if (!session || paused || externallyPaused || inputLocked.current || !ready) return;
@@ -192,7 +201,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     <div className="quiz-map map-stage">
       <button className="atlas-menu-trigger" aria-label="Open menu" onClick={onMenu}>☰</button>
       <div className="live-quiz-map" inert={showCard || preparingCard || paused || !visible} aria-hidden={showCard || preparingCard || paused || !visible ? true : undefined}>
-        <InteractiveAtlas area={area} expanded={expanded} easySelection={easySelection} mode="quiz" selection={selection} onSelect={selectCountry} answered={answered} reliefIds={reliefIds} assisted={assisted} wrong={session.lastWrong} targetId={!complete ? target?.id : undefined} complete={complete} capture={false} hintId={session.hintStage === 2 && !complete ? target?.id : undefined} fitRequest={fitRequest} onReady={setReady} />
+        <InteractiveAtlas area={area} expanded={expanded} easySelection={easySelection} mode="quiz" selection={selection} interaction={matching?'typing':'pin'} onSelect={matching?()=>{}:selectCountry} answered={answered} reliefIds={reliefIds} assisted={assisted} wrong={session.lastWrong} targetId={!complete ? target?.id : undefined} complete={complete} capture={false} hintId={session.hintStage === 2 && !complete ? target?.id : undefined} fitRequest={fitRequest} onReady={setReady} />
 
       </div>
       {!paused && !showCard ? <StreakBanner count={milestone} animated={animateCard.current} /> : null}
@@ -202,9 +211,9 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     </div>
     <aside className="quiz-sidebar paper">
       <div className="round-topbar"><button className="round-back" aria-label="Back to areas" onClick={onExit}>‹</button><div className="clock-readout"><span className="eyebrow">{session.review ? 'Review time' : 'Time'}</span><strong>{hideClock ? '—:—' : formatTime(session.elapsedMs)}</strong>{best != null ? <small>best {formatTime(best)}</small> : null}</div><div className="round-progress"><progress value={answered.length} max={session.order.length} aria-label="Places completed" /><span className="progress-ticks" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${session.order.length}, minmax(0, 1fr))`, gap: session.order.length > 80 ? 0 : 2 }}>{session.order.map(id => <i key={id} style={{ backgroundColor: answered.includes(id) ? places.get(id)?.color : undefined, borderWidth: session.order.length > 80 ? 0 : 1 }} />)}</span><span className="eyebrow">{area.name}</span></div><SoundButton />{!complete?<RoundOptions paused={paused} disabled={externallyPaused||!ready||transitioning} onPause={()=>{change(round=>round);setPaused(value=>!value);}} onFinish={finishRound} onRestart={requestRestart}><button onClick={()=>setHideClock(value=>!value)}>{hideClock?'Show timer':'Hide timer'}</button></RoundOptions>:null}</div>
-      <div className="question-block" aria-live="polite">{!area.subject ? <div className="prompt-view-toggle"><ViewButton /></div> : null}<span className="eyebrow">{complete ? session.review ? 'Review complete' : session.ended?'Round ended':'Map complete' : `${answered.length + 1} of ${session.order.length}`}</span><h1 ref={prompt} tabIndex={-1}>{complete ? stats.perfect ? 'Perfect map!' : 'A little more learned.' : <>Find <PlaceName place={target}/></>}</h1>{session.hintStage > 0 && target ? <CountrySilhouette feature={data.features.find(f => f.properties.id === target.id)!} /> : null}<small>{area.subject ? plural : expanded ? 'Countries & Areas' : 'Countries'}{session.review ? ' · Review' : ''}</small></div>
+      <div className="question-block" aria-live="polite">{area.subject!=='philippines' ? <div className="prompt-view-toggle"><ViewButton /></div> : null}<span className="eyebrow">{complete ? session.review ? 'Review complete' : session.ended?'Round ended':'Map complete' : `${answered.length + 1} of ${session.order.length}`}</span><h1 ref={prompt} tabIndex={-1}>{complete ? stats.perfect ? 'Perfect map!' : 'A little more learned.' : <>{flags&&!matching?title:matching?<>Choose the flag of <PlaceName place={target}/></>:<>Find <PlaceName place={target}/></>}</>}</h1>{flags&&(!matching||session.hintStage>0)&&target&&!complete?<FlagImage id={target.id} onReady={()=>flagLoaded(target.id)}/>:null}{session.hintStage > 0 && target && !flags ? <CountrySilhouette feature={data.features.find(f => f.properties.id === target.id)!} /> : null}<small>{area.subject ? plural : expanded ? 'Countries & Areas' : 'Countries'}{session.review ? ' · Review' : ''}</small></div>
       {feedback || complete ? <p className="round-feedback" role="status">{complete ? `${stats.firstTry} first try without help. ${stats.reviewIds.length ? `${stats.reviewIds.length} places worth another look.` : 'Every place found without help.'}` : feedback}</p> : null}
-      <div className="quiz-actions">{complete ? <><button className="button" onClick={requestRestart}>Play again</button><button className="button button-navy" onClick={() => onNext(nextArea)}>Next map</button><button className="button button-red" onClick={() => setShowCard(true)}>View postcard</button>{stats.reviewIds.length ? <button className="text-action" onClick={() => restart(true)}>Review {stats.reviewIds.length} places</button> : null}</> : <RoundControls mode="find" onHint={revealHint} disabled={disabled || session.hintStage === 2} label={session.hintStage === 0 ? 'Hint' : session.hintStage === 1 ? 'Show it' : 'Shown'} onSecondary={skip} secondaryLabel="Skip" secondaryDisabled={disabled||session.order.length-answered.length<2}/>}</div>
+      <div className="quiz-actions">{matching&&!complete&&target?<div className="flag-choices" role="group" aria-label="Choose a flag">{choices.map((id,index)=><button className="button flag-choice" key={id} aria-label={`Flag option ${index+1}`} disabled={disabled||wrongChoices.includes(id)} onClick={()=>choose(places.get(id)??null)}><FlagImage id={id} label={`Flag option ${index+1}`} onReady={()=>flagLoaded(id)}/></button>)}</div>:null}{complete ? <><button className="button" onClick={requestRestart}>Play again</button><button className="button button-navy" onClick={() => onNext(nextArea)}>Next map</button><button className="button button-red" onClick={() => setShowCard(true)}>View postcard</button>{stats.reviewIds.length ? <button className="text-action" onClick={() => restart(true)}>Review {stats.reviewIds.length} places</button> : null}</> : <RoundControls mode={matching?'match':'find'} onHint={revealHint} disabled={disabled || session.hintStage === 2} label={session.hintStage === 0 ? 'Hint' : session.hintStage === 1 ? 'Show it' : 'Shown'} onSecondary={skip} secondaryLabel="Skip" secondaryDisabled={disabled||session.order.length-answered.length<2}/>}</div>
       <div className="answer-lists"><h2>Found {stats.found}</h2>{!stats.found ? <p className="empty-found">None yet</p> : null}<ul>{session.answers.filter(a => !a.skipped).sort((a, b) => (places.get(a.id)?.name ?? '').localeCompare(places.get(b.id)?.name ?? '')).map(a => <li key={a.id}><i className="place-dot" style={{ backgroundColor: places.get(a.id)?.color }} /><PlaceName place={places.get(a.id)}/>{session.postponed?.includes(a.id)?<small>skipped</small>:a.hinted ? <small>hint</small> : a.mistakes ? <small>retry</small> : null}</li>)}</ul>{stats.skipped ? <><h2>Revealed {stats.skipped}</h2><ul>{session.answers.filter(a => a.skipped).map(a => <li key={a.id}><i className="place-dot" style={{ backgroundColor: places.get(a.id)?.color }} /><PlaceName place={places.get(a.id)}/></li>)}</ul></> : null}{!complete ? <><h2>Still to find {session.order.length - answered.length}</h2><ul className="remaining-places">{session.order.slice(answered.length).sort((a, b) => (places.get(a)?.name ?? '').localeCompare(places.get(b)?.name ?? '')).map(id => <li key={id}><i className="unfound-dot" /><PlaceName place={places.get(id)}/></li>)}</ul></> : null}</div>
       {saveFailed ? <p className="save-notice" role="status">Progress couldn’t be saved in this browser. You can keep playing.</p> : null}
     </aside>

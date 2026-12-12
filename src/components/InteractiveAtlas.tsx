@@ -24,6 +24,7 @@ import { shapeMetrics, aidOpacity, framing } from '../map/geometry';
 import type { ExpressionSpecification } from 'maplibre-gl';
 import { scopeColors } from '../map/palette';
 import { loadAreaGeography, loadAreaCoastlines } from '../map/learning-geography';
+import { flagTexture } from '../map/flag-fill';
 import { addMapDetails } from '../map/details';
 import { Compass } from './Compass';
 import { useAtlasView, ViewButton } from './ViewButton';
@@ -94,7 +95,7 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
 
 export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
   const preferredView = useAtlasView();
-  const view = area.subject ? 'map' : preferredView;
+  const view = area.subject==='philippines' ? 'map' : preferredView;
   const renderCount = useRef(0); renderCount.current++;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LibreMap | null>(null);
@@ -132,7 +133,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
         atlas.on('mousedown', event => { if (event.originalEvent.button === 2) rightDown = event.point; });
         atlas.on('contextmenu', event => { event.preventDefault(); if (event.originalEvent.button !== 2) return; if (rightDown && Math.hypot(event.point.x - rightDown.x, event.point.y - rightDown.y) > 5) return; atlas.zoomTo(Math.min(atlas.getMaxZoom(), atlas.getZoom() + .75), { around: event.lngLat, duration: duration() ? 180 : 0 }); });
         atlas.keyboard.disableRotation();
-        const subject=area.subject?'division':'country', subjects=area.subject?'divisions':'countries';
+        const subject=area.subject==='philippines'?'division':'country', subjects=area.subject==='philippines'?'divisions':'countries';
         atlas.getCanvas().setAttribute('aria-label', latest.current.background ? 'Atlas background. Drag to explore; scroll or pinch to zoom.' : latest.current.interaction === 'typing' ? `Atlas. Drag or use arrow keys to explore; plus and minus zoom. Type your answer in the answer field.` : latest.current.mode === 'quiz' ? `Quiz atlas. Arrow keys select ${subjects}; plus and minus zoom. Enter pins the selected ${subject}; Space gives a hint.` : `Interactive atlas. Arrow keys pan; plus and minus zoom. Click a ${subject} to explore its outline.`);
         let ready = false;
         const timings: number[] = [];
@@ -202,7 +203,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           let eligible = data.features.filter(f=>inScope(f.properties,scopeArea,scopeExpanded));
           const hitAt = (x: number, y: number) => {
             if (atlas.getProjection()?.type !== 'mercator' && Math.hypot(x - atlas.getContainer().clientWidth / 2, y - atlas.getContainer().clientHeight / 2) > visibleGlobeRadius(atlas)) return null;
-            if(latest.current.area.subject && atlas.queryRenderedFeatures([x,y],{layers:['land']}).some(hit=>placeById.get(String(hit.id))?.properties.kind==='area'))return null;
+            if(latest.current.area.subject==='philippines' && atlas.queryRenderedFeatures([x,y],{layers:['land']}).some(hit=>placeById.get(String(hit.id))?.properties.kind==='area'))return null;
             if(latest.current.easySelection){
               if(scopeArea !== latest.current.area || scopeExpanded !== latest.current.expanded) { scopeArea = latest.current.area; scopeExpanded = latest.current.expanded; eligible = data.features.filter(f=>inScope(f.properties,scopeArea,scopeExpanded)); }
               const aid=pickSmallPlace(atlas,eligible,{x,y},latest.current.mode==='quiz'?latest.current.answered:[],window.matchMedia('(pointer: coarse)').matches);
@@ -258,7 +259,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           atlas.getCanvas().addEventListener('mouseleave', clearHover);
           atlas.on('dragstart', () => { clearHover(); atlas.getCanvas().classList.add('map-dragging'); });
           atlas.on('dragend', () => atlas.getCanvas().classList.remove('map-dragging'));
-          if(area.subject)void import('../map/philippines').then(m=>m.loadPhilippinesDetailMask()).then(mask=>{if(!disposed)addMapDetails(atlas,mask);}).catch(()=>{/* Local quiz geometry remains available. */});else addMapDetails(atlas);
+          if(area.subject==='philippines')void import('../map/philippines').then(m=>m.loadPhilippinesDetailMask()).then(mask=>{if(!disposed)addMapDetails(atlas,mask);}).catch(()=>{/* Local quiz geometry remains available. */});else addMapDetails(atlas);
           atlas.moveLayer('graticule', 'hover-wash');
           fitArea(atlas, latest.current.area, false, data,latest.current.expanded);
           const localReady = () => {
@@ -310,6 +311,16 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
   useEffect(() => { latest.current.onReady?.(phase === 'ready'); if (phase === 'error' && complete) latest.current.onSnapshot?.(null); }, [phase, complete]);
   useEffect(() => { if (fitRequest && phase === 'ready' && mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }, [fitRequest, phase, area, expanded]);
 
+  useEffect(()=>{
+    const map=mapRef.current,data=dataRef.current;if(area.subject!=='flags'||phase!=='ready'||!map||!data)return;
+    let active=true;const found=new Set(answered);
+    for(const layer of map.getStyle().layers??[])if(layer.id.startsWith('flag-fill-')&&!found.has(layer.id.slice(10))){map.removeLayer(layer.id);map.removeSource(layer.id);}
+    for(const id of found){const name=`flag-fill-${id}`,feature=data.features.find(f=>f.properties.id===id);if(!feature?.properties.flagDesign||map.getSource(name))continue;
+      void flagTexture(feature).then(texture=>{if(!active||map.getSource(name))return;map.addSource(name,{type:'image',url:texture.url,coordinates:texture.coordinates});map.addLayer({id:name,type:'raster',source:name,paint:{'raster-opacity':1,'raster-fade-duration':0}},'boundaries');}).catch(()=>{/* Local coloured fill and labels remain available if an image fails. */});
+    }
+    return()=>{active=false;};
+  },[answered,phase,area.subject]);
+
   useEffect(() => {
     const map = mapRef.current, data = dataRef.current;
     if (!complete || !capture || phase !== 'ready' || !map || !data) return;
@@ -339,7 +350,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     const map = mapRef.current;
     if (phase !== 'ready' || !map) return;
     map.setProjection({ type: view === 'globe' ? 'vertical-perspective' : 'mercator' });
-    map.setRenderWorldCopies(!area.subject && view === 'map');
+    map.setRenderWorldCopies(area.subject!=='philippines' && view === 'map');
     if (view === 'globe') { map.touchZoomRotate.enableRotation(); map.dragRotate.enable(); }
     else { map.touchZoomRotate.disableRotation(); map.dragRotate.disable(); map.setBearing(0); }
     map.setLayoutProperty('coast-shadow','visibility',view === 'globe' ? 'visible' : 'none');
@@ -394,7 +405,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     <canvas ref={feedbackCanvas} className="feedback-overlay" aria-hidden="true" />
     <canvas ref={overlay} className="resolved-overlay" aria-hidden="true" />
     {phase !== 'ready' ? <div className="atlas-fallback"><AtlasMap area={area} geography={dataRef.current} /><p role="status" className="paper">{phase === 'loading' ? 'Unfolding the atlas…' : 'Interactive map unavailable. The overview is still here.'}{phase === 'error' ? <button onClick={() => setAttempt(value => value + 1)}>Try again</button> : null}</p></div> : null}
-    {!area.subject ? <div className="map-view-toggle"><ViewButton /></div> : null}<div className="map-controls" aria-label="Atlas controls"><div className="map-zoom-row"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= (mapRef.current?.getMaxZoom() ?? 12) - .01} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= (mapRef.current?.getMinZoom() ?? -1) + .01} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button></div><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
+    {area.subject!=='philippines' ? <div className="map-view-toggle"><ViewButton /></div> : null}<div className="map-controls" aria-label="Atlas controls"><div className="map-zoom-row"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= (mapRef.current?.getMaxZoom() ?? 12) - .01} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= (mapRef.current?.getMinZoom() ?? -1) + .01} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button></div><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
     <Compass map={mapInstance} onReset={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }} />
     <details className="map-attribution"><summary aria-label="Map credits">©</summary><span><a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · {area.subject ? 'NAMRIA / PSA via OCHA · Faeldon (CC BY-IGO / MIT)' : 'Natural Earth'}{tilesFailed ? ' · Detail tiles unavailable; local atlas active.' : ''}</span></details>
   </div>;

@@ -1,3 +1,4 @@
+import { loadFlagImage,paintFlag } from './flag-fill';
 import { saveImageBlob } from '../game/save-image';
 import { territoryOwner } from './territory-owner.ts';
 import { layoutLabels } from './completion';
@@ -32,6 +33,7 @@ export async function resultImage(result: Result): Promise<Blob> {
   ink.fillStyle='#b8322b';ink.font='36px Yellowtail';ink.fillText('Time',670,408);ink.fillStyle='#2b2118';ink.font='36px Bungee';ink.fillText(formatTime(result.elapsed),752,408);
   ink.font='22px VT323';ink.fillText(`${result.reviewCount} places to review · ${result.hints??0} hints`,670,452);ink.fillText(result.variant,670,688);
   ink.save();ink.translate(330,645);ink.rotate(-.23);const stamp=score===result.total&&!result.reviewCount&&!result.hints?'PERFECT':result.found.length<result.total?'FINISHED':'COMPLETE';ink.font='bold 62px Oswald';const width=ink.measureText(stamp).width+28;ink.strokeStyle=stamp==='PERFECT'?'#2b2118':'#b8322b';ink.fillStyle=stamp==='PERFECT'?'#f2c14e':'#f4e9cd88';ink.fillRect(-10,-65,width,86);ink.lineWidth=3;ink.strokeRect(-10,-65,width,86);ink.lineWidth=1;ink.strokeRect(-4,-59,width-12,74);ink.fillStyle=ink.strokeStyle;ink.fillText(stamp,4,0);ink.restore();
+  if(result.geography.features.some(f=>f.properties.id==='PMD'&&f.properties.flagDesign)&&result.found.includes('PMD')){ink.fillStyle='#2b2118';ink.font='14px VT323';ink.fillText('Madeira flag: Brian Boru / Nuno Tavares · CC BY-SA 1.0 · commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg',132,749,930);}
   return await new Promise<Blob>((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Image export failed')),'image/png'));
 }
 
@@ -64,6 +66,7 @@ export async function postcardMap(geography: Geography,area:Area,expanded:boolea
   ink.beginPath();path(geoGraticule().step([15,15])());ink.strokeStyle='#50696c55';ink.lineWidth=.6;ink.stroke();
   const colors=scopeColors(data,area,expanded),found=new Set(foundIds);
   for(const feature of data.features){ink.beginPath();path(feature);ink.fillStyle=found.has(feature.properties.id)?colors.get(feature.properties.id)??'#ecdfb9':inScope(feature.properties,area,expanded)?'#ecdfb9':'#c6d0c2';ink.fill();ink.strokeStyle='#2b2118';ink.lineWidth=.8;ink.stroke();}
+  for(const feature of data.features){const design=feature.properties.flagDesign;if(!design||!found.has(feature.properties.id))continue;const image=await loadFlagImage(design);const outline=geoPath(projection)(feature);if(!outline)continue;const [[x,y],[right,bottom]]=path.bounds(feature),anchor=projection(shapeMetrics(feature).anchor);if(anchor)paintFlag(ink,image,design,new Path2D(outline),[x,y,right-x,bottom-y],anchor);ink.beginPath();path(feature);ink.strokeStyle='#2b2118';ink.lineWidth=.8;ink.stroke();}
   ink.font='18px VT323,monospace';
   const labels=data.features.filter(f=>found.has(f.properties.id)).map(f=>{const p=projection(shapeMetrics(f).anchor)!;ink.save();ink.font='16px Yellowtail';const ownerWidth=territoryOwner(f.properties)?ink.measureText(territoryOwner(f.properties)).width+10:0;ink.restore();return {id:f.properties.id,x:p[0],y:p[1],width:ink.measureText(f.properties.name).width+25+ownerWidth,height:24,offset:false};});
   for(const label of layoutLabels(labels,800,1000)) {const f=data.features.find(f=>f.properties.id===label.id)!;const r=label.rect;

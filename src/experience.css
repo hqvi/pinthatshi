@@ -446,7 +446,7 @@ button:disabled, .button:disabled {
 
 .game-shell { --ui-cursor:url('./assets/controls/airplane-cursor-40.png') 5 5, default; }
 .game-shell,.atlas-book,.atlas-book button,.atlas-book a,.atlas-book canvas.maplibregl-canvas,.atlas-book .variant-choice *,.game-shell .atlas-dialog,.game-shell .atlas-dialog button,.game-shell .atlas-dialog a { cursor:var(--ui-cursor)!important; }
-.screen-philippines .interactive-atlas canvas.maplibregl-canvas,.screen-areas .interactive-atlas canvas.maplibregl-canvas,.screen-play .interactive-atlas canvas.maplibregl-canvas,.screen-play .outline-stage { cursor:var(--game-cursor)!important; }
+:is(.screen-philippines,.screen-flags) .interactive-atlas canvas.maplibregl-canvas,.screen-areas .interactive-atlas canvas.maplibregl-canvas,.screen-play .interactive-atlas canvas.maplibregl-canvas,.screen-play .outline-stage { cursor:var(--game-cursor)!important; }
 .atlas-book input,.atlas-book textarea { cursor:text!important; }
 .atlas-book canvas.maplibregl-canvas.map-dragging { cursor:grabbing!important; }
 .view-control img { flex:none; width:24px; height:24px; image-rendering:pixelated; }
@@ -930,14 +930,37 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .clock-readout strong,.clock-readout small { font-family:VT323,monospace;align-self:baseline;line-height:23px; }
 .in-play-best { font:18px/1.2 VT323,monospace;font-variant-numeric:tabular-nums; }
 
-@media(max-width:899px) { .screen-philippines .variant-layout > .map-stage { display:none; } .screen-philippines:not(.screen-play) .area-layout { display:block; } .screen-philippines:not(.screen-play) .area-panel { min-height:calc(100dvh - 28px); } }
+@media(max-width:899px) { :is(.screen-philippines,.screen-flags) .variant-layout > .map-stage { display:none; } :is(.screen-philippines,.screen-flags):not(.screen-play) .area-layout { display:block; } :is(.screen-philippines,.screen-flags):not(.screen-play) .area-panel { min-height:calc(100dvh - 28px); } }
 
 /* Scope cards retain the Countries gutters inside the shared mode-selector shell. */
-.screen-philippines .continent-section { padding:0 24px; }
-.screen-philippines .overview-note { margin:0;padding:0 24px 24px; }
-.screen-philippines .scope-card { min-width:0;display:flex;flex-direction:column; }
-.screen-philippines .scope-card > .area-card { flex:1; }
+:is(.screen-philippines,.screen-flags) .continent-section { padding:0 24px; }
+:is(.screen-philippines,.screen-flags) .overview-note { margin:0;padding:0 24px 24px; }
+:is(.screen-philippines,.screen-flags) .scope-card { min-width:0;display:flex;flex-direction:column; }
+:is(.screen-philippines,.screen-flags) .scope-card > .area-card { flex:1; }
 @media(max-width:899px) {
- .screen-philippines .continent-section { padding:0 16px; }
- .screen-philippines .overview-note { padding:0 16px 16px; }
+ :is(.screen-philippines,.screen-flags) .continent-section { padding:0 16px; }
+ :is(.screen-philippines,.screen-flags) .overview-note { padding:0 16px 16px; }
 }
+
+/* Flags use the existing paper, buttons and responsive round layout. */
+.quiz-flag { display:block;max-width:100%;width:auto;height:auto;max-height:135px;object-fit:contain;filter:drop-shadow(1px 2px 0 #2b211840); }
+.question-block > .quiz-flag { margin:10px auto 0; }
+.variant-preview .quiz-flag { max-height:100%;max-width:100%; }
+.flag-scope-settings { padding:0 24px 24px; }
+.flag-choices { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px; }
+.flag-choice { display:grid;place-items:center;min-width:0;height:96px;padding:10px; }
+.flag-choice .quiz-flag { max-height:72px; }
+.flag-answer-cue { display:none; }
+.screen-flags,[data-cursor-variant="flag"] { --game-cursor:url('./assets/controls/flag-cursor-48.png') 12 38,crosshair; }
+@media(max-width:899px){
+ .flag-scope-settings { padding:0 16px 16px; }
+ .screen-flags .question-block > .quiz-flag { max-height:64px;margin-top:6px; }
+ .screen-flags .question-block h1 { font-size:23px; }
+ .screen-flags .flag-choices { gap:6px;margin-bottom:7px; }
+ .screen-flags .flag-choice { min-height:56px;height:56px;padding:6px; }
+ .screen-flags .flag-choice .quiz-flag { max-height:42px; }
+ .screen-flags .keyboard-active .flag-answer-cue { display:block;position:absolute;bottom:100%;left:10px;padding:6px;background:var(--sheet);border:1px solid var(--ink); }
+ .screen-flags .flag-answer-cue .quiz-flag { max-height:44px;max-width:90px; }
+}
+
+.screen-flags .keyboard-active .quiz-actions { position:relative!important; }

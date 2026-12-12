@@ -71,6 +71,6 @@ export function framing(data: Geography, area: Area, ids: ReadonlySet<string>): 
   if (!points.length) return area.bounds;
   const [w,e] = longitudeInterval(points.map(p => p[0]));
   const s = points.reduce((n,p) => Math.min(n,p[1]),Infinity), n = points.reduce((n,p) => Math.max(n,p[1]),-Infinity);
-  const margin=area.subject?.25:2;
+  const margin=area.subject==='philippines'?.25:2;
   return [w-margin,Math.max(-85,s-margin),e+margin,Math.min(85,n+margin)];
 }
