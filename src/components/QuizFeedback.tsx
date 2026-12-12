@@ -22,7 +22,7 @@ export function CountrySilhouette({ feature, marker }: { marker?:string;feature:
   const path = polygons.flatMap(p => p.map(ring => ring.map(([lng,lat], i) => `${i ? 'L':'M'}${lng + Math.round(((w+e)/2-lng)/360)*360},${mercatorY(lat)*360}`).join('')+'Z')).join('');
   const anchor=shapeMetrics(feature).anchor, markerSize=Math.max(width,height)*.28;
   if (waiting) return <svg className="hint-silhouette" role="img" aria-label="Loading detailed country outline" aria-busy="true"/>;
-  return <svg className="hint-silhouette" viewBox={`${w-padding} ${mercatorY(n)*360-padding} ${width+padding*2} ${height+padding*2}`} role="img" aria-label="Shape hint for this country"><path d={path} fill={feature.properties.color} stroke="#2b2118" strokeWidth="1" vectorEffect="non-scaling-stroke" fillRule="evenodd"/>{marker?<image href={marker} x={anchor[0]-markerSize/2} y={mercatorY(anchor[1])*360-markerSize/3} width={markerSize} height={markerSize} style={{imageRendering:'pixelated'}}/>:null}</svg>;
+  return <svg className="hint-silhouette" viewBox={`${w-padding} ${mercatorY(n)*360-padding} ${width+padding*2} ${height+padding*2}`} role="img" aria-label={`Shape hint for this ${feature.properties.id.startsWith('PH-') ? feature.properties.sourceType : 'country'}`}><path d={path} fill={feature.properties.color} stroke="#2b2118" strokeWidth="1" vectorEffect="non-scaling-stroke" fillRule="evenodd"/>{marker?<image href={marker} x={anchor[0]-markerSize/2} y={mercatorY(anchor[1])*360-markerSize/3} width={markerSize} height={markerSize} style={{imageRendering:'pixelated'}}/>:null}</svg>;
 }
 export function StreakBanner({ count, animated = true }: { count: number; animated?: boolean }) {
   const [visible, setVisible] = useState(false), previous = useRef(0);

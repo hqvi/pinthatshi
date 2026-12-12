@@ -929,3 +929,5 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .clock-readout { align-items:baseline;font-variant-numeric:tabular-nums; }
 .clock-readout strong,.clock-readout small { font-family:VT323,monospace;align-self:baseline;line-height:23px; }
 .in-play-best { font:18px/1.2 VT323,monospace;font-variant-numeric:tabular-nums; }
+
+@media(max-width:899px) { .screen-philippines .variant-layout > .map-stage { display:none; } .screen-philippines:not(.screen-play) .area-layout { display:block; } .screen-philippines:not(.screen-play) .area-panel { min-height:calc(100dvh - 28px); } }

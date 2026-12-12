@@ -24,7 +24,7 @@ export function AtlasMenu({ panel, onClose, onHome, onLearn, onHelp, onPhilippin
       <button className="menu-entry" onClick={onHome}>Home <span>⌂</span></button>
       <button className="menu-entry" onClick={onLearn}>Learn Countries <span>→</span></button>
       <button className="menu-entry" onClick={onHelp}>How to play <span>?</span></button>
-      <div className="future-subjects"><p>More atlases</p><button disabled>Capitals</button><button disabled>Flags</button><button onClick={onPhilippines}>Philippines map preview →</button></div>
+      <div className="future-subjects"><p>More atlases</p><button disabled>Capitals</button><button disabled>Flags</button><button onClick={onPhilippines}>Learn the Philippines →</button></div>
       <div className="menu-settings"><span>Map view</span><ViewButton /><span>Sound</span><SoundButton /></div>
       <p className="menu-note">Motion follows your device’s reduced-motion setting. Rounds pause while this menu is open.</p>
       <p className="menu-note">Map geometry: Natural Earth. Detailed silhouettes: <a href="https://www.geoboundaries.org/" target="_blank" rel="noreferrer">geoBoundaries</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL</a>); IMB/Sentinel land cover (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>); Vatican City: public domain. Optional details: OpenFreeMap, OpenMapTiles and OpenStreetMap.</p>

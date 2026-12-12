@@ -5,7 +5,7 @@ import { Map as LibreMap, Marker, setWorkerUrl, type StyleSpecification } from '
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Area } from '../data/areas';
-import { loadGeography, loadCoastlines, inScope, type Geography, type Place } from '../map/geography';
+import { inScope, type Geography, type Place } from '../map/geography';
 import { longitudeInterval } from '../map/grid';
 import { AtlasMap } from './AtlasMap';
 import { captureMap, paintResolved } from '../map/completion';
@@ -23,6 +23,7 @@ import { globeGrid } from '../map/globe-grid';
 import { shapeMetrics, aidOpacity, framing } from '../map/geometry';
 import type { ExpressionSpecification } from 'maplibre-gl';
 import { scopeColors } from '../map/palette';
+import { loadAreaGeography, loadAreaCoastlines } from '../map/learning-geography';
 import { addMapDetails } from '../map/details';
 import { Compass } from './Compass';
 import { useAtlasView, ViewButton } from './ViewButton';
@@ -34,7 +35,8 @@ type Props = { focusId?: string; reliefIds?: readonly string[]; interaction?: 'p
 const noAnswers: readonly string[] = [];
 function fitHighlight(map:LibreMap,feature:Geography['features'][number],animated:boolean) {
   const [w,s,e,n]=shapeMetrics(feature).bounds,cx=(w+e)/2,cy=(s+n)/2;
-  const dx=Math.max(1,(e-w)*.65),dy=Math.max(1,(n-s)*.65);
+  const minimum=feature.properties.id.startsWith('PH-')?.04:1;
+  const dx=Math.max(minimum,(e-w)*.65),dy=Math.max(minimum,(n-s)*.65);
   const width=map.getContainer().clientWidth,height=map.getContainer().clientHeight;
   map.fitBounds([[cx-dx,Math.max(-85,cy-dy)],[cx+dx,Math.min(85,cy+dy)]],{padding:{top:height*.12,bottom:width<900?height*.12:Math.min(170,height*.28),left:width*.14,right:width*.14},maxZoom:10,bearing:0,duration:animated?duration():0});
 }
@@ -43,12 +45,13 @@ setWorkerUrl(workerUrl);
 function fitRecall(map:LibreMap,feature:Geography['features'][number],animated:boolean) {
     const metrics=shapeMetrics(feature),[w,s,e,n]=metrics.bounds;
     const [lng,lat]=metrics.anchor, center:[number,number]=[lng+Math.round((map.getCenter().lng-lng)/360)*360,lat];
-    const dx=Math.max(6,(e-w)*1.1),dy=Math.max(4,(n-s)*1.1);
+    const local=feature.properties.id.startsWith('PH-');
+    const dx=Math.max(local?.4:6,(e-w)*1.1),dy=Math.max(local?.3:4,(n-s)*1.1);
     const width=map.getContainer().clientWidth,height=map.getContainer().clientHeight;
     const answer=map.getContainer().closest('.quiz-map')?.querySelector('.country-answer');
     const covered=answer?Math.max(0,map.getContainer().getBoundingClientRect().bottom-answer.getBoundingClientRect().top)+16:0;
     const padding={top:Math.min(24,height*.1),bottom:Math.min(covered+24,height*.4),left:width*.1,right:width*.1};
-    const camera=map.cameraForBounds([[center[0]-dx,Math.max(-85,lat-dy)],[center[0]+dx,Math.min(85,lat+dy)]],{padding,maxZoom:4.5});
+    const camera=map.cameraForBounds([[center[0]-dx,Math.max(-85,lat-dy)],[center[0]+dx,Math.min(85,lat+dy)]],{padding,maxZoom:local?9:4.5});
     map.easeTo({center,zoom:camera?.zoom??map.getZoom(),padding,bearing:0,pitch:0,duration:animated&&duration()?550:0});
 }
 
@@ -90,7 +93,8 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
 }
 
 export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
-  const view = useAtlasView();
+  const preferredView = useAtlasView();
+  const view = area.subject ? 'map' : preferredView;
   const renderCount = useRef(0); renderCount.current++;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LibreMap | null>(null);
@@ -115,7 +119,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
 
     let observer: ResizeObserver | undefined;
     setPhase('loading');
-    Promise.all([loadGeography(expanded), loadCoastlines()]).then(([data, coastline]) => {
+    Promise.all([loadAreaGeography(area,expanded), loadAreaCoastlines(area)]).then(([data, coastline]) => {
       if (disposed || !container.current) return;
       dataRef.current = data;
       try {
@@ -128,7 +132,8 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
         atlas.on('mousedown', event => { if (event.originalEvent.button === 2) rightDown = event.point; });
         atlas.on('contextmenu', event => { event.preventDefault(); if (event.originalEvent.button !== 2) return; if (rightDown && Math.hypot(event.point.x - rightDown.x, event.point.y - rightDown.y) > 5) return; atlas.zoomTo(Math.min(atlas.getMaxZoom(), atlas.getZoom() + .75), { around: event.lngLat, duration: duration() ? 180 : 0 }); });
         atlas.keyboard.disableRotation();
-        atlas.getCanvas().setAttribute('aria-label', latest.current.background ? 'Atlas background. Drag to explore; scroll or pinch to zoom.' : latest.current.interaction === 'typing' ? 'Country atlas. Drag or use arrow keys to explore; plus and minus zoom. Type your answer in the answer field.' : latest.current.mode === 'quiz' ? 'Quiz atlas. Arrow keys select countries; plus and minus zoom. Enter pins the selected country; Space gives a hint.' : 'Interactive atlas. Arrow keys pan; plus and minus zoom. Click a country to explore its outline.');
+        const subject=area.subject?'division':'country', subjects=area.subject?'divisions':'countries';
+        atlas.getCanvas().setAttribute('aria-label', latest.current.background ? 'Atlas background. Drag to explore; scroll or pinch to zoom.' : latest.current.interaction === 'typing' ? `Atlas. Drag or use arrow keys to explore; plus and minus zoom. Type your answer in the answer field.` : latest.current.mode === 'quiz' ? `Quiz atlas. Arrow keys select ${subjects}; plus and minus zoom. Enter pins the selected ${subject}; Space gives a hint.` : `Interactive atlas. Arrow keys pan; plus and minus zoom. Click a ${subject} to explore its outline.`);
         let ready = false;
         const timings: number[] = [];
         const paintFlatGrid = gridPainter();
@@ -197,6 +202,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           let eligible = data.features.filter(f=>inScope(f.properties,scopeArea,scopeExpanded));
           const hitAt = (x: number, y: number) => {
             if (atlas.getProjection()?.type !== 'mercator' && Math.hypot(x - atlas.getContainer().clientWidth / 2, y - atlas.getContainer().clientHeight / 2) > visibleGlobeRadius(atlas)) return null;
+            if(latest.current.area.subject && atlas.queryRenderedFeatures([x,y],{layers:['land']}).some(hit=>placeById.get(String(hit.id))?.properties.kind==='area'))return null;
             if(latest.current.easySelection){
               if(scopeArea !== latest.current.area || scopeExpanded !== latest.current.expanded) { scopeArea = latest.current.area; scopeExpanded = latest.current.expanded; eligible = data.features.filter(f=>inScope(f.properties,scopeArea,scopeExpanded)); }
               const aid=pickSmallPlace(atlas,eligible,{x,y},latest.current.mode==='quiz'?latest.current.answered:[],window.matchMedia('(pointer: coarse)').matches);
@@ -252,7 +258,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           atlas.getCanvas().addEventListener('mouseleave', clearHover);
           atlas.on('dragstart', () => { clearHover(); atlas.getCanvas().classList.add('map-dragging'); });
           atlas.on('dragend', () => atlas.getCanvas().classList.remove('map-dragging'));
-          addMapDetails(atlas);
+          if(area.subject)void import('../map/philippines').then(m=>m.loadPhilippinesDetailMask()).then(mask=>{if(!disposed)addMapDetails(atlas,mask);}).catch(()=>{/* Local quiz geometry remains available. */});else addMapDetails(atlas);
           atlas.moveLayer('graticule', 'hover-wash');
           fitArea(atlas, latest.current.area, false, data,latest.current.expanded);
           const localReady = () => {
@@ -277,7 +283,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
       } catch { if (!disposed) setPhase('error'); }
     }).catch(() => { if (!disposed) setPhase('error'); });
     return () => { disposed = true; observer?.disconnect(); map?.remove(); mapRef.current = null; };
-  }, [attempt, expanded]);
+  }, [attempt, expanded, area.subject, area.divisionLevel]);
 
   useEffect(() => {
     const map = mapRef.current, data = dataRef.current;
@@ -333,7 +339,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     const map = mapRef.current;
     if (phase !== 'ready' || !map) return;
     map.setProjection({ type: view === 'globe' ? 'vertical-perspective' : 'mercator' });
-    map.setRenderWorldCopies(view === 'map');
+    map.setRenderWorldCopies(!area.subject && view === 'map');
     if (view === 'globe') { map.touchZoomRotate.enableRotation(); map.dragRotate.enable(); }
     else { map.touchZoomRotate.disableRotation(); map.dragRotate.disable(); map.setBearing(0); }
     map.setLayoutProperty('coast-shadow','visibility',view === 'globe' ? 'visible' : 'none');
@@ -388,8 +394,8 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     <canvas ref={feedbackCanvas} className="feedback-overlay" aria-hidden="true" />
     <canvas ref={overlay} className="resolved-overlay" aria-hidden="true" />
     {phase !== 'ready' ? <div className="atlas-fallback"><AtlasMap area={area} geography={dataRef.current} /><p role="status" className="paper">{phase === 'loading' ? 'Unfolding the atlas…' : 'Interactive map unavailable. The overview is still here.'}{phase === 'error' ? <button onClick={() => setAttempt(value => value + 1)}>Try again</button> : null}</p></div> : null}
-    <div className="map-view-toggle"><ViewButton /></div><div className="map-controls" aria-label="Atlas controls"><div className="map-zoom-row"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= (mapRef.current?.getMaxZoom() ?? 12) - .01} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= (mapRef.current?.getMinZoom() ?? -1) + .01} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button></div><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
+    {!area.subject ? <div className="map-view-toggle"><ViewButton /></div> : null}<div className="map-controls" aria-label="Atlas controls"><div className="map-zoom-row"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= (mapRef.current?.getMaxZoom() ?? 12) - .01} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= (mapRef.current?.getMinZoom() ?? -1) + .01} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button></div><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
     <Compass map={mapInstance} onReset={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }} />
-    <details className="map-attribution"><summary aria-label="Map credits">©</summary><span><a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · Natural Earth{tilesFailed ? ' · Detail tiles unavailable; local atlas active.' : ''}</span></details>
+    <details className="map-attribution"><summary aria-label="Map credits">©</summary><span><a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · {area.subject ? 'NAMRIA / PSA via OCHA · Faeldon (CC BY-IGO / MIT)' : 'Natural Earth'}{tilesFailed ? ' · Detail tiles unavailable; local atlas active.' : ''}</span></details>
   </div>;
 });
