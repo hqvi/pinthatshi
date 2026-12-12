@@ -20,6 +20,11 @@ def read(path):
         raw = response.read()
     return path, raw
 
+def round_coordinates(geometry):
+    def visit(value):
+        return [round(n, 5) for n in value] if value and isinstance(value[0], (int,float)) else [visit(v) for v in value]
+    return {"type":geometry["type"],"coordinates":visit(geometry["coordinates"])}
+
 def feature(f, level):
     p = f["properties"]
     code = str(p[f"adm{level}_psgc"]).zfill(10)
@@ -28,16 +33,16 @@ def feature(f, level):
     return {"type":"Feature", "id":code, "properties":{
         "id":code, "name":p[f"adm{level}_en"], "regionId":region,
         "kind":kind, "islandGroup":GROUPS[int(region[:2])]
-    }, "geometry":f["geometry"]}
+    }, "geometry":round_coordinates(f["geometry"])}
 
 def save(name, value):
     (OUT / name).write_text(json.dumps(value, ensure_ascii=False, separators=(",",":")) + "\n", encoding="utf-8")
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    country_path = "latest/geojson/country/lowres/country.0.001.json"
+    country_path = "latest/geojson/country/medres/country.0.01.json"
     paths = [country_path, "latest/manifest.json", "LICENSE"]
-    paths += [f"latest/geojson/regions/lowres/provdists-region-{r*100000000}.0.001.json" for r in GROUPS]
+    paths += [f"latest/geojson/regions/medres/provdists-region-{r*100000000}.0.01.json" for r in GROUPS]
     regions = []
     provinces = []
     context = []
@@ -56,7 +61,7 @@ def main():
     assert len(provinces) == 82, [(f["properties"]["name"],f["properties"]["kind"]) for f in provinces]
     for name, features in [("regions.json",regions),("provinces.json",provinces),("context.json",context)]:
         save(name,{"type":"FeatureCollection","features":sorted(features,key=lambda f:f["id"])})
-    save("source.json",{"dataset":"ph-psgc-2026q3-preview-1","revision":REVISION,"upstream":upstream,"resolution":"lowres, upstream topology-preserving keep-shapes simplification","checksums":checksums,"counts":{"regions":len(regions),"provinces":len(provinces),"context":len(context)}})
+    save("source.json",{"dataset":"ph-psgc-2026q3-med-1","revision":REVISION,"upstream":upstream,"resolution":"medres, upstream topology-preserving keep-shapes simplification; coordinates rounded to 5 decimal places","checksums":checksums,"counts":{"regions":len(regions),"provinces":len(provinces),"context":len(context)}})
     print("Imported",len(regions),"regions,",len(provinces),"provinces and",len(context),"non-province context shapes.")
 
 if __name__ == "__main__":

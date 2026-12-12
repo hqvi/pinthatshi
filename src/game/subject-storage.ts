@@ -1,0 +1,9 @@
+import type { Area } from '../data/areas';
+export type SubjectStore = Pick<Storage,'getItem'|'setItem'|'removeItem'>;
+export const PHILIPPINES_DATASET = 'ph-psgc-2026q3-med-1';
+/** Countries keep their exact existing keys. Subdivision history is isolated. */
+export function subjectStorage(area: Pick<Area,'subject'>, underlying?: SubjectStore): SubjectStore {
+  const storage = () => underlying ?? localStorage;
+  const prefix = area.subject === 'philippines' ? `pinthatshi.subject.${PHILIPPINES_DATASET}.` : '';
+  return {getItem:key=>storage().getItem(prefix+key),setItem:(key,value)=>storage().setItem(prefix+key,value),removeItem:key=>storage().removeItem(prefix+key)};
+}

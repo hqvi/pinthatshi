@@ -4,7 +4,7 @@ import { countryName } from './names';
 import coastUrl from '../assets/coastlines.geojson?url';
 import geographyUrl from '../assets/places.geojson?url';
 
-export type Place = { id: string; name: string; kind: 'country' | 'area'; parent: string; sourceType: string; continent: string; region: string; longitude: number; latitude: number; color: string };
+export type Place = { aliases?: readonly string[]; id: string; name: string; kind: 'country' | 'area'; parent: string; sourceType: string; continent: string; region: string; longitude: number; latitude: number; color: string };
 export type Geography = FeatureCollection<Polygon | MultiPolygon, Place>;
 let pending: Promise<Geography> | undefined;
 export function loadGeography(expanded = true): Promise<Geography> {

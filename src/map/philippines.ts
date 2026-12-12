@@ -11,14 +11,16 @@ const urls = {
   provinces: new URL('../data/philippines/provinces.json', import.meta.url),
   context: new URL('../data/philippines/context.json', import.meta.url),
 };
+const pendingLevels = new Map<keyof typeof urls,Promise<DivisionCollection>>();
+export function loadPhilippinesLevel(level:keyof typeof urls):Promise<DivisionCollection>{
+ let pending=pendingLevels.get(level);
+ if(!pending){pending=fetch(urls[level]).then(async response=>{if(!response.ok)throw new Error('Could not load the Philippines map');return response.json() as Promise<DivisionCollection>;}).catch(error=>{pendingLevels.delete(level);throw error;});pendingLevels.set(level,pending);}
+ return pending;
+}
 let pending: Promise<PhilippinesPack> | undefined;
 export function loadPhilippines(): Promise<PhilippinesPack> {
-  pending ??= Promise.all(Object.values(urls).map(async url => {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error('Could not load the Philippines map');
-    return response.json() as Promise<DivisionCollection>;
-  })).then(([regions, provinces, context]) => ({ regions, provinces, context })).catch(error => { pending = undefined; throw error; });
-  return pending;
+ pending ??= Promise.all([loadPhilippinesLevel('regions'),loadPhilippinesLevel('provinces'),loadPhilippinesLevel('context')]).then(([regions,provinces,context])=>({regions,provinces,context})).catch(error=>{pending=undefined;throw error;});
+ return pending;
 }
 export function inIslandGroup(feature: Division, group: IslandGroup) {
   return group === 'All' || feature.properties.islandGroup === group;

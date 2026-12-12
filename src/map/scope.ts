@@ -13,6 +13,7 @@ export function primaryContinent(id: string): string | undefined {
   const region = members.get(id); return Object.keys(continentRegions).find(continent => continentRegions[continent].includes(region ?? ''));
 }
 export function inScope(place: Place, area: Area, expanded: boolean): boolean {
+  if (area.ids) return area.ids.includes(place.id);
   if (!expanded && (place.id === 'CYN' || place.kind === 'area' && place.id !== 'ISR')) return false;
   if (area.level === 'world') return members.has(place.id);
   const region = members.get(place.id);

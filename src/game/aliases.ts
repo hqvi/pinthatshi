@@ -26,13 +26,13 @@ const aliases: Record<string, readonly string[]> = {
   TWN: ['Taiwan', 'Republic of China'], MAC: ['Macao', 'Macau'],
 };
 const key = (text: string) => normalizeAnswer(text.replace(/&/g, ' and ')).replace(/^the /, '').replace(/ /g, '');
-const names = (place: { id: string; name: string }) => [place.name, ...(aliases[place.id] ?? [])];
-export function acceptsAnswer(place: { id: string; name: string }, text: string): boolean {
+const names = (place: { id: string; name: string; aliases?: readonly string[] }) => [place.name, ...(place.aliases ?? []), ...(aliases[place.id] ?? [])];
+export function acceptsAnswer(place: { id: string; name: string; aliases?: readonly string[] }, text: string): boolean {
   const answer = key(text);
   return !!answer && names(place).some(name => key(name) === answer);
 }
 /** Defer auto-submit when Niger, Dominica or Guinea could still be a longer name. */
-export function hasLongerAnswer(place: { id: string; name: string }, text: string): boolean {
+export function hasLongerAnswer(place: { id: string; name: string; aliases?: readonly string[] }, text: string): boolean {
   const answer = key(text);
   return !!answer && names(place).some(name => key(name).startsWith(answer) && key(name) !== answer);
 }

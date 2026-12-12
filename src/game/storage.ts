@@ -45,25 +45,25 @@ export function writeSession(session: Session | null, store?: Store): boolean {
   } catch { return false; }
 }
 
-export function savedRound(scopeId: string, expanded: boolean): Session | null {
-  const progress = readProgress();
+export function savedRound(scopeId: string, expanded: boolean, store?: Store): Session | null {
+  const progress = readProgress(store);
   if (progress.active?.review && progress.active.scopeId === scopeId && progress.active.expanded === expanded && progress.active.status === 'playing') return progress.active;
   return progress.rounds[recordKey(scopeId, expanded)] ?? null;
 }
-export function clearRound(scopeId: string, expanded: boolean): void {
+export function clearRound(scopeId: string, expanded: boolean, store?: Store): void {
   try {
-    const progress = readProgress(); delete progress.rounds[recordKey(scopeId, expanded)];
+    const progress = readProgress(store); delete progress.rounds[recordKey(scopeId, expanded)];
     if (progress.active?.scopeId === scopeId && progress.active.expanded === expanded) progress.active = null;
-    localStorage.setItem(KEY, JSON.stringify(progress));
+    (store ?? localStorage).setItem(KEY, JSON.stringify(progress));
   } catch { /* A fresh in-memory round can still be played. */ }
 }
 
 /** All country variants contribute to the same learned-country atlas. */
-export function writeLearned(ids: readonly string[]): boolean {
+export function writeLearned(ids: readonly string[], store?: Store): boolean {
   try {
-    const progress = readProgress();
+    const progress = readProgress(store);
     progress.learned = [...new Set([...progress.learned, ...ids])];
-    localStorage.setItem(KEY, JSON.stringify(progress));
+    (store ?? localStorage).setItem(KEY, JSON.stringify(progress));
     return true;
   } catch { return false; }
 }
