@@ -37,7 +37,7 @@ Approved during implementation on 12 December 2026. These are learning conventio
 
 233 local SVG files in `public/flags`. Associations/design equivalences: `src/data/flags/associations.json`; exact source revision and SHA256 hashes: `source.json` beside it. Run `python scripts/import-flags.py` to reproduce checked assets. A source hash mismatch stops the importer for review. Sources: [country-flags](https://github.com/hampusborgos/country-flags), [Azores](https://commons.wikimedia.org/wiki/File:Flag_of_the_Azores.svg), [Madeira](https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg). See [flag artwork licenses](../public/licenses/flags.md).
 
-Flags remain full-detail SVGs in prompts. Only the new cursor is pixel art: editable `docs/pixel-sprites/flag-cursor.svg`, 16×16 logical pixels at 3×, runtime `src/assets/controls/flag-cursor-48.png` (48×48, hotspot 12,38). Existing owner-edited sprites are untouched.
+Flags remain full-detail SVGs in prompts. Only the new cursor is pixel art: editable `docs/pixel-sprites/flag-cursor.svg`, 16×16 logical pixels at 3×, runtime `src/assets/controls/flag-cursor-48.png` (48×48, hotspot 22,43). Existing owner-edited sprites are untouched.
 
 ## Persistence and implementation
 
@@ -51,7 +51,7 @@ See QA.md for actual automated checks. Browser control was unavailable during th
 
 ## Review corrections
 
-Scope cards now use the original Countries grid directly. Continue cards resume their saved round; Restart remains in Round options, without duplicated Resume/Start again rows. Scope selectors use parchment grain only. Flag mode previews contain just the flag image without a padded map frame. Completed-round actions share a compact two-column arrangement with full-width postcard/review rows. The shared postcard renderer includes resolved-country coastal depth for Countries, Philippines and Flags. The Flags cursor is now a rectangular flag in the same 48×48 pixel grid.
+Scope cards now use the original Countries grid directly. Continue cards resume their saved round; Restart remains in Round options, without duplicated Resume/Start again rows. Scope selectors use parchment grain only. Flag mode previews contain just the flag image without a padded map frame. Completed-round actions share a compact two-column arrangement with full-width postcard/review rows. The shared postcard renderer includes resolved-country coastal depth for Countries, Philippines and Flags. The Flags cursor uses a tilted gold pole, wavy parchment flag and red round-pin emblem in the same 48×48 pixel grid.
 
 ## SVG map artwork correction — 12 December 2026
 
@@ -60,3 +60,5 @@ Live fills and postcards now use 175 extracted country artworks from the owner's
 The atlas still supplies its own geography and projection, so artwork coordinates are registered against each mainland and clipped to the existing country geometry. This is source artwork reuse, not an identical copy of the reference's geographic outlines. Approved quiz associations take precedence: Greenland, Northern Cyprus, Somaliland and dependencies do not inherit the reference's incompatible parent/older flag conventions. Omitted places and older Kyrgyzstan/Mauritania/Syria designs use the separately checked quiz SVGs. No nine-slice edge-extension or emblem-fitting heuristic remains. The source-map author's attribution/license was not embedded in the supplied file and still needs provenance review before promoting these extracted assets to production.
 
 Match choices now occupy the full actions-panel width, with explicit image heights on desktop and phone, preventing flex/grid intrinsic-size collapse. Existing cursors are unchanged in this correction. Postcard coastal shadows remain shared across subjects.
+
+Detached US artwork correction: Alaska has a separately recorded source body in `map-art.json` and is repainted using that registration on both live maps and postcards. Mainland US placement stays intact; the source's wrapped flag artwork covers the Aleutian islands too. This prevents the northern part of Alaska remaining unfilled under a contiguous-US transform.

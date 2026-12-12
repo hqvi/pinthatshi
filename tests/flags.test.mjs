@@ -11,7 +11,7 @@ import {recordKey,writeSession,readProgress,clearLearned} from '../src/game/stor
 import {typedRoundKey} from '../src/game/variants.ts';
 import {coverageGeography} from '../src/map/coverage.ts';
 import {inScope} from '../src/map/scope.ts';
-import {flagBody,artworkPlacement} from '../src/map/flag-fill.ts';
+import {flagBody,artworkPlacement,detachedFlagRegions} from '../src/map/flag-fill.ts';
 import {shapeMetrics,containsPoint} from '../src/map/geometry.ts';
 const manifest=JSON.parse(await readFile(new URL('../src/data/flags/source.json',import.meta.url),'utf8'));
 const associations=JSON.parse(await readFile(new URL('../src/data/flags/associations.json',import.meta.url),'utf8'));
@@ -96,4 +96,13 @@ test('original artwork coordinates retain the source placement rather than refit
   assert.equal(p.x,20+(box.x-body.x)*2);assert.equal(p.y,30+(box.y-body.y)*3);assert.equal(p.width,box.width*2);assert.equal(p.height,box.height*3);
  }
  assert.equal(artworkPlacement('GRL','gl',[0,0,100,100]),null);assert.equal(artworkPlacement('CAN','us',[0,0,100,100]),null);
+});
+
+
+test('Alaska registers its own source artwork without moving the contiguous US or Hawaii',()=>{
+ const usa=source.features.find(f=>f.properties.id==='USA'),regions=detachedFlagRegions(usa);
+ assert.equal(regions.length,1);assert.equal(regions[0].key,'alaska');const alaska=regions[0].feature;
+ assert.ok(containsPoint(alaska,[-150,64]));assert.equal(containsPoint(alaska,[-100,40]),false);assert.equal(containsPoint(alaska,[-155,20]),false);
+ assert.equal(detachedFlagRegions(source.features.find(f=>f.properties.id==='CAN')).length,0);
+ const bounds=[20,30,200,100],main=artworkPlacement('USA','us',bounds),local=artworkPlacement('USA','us',bounds,'alaska');assert.notEqual(main.y,local.y);assert.ok(local.height>0);
 });

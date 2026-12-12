@@ -949,7 +949,7 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .flag-choice { width:100%;display:grid;place-items:center;min-width:0;height:96px;padding:10px; }
 .flag-choice .quiz-flag { width:100%;height:72px;max-height:72px;object-fit:contain; }
 .flag-answer-cue { display:none; }
-.screen-flags,[data-cursor-variant="flag"] { --game-cursor:url('./assets/controls/flag-cursor-48.png') 12 38,crosshair; }
+.screen-flags,[data-cursor-variant="flag"] { --game-cursor:url('./assets/controls/flag-cursor-48.png') 22 43,crosshair; }
 @media(max-width:899px){
  .flag-scope-settings { padding:0 16px 16px; }
  .screen-flags .question-block > .quiz-flag { max-height:64px;margin-top:6px; }
