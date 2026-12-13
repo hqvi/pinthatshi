@@ -1,7 +1,11 @@
+import {createSession,isSession,summarize,postpone} from '../src/game/session.ts';
+import {subjectStorage} from '../src/game/subject-storage.ts';
+import {capitalArea} from '../src/map/capitals-geography.ts';
+import {world} from '../src/data/areas.ts';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {capitalDistanceKm,acceptsCapitalPin,CAPITAL_PIN_RADIUS_KM,capitalFor,acceptsCapitalAnswer} from '../src/game/capitals.ts';
+import {capitalDistanceKm,acceptsCapitalPin,CAPITAL_PIN_RADIUS_KM,capitalFor,acceptsCapitalAnswer,scoreCapitalPin,resolvedCapitalPoints} from '../src/game/capitals.ts';
 test('capital pins use a fixed 50 km geodesic radius',()=>{assert.equal(CAPITAL_PIN_RADIUS_KM,50);assert.equal(capitalDistanceKm([0,0],[0,0]),0);assert.ok(acceptsCapitalPin([0,0],[0,.449]));assert.ok(!acceptsCapitalPin([0,0],[0,.451]));assert.ok(Math.abs(capitalDistanceKm([0,0],[1,0])-111.195)<.001);});
 test('city pin distance wraps at the date line and respects high latitudes',()=>{assert.ok(capitalDistanceKm([179.9,0],[-179.9,0])<23);assert.ok(capitalDistanceKm([0,89],[1,89])<2);assert.equal(capitalDistanceKm([180,0],[-180,0]),0);assert.ok(Math.abs(capitalDistanceKm([0,0],[180,0])-20015.114)<.001);assert.throws(()=>capitalDistanceKm([0,91],[0,0]),RangeError);assert.throws(()=>capitalDistanceKm([NaN,0],[0,0]),RangeError);});
 
@@ -12,3 +16,22 @@ test('capital roster covers every atlas identity with real city data or an expli
  assert.deepEqual(Object.keys(roster).sort(),atlas.features.map(f=>f.properties.id).sort());
  for(const [id,c] of Object.entries(roster)){if(c.name){assert.equal(c.coordinates.length,2,id);assert.ok(c.coordinates.every(Number.isFinite),id);assert.ok(Math.abs(c.coordinates[0])<=180&&Math.abs(c.coordinates[1])<=90,id);assert.match(c.source,/^(natural-earth|geonames):/,id);}else{assert.ok(c.note.length>15,id);assert.equal(c.coordinates,null,id);}}
 });
+
+test('capital pin retries preserve state and disqualify a clean result; actual city scores',()=>{
+ let round=createSession(['PHL'],'capitals:pin-50km:world',false,'city');const city=capitalFor('PHL').coordinates;
+ const miss=scoreCapitalPin(round,[0,0]);assert.equal(miss.correct,false);assert.equal(miss.round.answers.length,0);assert.equal(miss.round.mistakes,1);assert.equal(miss.round.hintStage,0);assert.ok(isSession(miss.round));
+ const hit=scoreCapitalPin(miss.round,city);assert.ok(hit.correct);assert.equal(hit.round.status,'complete');assert.equal(summarize(hit.round).perfect,false);assert.equal(scoreCapitalPin(hit.round,city),null);
+ const clean=scoreCapitalPin(round,city);assert.ok(summarize(clean.round).perfect);
+ const skipped=postpone(createSession(['PHL','JPN'],'capitals:pin-50km:world',false,'skip',false,()=>.99));assert.ok(skipped.postponed?.length);assert.ok(isSession(skipped));
+});
+test('Capitals histories cannot overwrite Countries or Flags',()=>{
+ const values=new Map(),memory={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
+ const country=subjectStorage({},memory),flags=subjectStorage({subject:'flags'},memory),capitals=subjectStorage({subject:'capitals'},memory);
+ country.setItem('learned','country');flags.setItem('learned','flag');capitals.setItem('learned','capital');capitals.removeItem('learned');assert.equal(country.getItem('learned'),'country');assert.equal(flags.getItem('learned'),'flag');assert.equal(capitals.getItem('learned'),null);
+});
+test('capital scopes omit only explicitly unavailable places and distinguish all four modes',async()=>{
+ const raw=JSON.parse(await readFile(new URL('../src/assets/places.geojson',import.meta.url),'utf8'));const data={...raw,features:raw.features.map(f=>({...f,properties:{...f.properties,capital:capitalFor(f.properties.id)?.name?capitalFor(f.properties.id):undefined}}))};
+ const areas=['country','pin','name','all'].map(mode=>capitalArea(world,data,mode,true));assert.equal(new Set(areas.map(a=>a.id)).size,4);assert.match(areas[1].id,/pin-50km/);assert.ok(areas.every(a=>a.ids.includes('ISR')&&a.ids.includes('PHL')&&!a.ids.includes('NRU')&&!a.ids.includes('KAS')));
+});
+
+test('city markers reveal only resolved or explicitly hinted identities',()=>{assert.equal(resolvedCapitalPoints([]).features.length,0);const points=resolvedCapitalPoints(['PHL','PHL','NRU']);assert.equal(points.features.length,1);assert.equal(points.features[0].properties.id,'PHL');assert.deepEqual(points.features[0].geometry.coordinates,capitalFor('PHL').coordinates);});

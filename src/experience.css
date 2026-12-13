@@ -446,7 +446,7 @@ button:disabled, .button:disabled {
 
 .game-shell { --ui-cursor:url('./assets/controls/airplane-cursor-40.png') 5 5, default; }
 .game-shell,.atlas-book,.atlas-book button,.atlas-book a,.atlas-book canvas.maplibregl-canvas,.atlas-book .variant-choice *,.game-shell .atlas-dialog,.game-shell .atlas-dialog button,.game-shell .atlas-dialog a { cursor:var(--ui-cursor)!important; }
-:is(.screen-philippines,.screen-flags) .interactive-atlas canvas.maplibregl-canvas,.screen-areas .interactive-atlas canvas.maplibregl-canvas,.screen-play .interactive-atlas canvas.maplibregl-canvas,.screen-play .outline-stage { cursor:var(--game-cursor)!important; }
+:is(.screen-philippines,.screen-flags,.screen-capitals) .interactive-atlas canvas.maplibregl-canvas,.screen-areas .interactive-atlas canvas.maplibregl-canvas,.screen-play .interactive-atlas canvas.maplibregl-canvas,.screen-play .outline-stage { cursor:var(--game-cursor)!important; }
 .atlas-book input,.atlas-book textarea { cursor:text!important; }
 .atlas-book canvas.maplibregl-canvas.map-dragging { cursor:grabbing!important; }
 .view-control img { flex:none; width:24px; height:24px; image-rendering:pixelated; }
@@ -930,14 +930,14 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .clock-readout strong,.clock-readout small { font-family:VT323,monospace;align-self:baseline;line-height:23px; }
 .in-play-best { font:18px/1.2 VT323,monospace;font-variant-numeric:tabular-nums; }
 
-@media(max-width:899px) { :is(.screen-philippines,.screen-flags) .variant-layout > .map-stage { display:none; } :is(.screen-philippines,.screen-flags):not(.screen-play) .area-layout { display:block; } :is(.screen-philippines,.screen-flags):not(.screen-play) .area-panel { min-height:calc(100dvh - 28px); } }
+@media(max-width:899px) { :is(.screen-philippines,.screen-flags,.screen-capitals) .variant-layout > .map-stage { display:none; } :is(.screen-philippines,.screen-flags,.screen-capitals):not(.screen-play) .area-layout { display:block; } :is(.screen-philippines,.screen-flags,.screen-capitals):not(.screen-play) .area-panel { min-height:calc(100dvh - 28px); } }
 
 /* Scope cards retain the Countries gutters inside the shared mode-selector shell. */
-:is(.screen-philippines,.screen-flags) .continent-section { padding:0 24px; }
-:is(.screen-philippines,.screen-flags) .overview-note { margin:0;padding:0 24px 24px; }
+:is(.screen-philippines,.screen-flags,.screen-capitals) .continent-section { padding:0 24px; }
+:is(.screen-philippines,.screen-flags,.screen-capitals) .overview-note { margin:0;padding:0 24px 24px; }
 @media(max-width:899px) {
- :is(.screen-philippines,.screen-flags) .continent-section { padding:0 16px; }
- :is(.screen-philippines,.screen-flags) .overview-note { padding:0 16px 16px; }
+ :is(.screen-philippines,.screen-flags,.screen-capitals) .continent-section { padding:0 16px; }
+ :is(.screen-philippines,.screen-flags,.screen-capitals) .overview-note { padding:0 16px 16px; }
 }
 
 /* Flags use the existing paper, buttons and responsive round layout. */
@@ -977,3 +977,11 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 }
 
 .answer-lists .place-flag { display:block;width:18px;height:12px;object-fit:contain;flex:0 0 18px;margin-right:6px;filter:drop-shadow(0 1px 0 #2b211833); }
+
+.capital-reticle { pointer-events:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;color:var(--ink);font:24px VT323,monospace;text-shadow:1px 1px var(--sheet); }
+
+@media(hover:none) { .capital-reticle { display:none; } }
+
+@media(max-width:899px){
+ .screen-capitals .keyboard-active[data-variant="highlight"] .country-answer label { position:static!important;width:auto!important;height:auto!important;clip-path:none!important;white-space:normal;font-size:14px;line-height:16px;margin-bottom:3px; }
+}

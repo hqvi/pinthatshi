@@ -1,3 +1,4 @@
+import {answer,targetId,type Session} from './session.ts';
 import roster from '../data/capitals/capitals.json' with {type:'json'};
 import {acceptsAnswer} from './aliases.ts';
 /** Capital pins use real city coordinates and a fixed great-circle distance rule. */
@@ -18,3 +19,12 @@ const capitals:Record<string,Capital>=roster;
 export function capitalFor(id:string){return capitals[id];}
 export function capitalAnswer(id:string){const c=capitalFor(id);return {id:`capital-${id}`,name:c?.name??'',aliases:c?.aliases??[]};}
 export function acceptsCapitalAnswer(id:string,text:string){return !!capitalFor(id)?.name&&acceptsAnswer(capitalAnswer(id),text);}
+
+export function scoreCapitalPin(session:Session,pin:CityPosition){
+ if(session.status!=='playing')return null;
+ const id=targetId(session),city=capitalFor(id);if(!city?.coordinates)return null;
+ const distance=capitalDistanceKm(pin,city.coordinates as [number,number]),correct=distance<=CAPITAL_PIN_RADIUS_KM;
+ return {distance,correct,round:correct?answer(session,id,false,city.coordinates as [number,number]):{...session,mistakes:session.mistakes+1}};
+}
+
+export function resolvedCapitalPoints(ids:readonly string[]){return {type:'FeatureCollection' as const,features:[...new Set(ids)].flatMap(id=>{const c=capitalFor(id);return c?.name&&c.coordinates?[{type:'Feature' as const,geometry:{type:'Point' as const,coordinates:c.coordinates},properties:{id,name:c.name}}]:[];})};}

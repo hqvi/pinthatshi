@@ -2195,7 +2195,7 @@
       7.44744,
       46.94809
     ],
-    "note": "",
+    "note": "Bern is the federal city and seat of government; Switzerland has no formally designated capital.",
     "source": "geonames:2661552"
   },
   "SYR": {
@@ -2342,8 +2342,12 @@
     "source": "geonames:323786"
   },
   "CYN": {
-    "name": "Nicosia",
-    "aliases": [],
+    "name": "North Nicosia",
+    "aliases": [
+      "Northern Nicosia",
+      "Lefkosa",
+      "Lefkoşa"
+    ],
     "coordinates": [
       33.35397,
       35.17284

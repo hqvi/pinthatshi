@@ -1,0 +1,39 @@
+import {lazy,Suspense,useEffect,useMemo,useState} from 'react';
+import {allAreas,continents,world,type Area} from '../data/areas';
+import type {Geography} from '../map/geography';
+import {loadCapitalsGeography,capitalArea} from '../map/capitals-geography';
+import {subjectStorage} from '../game/subject-storage';
+import {readProgress,recordKey,clearLearned,clearRound} from '../game/storage';
+import {typedCardProgress,clearTypedRound} from '../game/variants';
+import {inScope} from '../map/scope';
+import {capitalFor} from '../game/capitals';
+import {AreaCard} from './AreaCard';
+import {ScopeSettings} from './ScopeSettings';
+import {SoundButton} from './SoundButton';
+import {VariantPreview} from './VariantPreview';
+const InteractiveAtlas=lazy(()=>import('./InteractiveAtlas').then(m=>({default:m.InteractiveAtlas})));
+const FindCountries=lazy(()=>import('./FindCountries').then(m=>({default:m.FindCountries})));
+const TypingCountries=lazy(()=>import('./TypingCountries').then(m=>({default:m.TypingCountries})));
+const modes=[{id:'country',name:'Find its Country',description:'Read the capital. Find its country.',variant:'find'},{id:'pin',name:'Pin the Capital',description:'Pin the city within 50 km.',variant:'find'},{id:'name',name:'Name the Capital',description:'Read the country. Type its capital.',variant:'highlight'},{id:'all',name:'Name All Capitals',description:'Recall every capital in any order.',variant:'all'}] as const;
+
+type Mode=typeof modes[number]['id'];
+function readSetup(){const p=new URLSearchParams(location.hash.split('?')[1]);return {mode:(modes.find(m=>m.id===p.get('mode'))?.id??'country') as Mode,step:['scopes','play'].includes(p.get('step')??'')?p.get('step')!:'modes',scope:p.get('scope')??'world',expanded:p.get('coverage')==='areas'};}
+const ignore=()=>{};
+export function CapitalsLearning({onBack,onMenu,externallyPaused}:{onBack:()=>void;onMenu:()=>void;externallyPaused:boolean}){
+ const [setup,setSetup]=useState(readSetup),[data,setData]=useState<Geography>(),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0);
+ const [phone,setPhone]=useState(()=>matchMedia('(max-width:899px)').matches);
+ useEffect(()=>{const sync=()=>setSetup(readSetup()),q=matchMedia('(max-width:899px)'),resize=()=>setPhone(q.matches);addEventListener('hashchange',sync);q.addEventListener('change',resize);return()=>{removeEventListener('hashchange',sync);q.removeEventListener('change',resize);};},[]);
+ useEffect(()=>{let active=true;setFailed(false);setData(undefined);loadCapitalsGeography(setup.expanded).then(d=>{if(active)setData(d);}).catch(()=>{if(active)setFailed(true);});return()=>{active=false;};},[setup.expanded,attempt]);
+ const areas=useMemo(()=>data?allAreas.map(a=>capitalArea(a,data,setup.mode,setup.expanded)):[],[data,setup.mode,setup.expanded]);
+ const area=areas.find(a=>a.id.endsWith(':'+setup.scope))??areas.find(a=>a.level==='world');
+ const storage=useMemo(()=>subjectStorage({subject:'capitals'}),[]);
+ const navigate=(next:Partial<typeof setup>)=>{const s={...setup,...next};setSetup(s);location.hash=`/capitals?mode=${s.mode}&step=${s.step}&scope=${s.scope}&coverage=${s.expanded?'areas':'countries'}`;};
+ useEffect(()=>{document.querySelector<HTMLElement>('.screen-capitals h1[tabindex]')?.focus({preventScroll:true});document.querySelector('.screen-capitals .area-scroll')?.scrollTo(0,0);},[setup.step,!!data]);
+ const start=(a:Area,fresh=false)=>{if(fresh){clearLearned(storage);if((setup.mode==='name'||setup.mode==='all'))clearTypedRound(setup.mode==='all'?'all':'highlight',a.id,setup.expanded,storage);else clearRound(a.id,setup.expanded,storage);}navigate({step:'play',scope:a.id.split(':').at(-1)!});};
+ if(!data||!area)return <section className="quiz-loading"><h1 tabIndex={-1}>Learn Capitals</h1><p role="status">{failed?'The Capitals atlas could not load.':'Unfolding the capitals…'}</p>{failed?<button className="button" onClick={()=>setAttempt(n=>n+1)}>Try again</button>:null}<button className="text-action" onClick={onBack}>Home</button></section>;
+ if(setup.step==='play')return <Suspense fallback={<p className="quiz-loading">Preparing your round…</p>}>{(setup.mode==='name'||setup.mode==='all')?<TypingCountries key={area.id+setup.expanded} area={area} expanded={setup.expanded} variant={setup.mode==='all'?'all':'highlight'} scopeList={areas} onExit={()=>navigate({step:'scopes'})} onNext={a=>start(a,true)} onMenu={onMenu} onHome={onBack} externallyPaused={externallyPaused}/>:<FindCountries key={area.id+setup.expanded} area={area} expanded={setup.expanded} easySelection scopeList={areas} onExit={()=>navigate({step:'scopes'})} onNext={a=>start(a,true)} onMenu={onMenu} onHome={onBack} externallyPaused={externallyPaused}/>}</Suspense>;
+ const progress=readProgress(storage);
+ const card=(base:Area,wide=false)=>{const a=areas.find(a=>a.id.endsWith(':'+base.id));if(!a||!a.ids?.length)return null;const saved=(setup.mode==='name'||setup.mode==='all')?typedCardProgress(setup.mode==='all'?'all':'highlight',a.id,setup.expanded,storage):{resume:!!progress.rounds[recordKey(a.id,setup.expanded)],best:progress.records[recordKey(a.id,setup.expanded)]?.perfectBestMs};return <AreaCard key={a.id} area={a} wide={wide} count={a.ids.length} best={saved.best} bestLabel="Best" resume={saved.resume} geography={data} expanded={setup.expanded} onSelect={a=>start(a)}/>;};
+ const excluded=data.features.filter(f=>inScope(f.properties,world,setup.expanded)&&!capitalFor(f.properties.id)?.name);
+ return <section className={`area-layout variant-layout${setup.step==='scopes'?' scope-layout':''}`} aria-labelledby="capitals-title">{!phone?<div className="map-stage"><Suspense fallback={null}><InteractiveAtlas background area={area} expanded={setup.expanded} selection={null} onSelect={ignore}/></Suspense></div>:null}<aside className="area-panel paper"><div className="panel-nav"><button className="back-button" onClick={()=>setup.step==='modes'?onBack():navigate({step:'modes'})}>‹ {setup.step==='modes'?'Home':'Games'}</button><button className="home-control" aria-label="Home" onClick={onBack}>⌂</button><SoundButton/></div><div className="area-scroll"><div className="panel-intro"><h1 id="capitals-title" tabIndex={-1}>Learn Capitals</h1><p>{setup.step==='modes'?'Four ways to learn the world’s capitals.':modes.find(m=>m.id===setup.mode)!.name}</p></div>{setup.step==='modes'?<div className="variant-choices">{modes.map((m,index)=><button className="variant-choice" data-cursor-variant={m.variant} key={m.id} onClick={()=>navigate({mode:m.id,step:'scopes'})}><span className="variant-number">0{index+1}</span><span><strong>{m.name}</strong><small>{m.description}</small></span><VariantPreview variant={m.variant} geography={data}/></button>)}</div>:<><div className="flag-scope-settings"><ScopeSettings expanded={setup.expanded} onCoverageChange={expanded=>navigate({expanded})}/></div>{continents.map(c=><section className="continent-section" key={c.area.id}><h2>{c.name}</h2><div className="area-grid">{c.regions.map(a=>card(a))}{c.area.id!=='south-america'&&c.area.id!=='oceania'?card(c.area,true):null}</div></section>)}<section className="continent-section"><h2>Everything</h2><div className="area-grid">{card(world,true)}</div></section></>}<p className="overview-note">One quiz capital per place. City pins use a fixed 50 km radius. {excluded.length?`Unavailable under the capital convention: ${excluded.map(f=>f.properties.name).join(', ')}.`:''}</p><details className="overview-note"><summary>Capital conventions and exceptions</summary><ul>{data.features.filter(f=>capitalFor(f.properties.id)?.note).map(f=><li key={f.properties.id}><strong>{f.properties.name}:</strong> {capitalFor(f.properties.id)?.note}</li>)}</ul><p>City data: Natural Earth (public domain), GeoNames (CC BY 4.0).</p></details></div></aside></section>;
+}

@@ -81,3 +81,7 @@ The owner advanced Philippines gameplay. All four modes now reuse the Countries 
 ## Authorized Flags review branch — 12 December 2026
 
 Owner advanced all Flags milestones and requested a branch preview first. Implementation is on `codex/learn-flags`, using the existing Countries flow and round engines. Includes Map/Name/Match, Easy/Hard, shared-design behavior, country flag fills, cursor, results and isolated history. The owner approved explicit conventions and unavailable Western Sahara/Siachen associations; details in [Flags](flags.md). Interactive device/globe checks remain a release gate. Do not merge to main under this branch-only request.
+
+## Authorized Capitals preview — 13 December 2026
+
+The owner advanced Capitals after approving the Flags review. Work remains on `codex/learn-capitals`, based on the Flags branch; main stays unchanged. The owner approved explicit capital exceptions and no invented capital for unsupported places. Four modes and sourced city data now have a branch implementation. See [Capitals](capitals.md) for actual coverage and remaining device checks.

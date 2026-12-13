@@ -4,6 +4,10 @@ Baseline recorded 10 December 2026: version **0.6.0-alpha.4**, main commit `a96e
 
 [Production](https://pinthatshi.vercel.app) · [Repository](https://github.com/hqvi/pinthatshi) · [Roadmap](remaining-games-plan.md) · [Agent setup](agent-setup.md) · [Starter prompt](next-agent-prompt.md)
 
+## Active Capitals preview — 13 December 2026
+
+Owner approved proceeding to Capitals with one documented quiz capital per place and explicit unavailable cases. `codex/learn-capitals` branches from Flags `72a7dd0`, preserving Flags without promoting main. The source/data milestone is `f2ce9fa`. Four Capitals modes now reuse shared Countries components; see [Capital sources, conventions and implementation](capitals.md). History/records are subject-isolated; Pin uses a fixed 50 km city-distance rule. Do not describe the preview as native-phone verified. The owner-reported INP popup is external-looking diagnostic instrumentation absent from project source/dependencies; exact injector and end-to-end typing performance are unconfirmed.
+
 ## Active Flags review branch — 12 December 2026
 
 `codex/learn-flags` contains Flags gameplay (Map the Flag, Name the Flag, Match the Flag), isolated subject saves/Best, approved country/territory flag associations and Easy Somalia unification. This is a preview, not production promotion. Main remains unchanged during this review. See [Flags implementation and exceptions](flags.md). Current correction replaces generated emblem fitting with extracted owner-supplied SVG artwork, fixes collapsed Match choices and preserves user cursors/shared postcard depth. Source-map provenance and native phone/browser review remain open. Later historical baseline sections describe earlier states, not the current branch.

@@ -1,7 +1,8 @@
+import {resolvedCapitalPoints} from '../game/capitals';
 import { applyPlaceState } from '../map/feature-state';
 import { territoryOwner } from '../map/territory-owner';
 import { memo, useEffect, useRef, useState } from 'react';
-import { Map as LibreMap, Marker, setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
+import { Map as LibreMap, Marker, setWorkerUrl, type StyleSpecification, type GeoJSONSource } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Area } from '../data/areas';
@@ -134,7 +135,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
         atlas.on('contextmenu', event => { event.preventDefault(); if (event.originalEvent.button !== 2) return; if (rightDown && Math.hypot(event.point.x - rightDown.x, event.point.y - rightDown.y) > 5) return; atlas.zoomTo(Math.min(atlas.getMaxZoom(), atlas.getZoom() + .75), { around: event.lngLat, duration: duration() ? 180 : 0 }); });
         atlas.keyboard.disableRotation();
         const subject=area.subject==='philippines'?'division':'country', subjects=area.subject==='philippines'?'divisions':'countries';
-        atlas.getCanvas().setAttribute('aria-label', latest.current.area.subject==='flags'&&latest.current.area.flagMode==='match' ? 'Atlas. Drag to explore; choose your answer from the flag options. Space gives a hint.' : latest.current.background ? 'Atlas background. Drag to explore; scroll or pinch to zoom.' : latest.current.interaction === 'typing' ? `Atlas. Drag or use arrow keys to explore; plus and minus zoom. Type your answer in the answer field.` : latest.current.mode === 'quiz' ? `Quiz atlas. Arrow keys select ${subjects}; plus and minus zoom. Enter pins the selected ${subject}; Space gives a hint.` : `Interactive atlas. Arrow keys pan; plus and minus zoom. Click a ${subject} to explore its outline.`);
+        atlas.getCanvas().setAttribute('aria-label', latest.current.area.capitalMode==='pin' ? 'Pin the capital within 50 km. Arrow keys pan; Enter pins the map centre; Space gives a hint.' : latest.current.area.subject==='flags'&&latest.current.area.flagMode==='match' ? 'Atlas. Drag to explore; choose your answer from the flag options. Space gives a hint.' : latest.current.background ? 'Atlas background. Drag to explore; scroll or pinch to zoom.' : latest.current.interaction === 'typing' ? `Atlas. Drag or use arrow keys to explore; plus and minus zoom. Type your answer in the answer field.` : latest.current.mode === 'quiz' ? `Quiz atlas. Arrow keys select ${subjects}; plus and minus zoom. Enter pins the selected ${subject}; Space gives a hint.` : `Interactive atlas. Arrow keys pan; plus and minus zoom. Click a ${subject} to explore its outline.`);
         let ready = false;
         const timings: number[] = [];
         const paintFlatGrid = gridPainter();
@@ -228,6 +229,11 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
           let keyboardPlace: Place | undefined;
           atlas.getCanvas().addEventListener('keydown', event => {
             if (latest.current.mode !== 'quiz' || latest.current.interaction !== 'pin' || latest.current.complete || event.altKey || event.ctrlKey || event.metaKey) return;
+            if(latest.current.area.capitalMode==='pin'){
+              const delta:Record<string,[number,number]>={ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]};
+              if(delta[event.key]){event.preventDefault();event.stopImmediatePropagation();atlas.panBy(delta[event.key],{duration:100});return;}
+              if(event.key==='Enter'){event.preventDefault();event.stopImmediatePropagation();chooseAt(atlas.getContainer().clientWidth/2,atlas.getContainer().clientHeight/2,true);return;}
+            }
             if (event.key.startsWith('Arrow')) {
               event.preventDefault(); event.stopImmediatePropagation();
               const pool = data.features.filter(feature => inScope(feature.properties, latest.current.area, latest.current.expanded) && !latest.current.answered.includes(feature.properties.id)).map(feature => feature.properties).sort((a,b) => a.name.localeCompare(b.name));
@@ -310,6 +316,13 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
 
   useEffect(() => { latest.current.onReady?.(phase === 'ready'); if (phase === 'error' && complete) latest.current.onSnapshot?.(null); }, [phase, complete]);
   useEffect(() => { if (fitRequest && phase === 'ready' && mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }, [fitRequest, phase, area, expanded]);
+
+  useEffect(()=>{
+    const map=mapRef.current,data=dataRef.current;if(area.subject!=='capitals'||phase!=='ready'||!map||!data)return;
+    const visible=new Set([...answered,...(hintId?[hintId]:[])]);
+    const cities=resolvedCapitalPoints([...visible]);
+    const source=map.getSource('capital-cities') as GeoJSONSource|undefined;if(source)source.setData(cities);else if(!source){map.addSource('capital-cities',{type:'geojson',data:cities});map.addLayer({id:'capital-cities',type:'circle',source:'capital-cities',paint:{'circle-radius':5,'circle-color':'#bd342b','circle-stroke-color':'#fff3d5','circle-stroke-width':2}});}
+  },[area.subject,phase,answered,hintId]);
 
   useEffect(()=>{
     const map=mapRef.current,data=dataRef.current;if(area.subject!=='flags'||phase!=='ready'||!map||!data)return;
@@ -405,8 +418,8 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
     <canvas ref={feedbackCanvas} className="feedback-overlay" aria-hidden="true" />
     <canvas ref={overlay} className="resolved-overlay" aria-hidden="true" />
     {phase !== 'ready' ? <div className="atlas-fallback"><AtlasMap area={area} geography={dataRef.current} /><p role="status" className="paper">{phase === 'loading' ? 'Unfolding the atlas…' : 'Interactive map unavailable. The overview is still here.'}{phase === 'error' ? <button onClick={() => setAttempt(value => value + 1)}>Try again</button> : null}</p></div> : null}
-    {area.subject!=='philippines' ? <div className="map-view-toggle"><ViewButton /></div> : null}<div className="map-controls" aria-label="Atlas controls"><div className="map-zoom-row"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= (mapRef.current?.getMaxZoom() ?? 12) - .01} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= (mapRef.current?.getMinZoom() ?? -1) + .01} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button></div><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
+    {area.capitalMode==='pin'?<span className="capital-reticle" aria-hidden="true">+</span>:null}{area.subject!=='philippines' ? <div className="map-view-toggle"><ViewButton /></div> : null}<div className="map-controls" aria-label="Atlas controls"><div className="map-zoom-row"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= (mapRef.current?.getMaxZoom() ?? 12) - .01} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= (mapRef.current?.getMinZoom() ?? -1) + .01} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button></div><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
     <Compass map={mapInstance} onReset={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }} />
-    <details className="map-attribution"><summary aria-label="Map credits">©</summary><span><a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · {area.subject==='philippines' ? 'NAMRIA / PSA via OCHA · Faeldon (CC BY-IGO / MIT)' : 'Natural Earth'}{tilesFailed ? ' · Detail tiles unavailable; local atlas active.' : ''}</span></details>
+    <details className="map-attribution"><summary aria-label="Map credits">©</summary><span><a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · {area.subject==='philippines' ? 'NAMRIA / PSA via OCHA · Faeldon (CC BY-IGO / MIT)' : 'Natural Earth'}{area.subject==='capitals'?<> · <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (CC BY 4.0)</>:null}{tilesFailed ? ' · Detail tiles unavailable; local atlas active.' : ''}</span></details>
   </div>;
 });
