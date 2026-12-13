@@ -10,4 +10,4 @@ The PNG/SVG editing sheets here preserve earlier artwork. `pinthatshi-pin-previe
 
 ## Flags cursor
 
-New Flags-only cursor: `src/assets/controls/flag-cursor-48.png` (48×48). Editable vector grid: `docs/pixel-sprites/flag-cursor.svg` (24×24 logical pixels displayed at 2×; crisp edges). Tilted gold pole and wavy parchment cloth with a red round-pin emblem. Nearly upright 100° pole; smaller visible silhouette. Hotspot is 19,39 at the pole tip. It matches the existing cursor's visible scale. Editing this cursor does not replace any owner-edited Countries asset.
+Flags cursor: `src/assets/controls/flag-cursor-48.png` (48×48). Editable source: `docs/pixel-sprites/flag-cursor.svg`, a 24×24 logical grid at 2×. Upright brown pole and simple pale waving cloth, following the latest owner reference. Hotspot 11,43 at the pole tip. Countries assets are unchanged.

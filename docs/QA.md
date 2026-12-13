@@ -108,3 +108,13 @@ The Flags cursor now follows the owner's second reference: pole leaning from upp
 ## Cursor pole and sidebar flag icons — 12 December 2026
 
 100 tests and production build passed. Cursor pole now stays visible in front of the cloth and slopes from upper left to lower right, following the owner's second reference; 16×16 logical grid, 48×48 PNG, hotspot 25,44. Flags Found/Revealed rows use 18×12 flag images instead of color dots; Name the Flag Found rows use the same icons. Countries/Philippines row markers are unchanged. Sprite was inspected enlarged with hard pixel edges. Browser/device layout testing remains unperformed.
+
+## Flags QA pass — 13 December 2026
+
+100 automated tests and the production build passed. Coverage includes the three mode rules, distinct Match options, shared flags, progress/Best separation, source asset hashes, unsupported associations and Alaska/date-line geometry. This does not establish every interactive viewport path.
+
+Actual desktop browser evidence: Opera at 1920×1080, Match the Flag in Caribbean Easy; all four choices loaded at normal size, answering Haiti correctly advanced the prompt, its 18×12 sidebar flag appeared and its map fill loaded. First observation showed the ordinary resolution color before the SVG texture completed; a later observation confirmed the flag fill. Earlier Map-screen inspection confirmed prompt, Hint/Skip and map display, but was an older deployment and is not a full current-mode test.
+
+Browser automation then lost its target window. Fresh-window recovery failed twice with `could not capture accessibility state for browser window`; further UI automation stopped. Local localhost navigation also timed out. Full Name/Map interactions, desktop zoom, phone emulation, native keyboard/share-sheet/audio and all-scope visual fills remain pending. Do not report those as passed.
+
+Fixed source findings: Match map accessibility instructions now describe flag choices rather than typing; Flags attribution correctly names Natural Earth rather than the Philippines provider. Latest cursor follows the owner's upright plain white-flag reference: 48×48 canvas, 24×24 logical grid (2×2 runtime pixels), brown pole, no emblem, hotspot 11,43. Enlarged sprite inspected. Scope is the Flags review branch; no main/production promotion authorized.
