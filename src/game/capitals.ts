@@ -19,7 +19,9 @@ export function acceptsCapitalPin(pin:CityPosition,city:CityPosition){return cap
 export type Capital={name:string|null;aliases:string[];coordinates:number[]|null;note:string;source:string|null};
 const capitals:Record<string,Capital>=roster;
 export function capitalFor(id:string){return capitals[id];}
-export function capitalAnswer(id:string){const c=capitalFor(id);return {id:`capital-${id}`,name:c?.name??'',aliases:c?.aliases??[]};}
+const answers=new Map(Object.entries(capitals).map(([id,c])=>[id,{id:`capital-${id}`,name:c.name??'',aliases:c.aliases}]));
+const unavailableAnswer={id:'capital-unavailable',name:'',aliases:[]};
+export function capitalAnswer(id:string){return answers.get(id)??unavailableAnswer;}
 export function acceptsCapitalAnswer(id:string,text:string){return !!capitalFor(id)?.name&&acceptsAnswer(capitalAnswer(id),text);}
 
 export function scoreCapitalPin(session:Session,pin:CityPosition){

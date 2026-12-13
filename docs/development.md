@@ -36,3 +36,11 @@ Do not force-push shared history. This release’s main merge and production dep
 ## Rendering
 
 Phones use Mercator with pixel ratio capped at 2; desktop retains the globe. The base map uses bundled local geometry. Optional detail tiles load only at close zoom; their failure does not decide answers. SVG thumbnails omit distant geometry, and unchanged country feature states are not sent to the GPU again. Postcard rendering is independent of the live camera. Reduced motion remains supported.
+
+## Performance maintenance — 0.7.0-alpha.1
+
+Answer aliases are compiled once per place identity in a WeakMap; changes to ID, name or alias-array identity rebuild the entry. Treat alias arrays as immutable. Only the last normalized input is retained, so typing does not create an unbounded input cache. Capital answer descriptors are stable and use separate identities, avoiding country-alias leakage.
+
+Find and typing answer-list elements are memoized against gameplay data, not elapsed time or input text. The typing place lookup is rebuilt only when geography changes. Keep these dependencies aligned when adding row content. Timer cadence, save semantics, map styling, assets and rule IDs are unchanged by this optimization.
+
+A local Node microbenchmark of 253,000 comparisons with the atlas roster and four repeated inputs measured 490 ms before and 36 ms after, with 750 matches in both runs. This measures CPU answer matching only; it is not an end-to-end phone or rendering benchmark. Large MapLibre lazy chunks remain expected. Avoid shrinking geometry or sprites merely to suppress a build warning.

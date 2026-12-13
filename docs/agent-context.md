@@ -1,30 +1,18 @@
 # Project context for the next agent
 
-Baseline recorded 10 December 2026: version **0.6.0-alpha.4**, main commit `a96e64a7370d0c51b966be389e7c4dfcbedf4b17`. Verify current git state before relying on this snapshot.
+Release **0.7.0-alpha.1**, 13 December 2026. The owner authorized merging the Capitals preview (including Flags and Philippines) to main. Verify git and deployment state before assuming the release is complete.
 
 [Production](https://pinthatshi.vercel.app) · [Repository](https://github.com/hqvi/pinthatshi) · [Roadmap](remaining-games-plan.md) · [Agent setup](agent-setup.md) · [Starter prompt](next-agent-prompt.md)
 
-## Active Capitals preview — 13 December 2026
+## Current collections and release scope
 
-Owner approved proceeding to Capitals with one documented quiz capital per place and explicit unavailable cases. `codex/learn-capitals` branches from Flags `72a7dd0`, preserving Flags without promoting main. The source/data milestone is `f2ce9fa`. Four Capitals modes now reuse shared Countries components; see [Capital sources, conventions and implementation](capitals.md). History/records are subject-isolated; Pin uses a fixed 150 km city-distance rule. Do not describe the preview as native-phone verified. The owner-reported INP popup is external-looking diagnostic instrumentation absent from project source/dependencies; exact injector and end-to-end typing performance are unconfirmed.
+Countries, Capitals, Flags and Philippine Regions/Provinces are implemented and reachable directly from Home. All reuse the shared Countries components and treatment. Capitals has Country Find, City Pin, Name and Name All; Flags has Map, Name and Match. Philippines has Find, Highlighted, Outline and All for Regions/Provinces, across All Philippines/Luzon/Visayas/Mindanao.
 
-## Active Flags review branch — 12 December 2026
+Capitals Pin uses 150 km and three attempts. Third miss reveals the city, holds the dashed feedback trace, then advances with the place retained for Review and excluded from Learned/clean Best. Rule identity is `pin-150km-3tries`; preserve old records separately. Country Find uses the round pin; City Pin uses Farflung. Do not reintroduce crosshairs.
 
-`codex/learn-flags` contains Flags gameplay (Map the Flag, Name the Flag, Match the Flag), isolated subject saves/Best, approved country/territory flag associations and Easy Somalia unification. This is a preview, not production promotion. Main remains unchanged during this review. See [Flags implementation and exceptions](flags.md). Current correction replaces generated emblem fitting with extracted owner-supplied SVG artwork, fixes collapsed Match choices and preserves user cursors/shared postcard depth. Source-map provenance and native phone/browser review remain open. Later historical baseline sections describe earlier states, not the current branch.
+See [Capitals](capitals.md), [Flags](flags.md), [Philippines](philippines-map.md) and [roster policy](game-roster.md) for source conventions, unsupported cases and limitations. Easy combines Cyprus and Somalia; Hard retains separate source shapes. Preserve subject-isolated histories and all owner-edited sprites.
 
-## Philippines preview update — 12 December 2026
-
-Owner authorized the Philippines map foundation ahead of the original sequence. Data milestone `6829041`; interactive preview `d310678`. Open `#/philippines` or Home menu → Philippines map preview. Regions/Provinces, island-group filtering, hover/tap names, focused lookup and phone layout are implemented. No subdivision gameplay or persistence was added; subject foundation and Capitals remain pending.
-
-See [Philippines map provenance and limits](philippines-map.md). The local pack has 18 regions, 82 provinces and six non-province context shapes; provider geographic envelopes are not city jurisdiction. Independent-city treatment and higher-detail silhouettes need review before games ship. New files: `src/components/PhilippinesPreview.tsx`, its scoped CSS, `src/map/philippines.ts`, `src/data/philippines/`, `scripts/import-philippines.py`, `tests/philippines.test.mjs`. MapLibre uses a promoted string render ID to preserve leading-zero PSGC identity. The preview is lazy-loaded and does not touch Countries storage.
-
-81 tests and production build passed; phone viewport and desktop checks are recorded in QA. Native device testing remains outstanding.
-
-## Shipped versus planned
-
-Learn Countries is shipped: Find Countries, Name the Highlighted Country, Name the Outline, Name All; 22 scopes; Easy countries and Hard expanded coverage. Capitals, Flags and Subdivisions are **not implemented**. The approved order is shared subject support, Capitals, Flags, Philippines subdivisions. The handoff assignment is complete; the later Philippines preview update above is implemented.
-
-The audited roster has 197 countries and 56 expanded areas. Follow [roster policy](game-roster.md), not an assumed universal country count. Israel is included in applicable modes. Easy uses combined Cyprus; Hard separates northern Cyprus. Keep common English names and applicable articles; aliases accept familiar/formal variants. Preserve attribution for detailed small-country geometry.
+The main promotion is explicitly authorized. Browser capture currently fails; native phone, final screenshot/layout, keyboard/audio and SVG provenance checks remain open. Do not turn automated test success into a claim of visual/device verification. Larger mapping chunks remain a known tradeoff. The approved roadmap describes original scope and remaining work, not permission to implement every future item.
 
 ## Architecture map
 
@@ -99,3 +87,5 @@ Cursor routing is explicitly set on each shared round root: Capitals finder mode
 Pin rule update (13 December 2026): allow three attempts within 150 km. A third miss automatically reveals the city, advances after the shared feedback hold, and records the place as skipped for Review, never learned or clean Best. Attempt counts survive postponing/resuming. Pin record keys include `pin-150km-3tries`; old 50 km records remain stored separately. Shared postcard stamps now size against their picture rather than the viewport to prevent text clipping.
 
 Home/Cursors update (13 December 2026): Home directly opens Countries, Capitals, Flags and Philippines via the existing ticket styles. Country Atlas shortcut is removed; Field Guide is in the menu. Capitals Find its Country uses the Countries round pin; only Pin the Capital uses the Farflung finder cursor. Other typing and subject cursor assignments stay mode-specific. Browser capture is currently failing; desktop/mobile visual QA is outstanding before promoting main.
+
+Worldwide Subdivisions planning (13 December 2026): [country-first plan](world-subdivisions-plan.md). Pick a country, isolate it using the shared highlighted-country behavior, then level/mode/scope. Philippines remains the first playable pack. Worldwide implementation and the next pack are not yet complete. Optimization/release changes remain uncommitted: automatic approval review could not execute commit/push because its usage limit was reached. Do not claim main or production has been updated.

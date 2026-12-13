@@ -47,3 +47,14 @@ test('auto-submit can distinguish countries that are prefixes of longer names',(
   assert.equal(countryName('CZE','Czech Republic'),'Czechia');
   assert.equal(countryName('DOM','Dominican Republic'),'Dominican Republic');
  });
+
+test('compiled aliases refresh when place metadata changes and do not leak between subjects',()=>{
+ const place={id:'custom',name:'Old name',aliases:['Legacy']};
+ assert.ok(acceptsAnswer(place,'Legacy'));assert.ok(hasLongerAnswer(place,'Old'));
+ place.name='New name';place.aliases=['Modern'];
+ assert.equal(acceptsAnswer(place,'Old name'),false);assert.equal(acceptsAnswer(place,'Legacy'),false);assert.ok(acceptsAnswer(place,'Modern'));
+ place.id='USA';assert.ok(acceptsAnswer(place,'United States'));
+ const city={id:'capital-USA',name:'Washington',aliases:['Washington DC']};
+ assert.equal(acceptsAnswer(city,'USA'),false);assert.ok(acceptsAnswer(city,'Washington DC'));
+ assert.ok(acceptsAnswer(place,'USA'));assert.equal(acceptsAnswer(city,''),false);
+});

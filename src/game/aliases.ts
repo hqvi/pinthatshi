@@ -25,14 +25,25 @@ const aliases: Record<string, readonly string[]> = {
   MDA: ['Moldova', 'Republic of Moldova'], PSE: ['Palestine', 'State of Palestine'],
   TWN: ['Taiwan', 'Republic of China'], MAC: ['Macao', 'Macau'],
 };
-const key = (text: string) => normalizeAnswer(text.replace(/&/g, ' and ')).replace(/^the /, '').replace(/ /g, '');
-const names = (place: { id: string; name: string; aliases?: readonly string[] }) => [place.name, ...(place.aliases ?? []), ...(aliases[place.id] ?? [])];
+let lastText:string|undefined,lastKey='';
+const key = (text: string) => {
+  if(text!==lastText){lastKey=normalizeAnswer(text.replace(/&/g, ' and ')).replace(/^the /, '').replace(/ /g, '');lastText=text;}
+  return lastKey;
+};
+type AnswerPlace={id:string;name:string;aliases?:readonly string[]};
+const compiled=new WeakMap<AnswerPlace,{id:string;name:string;aliases?:readonly string[];keys:string[]}>();
+function names(place:AnswerPlace){
+  const saved=compiled.get(place);
+  if(saved&&saved.id===place.id&&saved.name===place.name&&saved.aliases===place.aliases)return saved.keys;
+  const keys=[place.name,...(place.aliases??[]),...(aliases[place.id]??[])].map(key);
+  compiled.set(place,{id:place.id,name:place.name,aliases:place.aliases,keys});return keys;
+}
 export function acceptsAnswer(place: { id: string; name: string; aliases?: readonly string[] }, text: string): boolean {
   const answer = key(text);
-  return !!answer && names(place).some(name => key(name) === answer);
+  return !!answer && names(place).includes(answer);
 }
 /** Defer auto-submit when Niger, Dominica or Guinea could still be a longer name. */
 export function hasLongerAnswer(place: { id: string; name: string; aliases?: readonly string[] }, text: string): boolean {
   const answer = key(text);
-  return !!answer && names(place).some(name => key(name).startsWith(answer) && key(name) !== answer);
+  return !!answer && names(place).some(name => name.startsWith(answer) && name !== answer);
 }

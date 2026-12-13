@@ -1,6 +1,6 @@
 # Approved future games roadmap
 
-Approved by the owner on 10 December 2026. This file is the portable implementation brief; the [planning record](https://chatgpt.com/space/page_5d01a6ab6fa88191b6d7e0a4286be087) is supplementary. These are future features, not shipped capabilities. Implement only the milestone requested by the owner.
+Approved by the owner on 10 December 2026. This file is the portable implementation brief; the [planning record](https://chatgpt.com/space/page_5d01a6ab6fa88191b6d7e0a4286be087) is supplementary. Current implementation status (13 December 2026): Countries, Capitals, Flags and the Philippines pack are implemented. This document retains the approved design brief; other country subdivision packs remain future work. Native-device and visual acceptance checks remain outstanding. Implement only the milestone requested by the owner.
 
 ## Shared foundation
 
@@ -19,7 +19,7 @@ Records must distinguish subject, interaction, scope, coverage, dataset/rule ver
 
 Use one sourced standard quiz capital per country with common spelling/name aliases. Do not require all administrative seats. Document exceptional cases and resolve unsupported/disputed entries with the owner before shipping affected coverage. Use real city coordinates, never country centroids. Easy/Hard controls coverage, not distance tolerance.
 
-Pinning reveals distance after the tap; misses allow retry and break clean eligibility/streak. Success reveals the true location. Hints and Skip follow shared round behavior. Keep the fixed 150 km rule in the record identity. Test geodesic distance, date-line wrapping, latitude and touch behavior; do not leak the city position before answering.
+Pinning reveals distance after the tap; misses allow retry and break clean eligibility/streak. Success reveals the true location. The third miss automatically reveals the city and advances after feedback, retaining it for Review without clean credit. Hints and Skip follow shared round behavior. Keep the fixed 150 km rule in the record identity. Test geodesic distance, date-line wrapping, latitude and touch behavior; do not leak the city position before answering.
 
 ## Flags
 
@@ -36,6 +36,8 @@ For shared flag designs, Map/Name accepts any matching unfinished place in the s
 Use accurate, proportion-preserving flag assets, with licenses and versioned place/design associations. Flags should remain full-detail images, not pixelated cursor art. Audit disputed or unsupported associations and obtain owner decisions before shipping affected cases.
 
 ## Subdivisions: Philippines first
+
+See the [worldwide country-first implementation plan](world-subdivisions-plan.md) for pack contracts, isolation requirements, milestones and compatibility.
 
 Flow: **Choose country (map/search) -> subdivision level -> game mode -> scope -> play**. Choosing a country focuses that country and hides every other country. Offer Regions or Provinces before choosing the mode.
 
