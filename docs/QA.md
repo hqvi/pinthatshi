@@ -134,3 +134,9 @@ Every shared gameplay mode has a live top-bar covered/total line and found/skipp
 ## Shared answer-row layout — 13 December 2026
 
 Shared AnswerEntry now lays out markers, a name block and a compact status independently. Capital is a separate Yellowtail line; rows wrap at word boundaries with no stretched gaps or letter splitting. Adaptive columns reserve at least 190px per entry, collapsing to one column in narrow sidebars. Retry is an accessible looping-arrow icon. Centre reticle markup/CSS and all crosshair cursor fallbacks were removed; a source search found none remaining. Shared Find/typing usage covers all four subjects. Existing gameplay tests pass; browser/native-device layout checks remain unverified.
+
+## Capital pin feedback and cursor routing — 13 December 2026
+
+Successful city pins hold their tap/city markers and dashed connector for 1400 ms. The clock stops during this forced reading delay, and the final postcard waits for it. The line uses the shortest wrapped longitude path. It reveals the actual city only after a successful answer, preserving the rule against leaking unresolved targets. Restart/Finish clear the transient line. No centre crosshair is restored.
+
+Shared Find/typing roots now set their own cursor variant rather than inheriting the outer route default. Capitals country/city finder modes and their selector cards use the Farflung highlight cursor. Countries/Philippines Find retain the owner's round pin; Highlighted/Outline/All use their corresponding cursors; Flags retain the custom flag cursor. Tests cover this mapping and wrapped trace geometry. Automated checks passed; browser/phone visual verification remains pending.

@@ -1,3 +1,4 @@
+import {pinResultLine} from '../game/map-feedback';
 import {resolvedCapitalPoints} from '../game/capitals';
 import { applyPlaceState } from '../map/feature-state';
 import { territoryOwner } from '../map/territory-owner';
@@ -33,7 +34,7 @@ import pinCursor from '../assets/controls/pinthatshi-pin-48.png';
 import { pickSmallPlace } from '../map/selection';
 
 export type Selection = { place: Place; focus: boolean; revision: number } | null;
-type Props = { focusId?: string; reliefIds?: readonly string[]; interaction?: 'pin' | 'typing'; background?: boolean; highlightedId?: string; area: Area; expanded: boolean; selection: Selection; onSelect: (place: Place | null, keyboard?: boolean, pin?: [number, number]) => void; easySelection?: boolean; mode?: 'explore' | 'quiz'; answered?: readonly string[]; assisted?: readonly string[]; wrong?: Session['lastWrong']; targetId?: string; complete?: boolean; capture?: boolean; hintId?: string; fitRequest?: number; onReady?: (ready: boolean) => void; onSnapshot?: (image: string | null) => void };
+type Props = { pinFeedback?:{from:[number,number];to:[number,number]}; focusId?: string; reliefIds?: readonly string[]; interaction?: 'pin' | 'typing'; background?: boolean; highlightedId?: string; area: Area; expanded: boolean; selection: Selection; onSelect: (place: Place | null, keyboard?: boolean, pin?: [number, number]) => void; easySelection?: boolean; mode?: 'explore' | 'quiz'; answered?: readonly string[]; assisted?: readonly string[]; wrong?: Session['lastWrong']; targetId?: string; complete?: boolean; capture?: boolean; hintId?: string; fitRequest?: number; onReady?: (ready: boolean) => void; onSnapshot?: (image: string | null) => void };
 const noAnswers: readonly string[] = [];
 function fitHighlight(map:LibreMap,feature:Geography['features'][number],animated:boolean) {
   const [w,s,e,n]=shapeMetrics(feature).bounds,cx=(w+e)/2,cy=(s+n)/2;
@@ -94,7 +95,7 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
   map.fitBounds([[west, Math.max(-85, south)], [east, Math.min(85, north)]], { padding: small ? 32 : 45, maxZoom: 6, duration: animate ? duration() : 0 });
 }
 
-export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
+export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, focusId, reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
   const preferredView = useAtlasView();
   const view = area.subject==='philippines' ? 'map' : preferredView;
   const renderCount = useRef(0); renderCount.current++;
@@ -316,6 +317,14 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ focusId, relief
 
   useEffect(() => { latest.current.onReady?.(phase === 'ready'); if (phase === 'error' && complete) latest.current.onSnapshot?.(null); }, [phase, complete]);
   useEffect(() => { if (fitRequest && phase === 'ready' && mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }, [fitRequest, phase, area, expanded]);
+
+  useEffect(()=>{
+    const map=mapRef.current;if(phase!=='ready'||!map)return;
+    const data={type:'FeatureCollection' as const,features:pinFeedback?[{type:'Feature' as const,geometry:{type:'LineString' as const,coordinates:pinResultLine(pinFeedback.from,pinFeedback.to)},properties:{}}]:[]};
+    const source=map.getSource('capital-pin-result') as GeoJSONSource|undefined;if(source)source.setData(data);else if(pinFeedback){map.addSource('capital-pin-result',{type:'geojson',data});map.addLayer({id:'capital-pin-result',type:'line',source:'capital-pin-result',paint:{'line-color':'#2b2118','line-width':2,'line-dasharray':[2,2]}});}
+    const tap={type:'FeatureCollection' as const,features:pinFeedback?[{type:'Feature' as const,geometry:{type:'Point' as const,coordinates:pinFeedback.from},properties:{}}]:[]};
+    const pointSource=map.getSource('capital-pin-tap') as GeoJSONSource|undefined;if(pointSource)pointSource.setData(tap);else if(pinFeedback){map.addSource('capital-pin-tap',{type:'geojson',data:tap});map.addLayer({id:'capital-pin-tap',type:'circle',source:'capital-pin-tap',paint:{'circle-radius':4,'circle-color':'#cba762','circle-stroke-color':'#fff3d5','circle-stroke-width':2}});}
+  },[phase,pinFeedback]);
 
   useEffect(()=>{
     const map=mapRef.current,data=dataRef.current;if(area.subject!=='capitals'||phase!=='ready'||!map||!data)return;

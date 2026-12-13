@@ -93,3 +93,5 @@ Owner also requested Somaliland included in Somalia for Easy. The Easy geometry 
 Shared progress now displays covered/total plus found/skipped counts in the top bar across Countries, Flags, Philippines and Capitals. Failed flag loads can be retried; they cannot disable Skip or Finish. Completion opens the postcard without waiting for map-image preparation.
 
 Answer rows now share AnswerEntry: name first, capital below in Yellowtail, compact accessible loop-arrow for retries, and normal word wrapping. The owner explicitly prohibits centre crosshairs/reticles and crosshair cursor fallbacks for current and future modes.
+
+Cursor routing is explicitly set on each shared round root: Capitals finder modes use the Farflung cursor, Flags use the custom flag, and typing modes use Highlighted/Outline/All assets. Successful capital pins hold a dashed tap-to-city trace for 1.4 seconds without charging that viewing delay to elapsed time. Unresolved cities remain hidden.

@@ -1,3 +1,4 @@
+import {gameCursor,CAPITAL_RESULT_HOLD_MS} from '../game/map-feedback';
 import {AnswerEntry} from './AnswerEntry';
 import {ScopeProgress} from './ScopeProgress';
 import {scopeProgress} from '../game/scope-progress';
@@ -45,6 +46,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
   const [visible, setVisible] = useState(!document.hidden);
   const [hideClock, setHideClock] = useState(false);
   const [feedback, setFeedback] = useState('');
+  const [pinFeedback,setPinFeedback]=useState<{from:[number,number];to:[number,number]}|undefined>();
   const [selection, setSelection] = useState<Selection>(null);
   const [wrongChoices,setWrongChoices]=useState<string[]>([]);
   useEffect(()=>{setWrongChoices([]);},[session?.answers.length,session?.order[session?.answers.length??0]]);
@@ -80,8 +82,8 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     return () => { active = false; };
   }, [area, expanded, attempt]);
 
-  useEffect(()=>{if(session?.status==='playing'&&scopeProgress(session.order,session.answers.map(a=>a.id),session.postponed).finished)setSession(current=>current?finish(current):current);},[session?.order,session?.answers,session?.postponed]);
-  const activeClock = !!session && session.status === 'playing' && ready && !paused && !externallyPaused && visible;
+  useEffect(()=>{if(!transitioning&&session?.status==='playing'&&scopeProgress(session.order,session.answers.map(a=>a.id),session.postponed).finished)setSession(current=>current?finish(current):current);},[session?.order,session?.answers,session?.postponed,transitioning]);
+  const activeClock = !!session && session.status === 'playing' && ready && (!pinCapital||!transitioning) && !paused && !externallyPaused && visible;
   useEffect(() => {
     running.current = activeClock; lastTick.current = performance.now();
     if (!activeClock) return;
@@ -116,8 +118,8 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
   useEffect(() => {
     if (!session || !transitioning) return;
     const last = session.answers.at(-1);
-    const delay = last && !last.mistakes && !last.hinted && !last.skipped ? 90 : 260;
-    const timer = window.setTimeout(() => { setDisplayTarget(null); inputLocked.current = false; setTransitioning(false); }, delay);
+    const delay = pinCapital?CAPITAL_RESULT_HOLD_MS:last && !last.mistakes && !last.hinted && !last.skipped ? 90 : 260;
+    const timer = window.setTimeout(() => { setDisplayTarget(null);setPinFeedback(undefined); inputLocked.current = false; setTransitioning(false); }, delay);
     return () => clearTimeout(timer);
   }, [session?.answers, transitioning]);
   function change(action: (round: Session) => Session) {
@@ -130,7 +132,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
       const id=targetId(session),city=capitalFor(id);if(!pin||!city?.coordinates){setFeedback('Tap the map to pin the city.');return;}
       const scored=scoreCapitalPin(session,pin);if(!scored)return;const {distance,correct}=scored;
       animateCard.current=!keyboard;playSound(correct?'correct':'wrong',session.answers.length);setMilestone(0);
-      if(correct){inputLocked.current=true;setDisplayTarget(id);setTransitioning(true);setSelection(null);change(round=>scoreCapitalPin(round,pin)!.round);setFeedback(`${city.name} — ${distance.toFixed(1)} km away. Correct!`);}
+      if(correct){setPinFeedback({from:pin,to:city.coordinates as [number,number]});inputLocked.current=true;setDisplayTarget(id);setTransitioning(true);setSelection(null);change(round=>scoreCapitalPin(round,pin)!.round);setFeedback(`${city.name} — ${distance.toFixed(1)} km away. Correct!`);}
       else{change(round=>scoreCapitalPin(round,pin)!.round);setFeedback(`${distance.toFixed(1)} km from the capital. Try within 50 km.`);}
       return;
     }
@@ -163,7 +165,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     setFeedback('Saved for later. This place stays in review.');playSound('click');
   }
   function finishRound() {
-    setShowCard(true);change(finish);setSelection(null);setMilestone(0);setPaused(false);setDisplayTarget(null);setTransitioning(false);inputLocked.current=false;
+    setPinFeedback(undefined);setShowCard(true);change(finish);setSelection(null);setMilestone(0);setPaused(false);setDisplayTarget(null);setTransitioning(false);inputLocked.current=false;
   }
   async function exportResult() {
     if (!data || !session || !stats || exporting) return;
@@ -180,7 +182,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     inputLocked.current = false; setDisplayTarget(null); setTransitioning(false);
     setSession({...createSession(ids, area.id, expanded, crypto.randomUUID(), review),learnedEpoch:readProgress(storage).learnedEpoch??0});
     playSound('entry');
-    setMilestone(0); setSnapshot(undefined); setPreparingCard(false); setShowCard(false); setSelection(null); setPaused(false); setFitRequest(n => n + 1);
+    setPinFeedback(undefined);setMilestone(0); setSnapshot(undefined); setPreparingCard(false); setShowCard(false); setSelection(null); setPaused(false); setFitRequest(n => n + 1);
     setFeedback(review ? 'Review the places that needed another look.' : '');
     animateCard.current = false;
     prompt.current?.focus({ preventScroll: true });
@@ -194,12 +196,12 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     return () => document.removeEventListener('keydown', key);
   });
   useEffect(() => {
-    if (session?.status !== 'complete') return;
+    if (session?.status !== 'complete'||transitioning) return;
     setShowCard(true);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timer = window.setTimeout(() => setPreparingCard(true), animateCard.current && !reduced ? 650 : 0);
     return () => clearTimeout(timer);
-  }, [session?.status]);
+  }, [session?.status,transitioning]);
   useEffect(() => {
     if (!preparingCard || !data || session?.status !== 'complete') return;
     let active=true;
@@ -207,18 +209,18 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     return ()=>{active=false;};
   },[preparingCard,data,session?.status,area,expanded]);
   useEffect(() => {
-    if (session?.status !== 'complete' || snapshot === undefined) return;
+    if (session?.status !== 'complete' || snapshot === undefined || transitioning) return;
     setPreparingCard(false); setShowCard(true);
-  }, [session?.status, snapshot]);
+  }, [session?.status, snapshot,transitioning]);
   if (!session || !data || !stats) return <section className="quiz-loading"><h1 ref={prompt} tabIndex={-1}>{title}</h1><p role="status">{failed ? 'The place list could not be loaded.' : 'Preparing your map…'}</p>{failed ? <button onClick={() => setAttempt(n => n + 1)}>Try again</button> : null}<button className="text-action" onClick={onExit}>Choose another area</button></section>;
   const complete = session.status === 'complete';
   const nextArea = scopeList[(scopeList.findIndex(a => a.id === area.id) + 1) % scopeList.length];
   const disabled = !ready || paused || externallyPaused || transitioning || !visible;
-  return <section className="quiz-layout" aria-label={`${title} round`} data-round-state={session.status}>
+  return <section data-cursor-variant={gameCursor(area.subject,'find')} className="quiz-layout" aria-label={`${title} round`} data-round-state={session.status}>
     <div className="quiz-map map-stage">
       <button className="atlas-menu-trigger" aria-label="Open menu" onClick={onMenu}>☰</button>
       <div className="live-quiz-map" inert={showCard || preparingCard || paused || !visible} aria-hidden={showCard || preparingCard || paused || !visible ? true : undefined}>
-        <InteractiveAtlas area={area} expanded={expanded} easySelection={easySelection} mode="quiz" selection={selection} interaction={matching?'typing':'pin'} onSelect={matching?()=>{}:selectCountry} answered={answered} reliefIds={reliefIds} assisted={assisted} wrong={session.lastWrong} targetId={!complete ? target?.id : undefined} complete={complete} capture={false} hintId={session.hintStage === 2 && !complete ? target?.id : undefined} fitRequest={fitRequest} onReady={setReady} />
+        <InteractiveAtlas pinFeedback={pinFeedback} area={area} expanded={expanded} easySelection={easySelection} mode="quiz" selection={selection} interaction={matching?'typing':'pin'} onSelect={matching?()=>{}:selectCountry} answered={answered} reliefIds={reliefIds} assisted={assisted} wrong={session.lastWrong} targetId={!complete ? target?.id : undefined} complete={complete} capture={false} hintId={session.hintStage === 2 && !complete ? target?.id : undefined} fitRequest={fitRequest} onReady={setReady} />
 
       </div>
       {!paused && !showCard ? <StreakBanner count={milestone} animated={animateCard.current} /> : null}
