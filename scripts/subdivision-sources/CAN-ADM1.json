@@ -1,0 +1,175 @@
+{
+  "country": "CAN",
+  "name": "Canada",
+  "level": "provinces-territories",
+  "version": "can-adm1-2023-v1",
+  "sourceLevel": "ADM1",
+  "boundaryID": "CAN-ADM1-82249235",
+  "license": "Open Government Canada 2.0",
+  "licenseDetailURL": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "sourceRef": "8ce2700661a28ee944350e2b329bbabb58d2ff83",
+  "geometryURL": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/CAN/ADM1/geoBoundaries-CAN-ADM1_simplified.geojson",
+  "metadataURL": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/CAN/ADM1/geoBoundaries-CAN-ADM1-metaData.json",
+  "geometrySHA256": "0c9e4fc56c8b9ce958960ffabd1556fbe7c3ec0deeea346a2b5b7dff05e35449",
+  "metadataSHA256": "07b01bbea81f1ffe7322442923a2346ff0172cfb8e937af97591519056803521",
+  "simplifyDegrees": 0.01,
+  "coordinateDecimals": 9,
+  "attribution": "Adapted from Statistics Canada, Province/Territory Boundary File, geoBoundaries 2023 reference. This does not constitute an endorsement by Statistics Canada of this product.",
+  "unitReferenceURL": "https://our-languages.canada.ca/en/writing-tips-plus/abbreviations-canadian-provinces-and-territories",
+  "exceptions": [
+    "Upstream Quebec shapeISO CA-QB is retained as sourceISO but corrected to the reviewed stable ID CA-QC.",
+    "Source metadata reports 2023 but links to a 2016 boundary product; this is a pinned teaching snapshot, not a current legal boundary authority.",
+    "Only the whole-country scope is enabled. No centroid-derived regional groupings.",
+    "Optional detail tiles are disabled for this pack to prevent foreign geometry leakage."
+  ],
+  "units": [
+    {
+      "id": "CA-NL",
+      "sourceId": "82249235B96958463903898",
+      "sourceName": "Newfoundland and Labrador",
+      "sourceISO": "CA-NL",
+      "name": "Newfoundland and Labrador",
+      "aliases": [
+        "NL",
+        "Newfoundland & Labrador"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-PE",
+      "sourceId": "82249235B3191732862561",
+      "sourceName": "Prince Edward Island",
+      "sourceISO": "CA-PE",
+      "name": "Prince Edward Island",
+      "aliases": [
+        "PE",
+        "PEI"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-NS",
+      "sourceId": "82249235B69645938038492",
+      "sourceName": "Nova Scotia",
+      "sourceISO": "CA-NS",
+      "name": "Nova Scotia",
+      "aliases": [
+        "NS"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-NB",
+      "sourceId": "82249235B4167839012994",
+      "sourceName": "New Brunswick",
+      "sourceISO": "CA-NB",
+      "name": "New Brunswick",
+      "aliases": [
+        "NB"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-QC",
+      "sourceId": "82249235B52639524229375",
+      "sourceName": "Quebec",
+      "sourceISO": "CA-QB",
+      "name": "Quebec",
+      "aliases": [
+        "QC",
+        "QuÃƒÆ’Ã‚Â©bec"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-ON",
+      "sourceId": "82249235B66370767641120",
+      "sourceName": "Ontario",
+      "sourceISO": "CA-ON",
+      "name": "Ontario",
+      "aliases": [
+        "ON"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-MB",
+      "sourceId": "82249235B50381585000441",
+      "sourceName": "Manitoba",
+      "sourceISO": "CA-MB",
+      "name": "Manitoba",
+      "aliases": [
+        "MB"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-SK",
+      "sourceId": "82249235B71336988791422",
+      "sourceName": "Saskatchewan",
+      "sourceISO": "CA-SK",
+      "name": "Saskatchewan",
+      "aliases": [
+        "SK"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-AB",
+      "sourceId": "82249235B5553315981608",
+      "sourceName": "Alberta",
+      "sourceISO": "CA-AB",
+      "name": "Alberta",
+      "aliases": [
+        "AB"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-BC",
+      "sourceId": "82249235B24619009834807",
+      "sourceName": "British Columbia",
+      "sourceISO": "CA-BC",
+      "name": "British Columbia",
+      "aliases": [
+        "BC"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "CA-YT",
+      "sourceId": "82249235B9619254975586",
+      "sourceName": "Yukon",
+      "sourceISO": "CA-YT",
+      "name": "Yukon",
+      "aliases": [
+        "YT",
+        "Yukon Territory"
+      ],
+      "kind": "territory"
+    },
+    {
+      "id": "CA-NT",
+      "sourceId": "82249235B82395866892480",
+      "sourceName": "Northwest Territories",
+      "sourceISO": "CA-NT",
+      "name": "Northwest Territories",
+      "aliases": [
+        "NT",
+        "NWT"
+      ],
+      "kind": "territory"
+    },
+    {
+      "id": "CA-NU",
+      "sourceId": "82249235B23927232378620",
+      "sourceName": "Nunavut",
+      "sourceISO": "CA-NU",
+      "name": "Nunavut",
+      "aliases": [
+        "NU"
+      ],
+      "kind": "territory"
+    }
+  ]
+}

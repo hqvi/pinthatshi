@@ -89,3 +89,8 @@ Owner advanced all Flags milestones and requested a branch preview first. Implem
 The owner advanced Capitals after approving the Flags review. Work remains on `codex/learn-capitals`, based on the Flags branch; main stays unchanged. The owner approved explicit capital exceptions and no invented capital for unsupported places. Four modes and sourced city data now have a branch implementation. See [Capitals](capitals.md) for actual coverage and remaining device checks.
 
 Pin rule update (13 December 2026): allow three attempts within 150 km. A third miss automatically reveals the city, advances after the shared feedback hold, and records the place as skipped for Review, never learned or clean Best. Attempt counts survive postponing/resuming. Pin record keys include `pin-150km-3tries`; old 50 km records remain stored separately. Shared postcard stamps now size against their picture rather than the viewport to prevent text clipping.
+
+
+## Worldwide Subdivisions development — 13 December 2026
+
+On `codex/world-subdivisions`, the country-first picker and isolation are implemented. Philippines retains its legacy routes and storage. Canada is the next reviewed vertical slice: Provinces and Territories (13 targets), all four shared modes, All Canada scope, local lazy geography and isolated histories. The [source/import contract](subdivision-data.md) records pinned checksums, licences, canonical IDs and geometry checks; other countries stay explicitly unavailable. This branch work is separate from production release `ceb7800`. Continue pack-by-pack rather than claiming worldwide coverage.

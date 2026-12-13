@@ -36,6 +36,7 @@ export async function resultImage(result: Result): Promise<Blob> {
   ink.save();ink.translate(330,645);ink.rotate(-.23);const stamp=score===result.total&&!result.reviewCount&&!result.hints?'PERFECT':result.found.length<result.total?'FINISHED':'COMPLETE';ink.font='bold 62px Oswald';const width=ink.measureText(stamp).width+28;ink.strokeStyle=stamp==='PERFECT'?'#2b2118':'#b8322b';ink.fillStyle=stamp==='PERFECT'?'#f2c14e':'#f4e9cd88';ink.fillRect(-10,-65,width,86);ink.lineWidth=3;ink.strokeRect(-10,-65,width,86);ink.lineWidth=1;ink.strokeRect(-4,-59,width-12,74);ink.fillStyle=ink.strokeStyle;ink.fillText(stamp,4,0);ink.restore();
   if(result.geography.features.some(f=>f.properties.id==='PMD'&&f.properties.flagDesign)&&result.found.includes('PMD')){ink.fillStyle='#2b2118';ink.font='14px VT323';ink.fillText('Madeira flag: Brian Boru / Nuno Tavares · CC BY-SA 1.0 · commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg',132,749,930);}
   if(result.area.subject==='capitals'){ink.fillStyle='#2b2118';ink.font='14px VT323';ink.fillText('City data adapted from Natural Earth / GeoNames · CC BY 4.0 · geonames.org',132,749,930);}
+  if(result.area.subdivision){ink.fillStyle='#2b2118';ink.font='14px VT323';ink.fillText(result.area.subdivision.attribution,132,749,930);}
   return await new Promise<Blob>((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Image export failed')),'image/png'));
 }
 

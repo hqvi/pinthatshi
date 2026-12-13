@@ -44,3 +44,7 @@ Answer aliases are compiled once per place identity in a WeakMap; changes to ID,
 Find and typing answer-list elements are memoized against gameplay data, not elapsed time or input text. The typing place lookup is rebuilt only when geography changes. Keep these dependencies aligned when adding row content. Timer cadence, save semantics, map styling, assets and rule IDs are unchanged by this optimization.
 
 A local Node microbenchmark of 253,000 comparisons with the atlas roster and four repeated inputs measured 490 ms before and 36 ms after, with 750 matches in both runs. This measures CPU answer matching only; it is not an end-to-end phone or rendering benchmark. Large MapLibre lazy chunks remain expected. Avoid shrinking geometry or sprites merely to suppress a build warning.
+
+## Reviewed new country packs
+
+Use the [subdivision source/import contract](subdivision-data.md). The registry enables only reviewed packs; the world chooser is not a coverage claim. Shapely is an offline import tool installed in ignored local files, with no added npm/runtime dependency. Preserve PH storage and use versioned per-country prefixes for new packs. Imported geometry remains lazy; document actual file-size and first-load limits instead of calling source coverage worldwide completion.

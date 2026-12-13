@@ -23,3 +23,5 @@ Postcard paper, stamp and celebration sound excerpts: Farflung (https://farflung
 Some of the pixel sprites were created by hqvi (https://github.com/hqvi).
 
 Flags: Hampus Nilsson and country-flags contributors, provider-declared public domain. Azores: Tonyjeff/Xrmap, public domain. Madeira: Brian Boru / Nuno Tavares, CC BY-SA 1.0, https://creativecommons.org/licenses/by-sa/1.0/ ; original SVG unchanged, flag-fill adaptations under the same license. Sources and full notices: /licenses/flags.md .
+
+Canada subdivisions: Adapted from Statistics Canada, Province/Territory Boundary File, geoBoundaries 2023 reference. This does not constitute an endorsement by Statistics Canada of this product. Statistics Canada Open Licence; geoBoundaries gbOpen. See /licenses/subdivisions-canada.md.

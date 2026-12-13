@@ -77,4 +77,4 @@ Version **0.7.0-alpha.1** brings Flags, Capitals, direct Home game selection and
 
 ## Worldwide Subdivisions development
 
-The `codex/world-subdivisions` branch adds `#/subdivisions`: choose a country by map or search, then choose a reviewed pack's level, mode and scope. Philippines remains the only playable pack in this milestone; other selections show an isolated country and “Not available yet.” Existing `#/philippines` links and saves are preserved. See the [implementation and coverage plan](docs/world-subdivisions-plan.md).
+The `codex/world-subdivisions` branch adds `#/subdivisions`: choose a country by map or search, then choose a reviewed pack's level, mode and scope. Philippines and Canada are playable on this branch; Canada adds all 13 provinces and territories in the four shared modes. Other selections show an isolated country and “Not available yet.” Existing `#/philippines` links and saves are preserved. See the [implementation and coverage plan](docs/world-subdivisions-plan.md) and [reviewed import pipeline](docs/subdivision-data.md).

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { world, type Area } from '../data/areas';
-import { subdivisionPack } from '../data/subdivision-packs';
+import { subdivisionPack, subdivisionPacks } from '../data/subdivision-packs';
 import { acceptsAnswer } from '../game/aliases';
 import { loadGeography, normalizeAnswer, type Geography, type Place } from '../map/geography';
 import { shapeMetrics } from '../map/geometry';
@@ -8,8 +8,9 @@ import { AtlasMap } from './AtlasMap';
 import { SoundButton } from './SoundButton';
 
 const InteractiveAtlas = lazy(() => import('./InteractiveAtlas').then(module => ({ default: module.InteractiveAtlas })));
-const PhilippinesLearning = lazy(() => import('./PhilippinesLearning').then(module => ({ default: module.PhilippinesLearning })));
+const PhilippinesLearning = lazy(() => import('./PhilippinesLearning').then(module => ({ default: module.SubdivisionPackLearning })));
 const readCountry = () => new URLSearchParams(window.location.hash.split('?')[1]).get('country') ?? '';
+const availableNames = new Intl.ListFormat('en', { type: 'conjunction' }).format(Object.values(subdivisionPacks).map(pack => pack.name));
 
 export function SubdivisionsLearning({ onBack, onMenu, externallyPaused }: { onBack: () => void; onMenu: () => void; externallyPaused: boolean }) {
   const [country, setCountry] = useState(readCountry);
@@ -41,8 +42,9 @@ export function SubdivisionsLearning({ onBack, onMenu, externallyPaused }: { onB
   const changeCountry = () => { window.location.hash = '/subdivisions'; };
   const query = normalizeAnswer(search);
   const matches = countries.filter(({ properties: place }) => !query || normalizeAnswer(place.name).includes(query) || acceptsAnswer(place, search));
-  if (selected && subdivisionPack(country)?.adapter === 'philippines') return <Suspense fallback={<p className="quiz-loading">Opening the Philippines…</p>}>
-    <PhilippinesLearning routePath="/subdivisions?country=PHL&" onChangeCountry={changeCountry} onBack={onBack} onMenu={onMenu} externallyPaused={externallyPaused} />
+  const pack=subdivisionPack(country);
+  if (selected && pack) return <Suspense fallback={<p className="quiz-loading">Opening the country pack…</p>}>
+    <PhilippinesLearning key={country} pack={pack} routePath={`/subdivisions?country=${country}&`} onChangeCountry={changeCountry} onBack={onBack} onMenu={onMenu} externallyPaused={externallyPaused} />
   </Suspense>;
   return <section className="area-layout variant-layout subdivisions-picker" aria-labelledby="subdivisions-title">
     <div className="map-stage"><Suspense fallback={<AtlasMap area={area} geography={selected ? { type: 'FeatureCollection', features: [selected] } : data} />}>
@@ -52,7 +54,7 @@ export function SubdivisionsLearning({ onBack, onMenu, externallyPaused }: { onB
       <div className="panel-nav"><button className="back-button" onClick={selected ? changeCountry : onBack}>‹ {selected ? 'Change country' : 'Home'}</button><button className="home-control" aria-label="Home" onClick={onBack}>⌂</button><SoundButton /></div>
       <div className="area-scroll">
         <div className="panel-intro"><h1 id="subdivisions-title" tabIndex={-1}>{selected ? selected.properties.name : 'Learn Subdivisions'}</h1>
-          <p>{selected ? 'Not available yet. This country has no reviewed subdivision pack.' : 'Choose a country on the map or search below. Philippines is playable; other packs are not available yet.'}</p>
+          <p>{selected ? 'Not available yet. This country has no reviewed subdivision pack.' : `Choose a country on the map or search below. ${availableNames} are playable; other packs are not available yet.`}</p>
           {country && !selected && data ? <p role="status">That country is unavailable in this atlas. Choose another country.</p> : null}
           {failed ? <p role="status">The country list could not load. <button className="text-action" onClick={() => setAttempt(value => value + 1)}>Try again</button></p> : !data ? <p role="status">Unfolding the world…</p> : null}
           {!selected ? <form className="subdivision-search" onSubmit={event => { event.preventDefault(); if (matches.length === 1) choose(matches[0].properties); }}>
@@ -62,7 +64,7 @@ export function SubdivisionsLearning({ onBack, onMenu, externallyPaused }: { onB
         </div>
         {!selected && data ? <div className="variant-choices" aria-label="Countries and pack availability">
           {matches.length === 0 ? <p role="status">No matching countries.</p> : matches.map(({ properties: place }) => <button className="variant-choice" key={place.id} onClick={() => choose(place)}>
-            <span><strong>{place.name}</strong><small>{subdivisionPack(place.id) ? 'Playable · Regions and Provinces' : 'Not available yet'}</small></span>
+            <span><strong>{place.name}</strong><small>{subdivisionPack(place.id) ? `Playable · ${subdivisionPack(place.id)!.levels.map(level=>level.name).join(' / ')}` : 'Not available yet'}</small></span>
           </button>)}
         </div> : null}
       </div>

@@ -22,3 +22,6 @@ Flag artwork: [Hampus Nilsson and contributors / country-flags](https://github.c
 ## Capitals data
 
 City names and coordinates: Natural Earth populated places (public domain), supplemented by [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The quiz selects one capital/seat per supported place, adds English aliases and documents exceptions. See [Capital conventions and sources](docs/capitals.md); pinned source revisions/checksums and city source IDs are retained in `src/data/capitals/`.
+
+
+Canada subdivisions: adapted from Statistics Canada, Province/Territory Boundary File, geoBoundaries 2023 reference. This does not constitute an endorsement by Statistics Canada of this product. See the [source audit](docs/subdivision-data.md) and [licence notice](public/licenses/subdivisions-canada.md).
