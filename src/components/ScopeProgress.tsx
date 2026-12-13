@@ -1,0 +1,2 @@
+import {scopeProgress} from '../game/scope-progress';
+export function ScopeProgress({order,found,skipped=[]}:{order:readonly string[];found:readonly string[];skipped?:readonly string[]}){const p=scopeProgress(order,found,skipped);return <div className="scope-progress" aria-label="Scope progress"><span>{p.covered} / {p.total}</span><progress value={p.covered} max={p.total||1} aria-label="Places answered or skipped"/><small>{p.found} found{p.skipped?` · ${p.skipped} skipped`:''}</small></div>;}

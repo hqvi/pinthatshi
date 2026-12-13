@@ -44,7 +44,7 @@ React / TypeScript / Vite, MapLibre and d3-geo; local browser persistence. No ac
 
 ## Current round behavior
 
-Correct typing submits automatically. Desktop Enter and phone Lock in provide manual submission. Unknown, duplicate and out-of-scope entries are forgiving. Sequential typing holds correct feedback about 700 ms; Name All progresses immediately. Skip returns later, resets the streak and stays flagged even after a later correct answer. Last unresolved prompt cannot Skip. Name All uses Finish. Early Finish sends unfinished places to review and cannot earn Best.
+Correct typing submits automatically. Desktop Enter and phone Lock in provide manual submission. Unknown, duplicate and out-of-scope entries are forgiving. Sequential typing holds correct feedback about 700 ms; Name All progresses immediately. Skip resets the streak and remains flagged for review. As of 13 December 2026, the owner requested a postcard after a full pass even with skips: shared gameplay finishes once every place has been answered or skipped. The last unresolved place can be skipped to finish. Name All uses Finish. Early Finish sends unfinished places to review and cannot earn Best.
 
 Restart / Start again / Play again immediately clears Learned across the **current country atlas**, preserves Best records and other saved rounds, and has no warning dialog. Review does not clear Learned. Philippines now has separate Learned history and records; future subjects must keep their own storage too.
 
@@ -89,3 +89,5 @@ Medium-detail boundaries include neutral independent-city masks, optional clippe
 The owner requested complete Flags on `codex/learn-flags`, before production approval. `#/flags` offers Map, Name and Match using shared Countries engines, setup controls, map, phone CSS and postcards. Full-detail assets and approved convention exceptions are described in [Flags](flags.md). Flags Learned/records are isolated. Do not merge or promote this branch until the owner reviews it.
 
 Owner also requested Somaliland included in Somalia for Easy. The Easy geometry is now unified; Hard remains separate. Only affected Easy Country record/resume identities gain `somalia-unified-v1`; earlier values remain stored and other scopes/subjects are unchanged. See [roster](game-roster.md).
+
+Shared progress now displays covered/total plus found/skipped counts in the top bar across Countries, Flags, Philippines and Capitals. Failed flag loads can be retried; they cannot disable Skip or Finish. Completion opens the postcard without waiting for map-image preparation.
