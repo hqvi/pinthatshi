@@ -12,7 +12,7 @@ Capitals Pin uses 150 km and three attempts. Third miss reveals the city, holds 
 
 See [Capitals](capitals.md), [Flags](flags.md), [Philippines](philippines-map.md) and [roster policy](game-roster.md) for source conventions, unsupported cases and limitations. Easy combines Cyprus and Somalia; Hard retains separate source shapes. Preserve subject-isolated histories and all owner-edited sprites.
 
-The main promotion is explicitly authorized. Browser capture currently fails; native phone, final screenshot/layout, keyboard/audio and SVG provenance checks remain open. Do not turn automated test success into a claim of visual/device verification. Larger mapping chunks remain a known tradeoff. The approved roadmap describes original scope and remaining work, not permission to implement every future item.
+Release commit `ceb7800` is on main; GitHub CI passed and Vercel production is READY. The current in-app browser works after running Vite outside the restricted sandbox; native phone, final screenshot/layout, keyboard/audio and SVG provenance checks remain open. Do not turn automated test success into a claim of visual/device verification. Larger mapping chunks remain a known tradeoff. The approved roadmap describes original scope and remaining work, not permission to implement every future item.
 
 ## Architecture map
 
@@ -70,7 +70,7 @@ Owner directive, 12 December 2026: Learn Countries was polished specifically to 
 
 `#/philippines`: Regions/Provinces → four existing modes → All/Luzon/Visayas/Mindanao → play. `PhilippinesLearning` adapts the versioned local geography into the Countries components; no parallel renderer or theme. Country keys remain unchanged; PH storage is isolated by dataset prefix, with separate mode/level/scope Best and resume slots. Regions and Provinces share only PH Learned history. See [data and architecture](philippines-map.md).
 
-Medium-detail boundaries include neutral independent-city masks, optional clipped OpenFreeMap detail, cached lazy level loads and subdivision-scale camera framing. Preserve the existing Countries behavior when extending these shared components. Future country packs and Capitals/Flags remain unimplemented.
+Medium-detail boundaries include neutral independent-city masks, optional clipped OpenFreeMap detail, cached lazy level loads and subdivision-scale camera framing. Preserve the existing Countries behavior when extending these shared components. Other country subdivision packs remain unimplemented; Capitals and Flags are implemented.
 
 ## Flags review branch — 12 December 2026
 
@@ -88,4 +88,4 @@ Pin rule update (13 December 2026): allow three attempts within 150 km. A third 
 
 Home/Cursors update (13 December 2026): Home directly opens Countries, Capitals, Flags and Philippines via the existing ticket styles. Country Atlas shortcut is removed; Field Guide is in the menu. Capitals Find its Country uses the Countries round pin; only Pin the Capital uses the Farflung finder cursor. Other typing and subject cursor assignments stay mode-specific. Browser capture is currently failing; desktop/mobile visual QA is outstanding before promoting main.
 
-Worldwide Subdivisions planning (13 December 2026): [country-first plan](world-subdivisions-plan.md). Pick a country, isolate it using the shared highlighted-country behavior, then level/mode/scope. Philippines remains the first playable pack. Worldwide implementation and the next pack are not yet complete. Optimization/release changes remain uncommitted: automatic approval review could not execute commit/push because its usage limit was reached. Do not claim main or production has been updated.
+Worldwide Subdivisions (13 December 2026): [country-first plan](world-subdivisions-plan.md). The release was committed and promoted as `ceb7800`; GitHub CI and Vercel production succeeded. New work is on `codex/world-subdivisions`. `#/subdivisions` offers map/search selection, country isolation and a Philippines compatibility adapter. Home/menu open the new chooser; `#/philippines` routes and all storage identities remain unchanged. Unsupported countries show an isolated country preview and an explicit unavailable message. No worldwide dataset has been enabled. See the plan and QA for actual coverage and remaining checks.

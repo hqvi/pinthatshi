@@ -26,7 +26,7 @@ export function AtlasMenu({ panel, onClose, onHome, onLearn, onHelp, onPhilippin
       <button className="menu-entry" onClick={onHome}>Home <span>⌂</span></button>
       <button className="menu-entry" onClick={onLearn}>Learn Countries <span>→</span></button>
       <button className="menu-entry" onClick={onHelp}>Field Guide <span>?</span></button>
-      <div className="future-subjects"><p>Learning games</p><button onClick={onCapitals}>Learn Capitals →</button><button onClick={onFlags}>Learn Flags →</button><button onClick={onPhilippines}>Learn the Philippines →</button></div>
+      <div className="future-subjects"><p>Learning games</p><button onClick={onCapitals}>Learn Capitals →</button><button onClick={onFlags}>Learn Flags →</button><button onClick={onPhilippines}>Learn Subdivisions →</button></div>
       <div className="menu-settings"><span>Map view</span><ViewButton /><span>Sound</span><SoundButton /></div>
       <p className="menu-note">Motion follows your device’s reduced-motion setting. Rounds pause while this menu is open.</p>
       <p className="menu-note">Capitals: Natural Earth / GeoNames. <a href="/licenses/capitals.md" target="_blank" rel="noreferrer">City data credits</a>.</p><p className="menu-note">Flags: Hampus Nilsson / Commons. <a href="/licenses/flags.md" target="_blank" rel="noreferrer">Flag artwork credits and licenses</a>.</p>

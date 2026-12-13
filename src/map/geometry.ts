@@ -66,7 +66,7 @@ export function framing(data: Geography, area: Area, ids: ReadonlySet<string>): 
     // region box (for example Iran in Southern Asia and Sudan in North Africa).
     // Russia spans Europe and Asia; its European cards retain a local crop.
     const vertices=polygons.flatMap(p => p[0]);
-    return f.properties.id === 'RUS' ? [...vertices.filter(local), ...[shapeMetrics(f).anchor].filter(local)] : vertices;
+    return f.properties.id === 'RUS' && !area.isolatedCountry ? [...vertices.filter(local), ...[shapeMetrics(f).anchor].filter(local)] : vertices;
   });
   if (!points.length) return area.bounds;
   const [w,e] = longitudeInterval(points.map(p => p[0]));

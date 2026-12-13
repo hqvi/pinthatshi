@@ -60,7 +60,7 @@ New record identities include subject, country pack, level, mode, scope, coverag
 | W5 | Next country vertical slice. Choose the next pack separately, audit one level, then enable all shared modes. Verify data and phone usability before adding another pack. |
 | W6 | Wider coverage. Repeat pack-by-pack; publish supported-country/level coverage rather than claiming worldwide completion prematurely. |
 
-The next implementation step is W1, subject to the owner's current choice. Other country rollout order is not selected. Do not start downloading or enabling all world packs as a side effect of this plan.
+W1 and the Philippines portion of W2 are implemented on `codex/world-subdivisions`. `SubdivisionsLearning` shares the world atlas for selection and dispatches the reviewed PHL registry entry to `PhilippinesLearning`. Generic routes retain `country=PHL`; the legacy route and storage adapter are unchanged. Isolated previews filter every local geography source, coast owner, label and picking aid before creating the map; optional detail tiles are disabled on unsupported-country previews. The Philippines adapter retains its existing isolated geometry and clipped detail masks. Country previews refit on resize, retaining detached islands. Other packs remain unavailable until audited. The next step is the source/import pipeline and a reviewed country vertical slice; source coverage is not playable coverage.
 
 ## Acceptance and release
 

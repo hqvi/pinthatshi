@@ -308,3 +308,12 @@ Owner authorized main promotion of the Capitals branch, including Flags, Philipp
 ## Release recheck — 13 December 2026
 
 Re-ran all 117 tests and the production build successfully before the authorized promotion. The large lazy map chunk warning remains. The current in-app browser was discovered and retried: localhost returned connection refused, and 127.0.0.1 timed out after starting Vite. This is a current local connectivity blocker, not the previous Windows capture failure. Desktop/mobile visuals, native keyboard/audio/sharing and postcard clipping remain unverified.
+
+
+## Release deployed and Subdivisions W1/W2 — 13 December 2026
+
+Release `ceb78004f8f550fa558a69fd75b8554b2e8655a1` was fast-forwarded to main and pushed without rewriting history. [Main CI](https://github.com/hqvi/pinthatshi/actions/runs/49098710172) completed successfully. Vercel production deployment `dpl_4LCehRCbNMWLRV9yNEPwsjNXdBe4` reached READY for the same SHA; the production Home and Capitals entry were smoke-tested in the in-app browser.
+
+The local connectivity blocker was resolved by restarting Vite outside the restricted sandbox. Browser checks on the new Subdivisions branch covered: Philippines chosen by map click and search; shared level/mode/scope setup; Luzon Find; Skip followed by resume through the legacy `#/philippines` route with the same target and 1/8 covered; Indonesia unavailable state with only its archipelago visible; Change country; 390×700 and 390×450 viewport layouts; and an 853×480 CSS viewport representing the space available at 150% zoom on a 1280×720 screen. The latter is viewport emulation, not a native browser zoom test. A clipped country after resize was found and fixed by refitting setup geography on resize. Compact picker controls avoid the menu on short maps.
+
+120 tests and the production build passed after the final resize correction. New regressions cover complete polygon retention for PHL/IDN/USA/RUS/FJI, full-country framing, foreign-feature removal, coast ownership/shared-border exclusion and honest pack availability. No pixel asset files changed. Native phone keyboard/audio/share, every mode's completion/postcard export and exhaustive foreign-detail/picking checks are still open. This is not worldwide playable coverage.

@@ -73,3 +73,8 @@ Each subject keeps its own Learned history and records. Postcards can be saved e
 ## Current release
 
 Version **0.7.0-alpha.1** brings Flags, Capitals, direct Home game selection and shared performance improvements to main. Automated checks and deployment verification are recorded in [QA](docs/QA.md). Native phone keyboard/audio and final visual verification remain outstanding; this alpha is not a claim of bug-free behavior.
+
+
+## Worldwide Subdivisions development
+
+The `codex/world-subdivisions` branch adds `#/subdivisions`: choose a country by map or search, then choose a reviewed pack's level, mode and scope. Philippines remains the only playable pack in this milestone; other selections show an isolated country and “Not available yet.” Existing `#/philippines` links and saves are preserved. See the [implementation and coverage plan](docs/world-subdivisions-plan.md).

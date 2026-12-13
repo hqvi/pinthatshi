@@ -97,7 +97,7 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
 
 export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, focusId, reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {
   const preferredView = useAtlasView();
-  const view = area.subject==='philippines' ? 'map' : preferredView;
+  const view = area.subject==='philippines'||area.isolatedCountry ? 'map' : preferredView;
   const renderCount = useRef(0); renderCount.current++;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LibreMap | null>(null);
@@ -266,7 +266,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, fo
           atlas.getCanvas().addEventListener('mouseleave', clearHover);
           atlas.on('dragstart', () => { clearHover(); atlas.getCanvas().classList.add('map-dragging'); });
           atlas.on('dragend', () => atlas.getCanvas().classList.remove('map-dragging'));
-          if(area.subject==='philippines')void import('../map/philippines').then(m=>m.loadPhilippinesDetailMask()).then(mask=>{if(!disposed)addMapDetails(atlas,mask);}).catch(()=>{/* Local quiz geometry remains available. */});else addMapDetails(atlas);
+          if(area.isolatedCountry){/* Country previews use only isolated local geometry; foreign detail tiles cannot leak. */}else if(area.subject==='philippines')void import('../map/philippines').then(m=>m.loadPhilippinesDetailMask()).then(mask=>{if(!disposed)addMapDetails(atlas,mask);}).catch(()=>{/* Local quiz geometry remains available. */});else addMapDetails(atlas);
           atlas.moveLayer('graticule', 'hover-wash');
           fitArea(atlas, latest.current.area, false, data,latest.current.expanded);
           const localReady = () => {
@@ -284,6 +284,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, fo
           const recalled=dataRef.current?.features.find(f=>f.properties.id===latest.current.focusId);
           if(highlighted)fitHighlight(atlas,highlighted,false);
           else if(recalled)fitRecall(atlas,recalled,false);
+          else if (latest.current.area.isolatedCountry || latest.current.area.subject==='philippines'&&latest.current.mode==='explore') fitArea(atlas, latest.current.area, false, dataRef.current, latest.current.expanded);
           else if (latest.current.background) fitArea(atlas, latest.current.area, false, dataRef.current, latest.current.expanded, true);
           updateGrid();
         });
@@ -291,7 +292,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, fo
       } catch { if (!disposed) setPhase('error'); }
     }).catch(() => { if (!disposed) setPhase('error'); });
     return () => { disposed = true; observer?.disconnect(); map?.remove(); mapRef.current = null; };
-  }, [attempt, expanded, area.subject, area.divisionLevel]);
+  }, [attempt, expanded, area.subject, area.divisionLevel, area.isolatedCountry]);
 
   useEffect(() => {
     const map = mapRef.current, data = dataRef.current;
@@ -372,7 +373,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, fo
     const map = mapRef.current;
     if (phase !== 'ready' || !map) return;
     map.setProjection({ type: view === 'globe' ? 'vertical-perspective' : 'mercator' });
-    map.setRenderWorldCopies(area.subject!=='philippines' && view === 'map');
+    map.setRenderWorldCopies(!area.isolatedCountry && area.subject!=='philippines' && view === 'map');
     if (view === 'globe') { map.touchZoomRotate.enableRotation(); map.dragRotate.enable(); }
     else { map.touchZoomRotate.disableRotation(); map.dragRotate.disable(); map.setBearing(0); }
     map.setLayoutProperty('coast-shadow','visibility',view === 'globe' ? 'visible' : 'none');
@@ -427,7 +428,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, fo
     <canvas ref={feedbackCanvas} className="feedback-overlay" aria-hidden="true" />
     <canvas ref={overlay} className="resolved-overlay" aria-hidden="true" />
     {phase !== 'ready' ? <div className="atlas-fallback"><AtlasMap area={area} geography={dataRef.current} /><p role="status" className="paper">{phase === 'loading' ? 'Unfolding the atlas…' : 'Interactive map unavailable. The overview is still here.'}{phase === 'error' ? <button onClick={() => setAttempt(value => value + 1)}>Try again</button> : null}</p></div> : null}
-    {area.subject!=='philippines' ? <div className="map-view-toggle"><ViewButton /></div> : null}<div className="map-controls" aria-label="Atlas controls"><div className="map-zoom-row"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= (mapRef.current?.getMaxZoom() ?? 12) - .01} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= (mapRef.current?.getMinZoom() ?? -1) + .01} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button></div><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
+    {area.subject!=='philippines'&&!area.isolatedCountry ? <div className="map-view-toggle"><ViewButton /></div> : null}<div className="map-controls" aria-label="Atlas controls"><div className="map-zoom-row"><button ref={zoomInButton} aria-label="Zoom in" disabled={phase !== 'ready' || zoom >= (mapRef.current?.getMaxZoom() ?? 12) - .01} onClick={() => mapRef.current?.zoomIn({ duration: duration() })}>+</button><button ref={zoomOutButton} aria-label="Zoom out" disabled={phase !== 'ready' || zoom <= (mapRef.current?.getMinZoom() ?? -1) + .01} onClick={() => mapRef.current?.zoomOut({ duration: duration() })}>−</button></div><button className="fit-control" disabled={phase !== 'ready'} onClick={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }}>Fit area</button></div>
     <Compass map={mapInstance} onReset={() => { if (mapRef.current) fitArea(mapRef.current, area, true, dataRef.current, expanded); }} />
     <details className="map-attribution"><summary aria-label="Map credits">©</summary><span><a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · {area.subject==='philippines' ? 'NAMRIA / PSA via OCHA · Faeldon (CC BY-IGO / MIT)' : 'Natural Earth'}{area.subject==='capitals'?<> · <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (CC BY 4.0)</>:null}{tilesFailed ? ' · Detail tiles unavailable; local atlas active.' : ''}</span></details>
   </div>;
