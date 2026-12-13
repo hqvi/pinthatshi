@@ -91,3 +91,5 @@ The owner requested complete Flags on `codex/learn-flags`, before production app
 Owner also requested Somaliland included in Somalia for Easy. The Easy geometry is now unified; Hard remains separate. Only affected Easy Country record/resume identities gain `somalia-unified-v1`; earlier values remain stored and other scopes/subjects are unchanged. See [roster](game-roster.md).
 
 Shared progress now displays covered/total plus found/skipped counts in the top bar across Countries, Flags, Philippines and Capitals. Failed flag loads can be retried; they cannot disable Skip or Finish. Completion opens the postcard without waiting for map-image preparation.
+
+Answer rows now share AnswerEntry: name first, capital below in Yellowtail, compact accessible loop-arrow for retries, and normal word wrapping. The owner explicitly prohibits centre crosshairs/reticles and crosshair cursor fallbacks for current and future modes.

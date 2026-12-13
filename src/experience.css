@@ -424,18 +424,18 @@ button:disabled, .button:disabled {
 .interactive-atlas[data-mode="quiz"][data-interaction="typing"] .maplibregl-canvas { cursor:var(--map-pin); }
 @media(max-width:760px) { .clock-readout { min-width:104px; padding:4px 8px; } .map-view-toggle { top:10px; right:10px; } .map-view-toggle .view-control { width:132px; } }
 
-.typing-layout[data-variant="outline"] .outline-stage { cursor:url('./assets/controls/outline-cursor-48.png') 24 40, crosshair; }
-.typing-layout[data-variant="all"] .interactive-atlas .maplibregl-canvas { cursor:url('./assets/controls/all-cursor-48.png') 20 20, crosshair; }
+.typing-layout[data-variant="outline"] .outline-stage { cursor:url('./assets/controls/outline-cursor-48.png') 24 40, default; }
+.typing-layout[data-variant="all"] .interactive-atlas .maplibregl-canvas { cursor:url('./assets/controls/all-cursor-48.png') 20 20, default; }
 .typing-layout[data-variant="all"] .interactive-atlas .maplibregl-canvas.map-dragging { cursor:grabbing; }
 
 /* Pixel chart ink and cursors apply throughout the selected game's journey. */
 :root { --paper-texture:url('./assets/chart-grain.svg'); }
 .map-stage::after,.expedition-map::after,.home-atlas::after { opacity:.8; }
-.game-shell,.atlas-book { --game-cursor:url('./assets/controls/pinthatshi-pin-48.png') 24 38, crosshair; }
-.game-shell[data-variant="highlight"],.atlas-book[data-variant="highlight"],[data-cursor-variant="highlight"] { --game-cursor:url('./assets/controls/farflung-pin-48.png') 24 34, crosshair; }
-.game-shell[data-variant="outline"],.atlas-book[data-variant="outline"],[data-cursor-variant="outline"] { --game-cursor:url('./assets/controls/outline-cursor-48.png') 24 40, crosshair; }
-.game-shell[data-variant="all"],.atlas-book[data-variant="all"],[data-cursor-variant="all"] { --game-cursor:url('./assets/controls/all-cursor-48.png') 20 20, crosshair; }
-[data-cursor-variant="find"] { --game-cursor:url('./assets/controls/pinthatshi-pin-48.png') 24 38, crosshair; }
+.game-shell,.atlas-book { --game-cursor:url('./assets/controls/pinthatshi-pin-48.png') 24 38, default; }
+.game-shell[data-variant="highlight"],.atlas-book[data-variant="highlight"],[data-cursor-variant="highlight"] { --game-cursor:url('./assets/controls/farflung-pin-48.png') 24 34, default; }
+.game-shell[data-variant="outline"],.atlas-book[data-variant="outline"],[data-cursor-variant="outline"] { --game-cursor:url('./assets/controls/outline-cursor-48.png') 24 40, default; }
+.game-shell[data-variant="all"],.atlas-book[data-variant="all"],[data-cursor-variant="all"] { --game-cursor:url('./assets/controls/all-cursor-48.png') 20 20, default; }
+[data-cursor-variant="find"] { --game-cursor:url('./assets/controls/pinthatshi-pin-48.png') 24 38, default; }
 .atlas-book,.atlas-book button,.atlas-book a,.atlas-book canvas.maplibregl-canvas,.atlas-book .outline-stage,.atlas-book .variant-choice * { cursor:var(--game-cursor)!important; }
 .atlas-book input[type="text"],.atlas-book input:not([type]) { cursor:text; }
 .atlas-book canvas.maplibregl-canvas.map-dragging { cursor:grabbing!important; }
@@ -949,7 +949,7 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .flag-choice { width:100%;display:grid;place-items:center;min-width:0;height:96px;padding:10px; }
 .flag-choice .quiz-flag { width:100%;height:72px;max-height:72px;object-fit:contain; }
 .flag-answer-cue { display:none; }
-.screen-flags,[data-cursor-variant="flag"] { --game-cursor:url('./assets/controls/flag-cursor-48.png') 9 43,crosshair; }
+.screen-flags,[data-cursor-variant="flag"] { --game-cursor:url('./assets/controls/flag-cursor-48.png') 9 43,default; }
 @media(max-width:899px){
  .flag-scope-settings { padding:0 16px 16px; }
  .screen-flags .question-block > .quiz-flag { max-height:64px;margin-top:6px; }
@@ -978,9 +978,7 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 
 .answer-lists .place-flag { display:block;width:18px;height:12px;object-fit:contain;flex:0 0 18px;margin-right:6px;filter:drop-shadow(0 1px 0 #2b211833); }
 
-.capital-reticle { pointer-events:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;color:var(--ink);font:24px VT323,monospace;text-shadow:1px 1px var(--sheet); }
 
-@media(hover:none) { .capital-reticle { display:none; } }
 
 @media(max-width:899px){
  .screen-capitals .keyboard-active[data-variant="highlight"] .country-answer label { position:static!important;width:auto!important;height:auto!important;clip-path:none!important;white-space:normal;font-size:14px;line-height:16px;margin-bottom:3px; }
@@ -989,3 +987,11 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .scope-progress { display:grid;grid-template-columns:auto minmax(24px,1fr);gap:2px 6px;align-items:center;font:14px/16px VT323,monospace; }
 .scope-progress progress { display:block;width:100%;height:5px; }
 .scope-progress small { grid-column:1/-1;font:12px/14px VT323,monospace; }
+
+.answer-lists ul { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 18px; }
+.answer-lists li { align-items:flex-start;min-width:0;gap:0;overflow-wrap:normal;word-break:normal; }
+.answer-entry { display:block;flex:1;min-width:0; }
+.answer-place { display:block;line-height:1.15;text-wrap:pretty; }
+.answer-lists li .answer-capital { display:block;margin:3px 0 0;color:var(--ink-2);font:20px/1.15 Yellowtail,cursive;text-transform:none;letter-spacing:0; }
+.answer-lists .place-dot,.answer-lists .unfound-dot,.answer-lists .place-flag { margin-top:5px; }
+.answer-lists li .answer-status { flex:0 0 auto;margin:2px 0 0 5px;font:13px/18px VT323,monospace; }

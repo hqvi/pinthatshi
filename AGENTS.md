@@ -15,3 +15,5 @@ Read [project context](docs/agent-context.md) first. For future games read the [
 Historical material under docs/archive is context, not current requirements. Keep handoff docs current when architecture or approved decisions change.
 
 Use [working-style guidance](.agents/skills/geogame-working-style/SKILL.md) alongside the project skill. See [skill toolkit](docs/skill-toolkit.md) for original Caveman/Ponytail installation pointers.
+
+- Owner preference: never add centre crosshairs/reticles or crosshair cursor fallbacks, including future subjects. Preserve the established pixel cursors.

@@ -1,0 +1,4 @@
+import type {ReactNode} from 'react';
+import type {Place} from '../map/geography';
+import {PlaceName} from './PlaceName';
+export function AnswerEntry({place,marker,capital,status}:{place?:Place;marker?:ReactNode;capital?:boolean;status?:'retry'|'hint'|'skipped'}){return <>{marker}<span className="answer-entry"><span className="answer-place"><PlaceName place={place}/></span>{capital&&place?.capital?<small className="answer-capital">{place.capital.name}</small>:null}</span>{status==='retry'?<span className="answer-status" role="img" aria-label="Retry" title="Answered after a retry"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M15 6a6 6 0 1 0 1 7M15 2v5h-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></span>:status?<small className="answer-status" title={status==='hint'?'Hint used':'Skipped during this pass'}>{status}</small>:null}</>;}
