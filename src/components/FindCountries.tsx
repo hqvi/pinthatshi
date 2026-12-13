@@ -130,10 +130,10 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
     if (!session || session.status !== 'playing' || paused || externallyPaused || inputLocked.current || !visible || !ready) return;
     if(pinCapital){
       const id=targetId(session),city=capitalFor(id);if(!pin||!city?.coordinates){setFeedback('Tap the map to pin the city.');return;}
-      const scored=scoreCapitalPin(session,pin);if(!scored)return;const {distance,correct}=scored;
+      const scored=scoreCapitalPin(session,pin);if(!scored)return;const {distance,correct,revealed}=scored;
       animateCard.current=!keyboard;playSound(correct?'correct':'wrong',session.answers.length);setMilestone(0);
-      if(correct){setPinFeedback({from:pin,to:city.coordinates as [number,number]});inputLocked.current=true;setDisplayTarget(id);setTransitioning(true);setSelection(null);change(round=>scoreCapitalPin(round,pin)!.round);setFeedback(`${city.name} — ${distance.toFixed(1)} km away. Correct!`);}
-      else{change(round=>scoreCapitalPin(round,pin)!.round);setFeedback(`${distance.toFixed(1)} km from the capital. Try within 50 km.`);}
+      if(correct||revealed){setPinFeedback({from:pin,to:city.coordinates as [number,number]});inputLocked.current=true;setDisplayTarget(id);setTransitioning(true);setSelection(null);change(round=>scoreCapitalPin(round,pin)!.round);setFeedback(`${city.name} — ${distance.toFixed(1)} km away. Correct!`);}
+      else{change(round=>scoreCapitalPin(round,pin)!.round);setFeedback(`${distance.toFixed(1)} km from the capital. Try within 150 km. ${3-scored.round.mistakes} attempts left.`);}
       return;
     }
     if (!place) { playSound('click'); setFeedback('Choose a place inside this practice area.'); return; }

@@ -995,3 +995,7 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .answer-lists li .answer-capital { display:block;margin:3px 0 0;color:var(--ink-2);font:20px/1.15 Yellowtail,cursive;text-transform:none;letter-spacing:0; }
 .answer-lists .place-dot,.answer-lists .unfound-dot,.answer-lists .place-flag { margin-top:5px; }
 .answer-lists li .answer-status { flex:0 0 auto;margin:2px 0 0 5px;font:13px/18px VT323,monospace; }
+
+/* Fit the stamp to its picture, including narrow desktop panels and phone cards. */
+.postcard-stage .postcard-picture { container-type:inline-size; }
+.postcard-stage .postcard-stamp { width:max-content;max-width:82%;left:50%;translate:-50% 0;font-size:clamp(16px,11cqw,62px);padding:.13em .22em;border-width:.09em; }

@@ -13,13 +13,13 @@ Records must distinguish subject, interaction, scope, coverage, dataset/rule ver
 | Mode | Prompt and answer |
 | --- | --- |
 | Find its Country | Capital name; select its country. |
-| Pin the Capital | Capital name; pin the actual city position within **50 km**. |
+| Pin the Capital | Capital name; pin the actual city position within **150 km**. |
 | Name the Capital | Country name and highlighted map; type its capital. |
 | Name All Capitals | Recall capitals within the selected scope in any order. |
 
 Use one sourced standard quiz capital per country with common spelling/name aliases. Do not require all administrative seats. Document exceptional cases and resolve unsupported/disputed entries with the owner before shipping affected coverage. Use real city coordinates, never country centroids. Easy/Hard controls coverage, not distance tolerance.
 
-Pinning reveals distance after the tap; misses allow retry and break clean eligibility/streak. Success reveals the true location. Hints and Skip follow shared round behavior. Keep the fixed 50 km rule in the record identity. Test geodesic distance, date-line wrapping, latitude and touch behavior; do not leak the city position before answering.
+Pinning reveals distance after the tap; misses allow retry and break clean eligibility/streak. Success reveals the true location. Hints and Skip follow shared round behavior. Keep the fixed 150 km rule in the record identity. Test geodesic distance, date-line wrapping, latitude and touch behavior; do not leak the city position before answering.
 
 ## Flags
 
@@ -54,7 +54,7 @@ Use versioned official IDs, names, memberships and boundaries. Derive counts fro
 | C1 | Capital roster/aliases/coordinates | Sources and exceptions documented. |
 | C2 | Find its Country | Complete setup/play/resume/review/result flow. |
 | C3 | Name the Capital | Aliases, feedback and phone keyboard verified. |
-| C4 | Pin the Capital | Fixed 50 km behavior and distance edge cases verified. |
+| C4 | Pin the Capital | Fixed 150 km behavior and distance edge cases verified. |
 | C5 | Name All Capitals | Once-per-country scoring, camera, Finish, review and resume work. |
 | F1 | Flag roster and design equivalences | Licensed country/territory coverage and shared-design tests. |
 | F2 | Name the Flag | Scopes including Everything and shared answers work. |
@@ -85,3 +85,5 @@ Owner advanced all Flags milestones and requested a branch preview first. Implem
 ## Authorized Capitals preview — 13 December 2026
 
 The owner advanced Capitals after approving the Flags review. Work remains on `codex/learn-capitals`, based on the Flags branch; main stays unchanged. The owner approved explicit capital exceptions and no invented capital for unsupported places. Four modes and sourced city data now have a branch implementation. See [Capitals](capitals.md) for actual coverage and remaining device checks.
+
+Pin rule update (13 December 2026): allow three attempts within 150 km. A third miss automatically reveals the city, advances after the shared feedback hold, and records the place as skipped for Review, never learned or clean Best. Attempt counts survive postponing/resuming. Pin record keys include `pin-150km-3tries`; old 50 km records remain stored separately. Shared postcard stamps now size against their picture rather than the viewport to prevent text clipping.

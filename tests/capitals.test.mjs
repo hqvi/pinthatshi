@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {capitalDistanceKm,acceptsCapitalPin,CAPITAL_PIN_RADIUS_KM,capitalFor,acceptsCapitalAnswer,scoreCapitalPin,resolvedCapitalPoints} from '../src/game/capitals.ts';
-test('capital pins use a fixed 50 km geodesic radius',()=>{assert.equal(CAPITAL_PIN_RADIUS_KM,50);assert.equal(capitalDistanceKm([0,0],[0,0]),0);assert.ok(acceptsCapitalPin([0,0],[0,.449]));assert.ok(!acceptsCapitalPin([0,0],[0,.451]));assert.ok(Math.abs(capitalDistanceKm([0,0],[1,0])-111.195)<.001);});
+test('capital pins use a fixed 150 km geodesic radius',()=>{assert.equal(CAPITAL_PIN_RADIUS_KM,150);assert.equal(capitalDistanceKm([0,0],[0,0]),0);assert.ok(acceptsCapitalPin([0,0],[0,1.348]));assert.ok(!acceptsCapitalPin([0,0],[0,1.350]));assert.ok(Math.abs(capitalDistanceKm([0,0],[1,0])-111.195)<.001);});
 test('city pin distance wraps at the date line and respects high latitudes',()=>{assert.ok(capitalDistanceKm([179.9,0],[-179.9,0])<23);assert.ok(capitalDistanceKm([0,89],[1,89])<2);assert.equal(capitalDistanceKm([180,0],[-180,0]),0);assert.ok(Math.abs(capitalDistanceKm([0,0],[180,0])-20015.114)<.001);assert.throws(()=>capitalDistanceKm([0,91],[0,0]),RangeError);assert.throws(()=>capitalDistanceKm([NaN,0],[0,0]),RangeError);});
 
 test('capital answers cannot accidentally accept country aliases',()=>{assert.ok(acceptsCapitalAnswer('USA','Washington DC'));assert.equal(acceptsCapitalAnswer('USA','USA'),false);assert.equal(acceptsCapitalAnswer('CHN','China'),false);assert.equal(capitalFor('NRU').name,null);assert.equal(capitalFor('GNQ').name,'Ciudad de la Paz');assert.equal(capitalFor('BDI').name,'Gitega');assert.equal(capitalFor('PLW').name,'Ngerulmud');});
@@ -18,11 +18,11 @@ test('capital roster covers every atlas identity with real city data or an expli
 });
 
 test('capital pin retries preserve state and disqualify a clean result; actual city scores',()=>{
- let round=createSession(['PHL'],'capitals:pin-50km:world',false,'city');const city=capitalFor('PHL').coordinates;
+ let round=createSession(['PHL'],'capitals:pin-150km-3tries:world',false,'city');const city=capitalFor('PHL').coordinates;
  const miss=scoreCapitalPin(round,[0,0]);assert.equal(miss.correct,false);assert.equal(miss.round.answers.length,0);assert.equal(miss.round.mistakes,1);assert.equal(miss.round.hintStage,0);assert.ok(isSession(miss.round));
  const hit=scoreCapitalPin(miss.round,city);assert.ok(hit.correct);assert.equal(hit.round.status,'complete');assert.equal(summarize(hit.round).perfect,false);assert.equal(scoreCapitalPin(hit.round,city),null);
  const clean=scoreCapitalPin(round,city);assert.ok(summarize(clean.round).perfect);
- const skipped=postpone(createSession(['PHL','JPN'],'capitals:pin-50km:world',false,'skip',false,()=>.99));assert.ok(skipped.postponed?.length);assert.ok(isSession(skipped));
+ const skipped=postpone(createSession(['PHL','JPN'],'capitals:pin-150km-3tries:world',false,'skip',false,()=>.99));assert.ok(skipped.postponed?.length);assert.ok(isSession(skipped));
 });
 test('Capitals histories cannot overwrite Countries or Flags',()=>{
  const values=new Map(),memory={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
@@ -31,7 +31,21 @@ test('Capitals histories cannot overwrite Countries or Flags',()=>{
 });
 test('capital scopes omit only explicitly unavailable places and distinguish all four modes',async()=>{
  const raw=JSON.parse(await readFile(new URL('../src/assets/places.geojson',import.meta.url),'utf8'));const data={...raw,features:raw.features.map(f=>({...f,properties:{...f.properties,capital:capitalFor(f.properties.id)?.name?capitalFor(f.properties.id):undefined}}))};
- const areas=['country','pin','name','all'].map(mode=>capitalArea(world,data,mode,true));assert.equal(new Set(areas.map(a=>a.id)).size,4);assert.match(areas[1].id,/pin-50km/);assert.ok(areas.every(a=>a.ids.includes('ISR')&&a.ids.includes('PHL')&&!a.ids.includes('NRU')&&!a.ids.includes('KAS')));
+ const areas=['country','pin','name','all'].map(mode=>capitalArea(world,data,mode,true));assert.equal(new Set(areas.map(a=>a.id)).size,4);assert.match(areas[1].id,/pin-150km-3tries/);assert.ok(areas.every(a=>a.ids.includes('ISR')&&a.ids.includes('PHL')&&!a.ids.includes('NRU')&&!a.ids.includes('KAS')));
 });
 
 test('city markers reveal only resolved or explicitly hinted identities',()=>{assert.equal(resolvedCapitalPoints([]).features.length,0);const points=resolvedCapitalPoints(['PHL','PHL','NRU']);assert.equal(points.features.length,1);assert.equal(points.features[0].properties.id,'PHL');assert.deepEqual(points.features[0].geometry.coordinates,capitalFor('PHL').coordinates);});
+
+test('third capital miss reveals without credit and survives saved deferred attempts',()=>{
+ let round=createSession(['PHL','JPN'],'capitals:pin-150km-3tries:world',false,'tries',false,()=>.99);
+ round=scoreCapitalPin(round,[0,0]).round;
+ round=scoreCapitalPin(round,[0,0]).round;
+ assert.equal(round.answers.length,0);
+ round=postpone(round);round=postpone(round);
+ round=JSON.parse(JSON.stringify(round));assert.ok(isSession(round));
+ const result=scoreCapitalPin(round,[0,0]);assert.equal(result.revealed,true);assert.equal(result.correct,false);
+ assert.equal(result.round.answers[0].mistakes,3);assert.equal(result.round.answers[0].skipped,true);
+ assert.deepEqual(summarize(result.round).reviewIds,['PHL','JPN']);assert.equal(summarize(result.round).found,0);assert.equal(summarize(result.round).perfect,false);assert.ok(isSession(result.round));
+ const end=scoreCapitalPin(scoreCapitalPin(scoreCapitalPin(result.round,[0,0]).round,[0,0]).round,[0,0]);
+ assert.equal(end.round.status,'complete');assert.equal(summarize(end.round).skipped,2);
+});

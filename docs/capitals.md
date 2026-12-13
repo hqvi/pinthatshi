@@ -8,7 +8,7 @@ Work branch: `codex/learn-capitals`, based on the approved Flags review branch. 
 
 Before enabling gameplay, verify contemporary capitals, common aliases, multiple-seat choices and disputed cases. Natural Earth is a cartographic source, not an authority for every current administrative seat. Nauru, South Sudan and omitted dependencies need explicit review. The owner approved one familiar quiz capital per place and explicit unavailable cases on 13 December 2026.
 
-`src/game/capitals.ts` supplies the fixed 50 km great-circle rule using mean Earth radius 6371.0088 km. Tests cover its acceptance boundary, dateline, polar and antipodal cases and invalid coordinates. No Countries/Flags storage keys or game UI have changed in this milestone.
+`src/game/capitals.ts` supplies the fixed 150 km great-circle rule using mean Earth radius 6371.0088 km. Tests cover its acceptance boundary, dateline, polar and antipodal cases and invalid coordinates. No Countries/Flags storage keys or game UI have changed in this milestone.
 
 ## Next vertical slices
 
@@ -33,10 +33,12 @@ Updates reviewed against sources include [Ciudad de la Paz, January 2026 governm
 
 All four modes are implemented on `codex/learn-capitals`: Find its Country and Pin the Capital reuse FindCountries; Name the Capital and Name All Capitals reuse TypingCountries. CapitalsLearning composes the existing mode previews, AreaCard, ScopeSettings and controls. The menu links to `#/capitals`. Existing texture, font, audio, motion and postcard components are retained.
 
-Capitals history uses `pinthatshi.subject.capitals-2026-12-v1.`. Mode and scope remain in record identities; Pin keys explicitly include `pin-50km`. Restart clears only Capitals Learned. Correct typing accepts city aliases, not country aliases; shared city names score only one unfinished country per accepted submission. Ambiguous Find prompts add continent context, and North Nicosia is explicitly qualified.
+Capitals history uses `pinthatshi.subject.capitals-2026-12-v1.`. Mode and scope remain in record identities; Pin keys explicitly include `pin-150km-3tries`. Restart clears only Capitals Learned. Correct typing accepts city aliases, not country aliases; shared city names score only one unfinished country per accepted submission. Ambiguous Find prompts add continent context, and North Nicosia is explicitly qualified.
 
 Pin uses actual map tap coordinates, including water near a coastal city. Misses permit retries, increment mistakes and lose clean Best eligibility. Arrow keys pan and Enter pins the map centre; touch uses the actual tap without snapping the city result to a country centre. True city markers appear only for resolved places or an explicit final-stage hint. Postcards include resolved city points. Phone layout remains flat-map shared UI; the keyboard-open Name mode retains a compact country cue in its input label.
 
 Automated checks cover the roster, alias rejection, geodesic edges, repeated/missed pin scoring, marker disclosure, isolated storage and scope identities. Browser/physical-phone interaction, audio and share-sheet verification are still pending. Previous browser automation lost its target window; no native-device QA is claimed. The shared large MapLibre chunk warning remains.
 
 The owner removed the centre reticle on 13 December 2026. Keyboard centre pinning remains available without an on-map crosshair; custom cursor fallbacks use the default pointer. Answer lists place each country above its capital in the shared cursive face, with icon-only retry status.
+
+Pin rule update (13 December 2026): allow three attempts within 150 km. A third miss automatically reveals the city, advances after the shared feedback hold, and records the place as skipped for Review, never learned or clean Best. Attempt counts survive postponing/resuming. Pin record keys include `pin-150km-3tries`; old 50 km records remain stored separately. Shared postcard stamps now size against their picture rather than the viewport to prevent text clipping.

@@ -6,7 +6,7 @@ Baseline recorded 10 December 2026: version **0.6.0-alpha.4**, main commit `a96e
 
 ## Active Capitals preview — 13 December 2026
 
-Owner approved proceeding to Capitals with one documented quiz capital per place and explicit unavailable cases. `codex/learn-capitals` branches from Flags `72a7dd0`, preserving Flags without promoting main. The source/data milestone is `f2ce9fa`. Four Capitals modes now reuse shared Countries components; see [Capital sources, conventions and implementation](capitals.md). History/records are subject-isolated; Pin uses a fixed 50 km city-distance rule. Do not describe the preview as native-phone verified. The owner-reported INP popup is external-looking diagnostic instrumentation absent from project source/dependencies; exact injector and end-to-end typing performance are unconfirmed.
+Owner approved proceeding to Capitals with one documented quiz capital per place and explicit unavailable cases. `codex/learn-capitals` branches from Flags `72a7dd0`, preserving Flags without promoting main. The source/data milestone is `f2ce9fa`. Four Capitals modes now reuse shared Countries components; see [Capital sources, conventions and implementation](capitals.md). History/records are subject-isolated; Pin uses a fixed 150 km city-distance rule. Do not describe the preview as native-phone verified. The owner-reported INP popup is external-looking diagnostic instrumentation absent from project source/dependencies; exact injector and end-to-end typing performance are unconfirmed.
 
 ## Active Flags review branch — 12 December 2026
 
@@ -95,3 +95,5 @@ Shared progress now displays covered/total plus found/skipped counts in the top 
 Answer rows now share AnswerEntry: name first, capital below in Yellowtail, compact accessible loop-arrow for retries, and normal word wrapping. The owner explicitly prohibits centre crosshairs/reticles and crosshair cursor fallbacks for current and future modes.
 
 Cursor routing is explicitly set on each shared round root: Capitals finder modes use the Farflung cursor, Flags use the custom flag, and typing modes use Highlighted/Outline/All assets. Successful capital pins hold a dashed tap-to-city trace for 1.4 seconds without charging that viewing delay to elapsed time. Unresolved cities remain hidden.
+
+Pin rule update (13 December 2026): allow three attempts within 150 km. A third miss automatically reveals the city, advances after the shared feedback hold, and records the place as skipped for Review, never learned or clean Best. Attempt counts survive postponing/resuming. Pin record keys include `pin-150km-3tries`; old 50 km records remain stored separately. Shared postcard stamps now size against their picture rather than the viewport to prevent text clipping.
