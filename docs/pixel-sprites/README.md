@@ -10,4 +10,4 @@ The PNG/SVG editing sheets here preserve earlier artwork. `pinthatshi-pin-previe
 
 ## Flags cursor
 
-Flags cursor: `src/assets/controls/flag-cursor-48.png` (48×48). Editable source: `docs/pixel-sprites/flag-cursor.svg`, a 24×24 logical grid at 2×. Upright brown pole and simple pale waving cloth, following the latest owner reference. Hotspot 11,43 at the pole tip. Countries assets are unchanged.
+Flags cursor: `src/assets/controls/flag-cursor-48.png` (48×48). Editable source: `docs/pixel-sprites/flag-cursor.svg`, a 24×24 logical grid at 2×. Original expedition banner: red waving cloth, parchment compass spark, gold pole and dark ink outline. Five colors; hotspot 9,43 at the pole tip. Countries assets are unchanged.

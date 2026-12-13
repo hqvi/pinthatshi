@@ -37,7 +37,7 @@ Approved during implementation on 12 December 2026. These are learning conventio
 
 233 local SVG files in `public/flags`. Associations/design equivalences: `src/data/flags/associations.json`; exact source revision and SHA256 hashes: `source.json` beside it. Run `python scripts/import-flags.py` to reproduce checked assets. A source hash mismatch stops the importer for review. Sources: [country-flags](https://github.com/hampusborgos/country-flags), [Azores](https://commons.wikimedia.org/wiki/File:Flag_of_the_Azores.svg), [Madeira](https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg). See [flag artwork licenses](../public/licenses/flags.md).
 
-Flags remain full-detail SVGs in prompts. Only the new cursor is pixel art: editable `docs/pixel-sprites/flag-cursor.svg`, 24×24 logical pixels at 2×, runtime `src/assets/controls/flag-cursor-48.png` (48×48, hotspot 11,43). Existing owner-edited sprites are untouched.
+Flags remain full-detail SVGs in prompts. Only the new cursor is pixel art: editable `docs/pixel-sprites/flag-cursor.svg`, 24×24 logical pixels at 2×, runtime `src/assets/controls/flag-cursor-48.png` (48×48, hotspot 9,43). Existing owner-edited sprites are untouched.
 
 ## Persistence and implementation
 
@@ -64,3 +64,5 @@ Match choices now occupy the full actions-panel width, with explicit image heigh
 Detached US artwork correction: Alaska has a separately recorded source body in `map-art.json` and is repainted using that registration on both live maps and postcards. Mainland US placement stays intact; the source's wrapped flag artwork covers the Aleutian islands too. This prevents the northern part of Alaska remaining unfilled under a contiguous-US transform.
 
 Latest cursor reference: upright brown pole and plain pale waving cloth, without the previous pin emblem. The 24×24 logical grid remains 48×48 at 2×.
+
+Owner requested a fresh cursor design after the plain reference version: the active sprite is now an original red expedition banner with a parchment compass spark, gold pole, ink outline and a five-color palette. It retains the 24×24 editable grid and crisp 2×2 runtime pixels.
