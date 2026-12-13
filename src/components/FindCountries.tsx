@@ -216,7 +216,7 @@ export function FindCountries({ externallyPaused = false, onMenu, area, expanded
   const complete = session.status === 'complete';
   const nextArea = scopeList[(scopeList.findIndex(a => a.id === area.id) + 1) % scopeList.length];
   const disabled = !ready || paused || externallyPaused || transitioning || !visible;
-  return <section data-cursor-variant={gameCursor(area.subject,'find')} className="quiz-layout" aria-label={`${title} round`} data-round-state={session.status}>
+  return <section data-cursor-variant={gameCursor(area.subject,'find',area.capitalMode)} className="quiz-layout" aria-label={`${title} round`} data-round-state={session.status}>
     <div className="quiz-map map-stage">
       <button className="atlas-menu-trigger" aria-label="Open menu" onClick={onMenu}>☰</button>
       <div className="live-quiz-map" inert={showCard || preparingCard || paused || !visible} aria-hidden={showCard || preparingCard || paused || !visible ? true : undefined}>

@@ -49,3 +49,20 @@ test('third capital miss reveals without credit and survives saved deferred atte
  const end=scoreCapitalPin(scoreCapitalPin(scoreCapitalPin(result.round,[0,0]).round,[0,0]).round,[0,0]);
  assert.equal(end.round.status,'complete');assert.equal(summarize(end.round).skipped,2);
 });
+
+test('revealed capital persists in Review without Learned or Best and review does not overwrite records',async()=>{
+ const {writeSession,readProgress,recordKey}=await import('../src/game/storage.ts');
+ const values=new Map(),memory={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)};
+ const store=subjectStorage({subject:'capitals'},memory),scope='capitals:pin-150km-3tries:world';
+ let round=createSession(['PHL'],scope,false,'reveal');
+ for(let i=0;i<3;i++)round=scoreCapitalPin(round,[0,0]).round;
+ assert.equal(round.status,'complete');assert.ok(writeSession(round,store));
+ let saved=readProgress(store);assert.deepEqual(saved.learned,[]);assert.equal(saved.records[recordKey(scope,false)].perfectBestMs,null);
+ const review=createSession(summarize(round).reviewIds,scope,false,'review',true);
+ const corrected=scoreCapitalPin(review,capitalFor('PHL').coordinates).round;
+ assert.equal(corrected.status,'complete');writeSession(corrected,store);
+ saved=readProgress(store);assert.equal(saved.records[recordKey(scope,false)].runs,1);assert.deepEqual(saved.learned,[]);
+ const clean=scoreCapitalPin(createSession(['PHL'],scope,false,'clean'),capitalFor('PHL').coordinates).round;
+ clean.elapsedMs=12345;writeSession(clean,store);saved=readProgress(store);
+ assert.equal(saved.records[recordKey(scope,false)].perfectBestMs,12345);assert.deepEqual(saved.learned,['PHL']);
+});

@@ -140,3 +140,11 @@ Shared AnswerEntry now lays out markers, a name block and a compact status indep
 Successful city pins hold their tap/city markers and dashed connector for 1400 ms. The clock stops during this forced reading delay, and the final postcard waits for it. The line uses the shortest wrapped longitude path. It reveals the actual city only after a successful answer, preserving the rule against leaking unresolved targets. Restart/Finish clear the transient line. No centre crosshair is restored.
 
 Shared Find/typing roots now set their own cursor variant rather than inheriting the outer route default. Capitals country/city finder modes and their selector cards use the Farflung highlight cursor. Countries/Philippines Find retain the owner's round pin; Highlighted/Outline/All use their corresponding cursors; Flags retain the custom flag cursor. Tests cover this mapping and wrapped trace geometry. Automated checks passed; browser/phone visual verification remains pending.
+
+## Capitals and Home review — 13 December 2026
+
+Checked shared round code for all four Capitals modes: country Find, city Pin, sequential capital typing and Name All. Added persistence regression for three failed city pins: completion, Review membership, no Learned/clean Best, review record isolation and subsequent clean success. Existing automated suites cover postponed/resumed attempts, scope completion with skips, aliases, typed round restart/resume, subject histories and feedback traces. Cursor regression distinguishes Country Find (round pin) from City Pin (Farflung); typing retains its mode cursor.
+
+Home now links directly to Countries, Capitals, Flags and Philippines using the existing tickets. Country Atlas was removed from Home; Field Guide remains in the menu. Short-height Home can scroll rather than clipping tickets. Capitals document title is plain text again.
+
+116 tests and the production build pass. Visual QA is blocked: Windows browser capture failed with `could not capture accessibility state for browser window 132318`, including fresh window selection and screenshot-only recovery. No desktop screenshot, mobile emulation, native keyboard, postcard screenshot or cursor appearance sign-off is claimed for this change. Shared stamp sizing was inspected in code, not visually verified. Continue visual checks on the preview before main promotion.
