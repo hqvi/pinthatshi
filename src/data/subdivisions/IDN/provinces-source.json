@@ -1,0 +1,736 @@
+{
+  "country": "IDN",
+  "name": "Indonesia",
+  "level": "provinces",
+  "version": "idn-provinces-2026-v1",
+  "sourceLevel": "ADM1",
+  "license": "ODbL 1.0",
+  "sourceRef": "c4d208a03a71553a1082f960ebdaa88c1d8e9389",
+  "geometryURL": "https://github.com/ahsa29/kpu-osm-boundaries-2026/tree/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b",
+  "metadataURL": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapManifest.json",
+  "licenseURL": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/DATA_LICENSE.md",
+  "geometrySHA256": "f3d8b83bf5c88360ad30fba85ee94a374f2f1adfac2f7612fbf19bdb4dc69c69",
+  "metadataSHA256": "a989987d1ae5163310a1f412d47384d0a1a350b9161aec62c0849b3526d1b2af",
+  "sourceFields": {
+    "id": "code",
+    "name": "province",
+    "iso": "code"
+  },
+  "metadataChecks": {
+    "provinceCount": 38,
+    "license": "ODbL 1.0",
+    "snapshot": "2026-10-10T16:52:16+00:00"
+  },
+  "sourceUnitCount": 38,
+  "simplifyDegrees": 0.001,
+  "coordinateDecimals": 9,
+  "units": [
+    {
+      "id": "ID-AC",
+      "sourceId": "ID_AC",
+      "sourceName": "Aceh",
+      "sourceISO": "ID_AC",
+      "name": "Aceh",
+      "aliases": [
+        "Aceh"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-BA",
+      "sourceId": "ID_BA",
+      "sourceName": "Bali",
+      "sourceISO": "ID_BA",
+      "name": "Bali",
+      "aliases": [
+        "Bali"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-BT",
+      "sourceId": "ID_BT",
+      "sourceName": "Banten",
+      "sourceISO": "ID_BT",
+      "name": "Banten",
+      "aliases": [
+        "Banten"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-BE",
+      "sourceId": "ID_BE",
+      "sourceName": "Bengkulu",
+      "sourceISO": "ID_BE",
+      "name": "Bengkulu",
+      "aliases": [
+        "Bengkulu"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-YO",
+      "sourceId": "ID_YO",
+      "sourceName": "Daerah Istimewa Yogyakarta",
+      "sourceISO": "ID_YO",
+      "name": "Yogyakarta",
+      "aliases": [
+        "Daerah Istimewa Yogyakarta",
+        "DIY",
+        "Jogjakarta",
+        "Jogja"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-JK",
+      "sourceId": "ID_JK",
+      "sourceName": "Daerah Khusus Jakarta",
+      "sourceISO": "ID_JK",
+      "name": "Jakarta",
+      "aliases": [
+        "Daerah Khusus Jakarta",
+        "DKI Jakarta",
+        "DK Jakarta"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-GO",
+      "sourceId": "ID_GO",
+      "sourceName": "Gorontalo",
+      "sourceISO": "ID_GO",
+      "name": "Gorontalo",
+      "aliases": [
+        "Gorontalo"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-JA",
+      "sourceId": "ID_JA",
+      "sourceName": "Jambi",
+      "sourceISO": "ID_JA",
+      "name": "Jambi",
+      "aliases": [
+        "Jambi"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-JB",
+      "sourceId": "ID_JB",
+      "sourceName": "Jawa Barat",
+      "sourceISO": "ID_JB",
+      "name": "West Java",
+      "aliases": [
+        "Jawa Barat"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-JT",
+      "sourceId": "ID_JT",
+      "sourceName": "Jawa Tengah",
+      "sourceISO": "ID_JT",
+      "name": "Central Java",
+      "aliases": [
+        "Jawa Tengah"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-JI",
+      "sourceId": "ID_JI",
+      "sourceName": "Jawa Timur",
+      "sourceISO": "ID_JI",
+      "name": "East Java",
+      "aliases": [
+        "Jawa Timur"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-KB",
+      "sourceId": "ID_KB",
+      "sourceName": "Kalimantan Barat",
+      "sourceISO": "ID_KB",
+      "name": "West Kalimantan",
+      "aliases": [
+        "Kalimantan Barat"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-KS",
+      "sourceId": "ID_KS",
+      "sourceName": "Kalimantan Selatan",
+      "sourceISO": "ID_KS",
+      "name": "South Kalimantan",
+      "aliases": [
+        "Kalimantan Selatan"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-KT",
+      "sourceId": "ID_KT",
+      "sourceName": "Kalimantan Tengah",
+      "sourceISO": "ID_KT",
+      "name": "Central Kalimantan",
+      "aliases": [
+        "Kalimantan Tengah"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-KI",
+      "sourceId": "ID_KI",
+      "sourceName": "Kalimantan Timur",
+      "sourceISO": "ID_KI",
+      "name": "East Kalimantan",
+      "aliases": [
+        "Kalimantan Timur"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-KU",
+      "sourceId": "ID_KU",
+      "sourceName": "Kalimantan Utara",
+      "sourceISO": "ID_KU",
+      "name": "North Kalimantan",
+      "aliases": [
+        "Kalimantan Utara"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-BB",
+      "sourceId": "ID_BB",
+      "sourceName": "Kepulauan Bangka Belitung",
+      "sourceISO": "ID_BB",
+      "name": "Bangka Belitung Islands",
+      "aliases": [
+        "Kepulauan Bangka Belitung"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-KR",
+      "sourceId": "ID_KR",
+      "sourceName": "Kepulauan Riau",
+      "sourceISO": "ID_KR",
+      "name": "Riau Islands",
+      "aliases": [
+        "Kepulauan Riau"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-LA",
+      "sourceId": "ID_LA",
+      "sourceName": "Lampung",
+      "sourceISO": "ID_LA",
+      "name": "Lampung",
+      "aliases": [
+        "Lampung"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-MA",
+      "sourceId": "ID_MA",
+      "sourceName": "Maluku",
+      "sourceISO": "ID_MA",
+      "name": "Maluku",
+      "aliases": [
+        "Maluku"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-MU",
+      "sourceId": "ID_MU",
+      "sourceName": "Maluku Utara",
+      "sourceISO": "ID_MU",
+      "name": "North Maluku",
+      "aliases": [
+        "Maluku Utara"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-NB",
+      "sourceId": "ID_NB",
+      "sourceName": "Nusa Tenggara Barat",
+      "sourceISO": "ID_NB",
+      "name": "West Nusa Tenggara",
+      "aliases": [
+        "Nusa Tenggara Barat"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-NT",
+      "sourceId": "ID_NT",
+      "sourceName": "Nusa Tenggara Timur",
+      "sourceISO": "ID_NT",
+      "name": "East Nusa Tenggara",
+      "aliases": [
+        "Nusa Tenggara Timur"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-PA",
+      "sourceId": "ID_PA",
+      "sourceName": "Papua",
+      "sourceISO": "ID_PA",
+      "name": "Papua",
+      "aliases": [
+        "Papua"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-PB",
+      "sourceId": "ID_PB",
+      "sourceName": "Papua Barat",
+      "sourceISO": "ID_PB",
+      "name": "West Papua",
+      "aliases": [
+        "Papua Barat"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-PD",
+      "sourceId": "ID_PD",
+      "sourceName": "Papua Barat Daya",
+      "sourceISO": "ID_PD",
+      "name": "Southwest Papua",
+      "aliases": [
+        "Papua Barat Daya",
+        "South West Papua"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-PE",
+      "sourceId": "ID_PE",
+      "sourceName": "Papua Pegunungan",
+      "sourceISO": "ID_PE",
+      "name": "Highland Papua",
+      "aliases": [
+        "Papua Pegunungan",
+        "Papua Highlands",
+        "Mountainous Papua"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-PS",
+      "sourceId": "ID_PS",
+      "sourceName": "Papua Selatan",
+      "sourceISO": "ID_PS",
+      "name": "South Papua",
+      "aliases": [
+        "Papua Selatan"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-PT",
+      "sourceId": "ID_PT",
+      "sourceName": "Papua Tengah",
+      "sourceISO": "ID_PT",
+      "name": "Central Papua",
+      "aliases": [
+        "Papua Tengah"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-RI",
+      "sourceId": "ID_RI",
+      "sourceName": "Riau",
+      "sourceISO": "ID_RI",
+      "name": "Riau",
+      "aliases": [
+        "Riau"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-SR",
+      "sourceId": "ID_SR",
+      "sourceName": "Sulawesi Barat",
+      "sourceISO": "ID_SR",
+      "name": "West Sulawesi",
+      "aliases": [
+        "Sulawesi Barat"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-SN",
+      "sourceId": "ID_SN",
+      "sourceName": "Sulawesi Selatan",
+      "sourceISO": "ID_SN",
+      "name": "South Sulawesi",
+      "aliases": [
+        "Sulawesi Selatan"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-ST",
+      "sourceId": "ID_ST",
+      "sourceName": "Sulawesi Tengah",
+      "sourceISO": "ID_ST",
+      "name": "Central Sulawesi",
+      "aliases": [
+        "Sulawesi Tengah"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-SG",
+      "sourceId": "ID_SG",
+      "sourceName": "Sulawesi Tenggara",
+      "sourceISO": "ID_SG",
+      "name": "Southeast Sulawesi",
+      "aliases": [
+        "Sulawesi Tenggara"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-SA",
+      "sourceId": "ID_SA",
+      "sourceName": "Sulawesi Utara",
+      "sourceISO": "ID_SA",
+      "name": "North Sulawesi",
+      "aliases": [
+        "Sulawesi Utara"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-SB",
+      "sourceId": "ID_SB",
+      "sourceName": "Sumatera Barat",
+      "sourceISO": "ID_SB",
+      "name": "West Sumatra",
+      "aliases": [
+        "Sumatera Barat"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-SS",
+      "sourceId": "ID_SS",
+      "sourceName": "Sumatera Selatan",
+      "sourceISO": "ID_SS",
+      "name": "South Sumatra",
+      "aliases": [
+        "Sumatera Selatan"
+      ],
+      "kind": "province"
+    },
+    {
+      "id": "ID-SU",
+      "sourceId": "ID_SU",
+      "sourceName": "Sumatera Utara",
+      "sourceISO": "ID_SU",
+      "name": "North Sumatra",
+      "aliases": [
+        "Sumatera Utara"
+      ],
+      "kind": "province"
+    }
+  ],
+  "exceptions": [
+    "38-province OSM snapshot, including all six present-day Papua-region provinces; the older 34-province geoBoundaries dataset is not used.",
+    "Native Indonesian names and documented English translations are both accepted.",
+    "The source already clips three maritime province outlines to OSM land; all polygons/holes from that published snapshot are retained.",
+    "Derived boundary data is distributed under ODbL 1.0 with OpenStreetMap attribution.",
+    "The simplified national file introduced overlaps. Input is instead the deterministic union of 514 original district geometries from 38 pinned province files; shared coverage is validated before display simplification."
+  ],
+  "inputSources": [
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_AC.geojson",
+      "file": "MapProvince_ID_AC.geojson",
+      "sha256": "1f1b5fd0b10957a2cfbd1cb0e55b89c870d7cfe1c5ceedbf154ad4f1f852f3b7",
+      "districtCount": 23
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_BA.geojson",
+      "file": "MapProvince_ID_BA.geojson",
+      "sha256": "6dc22716b5a2acd2e564524d479aaa23e54132ed90b1ca9324e4bd1934476d42",
+      "districtCount": 9
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_BT.geojson",
+      "file": "MapProvince_ID_BT.geojson",
+      "sha256": "c70b720230c4c6dcff33a3359031b9de8ab1255065ac883ce562482734bc3730",
+      "districtCount": 8
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_BE.geojson",
+      "file": "MapProvince_ID_BE.geojson",
+      "sha256": "5ac2e02608b616d51564b568095104e9912fdc43bebd7fbd696afd928afb4746",
+      "districtCount": 10
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_YO.geojson",
+      "file": "MapProvince_ID_YO.geojson",
+      "sha256": "c3e1fe3aff6b70b0e81d1161ac515a7d030f2330181cc718766d189c39b2fd39",
+      "districtCount": 5
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_JK.geojson",
+      "file": "MapProvince_ID_JK.geojson",
+      "sha256": "5caa924ea7619b1f6b4471aaaec7ebf89d49e9cbecd98d75202a0184fa10c6e2",
+      "districtCount": 6
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_GO.geojson",
+      "file": "MapProvince_ID_GO.geojson",
+      "sha256": "6ce076a009a2dc8189c362a9d1758e72e09c14d4c8b77afbe3115ab2ccf511eb",
+      "districtCount": 6
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_JA.geojson",
+      "file": "MapProvince_ID_JA.geojson",
+      "sha256": "af5fd85c8a089262e5104d854f4fc415f2b9dd996359e7181085c746f86ef6f9",
+      "districtCount": 11
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_JB.geojson",
+      "file": "MapProvince_ID_JB.geojson",
+      "sha256": "036b2db303a5190c2d416d82c274e25bd224f0079ca67398bf39d0699b340f16",
+      "districtCount": 27
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_JT.geojson",
+      "file": "MapProvince_ID_JT.geojson",
+      "sha256": "c72cdc9c19510054d6acf95e23b4f895e1d74601b0734013923f56f8d2b3b749",
+      "districtCount": 35
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_JI.geojson",
+      "file": "MapProvince_ID_JI.geojson",
+      "sha256": "f5f63c786c05a4698774b96759443e67002a061e7d48cdb0d8fc66796077d258",
+      "districtCount": 38
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_KB.geojson",
+      "file": "MapProvince_ID_KB.geojson",
+      "sha256": "e8da6b94ac3277ac49001d6e39347c5d5cdf8108a326ec8aa8981706ba138cce",
+      "districtCount": 14
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_KS.geojson",
+      "file": "MapProvince_ID_KS.geojson",
+      "sha256": "c18750f67b9545ff7eb6ba13ae15b79035435b84ca2f8a36a9e2466f96a9fb3f",
+      "districtCount": 13
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_KT.geojson",
+      "file": "MapProvince_ID_KT.geojson",
+      "sha256": "5cb36f49e9c0bd0db41788da21ec1d5a38fa4d0c87f367b389ac904195393be3",
+      "districtCount": 14
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_KI.geojson",
+      "file": "MapProvince_ID_KI.geojson",
+      "sha256": "42c67edca5eb99a5106ce7bb0dd0a0a306ae39ab2f16f16e34e3dcb62907b5a3",
+      "districtCount": 10
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_KU.geojson",
+      "file": "MapProvince_ID_KU.geojson",
+      "sha256": "9f63037b97f8243be6c13fc05ffc0157c769f11a5f8d1d7ce5dad2a955d75476",
+      "districtCount": 5
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_BB.geojson",
+      "file": "MapProvince_ID_BB.geojson",
+      "sha256": "8806bdd76afe3dc6e221595a280cc96f6da8d91f9db7077b6e5d66c02fe714fe",
+      "districtCount": 7
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_KR.geojson",
+      "file": "MapProvince_ID_KR.geojson",
+      "sha256": "9fbddcd1a37d3f03a3d7b70f4700ec705a48a1f4276b15f2aa89052fd332b206",
+      "districtCount": 7
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_LA.geojson",
+      "file": "MapProvince_ID_LA.geojson",
+      "sha256": "90b635bfb60f866954749b3762adacf286e9f165f56861b056273d987e965fd9",
+      "districtCount": 15
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_MA.geojson",
+      "file": "MapProvince_ID_MA.geojson",
+      "sha256": "e9c7c6922fb5ea506f28c837037b77335dbafde69e7f89a776ce8393a2e89648",
+      "districtCount": 11
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_MU.geojson",
+      "file": "MapProvince_ID_MU.geojson",
+      "sha256": "e2af00bd91e26b9323adbebddc1bafbd1e7094278419e8b778267cd323270a0e",
+      "districtCount": 10
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_NB.geojson",
+      "file": "MapProvince_ID_NB.geojson",
+      "sha256": "2c39e4c45e7ee9f7ab6eb04aebe77fd7081824e136d4e7afe2e9038b9d89a391",
+      "districtCount": 10
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_NT.geojson",
+      "file": "MapProvince_ID_NT.geojson",
+      "sha256": "acd73ebc39946461718d116439a9792279ed23e0118829a40249422b26db333e",
+      "districtCount": 22
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_PA.geojson",
+      "file": "MapProvince_ID_PA.geojson",
+      "sha256": "cbfa628e29b65528ea0e0b7250ff7645371f10153e55e64422a7db5c7e0e024b",
+      "districtCount": 9
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_PB.geojson",
+      "file": "MapProvince_ID_PB.geojson",
+      "sha256": "7d271019391a192ce7184db8f4e9a055d206de7547f43caef29642d07a170608",
+      "districtCount": 7
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_PD.geojson",
+      "file": "MapProvince_ID_PD.geojson",
+      "sha256": "543676661148b2d2098a0df07ab06402c4c7149d998cfa61d921c35b01c4a847",
+      "districtCount": 6
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_PE.geojson",
+      "file": "MapProvince_ID_PE.geojson",
+      "sha256": "92359b7179fbcc06ce4033137a7c5934c0bcc03ffb2fef083ab9797b1ba6bd2d",
+      "districtCount": 8
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_PS.geojson",
+      "file": "MapProvince_ID_PS.geojson",
+      "sha256": "ff74efd3bbf50bc7fd1ad51c3d36686946ad121096f1642a66ed411d8d663903",
+      "districtCount": 4
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_PT.geojson",
+      "file": "MapProvince_ID_PT.geojson",
+      "sha256": "849aa4f400eaa8b90006646ffd68bc5f940a30db9d061e60acf01e91c978ca7d",
+      "districtCount": 8
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_RI.geojson",
+      "file": "MapProvince_ID_RI.geojson",
+      "sha256": "703d2d5a84c6deef39599842fac77e3b9ebf644d6e3e65e47d4cf34a8e8df6e2",
+      "districtCount": 12
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_SR.geojson",
+      "file": "MapProvince_ID_SR.geojson",
+      "sha256": "83509ac2275e29ab164cbfff384451fd03a642ef86b0d4c100892d0791cf9c9e",
+      "districtCount": 6
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_SN.geojson",
+      "file": "MapProvince_ID_SN.geojson",
+      "sha256": "424e952bf5b5704922a08310d8e7fa7ca0d9872903586634642c4140baf05587",
+      "districtCount": 24
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_ST.geojson",
+      "file": "MapProvince_ID_ST.geojson",
+      "sha256": "a8536072b74f1e0d16ede31791bb20938087bd17e87438bff1388e8e3a0d6783",
+      "districtCount": 13
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_SG.geojson",
+      "file": "MapProvince_ID_SG.geojson",
+      "sha256": "ff11435c2602f386e1d729d111ccb7b168965290582c03008e4a2e596cc37d7e",
+      "districtCount": 17
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_SA.geojson",
+      "file": "MapProvince_ID_SA.geojson",
+      "sha256": "8a715aa3a87d4260af4108d8cdd90d575efb314f0e96effea96bc0467a460f11",
+      "districtCount": 15
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_SB.geojson",
+      "file": "MapProvince_ID_SB.geojson",
+      "sha256": "bff8a37d82c50e4403d3ec97cc18f3569267bf9c83f7f8a97ec95d3bb0551bd9",
+      "districtCount": 19
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_SS.geojson",
+      "file": "MapProvince_ID_SS.geojson",
+      "sha256": "27fb23c1d7d45784d3ab946837a67cf823b1c008168c0278c68af76ed9a606ba",
+      "districtCount": 17
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ahsa29/kpu-osm-boundaries-2026/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b/MapProvince_ID_SU.geojson",
+      "file": "MapProvince_ID_SU.geojson",
+      "sha256": "6967f6a55e12e9e5fa998f149b8654a5a5eab1def0d412704f3206fa5daadc42",
+      "districtCount": 33
+    }
+  ],
+  "sourcePreparation": "python scripts/prepare-indonesia-subdivisions.py scripts/subdivision-sources/IDN-ADM1.json .preview/IDN-detailed .preview/IDN-detailed-source.geojson",
+  "shapelyVersion": "2.1.2",
+  "outputSHA256": "52bdfa33bf9f0188c8e826af3df6296bc3a2988e4a7253c440528a609c6003f1",
+  "outputBytes": 7089587,
+  "polygonCounts": {
+    "ID-AC": 180,
+    "ID-BA": 39,
+    "ID-BT": 48,
+    "ID-BE": 11,
+    "ID-YO": 1,
+    "ID-JK": 112,
+    "ID-GO": 122,
+    "ID-JA": 1,
+    "ID-JB": 8,
+    "ID-JT": 37,
+    "ID-JI": 258,
+    "ID-KB": 178,
+    "ID-KS": 52,
+    "ID-KT": 3,
+    "ID-KI": 85,
+    "ID-KU": 65,
+    "ID-BB": 186,
+    "ID-KR": 1723,
+    "ID-LA": 83,
+    "ID-MA": 937,
+    "ID-MU": 362,
+    "ID-NB": 352,
+    "ID-NT": 411,
+    "ID-PA": 167,
+    "ID-PB": 173,
+    "ID-PD": 3651,
+    "ID-PE": 1,
+    "ID-PS": 23,
+    "ID-PT": 28,
+    "ID-RI": 72,
+    "ID-SR": 55,
+    "ID-SN": 296,
+    "ID-ST": 888,
+    "ID-SG": 542,
+    "ID-SA": 423,
+    "ID-SB": 232,
+    "ID-SS": 5,
+    "ID-SU": 218
+  }
+}

@@ -1,0 +1,670 @@
+{
+  "country": "USA",
+  "name": "United States",
+  "level": "states",
+  "version": "usa-states-2018-v1",
+  "sourceLevel": "ADM1",
+  "boundaryID": "USA-ADM1-66186276",
+  "license": "Public Domain",
+  "sourceRef": "8ce2700661a28ee944350e2b329bbabb58d2ff83",
+  "geometryURL": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/USA/ADM1/geoBoundaries-USA-ADM1_simplified.geojson",
+  "metadataURL": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/USA/ADM1/geoBoundaries-USA-ADM1-metaData.json",
+  "geometrySHA256": "9d7a32244a5c3c2868d039355db2fdd9eb903ef255cfda128decd20bedc0dfbe",
+  "metadataSHA256": "7b7f8ad3e6b160b6196ad4c2c9a29a8087c0d61521352ae599d8311d1560b006",
+  "sourceUnitCount": 56,
+  "simplifyDegrees": 0.001,
+  "coordinateDecimals": 9,
+  "units": [
+    {
+      "id": "US-MS",
+      "sourceId": "66186276B69138566591314",
+      "sourceName": "Mississippi",
+      "sourceISO": "US-MS",
+      "name": "Mississippi",
+      "aliases": [
+        "MS"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-NC",
+      "sourceId": "66186276B6801956407400",
+      "sourceName": "North Carolina",
+      "sourceISO": "US-NC",
+      "name": "North Carolina",
+      "aliases": [
+        "NC"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-OK",
+      "sourceId": "66186276B83300161667341",
+      "sourceName": "Oklahoma",
+      "sourceISO": "US-OK",
+      "name": "Oklahoma",
+      "aliases": [
+        "OK"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-VA",
+      "sourceId": "66186276B53580985925186",
+      "sourceName": "Virginia",
+      "sourceISO": "US-VA",
+      "name": "Virginia",
+      "aliases": [
+        "VA"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-WV",
+      "sourceId": "66186276B64762166704956",
+      "sourceName": "West Virginia",
+      "sourceISO": "US-WV",
+      "name": "West Virginia",
+      "aliases": [
+        "WV"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-LA",
+      "sourceId": "66186276B41335105066757",
+      "sourceName": "Louisiana",
+      "sourceISO": "US-LA",
+      "name": "Louisiana",
+      "aliases": [
+        "LA"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-MI",
+      "sourceId": "66186276B37442548568489",
+      "sourceName": "Michigan",
+      "sourceISO": "US-MI",
+      "name": "Michigan",
+      "aliases": [
+        "MI"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-MA",
+      "sourceId": "66186276B15934532614691",
+      "sourceName": "Massachusetts",
+      "sourceISO": "US-MA",
+      "name": "Massachusetts",
+      "aliases": [
+        "MA"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-ID",
+      "sourceId": "66186276B48953429733047",
+      "sourceName": "Idaho",
+      "sourceISO": "US-ID",
+      "name": "Idaho",
+      "aliases": [
+        "ID"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-FL",
+      "sourceId": "66186276B65591139260314",
+      "sourceName": "Florida",
+      "sourceISO": "US-FL",
+      "name": "Florida",
+      "aliases": [
+        "FL"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-NE",
+      "sourceId": "66186276B73402293045483",
+      "sourceName": "Nebraska",
+      "sourceISO": "US-NE",
+      "name": "Nebraska",
+      "aliases": [
+        "NE"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-WA",
+      "sourceId": "66186276B98555229882405",
+      "sourceName": "Washington",
+      "sourceISO": "US-WA",
+      "name": "Washington",
+      "aliases": [
+        "WA"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-NM",
+      "sourceId": "66186276B2592965416524",
+      "sourceName": "New Mexico",
+      "sourceISO": "US-NM",
+      "name": "New Mexico",
+      "aliases": [
+        "NM"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-SD",
+      "sourceId": "66186276B38006515706420",
+      "sourceName": "South Dakota",
+      "sourceISO": "SU-SD",
+      "name": "South Dakota",
+      "aliases": [
+        "SD"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-TX",
+      "sourceId": "66186276B29106115751815",
+      "sourceName": "Texas",
+      "sourceISO": "US-TX",
+      "name": "Texas",
+      "aliases": [
+        "TX"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-CA",
+      "sourceId": "66186276B43071933723331",
+      "sourceName": "California",
+      "sourceISO": "US-CA",
+      "name": "California",
+      "aliases": [
+        "CA"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-AL",
+      "sourceId": "66186276B98021244841737",
+      "sourceName": "Alabama",
+      "sourceISO": "US-AL",
+      "name": "Alabama",
+      "aliases": [
+        "AL"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-GA",
+      "sourceId": "66186276B75419826371250",
+      "sourceName": "Georgia",
+      "sourceISO": "US-GA",
+      "name": "Georgia",
+      "aliases": [
+        "GA"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-PA",
+      "sourceId": "66186276B6628180846672",
+      "sourceName": "Pennsylvania",
+      "sourceISO": "US-PA",
+      "name": "Pennsylvania",
+      "aliases": [
+        "PA"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-MO",
+      "sourceId": "66186276B13694661525286",
+      "sourceName": "Missouri",
+      "sourceISO": "US-MO",
+      "name": "Missouri",
+      "aliases": [
+        "MO"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-CO",
+      "sourceId": "66186276B35012827062242",
+      "sourceName": "Colorado",
+      "sourceISO": "US-CO",
+      "name": "Colorado",
+      "aliases": [
+        "CO"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-UT",
+      "sourceId": "66186276B31593004124297",
+      "sourceName": "Utah",
+      "sourceISO": "US-UT",
+      "name": "Utah",
+      "aliases": [
+        "UT"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-TN",
+      "sourceId": "66186276B52324970173776",
+      "sourceName": "Tennessee",
+      "sourceISO": "US-TN",
+      "name": "Tennessee",
+      "aliases": [
+        "TN"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-WY",
+      "sourceId": "66186276B10933057601622",
+      "sourceName": "Wyoming",
+      "sourceISO": "US-WY",
+      "name": "Wyoming",
+      "aliases": [
+        "WY"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-NY",
+      "sourceId": "66186276B43575054209436",
+      "sourceName": "New York",
+      "sourceISO": "US-NY",
+      "name": "New York",
+      "aliases": [
+        "NY"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-KS",
+      "sourceId": "66186276B64014601259366",
+      "sourceName": "Kansas",
+      "sourceISO": "US-KS",
+      "name": "Kansas",
+      "aliases": [
+        "KS"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-AK",
+      "sourceId": "66186276B62688952876525",
+      "sourceName": "Alaska",
+      "sourceISO": "US-AK",
+      "name": "Alaska",
+      "aliases": [
+        "AK"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-NV",
+      "sourceId": "66186276B98615608994420",
+      "sourceName": "Nevada",
+      "sourceISO": "US-NV",
+      "name": "Nevada",
+      "aliases": [
+        "NV"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-IL",
+      "sourceId": "66186276B11383391196245",
+      "sourceName": "Illinois",
+      "sourceISO": "US-IL",
+      "name": "Illinois",
+      "aliases": [
+        "IL"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-VT",
+      "sourceId": "66186276B17406925856308",
+      "sourceName": "Vermont",
+      "sourceISO": "US-VT",
+      "name": "Vermont",
+      "aliases": [
+        "VT"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-MT",
+      "sourceId": "66186276B80192890672447",
+      "sourceName": "Montana",
+      "sourceISO": "US-MT",
+      "name": "Montana",
+      "aliases": [
+        "MT"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-IA",
+      "sourceId": "66186276B63937528568220",
+      "sourceName": "Iowa",
+      "sourceISO": "US-IA",
+      "name": "Iowa",
+      "aliases": [
+        "IA"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-SC",
+      "sourceId": "66186276B79689460185872",
+      "sourceName": "South Carolina",
+      "sourceISO": "US-SC",
+      "name": "South Carolina",
+      "aliases": [
+        "SC"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-NH",
+      "sourceId": "66186276B86627915353587",
+      "sourceName": "New Hampshire",
+      "sourceISO": "US-NH",
+      "name": "New Hampshire",
+      "aliases": [
+        "NH"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-AZ",
+      "sourceId": "66186276B89395128410123",
+      "sourceName": "Arizona",
+      "sourceISO": "US-AZ",
+      "name": "Arizona",
+      "aliases": [
+        "AZ"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-DC",
+      "sourceId": "66186276B94082813086253",
+      "sourceName": "District of Columbia",
+      "sourceISO": "US-DC",
+      "name": "District of Columbia",
+      "aliases": [],
+      "kind": "district",
+      "playable": false
+    },
+    {
+      "id": "US-NJ",
+      "sourceId": "66186276B73434888205604",
+      "sourceName": "New Jersey",
+      "sourceISO": "US-NJ",
+      "name": "New Jersey",
+      "aliases": [
+        "NJ"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-MD",
+      "sourceId": "66186276B21291522594454",
+      "sourceName": "Maryland",
+      "sourceISO": "US-MD",
+      "name": "Maryland",
+      "aliases": [
+        "MD"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-ME",
+      "sourceId": "66186276B78821008370123",
+      "sourceName": "Maine",
+      "sourceISO": "US-ME",
+      "name": "Maine",
+      "aliases": [
+        "ME"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-HI",
+      "sourceId": "66186276B99594608635082",
+      "sourceName": "Hawaii",
+      "sourceISO": "US-HI",
+      "name": "Hawaii",
+      "aliases": [
+        "HI"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-DE",
+      "sourceId": "66186276B31549545599635",
+      "sourceName": "Delaware",
+      "sourceISO": "US-DE",
+      "name": "Delaware",
+      "aliases": [
+        "DE"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-RI",
+      "sourceId": "66186276B98073251815399",
+      "sourceName": "Rhode Island",
+      "sourceISO": "US-RI",
+      "name": "Rhode Island",
+      "aliases": [
+        "RI"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-KY",
+      "sourceId": "66186276B22971435435932",
+      "sourceName": "Kentucky",
+      "sourceISO": "US-KY",
+      "name": "Kentucky",
+      "aliases": [
+        "KY"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-OH",
+      "sourceId": "66186276B76680759932915",
+      "sourceName": "Ohio",
+      "sourceISO": "US-OH",
+      "name": "Ohio",
+      "aliases": [
+        "OH"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-WI",
+      "sourceId": "66186276B91272823970344",
+      "sourceName": "Wisconsin",
+      "sourceISO": "US-WI",
+      "name": "Wisconsin",
+      "aliases": [
+        "WI"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-OR",
+      "sourceId": "66186276B97229519707655",
+      "sourceName": "Oregon",
+      "sourceISO": "US-OR",
+      "name": "Oregon",
+      "aliases": [
+        "OR"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-ND",
+      "sourceId": "66186276B22881275445497",
+      "sourceName": "North Dakota",
+      "sourceISO": "US-ND",
+      "name": "North Dakota",
+      "aliases": [
+        "ND"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-AR",
+      "sourceId": "66186276B86295910312663",
+      "sourceName": "Arkansas",
+      "sourceISO": "US-AR",
+      "name": "Arkansas",
+      "aliases": [
+        "AR"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-IN",
+      "sourceId": "66186276B82803899326534",
+      "sourceName": "Indiana",
+      "sourceISO": "US-IN",
+      "name": "Indiana",
+      "aliases": [
+        "IN"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-MN",
+      "sourceId": "66186276B10610315112087",
+      "sourceName": "Minnesota",
+      "sourceISO": "US-MN",
+      "name": "Minnesota",
+      "aliases": [
+        "MN"
+      ],
+      "kind": "state"
+    },
+    {
+      "id": "US-CT",
+      "sourceId": "66186276B83663796884405",
+      "sourceName": "Connecticut",
+      "sourceISO": "US-CT",
+      "name": "Connecticut",
+      "aliases": [
+        "CT"
+      ],
+      "kind": "state"
+    }
+  ],
+  "excludedUnits": [
+    {
+      "sourceId": "66186276B86072070009793",
+      "sourceName": "Puerto Rico",
+      "sourceISO": "US-PR",
+      "reason": "Separate territory, not a state target."
+    },
+    {
+      "sourceId": "66186276B68035916752114",
+      "sourceName": "American Samoa",
+      "sourceISO": "US-AS",
+      "reason": "Separate territory, not a state target."
+    },
+    {
+      "sourceId": "66186276B43103824256708",
+      "sourceName": "United States Virgin Islands",
+      "sourceISO": "US-VI",
+      "reason": "Separate territory, not a state target."
+    },
+    {
+      "sourceId": "66186276B63361112364184",
+      "sourceName": "Guam",
+      "sourceISO": "US-GU",
+      "reason": "Separate territory, not a state target."
+    },
+    {
+      "sourceId": "66186276B16791499040259",
+      "sourceName": "Commonwealth of the Northern Mariana Islands",
+      "sourceISO": "US-MP",
+      "reason": "Separate territory, not a state target."
+    }
+  ],
+  "exceptions": [
+    "USA: 50 state targets; DC is neutral context; five separately selectable territories are excluded. South Dakota source ISO SU-SD is corrected to US-SD."
+  ],
+  "shapelyVersion": "2.1.2",
+  "outputSHA256": "d34b442cc79a2615d76e8508fe89f5e821195f5ee45943cffaecb25692166908",
+  "outputBytes": 3488139,
+  "polygonCounts": {
+    "US-MS": 8,
+    "US-NC": 13,
+    "US-OK": 1,
+    "US-VA": 11,
+    "US-WV": 1,
+    "US-LA": 46,
+    "US-MI": 105,
+    "US-MA": 33,
+    "US-ID": 1,
+    "US-FL": 116,
+    "US-NE": 1,
+    "US-WA": 58,
+    "US-NM": 1,
+    "US-SD": 1,
+    "US-TX": 31,
+    "US-CA": 13,
+    "US-AL": 7,
+    "US-GA": 2,
+    "US-PA": 1,
+    "US-MO": 1,
+    "US-CO": 1,
+    "US-UT": 1,
+    "US-TN": 1,
+    "US-WY": 1,
+    "US-NY": 18,
+    "US-KS": 1,
+    "US-AK": 586,
+    "US-NV": 1,
+    "US-IL": 1,
+    "US-VT": 1,
+    "US-MT": 1,
+    "US-IA": 1,
+    "US-SC": 4,
+    "US-NH": 4,
+    "US-AZ": 1,
+    "US-DC": 1,
+    "US-NJ": 1,
+    "US-MD": 17,
+    "US-ME": 207,
+    "US-HI": 28,
+    "US-DE": 4,
+    "US-RI": 13,
+    "US-KY": 2,
+    "US-OH": 11,
+    "US-WI": 27,
+    "US-OR": 8,
+    "US-ND": 1,
+    "US-AR": 1,
+    "US-IN": 1,
+    "US-MN": 4,
+    "US-CT": 10
+  }
+}

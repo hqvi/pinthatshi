@@ -94,3 +94,8 @@ Pin rule update (13 December 2026): allow three attempts within 150 km. A third 
 ## Worldwide Subdivisions development — 13 December 2026
 
 On `codex/world-subdivisions`, the country-first picker and isolation are implemented. Philippines retains its legacy routes and storage. Canada is the next reviewed vertical slice: Provinces and Territories (13 targets), all four shared modes, All Canada scope, local lazy geography and isolated histories. The [source/import contract](subdivision-data.md) records pinned checksums, licences, canonical IDs and geometry checks; other countries stay explicitly unavailable. This branch work is separate from production release `ceb7800`. Continue pack-by-pack rather than claiming worldwide coverage.
+
+
+## Owner-requested USA / UK / Indonesia batch — 13 December 2026
+
+The owner explicitly prioritized all three together rather than stopping after Canada. The development branch now includes USA States (50 targets; DC neutral, detached Alaska/Hawaii retained), UK Constituent Countries (4 targets), and Indonesia Provinces (38 targets, including all six Papua-region provinces). All four shared modes, whole-country scopes and per-country/version histories are enabled for the entire batch. The picker prioritizes these three. Source manifests, licences and the original-district Indonesia import are documented in [the source audit](subdivision-data.md). Existing Philippine routes/history and owner-edited assets remain unchanged. Further worldwide coverage remains a separate pack-by-pack expansion; do not call unreviewed countries complete.

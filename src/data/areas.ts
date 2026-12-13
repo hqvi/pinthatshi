@@ -1,5 +1,5 @@
 export type Bounds = readonly [west: number, south: number, east: number, north: number];
-export type Area = { id: string; name: string; bounds: Bounds; level: 'region' | 'continent' | 'world'; isolatedCountry?: string; subject?: 'subdivisions' | 'philippines' | 'flags' | 'capitals'; subdivision?: {country:string;name:string;level:string;version:string;noun:string;plural:string;attribution:string}; flagMode?: 'map' | 'name' | 'match'; capitalMode?: 'country'|'pin'|'name'|'all'; divisionLevel?: 'regions' | 'provinces'; ids?: readonly string[] };
+export type Area = { id: string; name: string; bounds: Bounds; level: 'region' | 'continent' | 'world'; isolatedCountry?: string; subject?: 'subdivisions' | 'philippines' | 'flags' | 'capitals'; subdivision?: {country:string;name:string;level:string;version:string;wrapLongitude?:boolean;noun:string;plural:string;attribution:string}; flagMode?: 'map' | 'name' | 'match'; capitalMode?: 'country'|'pin'|'name'|'all'; divisionLevel?: 'regions' | 'provinces'; ids?: readonly string[] };
 export type Continent = { name: string; area: Area; regions: Area[] };
 const region = (id: string, name: string, bounds: Bounds): Area => ({ id, name, bounds, level: 'region' });
 const continent = (id: string, name: string, bounds: Bounds, regions: Area[]): Continent => ({ name, area: { id, name, bounds, level: 'continent' }, regions });

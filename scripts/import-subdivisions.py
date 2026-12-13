@@ -30,14 +30,32 @@ def main():
     config = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
     data = checked(sys.argv[2], config['geometrySHA256'])
     metadata = checked(sys.argv[3], config['metadataSHA256'])
-    for key, expected in [('boundaryISO', config['country']), ('boundaryType', config['sourceLevel']), ('boundaryID', config['boundaryID']), ('boundaryLicense', config['license'])]:
+    checks = config.get('metadataChecks', {'boundaryISO': config['country'], 'boundaryType': config['sourceLevel'], 'boundaryID': config.get('boundaryID'), 'boundaryLicense': config['license']})
+    for key, expected in checks.items():
         if metadata.get(key) != expected:
             raise ValueError('Unreviewed metadata field: ' + key)
     units = {unit['sourceId']: unit for unit in config['units']}
     if len(units) != len(config['units']) or len({unit['id'] for unit in units.values()}) != len(units):
         raise ValueError('Duplicate reviewed IDs')
-    features = data['features']
-    if len(features) != len(units) or int(metadata['admUnitCount']) != len(units):
+    fields = config.get('sourceFields', {'id': 'shapeID', 'name': 'shapeName', 'iso': 'shapeISO', 'country': 'shapeGroup', 'level': 'shapeType'})
+    excluded = {unit['sourceId']: unit for unit in config.get('excludedUnits', [])}
+    features = []
+    source_seen = set()
+    for feature in data['features']:
+        p = feature['properties']
+        source_id = p[fields['id']]
+        if source_id in source_seen:
+            raise ValueError('Duplicate source ID')
+        source_seen.add(source_id)
+        unit = units.get(source_id) or excluded[source_id]
+        if p[fields['name']] != unit['sourceName'] or p[fields['iso']] != unit['sourceISO']:
+            raise ValueError('Unreviewed source name or code')
+        for key, expected in [('country', config['country']), ('level', config['sourceLevel'])]:
+            if fields.get(key) and p[fields[key]] != expected:
+                raise ValueError('Unexpected source country or level')
+        if source_id in units:
+            features.append(feature)
+    if source_seen != set(units) | set(excluded) or len(data['features']) != config.get('sourceUnitCount', len(units)):
         raise ValueError('Coverage differs from reviewed unit count')
     originals = [shape(feature['geometry']) for feature in features]
     if not shapely.coverage_is_valid(originals):
@@ -48,10 +66,10 @@ def main():
     polygon_counts = {}
     for feature, original, geometry in zip(features, originals, simplified):
         p = feature['properties']
-        unit = units[p['shapeID']]
-        if p['shapeID'] in seen or p['shapeName'] != unit['sourceName'] or p['shapeISO'] != unit['sourceISO'] or p['shapeGroup'] != config['country'] or p['shapeType'] != config['sourceLevel']:
+        unit = units[p[fields['id']]]
+        if p[fields['id']] in seen:
             raise ValueError('Unreviewed or duplicated source identity')
-        seen.add(p['shapeID'])
+        seen.add(p[fields['id']])
         if original.geom_type not in ('Polygon', 'MultiPolygon') or original.is_empty or not original.is_valid:
             raise ValueError('Invalid source geometry: ' + unit['id'])
         polygons = list(geometry.geoms) if geometry.geom_type == 'MultiPolygon' else [geometry]

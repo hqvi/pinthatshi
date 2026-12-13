@@ -10,7 +10,7 @@ import { SoundButton } from './SoundButton';
 const InteractiveAtlas = lazy(() => import('./InteractiveAtlas').then(module => ({ default: module.InteractiveAtlas })));
 const PhilippinesLearning = lazy(() => import('./PhilippinesLearning').then(module => ({ default: module.SubdivisionPackLearning })));
 const readCountry = () => new URLSearchParams(window.location.hash.split('?')[1]).get('country') ?? '';
-const availableNames = new Intl.ListFormat('en', { type: 'conjunction' }).format(Object.values(subdivisionPacks).map(pack => pack.name));
+const availableOrder = new Map(Object.keys(subdivisionPacks).map((id, index) => [id, index]));
 
 export function SubdivisionsLearning({ onBack, onMenu, externallyPaused }: { onBack: () => void; onMenu: () => void; externallyPaused: boolean }) {
   const [country, setCountry] = useState(readCountry);
@@ -29,7 +29,7 @@ export function SubdivisionsLearning({ onBack, onMenu, externallyPaused }: { onB
     loadGeography(true).then(value => { if (active) setData(value); }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [attempt]);
-  const countries = useMemo(() => [...(data?.features ?? [])].sort((a, b) => a.properties.name.localeCompare(b.properties.name)), [data]);
+  const countries = useMemo(() => [...(data?.features ?? [])].sort((a, b) => (availableOrder.get(a.properties.id) ?? 999) - (availableOrder.get(b.properties.id) ?? 999) || a.properties.name.localeCompare(b.properties.name)), [data]);
   const selected = countries.find(feature => feature.properties.id === country);
   const area = useMemo<Area>(() => selected ? {
     id: `subdivision-country:${selected.properties.id}`, name: selected.properties.name, level: 'region',
@@ -54,7 +54,7 @@ export function SubdivisionsLearning({ onBack, onMenu, externallyPaused }: { onB
       <div className="panel-nav"><button className="back-button" onClick={selected ? changeCountry : onBack}>‹ {selected ? 'Change country' : 'Home'}</button><button className="home-control" aria-label="Home" onClick={onBack}>⌂</button><SoundButton /></div>
       <div className="area-scroll">
         <div className="panel-intro"><h1 id="subdivisions-title" tabIndex={-1}>{selected ? selected.properties.name : 'Learn Subdivisions'}</h1>
-          <p>{selected ? 'Not available yet. This country has no reviewed subdivision pack.' : `Choose a country on the map or search below. ${availableNames} are playable; other packs are not available yet.`}</p>
+          <p>{selected ? 'Not available yet. This country has no reviewed subdivision pack.' : `Choose a country on the map or search below. ${availableOrder.size} countries playable; more to come.`}</p>
           {country && !selected && data ? <p role="status">That country is unavailable in this atlas. Choose another country.</p> : null}
           {failed ? <p role="status">The country list could not load. <button className="text-action" onClick={() => setAttempt(value => value + 1)}>Try again</button></p> : !data ? <p role="status">Unfolding the world…</p> : null}
           {!selected ? <form className="subdivision-search" onSubmit={event => { event.preventDefault(); if (matches.length === 1) choose(matches[0].properties); }}>

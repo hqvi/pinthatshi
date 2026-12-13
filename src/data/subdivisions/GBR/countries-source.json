@@ -1,0 +1,79 @@
+{
+  "country": "GBR",
+  "name": "United Kingdom",
+  "level": "countries",
+  "version": "gbr-countries-2021-v1",
+  "sourceLevel": "ADM1",
+  "boundaryID": "GBR-ADM1-14339913",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "sourceRef": "8ce2700661a28ee944350e2b329bbabb58d2ff83",
+  "geometryURL": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/GBR/ADM1/geoBoundaries-GBR-ADM1_simplified.geojson",
+  "metadataURL": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/8ce2700661a28ee944350e2b329bbabb58d2ff83/releaseData/gbOpen/GBR/ADM1/geoBoundaries-GBR-ADM1-metaData.json",
+  "geometrySHA256": "85a05dc0e939aff5cca6d9b8bf0684efe6c098a54579b24531a3f5594a6e450e",
+  "metadataSHA256": "f032b7cd3e9777d89e09b8a0a62501d9c238001b029a8335a702b5574b3339e9",
+  "sourceUnitCount": 4,
+  "simplifyDegrees": 0.001,
+  "coordinateDecimals": 9,
+  "units": [
+    {
+      "id": "GB-NIR",
+      "sourceId": "14339913B6930312138089",
+      "sourceName": "Northern Ireland",
+      "sourceISO": "GB-NIR",
+      "name": "Northern Ireland",
+      "aliases": [
+        "NIR",
+        "NI"
+      ],
+      "kind": "country"
+    },
+    {
+      "id": "GB-ENG",
+      "sourceId": "14339913B95766344400054",
+      "sourceName": "England",
+      "sourceISO": "GB-ENG",
+      "name": "England",
+      "aliases": [
+        "ENG"
+      ],
+      "kind": "country"
+    },
+    {
+      "id": "GB-SCT",
+      "sourceId": "14339913B23556801435424",
+      "sourceName": "Scotland",
+      "sourceISO": "GB-SCT",
+      "name": "Scotland",
+      "aliases": [
+        "SCT",
+        "Alba"
+      ],
+      "kind": "country"
+    },
+    {
+      "id": "GB-WLS",
+      "sourceId": "14339913B89763821047858",
+      "sourceName": "Wales",
+      "sourceISO": "GB-WLS",
+      "name": "Wales",
+      "aliases": [
+        "WLS",
+        "Cymru"
+      ],
+      "kind": "country"
+    }
+  ],
+  "excludedUnits": [],
+  "exceptions": [
+    "Four constituent countries only. Crown Dependencies, Overseas Territories and the Republic of Ireland are not targets."
+  ],
+  "shapelyVersion": "2.1.2",
+  "outputSHA256": "bd078236413a5740041e7b54b6dbfbbbef266eb729df5c9d2aff4b9fb0d4aa80",
+  "outputBytes": 96104,
+  "polygonCounts": {
+    "GB-NIR": 4,
+    "GB-ENG": 17,
+    "GB-SCT": 166,
+    "GB-WLS": 7
+  }
+}

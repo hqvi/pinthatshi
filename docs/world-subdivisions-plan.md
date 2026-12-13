@@ -67,3 +67,8 @@ W1 and the Philippines portion of W2 are implemented on `codex/world-subdivision
 Verify country map/search equivalence, isolation on every setup/play/result surface, full archipelago fit, invalid routes, unsupported countries, level/scope changes, duplicate names, outlines, camera centering, wrong answers, hints, skips, final postcard, Review, resume, restart isolation and old save compatibility.
 
 Run data/round tests and production build. Check narrow/short phones, keyboard open/closed, desktop 150% zoom, reduced motion, mute and postcard-only mobile saving. Native phone claims require actual device evidence. Keep preview review separate from main promotion; record test counts, deployment SHA and actual visual/device limits.
+
+
+## USA, UK and Indonesia combined implementation — 13 December 2026
+
+Owner priority is this entire batch, implemented together: USA States (50; DC neutral), UK Constituent Countries (4), Indonesia Provinces (38). All use the existing four modes and whole-country scope. USA excludes separately selectable territories and retains detached geometry on both sides of the date line. UK excludes foreign geometry and Crown Dependencies. Indonesia includes the new Papua provinces using validated original OSM district unions, not the obsolete 34-province source. See [data, licensing, overrides and reproduction](subdivision-data.md). These three lead the chooser; Canada and Philippines remain available. This adds actual gameplay coverage without asserting complete worldwide coverage.

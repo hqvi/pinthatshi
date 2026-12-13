@@ -205,7 +205,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, fo
           let eligible = data.features.filter(f=>inScope(f.properties,scopeArea,scopeExpanded));
           const hitAt = (x: number, y: number) => {
             if (atlas.getProjection()?.type !== 'mercator' && Math.hypot(x - atlas.getContainer().clientWidth / 2, y - atlas.getContainer().clientHeight / 2) > visibleGlobeRadius(atlas)) return null;
-            if(latest.current.area.subject==='philippines' && atlas.queryRenderedFeatures([x,y],{layers:['land']}).some(hit=>placeById.get(String(hit.id))?.properties.kind==='area'))return null;
+            if((latest.current.area.subject==='philippines'||latest.current.area.subject==='subdivisions') && atlas.queryRenderedFeatures([x,y],{layers:['land']}).some(hit=>placeById.get(String(hit.id))?.properties.kind==='area'))return null;
             if(latest.current.easySelection){
               if(scopeArea !== latest.current.area || scopeExpanded !== latest.current.expanded) { scopeArea = latest.current.area; scopeExpanded = latest.current.expanded; eligible = data.features.filter(f=>inScope(f.properties,scopeArea,scopeExpanded)); }
               const aid=pickSmallPlace(atlas,eligible,{x,y},latest.current.mode==='quiz'?latest.current.answered:[],window.matchMedia('(pointer: coarse)').matches);
@@ -373,7 +373,7 @@ export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, fo
     const map = mapRef.current;
     if (phase !== 'ready' || !map) return;
     map.setProjection({ type: view === 'globe' ? 'vertical-perspective' : 'mercator' });
-    map.setRenderWorldCopies(!area.isolatedCountry && area.subject!=='philippines'&&area.subject!=='subdivisions' && view === 'map');
+    map.setRenderWorldCopies(!!area.subdivision?.wrapLongitude || !area.isolatedCountry && area.subject!=='philippines'&&area.subject!=='subdivisions' && view === 'map');
     if (view === 'globe') { map.touchZoomRotate.enableRotation(); map.dragRotate.enable(); }
     else { map.touchZoomRotate.disableRotation(); map.dragRotate.disable(); map.setBearing(0); }
     map.setLayoutProperty('coast-shadow','visibility',view === 'globe' ? 'visible' : 'none');

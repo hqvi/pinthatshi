@@ -25,3 +25,6 @@ City names and coordinates: Natural Earth populated places (public domain), supp
 
 
 Canada subdivisions: adapted from Statistics Canada, Province/Territory Boundary File, geoBoundaries 2023 reference. This does not constitute an endorsement by Statistics Canada of this product. See the [source audit](docs/subdivision-data.md) and [licence notice](public/licenses/subdivisions-canada.md).
+
+
+USA subdivisions use U.S. Census Bureau / geoBoundaries public-domain boundaries. UK constituent countries use Eurostat / European Commission via geoBoundaries, CC BY 4.0. Indonesia provinces are adapted from © OpenStreetMap contributors via Geofabrik and ahsa29, ODbL 1.0. See the [retained source notices and licences](public/licenses/subdivisions-usa-uk-indonesia.md) and [reviewed import audit](docs/subdivision-data.md).

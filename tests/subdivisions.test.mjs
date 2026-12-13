@@ -45,8 +45,50 @@ test('availability exposes only reviewed playable packs', () => {
   assert.equal(subdivisionPack('PHL').adapter, 'philippines');
   assert.deepEqual(subdivisionPack('PHL').levels.map(level => level.count), [18, 82]);
   assert.equal(subdivisionPack('CAN').levels[0].count, 13);
-  for (const id of ['USA', 'IDN', 'invalid', 'toString']) assert.equal(subdivisionPack(id), undefined);
+  for (const [id, count] of [['USA', 50], ['GBR', 4], ['IDN', 38]]) assert.equal(subdivisionPack(id).levels[0].count, count);
+  for (const id of ['invalid', 'toString']) assert.equal(subdivisionPack(id), undefined);
 });
+
+for (const [country, level, expectedCount] of [['USA', 'states', 50], ['GBR', 'countries', 4], ['IDN', 'provinces', 38]]) {
+  test(`${country} has a complete pinned roster, retained islands and unambiguous aliases`, async () => {
+    const base = `../src/data/subdivisions/${country}/${level}`;
+    const raw = await readFile(new URL(base + '.geojson', import.meta.url));
+    const audit = JSON.parse(await readFile(new URL(base + '-source.json', import.meta.url), 'utf8'));
+    const features = JSON.parse(raw).features;
+    const targets = features.filter(f => f.properties.playable !== false);
+    assert.equal(createHash('sha256').update(raw).digest('hex'), audit.outputSHA256);
+    assert.equal(targets.length, expectedCount);
+    assert.equal(new Set(features.map(f => f.id)).size, features.length);
+    assert.equal(subdivisionPack(country).version, audit.version);
+    for (const f of features) {
+      assert.equal(f.properties.country, country);
+      assert.equal(f.geometry.type === 'Polygon' ? 1 : f.geometry.coordinates.length, audit.polygonCounts[f.id]);
+      assert.ok(geoArea(f) > 0 && geoArea(f) < 2 * Math.PI, f.id);
+    }
+    const answer = f => ({ ...f.properties, id: `SUB-${country}-${f.id}` });
+    for (const f of targets) for (const name of [f.properties.name, ...f.properties.aliases]) {
+      assert.deepEqual(targets.filter(other => acceptsAnswer(answer(other), name)).map(other => other.id), [f.id], name);
+    }
+    if (country === 'USA') {
+      assert.equal(features.find(f => f.id === 'US-DC').properties.playable, false);
+      for (const id of ['US-AK', 'US-HI']) assert.ok(targets.find(f => f.id === id));
+      for (const id of ['US-PR', 'US-GU', 'US-AS', 'US-MP', 'US-VI']) assert.equal(features.some(f => f.id === id), false);
+      assert.equal(targets.find(f => f.id === 'US-SD').properties.sourceISO, 'SU-SD');
+      const points = targets.flatMap(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).flatMap(p => p[0]));
+      const area = { id: 'us-test', name: 'States', level: 'region', bounds: [-180, 15, 180, 75], ids: targets.map(f => f.id) };
+      const [w, , e] = framing({ type: 'FeatureCollection', features: targets.map(f => ({ ...f, properties: { ...f.properties, longitude: -100, latitude: 40 } })) }, area, new Set(area.ids));
+      assert.ok(e - w < 180, 'state framing uses the short interval across the date line');
+      assert.ok(points.some(p => p[0] > 170) && points.some(p => p[0] < -170), 'both sides of the Aleutians remain');
+    }
+    if (country === 'GBR') assert.deepEqual(targets.map(f => f.properties.name).sort(), ['England', 'Northern Ireland', 'Scotland', 'Wales']);
+    if (country === 'IDN') {
+      assert.equal(audit.inputSources.length, 38);
+      assert.equal(audit.inputSources.reduce((n, source) => n + source.districtCount, 0), 514);
+      for (const name of ['Papua', 'West Papua', 'Southwest Papua', 'Highland Papua', 'South Papua', 'Central Papua']) assert.ok(targets.some(f => f.properties.name === name));
+      assert.equal(targets.filter(f => f.properties.sourceName.startsWith('Papua')).length, 6);
+    }
+  });
+}
 
 test('Canada import matches the pinned audit, corrected IDs and all islands', async () => {
   const path = '../src/data/subdivisions/CAN/provinces-territories';
