@@ -1,0 +1,7 @@
+{
+  "url": "https://download.geonames.org/export/dump/cities500.zip",
+  "sha256": "c23400cdb2ef881ab50db8b5fc05882f5df8c9fffc7898a7a604a09df957a80f",
+  "license": "CC BY 4.0",
+  "provider": "GeoNames",
+  "retrieved": "2026-12-13"
+}

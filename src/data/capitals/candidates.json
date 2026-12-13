@@ -1,0 +1,4586 @@
+{
+  "AFG": {
+    "place": "Afghanistan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kabul",
+        "ascii": "Kabul",
+        "alternate": null,
+        "coordinates": [
+          69.181314,
+          34.518636
+        ],
+        "sourceId": 1159151561,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ALD": {
+    "place": "Åland",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Mariehamn",
+        "ascii": "Mariehamn",
+        "alternate": null,
+        "coordinates": [
+          19.949005,
+          60.096996
+        ],
+        "sourceId": 1159119239,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "ALB": {
+    "place": "Albania",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Tirana",
+        "ascii": "Tirana",
+        "alternate": null,
+        "coordinates": [
+          19.818883,
+          41.327541
+        ],
+        "sourceId": 1159151117,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "DZA": {
+    "place": "Algeria",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Algiers",
+        "ascii": "Algiers",
+        "alternate": "El Djazacr",
+        "coordinates": [
+          3.048607,
+          36.765011
+        ],
+        "sourceId": 1159151471,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ASM": {
+    "place": "American Samoa",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Pago Pago",
+        "ascii": "Pago Pago",
+        "alternate": null,
+        "coordinates": [
+          -170.706645,
+          -14.276611
+        ],
+        "sourceId": 1159150429,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "AND": {
+    "place": "Andorra",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Andorra",
+        "ascii": "Andorra",
+        "alternate": null,
+        "coordinates": [
+          1.526594,
+          42.510753
+        ],
+        "sourceId": 1159149089,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "AGO": {
+    "place": "Angola",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Luanda",
+        "ascii": "Luanda",
+        "alternate": null,
+        "coordinates": [
+          13.232481,
+          -8.83634
+        ],
+        "sourceId": 1159151469,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "AIA": {
+    "place": "Anguilla",
+    "status": "review-required",
+    "candidates": []
+  },
+  "ATG": {
+    "place": "Antigua and Barbuda",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Saint John's",
+        "ascii": "Saint John's",
+        "alternate": null,
+        "coordinates": [
+          -61.850034,
+          17.118036
+        ],
+        "sourceId": 1159150457,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ARG": {
+    "place": "Argentina",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Buenos Aires",
+        "ascii": "Buenos Aires",
+        "alternate": null,
+        "coordinates": [
+          -58.432513,
+          -34.610715
+        ],
+        "sourceId": 1159151559,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ARM": {
+    "place": "Armenia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Yerevan",
+        "ascii": "Yerevan",
+        "alternate": null,
+        "coordinates": [
+          44.511606,
+          40.183097
+        ],
+        "sourceId": 1159151119,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ABW": {
+    "place": "Aruba",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Oranjestad",
+        "ascii": "Oranjestad",
+        "alternate": null,
+        "coordinates": [
+          -70.025526,
+          12.521503
+        ],
+        "sourceId": 1159146057,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "ATC": {
+    "place": "Ashmore and Cartier Islands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "AUS": {
+    "place": "Australia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Canberra",
+        "ascii": "Canberra",
+        "alternate": null,
+        "coordinates": [
+          149.129026,
+          -35.283029
+        ],
+        "sourceId": 1159151161,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "AUT": {
+    "place": "Austria",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Vienna",
+        "ascii": "Vienna",
+        "alternate": null,
+        "coordinates": [
+          16.364693,
+          48.201961
+        ],
+        "sourceId": 1159151563,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "AZE": {
+    "place": "Azerbaijan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Baku",
+        "ascii": "Baku",
+        "alternate": null,
+        "coordinates": [
+          49.860271,
+          40.397218
+        ],
+        "sourceId": 1159151123,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PAZ": {
+    "place": "Azores",
+    "status": "review-required",
+    "candidates": []
+  },
+  "BHR": {
+    "place": "Bahrain",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Manama",
+        "ascii": "Manama",
+        "alternate": null,
+        "coordinates": [
+          50.583052,
+          26.236136
+        ],
+        "sourceId": 1159150451,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BGD": {
+    "place": "Bangladesh",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Dhaka",
+        "ascii": "Dhaka",
+        "alternate": null,
+        "coordinates": [
+          90.406634,
+          23.725006
+        ],
+        "sourceId": 1159151467,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BRB": {
+    "place": "Barbados",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bridgetown",
+        "ascii": "Bridgetown",
+        "alternate": null,
+        "coordinates": [
+          -59.616527,
+          13.102003
+        ],
+        "sourceId": 1159150339,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BLR": {
+    "place": "Belarus",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Minsk",
+        "ascii": "Minsk",
+        "alternate": null,
+        "coordinates": [
+          27.564681,
+          53.901923
+        ],
+        "sourceId": 1159151149,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BEL": {
+    "place": "Belgium",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Brussels",
+        "ascii": "Brussels",
+        "alternate": "Bruxelles-Brussel",
+        "coordinates": [
+          4.331371,
+          50.835263
+        ],
+        "sourceId": 1159151465,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BLZ": {
+    "place": "Belize",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Belmopan",
+        "ascii": "Belmopan",
+        "alternate": null,
+        "coordinates": [
+          -88.767073,
+          17.252033
+        ],
+        "sourceId": 1159151109,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BEN": {
+    "place": "Benin",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Porto-Novo",
+        "ascii": "Porto-Novo",
+        "alternate": null,
+        "coordinates": [
+          2.616626,
+          6.483311
+        ],
+        "sourceId": 1159150345,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Cotonou",
+        "ascii": "Cotonou",
+        "alternate": null,
+        "coordinates": [
+          2.404355,
+          6.36298
+        ],
+        "sourceId": 1159151141,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BMU": {
+    "place": "Bermuda",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Hamilton",
+        "ascii": "Hamilton",
+        "alternate": null,
+        "coordinates": [
+          -64.783937,
+          32.29419
+        ],
+        "sourceId": 1159151185,
+        "primary": true,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "BTN": {
+    "place": "Bhutan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Thimphu",
+        "ascii": "Thimphu",
+        "alternate": null,
+        "coordinates": [
+          89.639014,
+          27.472986
+        ],
+        "sourceId": 1159151151,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BOL": {
+    "place": "Bolivia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Sucre",
+        "ascii": "Sucre",
+        "alternate": null,
+        "coordinates": [
+          -65.259516,
+          -19.040971
+        ],
+        "sourceId": 1159151095,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      },
+      {
+        "name": "La Paz",
+        "ascii": "La Paz",
+        "alternate": null,
+        "coordinates": [
+          -68.151931,
+          -16.496028
+        ],
+        "sourceId": 1159151133,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BIH": {
+    "place": "Bosnia and Herzegovina",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Banja Luka",
+        "ascii": "Banja Luka",
+        "alternate": null,
+        "coordinates": [
+          17.179974,
+          44.780405
+        ],
+        "sourceId": 1159145889,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "Sarajevo",
+        "ascii": "Sarajevo",
+        "alternate": null,
+        "coordinates": [
+          18.383002,
+          43.850022
+        ],
+        "sourceId": 1159151177,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BWA": {
+    "place": "Botswana",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Gaborone",
+        "ascii": "Gaborone",
+        "alternate": null,
+        "coordinates": [
+          25.911948,
+          -24.646314
+        ],
+        "sourceId": 1159151153,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BRA": {
+    "place": "Brazil",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Brasília",
+        "ascii": "Brasilia",
+        "alternate": "Brasilia",
+        "coordinates": [
+          -47.917998,
+          -15.781394
+        ],
+        "sourceId": 1159151443,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "IOT": {
+    "place": "British Indian Ocean Territory",
+    "status": "review-required",
+    "candidates": []
+  },
+  "VGB": {
+    "place": "British Virgin Islands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "BRN": {
+    "place": "Brunei",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bandar Seri Begawan",
+        "ascii": "Bandar Seri Begawan",
+        "alternate": null,
+        "coordinates": [
+          114.933284,
+          4.883331
+        ],
+        "sourceId": 1159151083,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BGR": {
+    "place": "Bulgaria",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Sofia",
+        "ascii": "Sofia",
+        "alternate": null,
+        "coordinates": [
+          23.314708,
+          42.685295
+        ],
+        "sourceId": 1159151147,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BFA": {
+    "place": "Burkina Faso",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Ouagadougou",
+        "ascii": "Ouagadougou",
+        "alternate": null,
+        "coordinates": [
+          -1.52667,
+          12.372262
+        ],
+        "sourceId": 1159151173,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BDI": {
+    "place": "Burundi",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bujumbura",
+        "ascii": "Bujumbura",
+        "alternate": null,
+        "coordinates": [
+          29.360006,
+          -3.376087
+        ],
+        "sourceId": 1159150427,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "KHM": {
+    "place": "Cambodia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Phnom Penh",
+        "ascii": "Phnom Penh",
+        "alternate": "Phnum Penh",
+        "coordinates": [
+          104.914689,
+          11.551976
+        ],
+        "sourceId": 1159151127,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CMR": {
+    "place": "Cameroon",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Yaoundé",
+        "ascii": "Yaounde",
+        "alternate": "Yaounde",
+        "coordinates": [
+          11.514705,
+          3.868647
+        ],
+        "sourceId": 1159151115,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CAN": {
+    "place": "Canada",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Ottawa",
+        "ascii": "Ottawa",
+        "alternate": "Ottawa-Gatineau",
+        "coordinates": [
+          -75.701961,
+          45.418643
+        ],
+        "sourceId": 1159151059,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CPV": {
+    "place": "Cape Verde",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Praia",
+        "ascii": "Praia",
+        "alternate": null,
+        "coordinates": [
+          -23.516689,
+          14.916698
+        ],
+        "sourceId": 1159151205,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "NLY": {
+    "place": "Caribbean Netherlands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "CYM": {
+    "place": "Cayman Islands",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "George Town",
+        "ascii": "George Town",
+        "alternate": null,
+        "coordinates": [
+          -81.37157,
+          19.294748
+        ],
+        "sourceId": 1159146033,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "CAF": {
+    "place": "Central African Republic",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bangui",
+        "ascii": "Bangui",
+        "alternate": null,
+        "coordinates": [
+          18.558288,
+          4.366644
+        ],
+        "sourceId": 1159151111,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TCD": {
+    "place": "Chad",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "N'Djamena",
+        "ascii": "Ndjamena",
+        "alternate": "N'Djamnna",
+        "coordinates": [
+          15.047202,
+          12.115042
+        ],
+        "sourceId": 1159150863,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CHL": {
+    "place": "Chile",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Valparaíso",
+        "ascii": "Valparaiso",
+        "alternate": "Valparaiso",
+        "coordinates": [
+          -71.617026,
+          -33.047739
+        ],
+        "sourceId": 1159150931,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Santiago",
+        "ascii": "Santiago",
+        "alternate": null,
+        "coordinates": [
+          -70.650504,
+          -33.440205
+        ],
+        "sourceId": 1159151615,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CXR": {
+    "place": "Christmas Island",
+    "status": "review-required",
+    "candidates": []
+  },
+  "CCK": {
+    "place": "Cocos",
+    "status": "review-required",
+    "candidates": []
+  },
+  "COL": {
+    "place": "Colombia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bogota",
+        "ascii": "Bogota",
+        "alternate": "Bogota",
+        "coordinates": [
+          -74.08529,
+          4.598369
+        ],
+        "sourceId": 1159151601,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "COM": {
+    "place": "Comoros",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Moroni",
+        "ascii": "Moroni",
+        "alternate": null,
+        "coordinates": [
+          43.240244,
+          -11.704158
+        ],
+        "sourceId": 1159149083,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "COK": {
+    "place": "Cook Islands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "CRI": {
+    "place": "Costa Rica",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "San José",
+        "ascii": "San Jose",
+        "alternate": "San Jose",
+        "coordinates": [
+          -84.078814,
+          9.930371
+        ],
+        "sourceId": 1159150849,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "HRV": {
+    "place": "Croatia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Zagreb",
+        "ascii": "Zagreb",
+        "alternate": null,
+        "coordinates": [
+          15.999995,
+          45.800007
+        ],
+        "sourceId": 1159150875,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CUB": {
+    "place": "Cuba",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Havana",
+        "ascii": "Havana",
+        "alternate": "La Habana",
+        "coordinates": [
+          -82.366128,
+          23.133905
+        ],
+        "sourceId": 1159151347,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CUW": {
+    "place": "Curaçao",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Willemstad",
+        "ascii": "Willemstad",
+        "alternate": null,
+        "coordinates": [
+          -68.872356,
+          12.11229
+        ],
+        "sourceId": 1159146055,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "CYP": {
+    "place": "Cyprus",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Nicosia",
+        "ascii": "Nicosia",
+        "alternate": null,
+        "coordinates": [
+          33.366635,
+          35.166677
+        ],
+        "sourceId": 1159151209,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CZE": {
+    "place": "Czech Republic",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Prague",
+        "ascii": "Prague",
+        "alternate": null,
+        "coordinates": [
+          14.422939,
+          50.086967
+        ],
+        "sourceId": 1159151359,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "COD": {
+    "place": "Democratic Republic of the Congo",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kinshasa",
+        "ascii": "Kinshasa",
+        "alternate": null,
+        "coordinates": [
+          15.313026,
+          -4.327778
+        ],
+        "sourceId": 1159151539,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "DNK": {
+    "place": "Denmark",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "København",
+        "ascii": "Kobenhavn",
+        "alternate": null,
+        "coordinates": [
+          12.56154,
+          55.68051
+        ],
+        "sourceId": 1159151437,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "DJI": {
+    "place": "Djibouti",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Djibouti",
+        "ascii": "Djibouti",
+        "alternate": null,
+        "coordinates": [
+          43.148002,
+          11.595014
+        ],
+        "sourceId": 1159149869,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "DMA": {
+    "place": "Dominica",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Roseau",
+        "ascii": "Roseau",
+        "alternate": null,
+        "coordinates": [
+          -61.387013,
+          15.301016
+        ],
+        "sourceId": 1159149847,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "DOM": {
+    "place": "Dominican Republic",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Santo Domingo",
+        "ascii": "Santo Domingo",
+        "alternate": null,
+        "coordinates": [
+          -69.929742,
+          18.470745
+        ],
+        "sourceId": 1159151401,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ECU": {
+    "place": "Ecuador",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Quito",
+        "ascii": "Quito",
+        "alternate": null,
+        "coordinates": [
+          -78.501997,
+          -0.213042
+        ],
+        "sourceId": 1159150847,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "EGY": {
+    "place": "Egypt",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Cairo",
+        "ascii": "Cairo",
+        "alternate": "Al-Qahirah",
+        "coordinates": [
+          31.248022,
+          30.051906
+        ],
+        "sourceId": 1159151603,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SLV": {
+    "place": "El Salvador",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "San Salvador",
+        "ascii": "San Salvador",
+        "alternate": null,
+        "coordinates": [
+          -89.215576,
+          13.70328
+        ],
+        "sourceId": 1159150853,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GNQ": {
+    "place": "Equatorial Guinea",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Malabo",
+        "ascii": "Malabo",
+        "alternate": null,
+        "coordinates": [
+          8.783278,
+          3.750015
+        ],
+        "sourceId": 1159150867,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ERI": {
+    "place": "Eritrea",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Asmara",
+        "ascii": "Asmara",
+        "alternate": null,
+        "coordinates": [
+          38.933324,
+          15.333339
+        ],
+        "sourceId": 1159150873,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "EST": {
+    "place": "Estonia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Tallinn",
+        "ascii": "Tallinn",
+        "alternate": null,
+        "coordinates": [
+          24.728041,
+          59.433877
+        ],
+        "sourceId": 1159150877,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SWZ": {
+    "place": "Eswatini",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Lobamba",
+        "ascii": "Lobamba",
+        "alternate": null,
+        "coordinates": [
+          31.199997,
+          -26.466667
+        ],
+        "sourceId": 1159146343,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Mbabane",
+        "ascii": "Mbabane",
+        "alternate": null,
+        "coordinates": [
+          31.133335,
+          -26.316651
+        ],
+        "sourceId": 1159149413,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ETH": {
+    "place": "Ethiopia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Addis Ababa",
+        "ascii": "Addis Ababa",
+        "alternate": null,
+        "coordinates": [
+          38.698059,
+          9.035256
+        ],
+        "sourceId": 1159151549,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "FLK": {
+    "place": "Falkland Islands",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Stanley",
+        "ascii": "Stanley",
+        "alternate": null,
+        "coordinates": [
+          -57.849968,
+          -51.700011
+        ],
+        "sourceId": 1159151183,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "FRO": {
+    "place": "Faroe Islands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "FSM": {
+    "place": "Federated States of Micronesia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Palikir",
+        "ascii": "Palikir",
+        "alternate": null,
+        "coordinates": [
+          158.149974,
+          6.916644
+        ],
+        "sourceId": 1159149061,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "FJI": {
+    "place": "Fiji",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Suva",
+        "ascii": "Suva",
+        "alternate": null,
+        "coordinates": [
+          178.441707,
+          -18.133016
+        ],
+        "sourceId": 1159150917,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "FIN": {
+    "place": "Finland",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Helsinki",
+        "ascii": "Helsinki",
+        "alternate": null,
+        "coordinates": [
+          24.932457,
+          60.163804
+        ],
+        "sourceId": 1159151419,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "FRA": {
+    "place": "France",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Paris",
+        "ascii": "Paris",
+        "alternate": null,
+        "coordinates": [
+          2.352992,
+          48.858092
+        ],
+        "sourceId": 1159151613,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GUF": {
+    "place": "French Guiana",
+    "status": "review-required",
+    "candidates": []
+  },
+  "PYF": {
+    "place": "French Polynesia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Papeete",
+        "ascii": "Papeete",
+        "alternate": null,
+        "coordinates": [
+          -149.566669,
+          -17.533363
+        ],
+        "sourceId": 1159150449,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "ATF": {
+    "place": "French Southern and Antarctic Lands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "GAB": {
+    "place": "Gabon",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Libreville",
+        "ascii": "Libreville",
+        "alternate": null,
+        "coordinates": [
+          9.457965,
+          0.385389
+        ],
+        "sourceId": 1159150913,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GEO": {
+    "place": "Georgia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Batumi",
+        "ascii": "Batumi",
+        "alternate": "Bat'umi",
+        "coordinates": [
+          41.630007,
+          41.600005
+        ],
+        "sourceId": 1159147265,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "Sukhumi",
+        "ascii": "Sukhumi",
+        "alternate": "Sokhumi",
+        "coordinates": [
+          41.020018,
+          43.020021
+        ],
+        "sourceId": 1159148621,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "Tbilisi",
+        "ascii": "Tbilisi",
+        "alternate": "T'Bilisi",
+        "coordinates": [
+          44.78885,
+          41.726956
+        ],
+        "sourceId": 1159150961,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "DEU": {
+    "place": "Germany",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Berlin",
+        "ascii": "Berlin",
+        "alternate": null,
+        "coordinates": [
+          13.399603,
+          52.523764
+        ],
+        "sourceId": 1159151529,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GHA": {
+    "place": "Ghana",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Accra",
+        "ascii": "Accra",
+        "alternate": null,
+        "coordinates": [
+          -0.218662,
+          5.55198
+        ],
+        "sourceId": 1159151403,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GRC": {
+    "place": "Greece",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Athens",
+        "ascii": "Athens",
+        "alternate": "Athinai",
+        "coordinates": [
+          23.731375,
+          37.985272
+        ],
+        "sourceId": 1159151545,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GRL": {
+    "place": "Greenland",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Nuuk",
+        "ascii": "Nuuk",
+        "alternate": null,
+        "coordinates": [
+          -51.732659,
+          64.198281
+        ],
+        "sourceId": 1159150939,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "GRD": {
+    "place": "Grenada",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Saint George's",
+        "ascii": "Saint George's",
+        "alternate": null,
+        "coordinates": [
+          -61.741643,
+          12.052633
+        ],
+        "sourceId": 1159150447,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GLP": {
+    "place": "Guadeloupe",
+    "status": "review-required",
+    "candidates": []
+  },
+  "GUM": {
+    "place": "Guam",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Agana",
+        "ascii": "Agana",
+        "alternate": "Agana",
+        "coordinates": [
+          144.750017,
+          13.470016
+        ],
+        "sourceId": 1159149065,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "GTM": {
+    "place": "Guatemala",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Guatemala City",
+        "ascii": "Guatemala",
+        "alternate": "Ciudad de Guatemala (Guatemala City)",
+        "coordinates": [
+          -90.528911,
+          14.623081
+        ],
+        "sourceId": 1159150909,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GGY": {
+    "place": "Guernsey",
+    "status": "review-required",
+    "candidates": []
+  },
+  "GIN": {
+    "place": "Guinea",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Conakry",
+        "ascii": "Conakry",
+        "alternate": null,
+        "coordinates": [
+          -13.682181,
+          9.533469
+        ],
+        "sourceId": 1159150997,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GNB": {
+    "place": "Guinea-Bissau",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bissau",
+        "ascii": "Bissau",
+        "alternate": null,
+        "coordinates": [
+          -15.598361,
+          11.865024
+        ],
+        "sourceId": 1159150803,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GUY": {
+    "place": "Guyana",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Georgetown",
+        "ascii": "Georgetown",
+        "alternate": null,
+        "coordinates": [
+          -58.167029,
+          6.801974
+        ],
+        "sourceId": 1159150585,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "HTI": {
+    "place": "Haiti",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Port-au-Prince",
+        "ascii": "Port-au-Prince",
+        "alternate": null,
+        "coordinates": [
+          -72.33798,
+          18.54297
+        ],
+        "sourceId": 1159150589,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "HMD": {
+    "place": "Heard Island and McDonald Islands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "HND": {
+    "place": "Honduras",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Tegucigalpa",
+        "ascii": "Tegucigalpa",
+        "alternate": null,
+        "coordinates": [
+          -87.219475,
+          14.103991
+        ],
+        "sourceId": 1159150583,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "HKG": {
+    "place": "Hong Kong",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Hong Kong",
+        "ascii": "Hong Kong",
+        "alternate": null,
+        "coordinates": [
+          114.183064,
+          22.306927
+        ],
+        "sourceId": 1159151629,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "HUN": {
+    "place": "Hungary",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Budapest",
+        "ascii": "Budapest",
+        "alternate": null,
+        "coordinates": [
+          19.081375,
+          47.501952
+        ],
+        "sourceId": 1159151257,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ISL": {
+    "place": "Iceland",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Reykjavík",
+        "ascii": "Reykjavik",
+        "alternate": null,
+        "coordinates": [
+          -21.936546,
+          64.143459
+        ],
+        "sourceId": 1159150587,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "IND": {
+    "place": "India",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "New Delhi",
+        "ascii": "New Delhi",
+        "alternate": null,
+        "coordinates": [
+          77.19998,
+          28.600023
+        ],
+        "sourceId": 1159151541,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "IDN": {
+    "place": "Indonesia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Jakarta",
+        "ascii": "Jakarta",
+        "alternate": null,
+        "coordinates": [
+          106.827492,
+          -6.172472
+        ],
+        "sourceId": 1159151599,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "IRN": {
+    "place": "Iran",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Tehran",
+        "ascii": "Tehran",
+        "alternate": null,
+        "coordinates": [
+          51.422398,
+          35.673889
+        ],
+        "sourceId": 1159151551,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "IRQ": {
+    "place": "Iraq",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Baghdad",
+        "ascii": "Baghdad",
+        "alternate": null,
+        "coordinates": [
+          44.391923,
+          33.340594
+        ],
+        "sourceId": 1159151547,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "IRL": {
+    "place": "Ireland",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Dublin",
+        "ascii": "Dublin",
+        "alternate": null,
+        "coordinates": [
+          -6.25698,
+          53.346731
+        ],
+        "sourceId": 1159151309,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "IMN": {
+    "place": "Isle of Man",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Douglas",
+        "ascii": "Douglas",
+        "alternate": null,
+        "coordinates": [
+          -4.480269,
+          54.149122
+        ],
+        "sourceId": 1159146037,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "ISR": {
+    "place": "Israel",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Jerusalem",
+        "ascii": "Jerusalem",
+        "alternate": null,
+        "coordinates": [
+          35.206626,
+          31.778408
+        ],
+        "sourceId": 1159151203,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      },
+      {
+        "name": "Tel Aviv",
+        "ascii": "Tel Aviv-Yafo",
+        "alternate": "Tel Aviv-Jaffa",
+        "coordinates": [
+          34.768066,
+          32.081937
+        ],
+        "sourceId": 1159151417,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      }
+    ]
+  },
+  "ITA": {
+    "place": "Italy",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Rome",
+        "ascii": "Rome",
+        "alternate": null,
+        "coordinates": [
+          12.481313,
+          41.897902
+        ],
+        "sourceId": 1159151593,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CIV": {
+    "place": "Ivory Coast",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Yamoussoukro",
+        "ascii": "Yamoussoukro",
+        "alternate": null,
+        "coordinates": [
+          -5.275503,
+          6.818381
+        ],
+        "sourceId": 1159150999,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      },
+      {
+        "name": "Abidjan",
+        "ascii": "Abidjan",
+        "alternate": null,
+        "coordinates": [
+          -4.020207,
+          5.323126
+        ],
+        "sourceId": 1159151439,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "JAM": {
+    "place": "Jamaica",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kingston",
+        "ascii": "Kingston",
+        "alternate": null,
+        "coordinates": [
+          -76.767434,
+          17.977077
+        ],
+        "sourceId": 1159150855,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "NJM": {
+    "place": "Jan Mayen",
+    "status": "review-required",
+    "candidates": []
+  },
+  "JPN": {
+    "place": "Japan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kyoto",
+        "ascii": "Kyoto",
+        "alternate": null,
+        "coordinates": [
+          135.748052,
+          35.031938
+        ],
+        "sourceId": 1159149967,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Tokyo",
+        "ascii": "Tokyo",
+        "alternate": null,
+        "coordinates": [
+          139.749462,
+          35.686963
+        ],
+        "sourceId": 1159151609,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "JEY": {
+    "place": "Jersey",
+    "status": "review-required",
+    "candidates": []
+  },
+  "JOR": {
+    "place": "Jordan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Amman",
+        "ascii": "Amman",
+        "alternate": null,
+        "coordinates": [
+          35.931354,
+          31.951971
+        ],
+        "sourceId": 1159150807,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "KAZ": {
+    "place": "Kazakhstan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Nur-Sultan",
+        "ascii": "Astana",
+        "alternate": null,
+        "coordinates": [
+          71.427774,
+          51.181125
+        ],
+        "sourceId": 1159150965,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "KEN": {
+    "place": "Kenya",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Nairobi",
+        "ascii": "Nairobi",
+        "alternate": null,
+        "coordinates": [
+          36.814711,
+          -1.281401
+        ],
+        "sourceId": 1159151597,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "KIR": {
+    "place": "Kiribati",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Tarawa",
+        "ascii": "Tarawa",
+        "alternate": null,
+        "coordinates": [
+          173.017571,
+          1.338188
+        ],
+        "sourceId": 1159149079,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "KOS": {
+    "place": "Kosovo",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Pristina",
+        "ascii": "Pristina",
+        "alternate": null,
+        "coordinates": [
+          21.165984,
+          42.66671
+        ],
+        "sourceId": 1159149757,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "KWT": {
+    "place": "Kuwait",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kuwait City",
+        "ascii": "Kuwait City",
+        "alternate": "Al Kuwayt|Kuwait",
+        "coordinates": [
+          47.976355,
+          29.371664
+        ],
+        "sourceId": 1159151361,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "KGZ": {
+    "place": "Kyrgyzstan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bishkek",
+        "ascii": "Bishkek",
+        "alternate": null,
+        "coordinates": [
+          74.583258,
+          42.875025
+        ],
+        "sourceId": 1159150813,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LAO": {
+    "place": "Laos",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Vientiane",
+        "ascii": "Vientiane",
+        "alternate": null,
+        "coordinates": [
+          102.59998,
+          17.966693
+        ],
+        "sourceId": 1159150991,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LVA": {
+    "place": "Latvia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Riga",
+        "ascii": "Riga",
+        "alternate": null,
+        "coordinates": [
+          24.099965,
+          56.950024
+        ],
+        "sourceId": 1159150811,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LBN": {
+    "place": "Lebanon",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Beirut",
+        "ascii": "Beirut",
+        "alternate": "Bayrut",
+        "coordinates": [
+          35.507762,
+          33.873921
+        ],
+        "sourceId": 1159150957,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LSO": {
+    "place": "Lesotho",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Maseru",
+        "ascii": "Maseru",
+        "alternate": null,
+        "coordinates": [
+          27.483273,
+          -29.316674
+        ],
+        "sourceId": 1159150831,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LBR": {
+    "place": "Liberia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Monrovia",
+        "ascii": "Monrovia",
+        "alternate": null,
+        "coordinates": [
+          -10.79966,
+          6.314582
+        ],
+        "sourceId": 1159151311,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LBY": {
+    "place": "Libya",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Tripoli",
+        "ascii": "Tripoli",
+        "alternate": null,
+        "coordinates": [
+          13.180012,
+          32.8925
+        ],
+        "sourceId": 1159151415,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LIE": {
+    "place": "Liechtenstein",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Vaduz",
+        "ascii": "Vaduz",
+        "alternate": null,
+        "coordinates": [
+          9.51667,
+          47.133724
+        ],
+        "sourceId": 1159146061,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LTU": {
+    "place": "Lithuania",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Vilnius",
+        "ascii": "Vilnius",
+        "alternate": null,
+        "coordinates": [
+          25.316635,
+          54.683366
+        ],
+        "sourceId": 1159150809,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LUX": {
+    "place": "Luxembourg",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Luxembourg",
+        "ascii": "Luxembourg",
+        "alternate": null,
+        "coordinates": [
+          6.130003,
+          49.61166
+        ],
+        "sourceId": 1159146437,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MAC": {
+    "place": "Macau",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Macau",
+        "ascii": "Macau",
+        "alternate": null,
+        "coordinates": [
+          113.544375,
+          22.189135
+        ],
+        "sourceId": 1159149085,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "MDG": {
+    "place": "Madagascar",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Antananarivo",
+        "ascii": "Antananarivo",
+        "alternate": null,
+        "coordinates": [
+          47.514678,
+          -18.914691
+        ],
+        "sourceId": 1159150835,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PMD": {
+    "place": "Madeira",
+    "status": "review-required",
+    "candidates": []
+  },
+  "MWI": {
+    "place": "Malawi",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Lilongwe",
+        "ascii": "Lilongwe",
+        "alternate": null,
+        "coordinates": [
+          33.783302,
+          -13.983295
+        ],
+        "sourceId": 1159150907,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MYS": {
+    "place": "Malaysia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Putrajaya",
+        "ascii": "Putrajaya",
+        "alternate": null,
+        "coordinates": [
+          101.695037,
+          2.932515
+        ],
+        "sourceId": 1159149883,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Kuala Lumpur",
+        "ascii": "Kuala Lumpur",
+        "alternate": null,
+        "coordinates": [
+          101.688699,
+          3.139797
+        ],
+        "sourceId": 1159151317,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MDV": {
+    "place": "Maldives",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Malé",
+        "ascii": "Male",
+        "alternate": null,
+        "coordinates": [
+          73.508901,
+          4.172037
+        ],
+        "sourceId": 1159151201,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MLI": {
+    "place": "Mali",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bamako",
+        "ascii": "Bamako",
+        "alternate": null,
+        "coordinates": [
+          -8.001985,
+          12.65196
+        ],
+        "sourceId": 1159150945,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MLT": {
+    "place": "Malta",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Valletta",
+        "ascii": "Valletta",
+        "alternate": null,
+        "coordinates": [
+          14.514711,
+          35.899732
+        ],
+        "sourceId": 1159151199,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MHL": {
+    "place": "Marshall Islands",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Majuro",
+        "ascii": "Majuro",
+        "alternate": null,
+        "coordinates": [
+          171.38,
+          7.103004
+        ],
+        "sourceId": 1159149063,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MTQ": {
+    "place": "Martinique",
+    "status": "review-required",
+    "candidates": []
+  },
+  "MRT": {
+    "place": "Mauritania",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Nouakchott",
+        "ascii": "Nouakchott",
+        "alternate": null,
+        "coordinates": [
+          -15.97534,
+          18.086427
+        ],
+        "sourceId": 1159150943,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MUS": {
+    "place": "Mauritius",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Port Louis",
+        "ascii": "Port Louis",
+        "alternate": null,
+        "coordinates": [
+          57.499994,
+          -20.166639
+        ],
+        "sourceId": 1159150443,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MYT": {
+    "place": "Mayotte",
+    "status": "review-required",
+    "candidates": []
+  },
+  "MEX": {
+    "place": "Mexico",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Mexico City",
+        "ascii": "Mexico City",
+        "alternate": "Ciudad de M",
+        "coordinates": [
+          -99.132934,
+          19.444388
+        ],
+        "sourceId": 1159151587,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MDA": {
+    "place": "Moldova",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Chișinău",
+        "ascii": "Chisinau",
+        "alternate": null,
+        "coordinates": [
+          28.857711,
+          47.005024
+        ],
+        "sourceId": 1159150677,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MCO": {
+    "place": "Monaco",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Monaco",
+        "ascii": "Monaco",
+        "alternate": null,
+        "coordinates": [
+          7.406913,
+          43.739646
+        ],
+        "sourceId": 1159149077,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MNG": {
+    "place": "Mongolia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Ulaanbaatar",
+        "ascii": "Ulaanbaatar",
+        "alternate": null,
+        "coordinates": [
+          106.91467,
+          47.918619
+        ],
+        "sourceId": 1159150781,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MNE": {
+    "place": "Montenegro",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Podgorica",
+        "ascii": "Podgorica",
+        "alternate": null,
+        "coordinates": [
+          19.266307,
+          42.465972
+        ],
+        "sourceId": 1159149511,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MSR": {
+    "place": "Montserrat",
+    "status": "review-required",
+    "candidates": []
+  },
+  "MAR": {
+    "place": "Morocco",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Laayoune",
+        "ascii": "Laayoune",
+        "alternate": null,
+        "coordinates": [
+          -13.200006,
+          27.149982
+        ],
+        "sourceId": 1159149741,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Rabat",
+        "ascii": "Rabat",
+        "alternate": null,
+        "coordinates": [
+          -6.836408,
+          34.025307
+        ],
+        "sourceId": 1159150673,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MOZ": {
+    "place": "Mozambique",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Maputo",
+        "ascii": "Maputo",
+        "alternate": null,
+        "coordinates": [
+          32.587217,
+          -25.953332
+        ],
+        "sourceId": 1159150683,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MMR": {
+    "place": "Myanmar",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Naypyidaw",
+        "ascii": "Naypyidaw",
+        "alternate": "Nay Pyi Taw",
+        "coordinates": [
+          96.116673,
+          19.768503
+        ],
+        "sourceId": 1159151179,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "NAM": {
+    "place": "Namibia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Windhoek",
+        "ascii": "Windhoek",
+        "alternate": null,
+        "coordinates": [
+          17.083546,
+          -22.570006
+        ],
+        "sourceId": 1159150785,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "NRU": {
+    "place": "Nauru",
+    "status": "review-required",
+    "candidates": []
+  },
+  "NPL": {
+    "place": "Nepal",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kathmandu",
+        "ascii": "Kathmandu",
+        "alternate": null,
+        "coordinates": [
+          85.314696,
+          27.718638
+        ],
+        "sourceId": 1159150655,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "NLD": {
+    "place": "Netherlands",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "The Hague",
+        "ascii": "The Hague",
+        "alternate": null,
+        "coordinates": [
+          4.269961,
+          52.080037
+        ],
+        "sourceId": 1159149457,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Amsterdam",
+        "ascii": "Amsterdam",
+        "alternate": null,
+        "coordinates": [
+          4.914694,
+          52.351914
+        ],
+        "sourceId": 1159151519,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "NCL": {
+    "place": "New Caledonia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Nouméa",
+        "ascii": "Noumea",
+        "alternate": null,
+        "coordinates": [
+          166.444285,
+          -22.262528
+        ],
+        "sourceId": 1159146907,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "NZL": {
+    "place": "New Zealand",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Wellington",
+        "ascii": "Wellington",
+        "alternate": null,
+        "coordinates": [
+          174.777201,
+          -41.292068
+        ],
+        "sourceId": 1159151699,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": "Wellington metropolitan area"
+      }
+    ]
+  },
+  "NIC": {
+    "place": "Nicaragua",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Managua",
+        "ascii": "Managua",
+        "alternate": null,
+        "coordinates": [
+          -86.270437,
+          12.154962
+        ],
+        "sourceId": 1159150623,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "NER": {
+    "place": "Niger",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Niamey",
+        "ascii": "Niamey",
+        "alternate": null,
+        "coordinates": [
+          2.11471,
+          13.518652
+        ],
+        "sourceId": 1159150605,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "NGA": {
+    "place": "Nigeria",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Abuja",
+        "ascii": "Abuja",
+        "alternate": null,
+        "coordinates": [
+          7.489505,
+          9.05462
+        ],
+        "sourceId": 1159150799,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      },
+      {
+        "name": "Lagos",
+        "ascii": "Lagos",
+        "alternate": null,
+        "coordinates": [
+          3.389585,
+          6.445208
+        ],
+        "sourceId": 1159151591,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      }
+    ]
+  },
+  "NIU": {
+    "place": "Niue",
+    "status": "review-required",
+    "candidates": []
+  },
+  "NFK": {
+    "place": "Norfolk Island",
+    "status": "review-required",
+    "candidates": []
+  },
+  "PRK": {
+    "place": "North Korea",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Pyongyang",
+        "ascii": "Pyongyang",
+        "alternate": "P'yongyang",
+        "coordinates": [
+          125.752745,
+          39.021385
+        ],
+        "sourceId": 1159151303,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MKD": {
+    "place": "North Macedonia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Skopje",
+        "ascii": "Skopje",
+        "alternate": null,
+        "coordinates": [
+          21.433461,
+          42.000006
+        ],
+        "sourceId": 1159150073,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MNP": {
+    "place": "Northern Mariana Islands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "NOR": {
+    "place": "Norway",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Oslo",
+        "ascii": "Oslo",
+        "alternate": null,
+        "coordinates": [
+          10.748033,
+          59.918636
+        ],
+        "sourceId": 1159151281,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "OMN": {
+    "place": "Oman",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Muscat",
+        "ascii": "Muscat",
+        "alternate": null,
+        "coordinates": [
+          58.378311,
+          23.585179
+        ],
+        "sourceId": 1159150717,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PAK": {
+    "place": "Pakistan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Islamabad",
+        "ascii": "Islamabad",
+        "alternate": null,
+        "coordinates": [
+          73.08063,
+          33.689368
+        ],
+        "sourceId": 1159150645,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PLW": {
+    "place": "Palau",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Melekeok",
+        "ascii": "Melekeok",
+        "alternate": null,
+        "coordinates": [
+          134.626549,
+          7.487396
+        ],
+        "sourceId": 1159149073,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PSX": {
+    "place": "Palestine",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Ramallah",
+        "ascii": "Ramallah",
+        "alternate": null,
+        "coordinates": [
+          35.206209,
+          31.902945
+        ],
+        "sourceId": 1159121947,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "Gaza City",
+        "ascii": "Gaza",
+        "alternate": "Gaza",
+        "coordinates": [
+          34.445019,
+          31.529999
+        ],
+        "sourceId": 1159150445,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "PAN": {
+    "place": "Panama",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Panama City",
+        "ascii": "Panama City",
+        "alternate": "Ciudad de Panam|Panama",
+        "coordinates": [
+          -79.534983,
+          8.969963
+        ],
+        "sourceId": 1159150667,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PNG": {
+    "place": "Papua New Guinea",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Port Moresby",
+        "ascii": "Port Moresby",
+        "alternate": null,
+        "coordinates": [
+          147.192504,
+          -9.464708
+        ],
+        "sourceId": 1159150663,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PRY": {
+    "place": "Paraguay",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Asunción",
+        "ascii": "Asuncion",
+        "alternate": "Asuncion",
+        "coordinates": [
+          -57.625834,
+          -25.290671
+        ],
+        "sourceId": 1159150621,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CHN": {
+    "place": "People's Republic of China",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Beijing",
+        "ascii": "Beijing",
+        "alternate": null,
+        "coordinates": [
+          116.394201,
+          39.90172
+        ],
+        "sourceId": 1159151595,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PER": {
+    "place": "Peru",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Lima",
+        "ascii": "Lima",
+        "alternate": null,
+        "coordinates": [
+          -77.052008,
+          -12.046067
+        ],
+        "sourceId": 1159151511,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PHL": {
+    "place": "Philippines",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Quezon City",
+        "ascii": "Quezon City",
+        "alternate": null,
+        "coordinates": [
+          121.029966,
+          14.650435
+        ],
+        "sourceId": 1159137967,
+        "primary": false,
+        "classification": "Populated place",
+        "note": null
+      },
+      {
+        "name": "Baguio",
+        "ascii": "Baguio City",
+        "alternate": null,
+        "coordinates": [
+          120.569943,
+          16.429991
+        ],
+        "sourceId": 1159149605,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Manila",
+        "ascii": "Manila",
+        "alternate": null,
+        "coordinates": [
+          120.980271,
+          14.606105
+        ],
+        "sourceId": 1159151525,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PCN": {
+    "place": "Pitcairn Islands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "POL": {
+    "place": "Poland",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Warsaw",
+        "ascii": "Warsaw",
+        "alternate": null,
+        "coordinates": [
+          21.005347,
+          52.230872
+        ],
+        "sourceId": 1159151299,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PRT": {
+    "place": "Portugal",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Funchal",
+        "ascii": "Funchal",
+        "alternate": null,
+        "coordinates": [
+          -16.88004,
+          32.649983
+        ],
+        "sourceId": 1159147945,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "Ponta Delgada",
+        "ascii": "Ponta Delgada",
+        "alternate": null,
+        "coordinates": [
+          -25.666584,
+          37.748302
+        ],
+        "sourceId": 1159149431,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "Lisbon",
+        "ascii": "Lisbon",
+        "alternate": null,
+        "coordinates": [
+          -9.146812,
+          38.724669
+        ],
+        "sourceId": 1159151273,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "PRI": {
+    "place": "Puerto Rico",
+    "status": "review-required",
+    "candidates": []
+  },
+  "QAT": {
+    "place": "Qatar",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Doha",
+        "ascii": "Doha",
+        "alternate": null,
+        "coordinates": [
+          51.532968,
+          25.286556
+        ],
+        "sourceId": 1159149469,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "COG": {
+    "place": "Republic of the Congo",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Brazzaville",
+        "ascii": "Brazzaville",
+        "alternate": null,
+        "coordinates": [
+          15.282744,
+          -4.25724
+        ],
+        "sourceId": 1159150993,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "REU": {
+    "place": "Réunion",
+    "status": "review-required",
+    "candidates": []
+  },
+  "ROU": {
+    "place": "Romania",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bucharest",
+        "ascii": "Bucharest",
+        "alternate": null,
+        "coordinates": [
+          26.098001,
+          44.435318
+        ],
+        "sourceId": 1159151263,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "RUS": {
+    "place": "Russia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Moscow",
+        "ascii": "Moscow",
+        "alternate": null,
+        "coordinates": [
+          37.613577,
+          55.75411
+        ],
+        "sourceId": 1159151585,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "RWA": {
+    "place": "Rwanda",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kigali",
+        "ascii": "Kigali",
+        "alternate": null,
+        "coordinates": [
+          30.058586,
+          -1.951644
+        ],
+        "sourceId": 1159149385,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BLM": {
+    "place": "Saint Barthélemy",
+    "status": "review-required",
+    "candidates": []
+  },
+  "SHN": {
+    "place": "Saint Helena",
+    "status": "review-required",
+    "candidates": []
+  },
+  "KNA": {
+    "place": "Saint Kitts and Nevis",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Basseterre",
+        "ascii": "Basseterre",
+        "alternate": null,
+        "coordinates": [
+          -62.717009,
+          17.302031
+        ],
+        "sourceId": 1159150435,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LCA": {
+    "place": "Saint Lucia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Castries",
+        "ascii": "Castries",
+        "alternate": null,
+        "coordinates": [
+          -60.992875,
+          14.007875
+        ],
+        "sourceId": 1159150433,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "MAF": {
+    "place": "Saint Martin",
+    "status": "review-required",
+    "candidates": []
+  },
+  "SPM": {
+    "place": "Saint Pierre and Miquelon",
+    "status": "review-required",
+    "candidates": []
+  },
+  "VCT": {
+    "place": "Saint Vincent and the Grenadines",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kingstown",
+        "ascii": "Kingstown",
+        "alternate": null,
+        "coordinates": [
+          -61.220236,
+          13.155756
+        ],
+        "sourceId": 1159150431,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "WSM": {
+    "place": "Samoa",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Apia",
+        "ascii": "Apia",
+        "alternate": null,
+        "coordinates": [
+          -171.768599,
+          -13.835715
+        ],
+        "sourceId": 1159151197,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SMR": {
+    "place": "San Marino",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "San Marino",
+        "ascii": "San Marino",
+        "alternate": null,
+        "coordinates": [
+          12.44177,
+          43.936096
+        ],
+        "sourceId": 1159146051,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "STP": {
+    "place": "São Tomé and Príncipe",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "São Tomé",
+        "ascii": "Sao Tome",
+        "alternate": null,
+        "coordinates": [
+          6.72965,
+          0.337466
+        ],
+        "sourceId": 1159151195,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SAU": {
+    "place": "Saudi Arabia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Riyadh",
+        "ascii": "Riyadh",
+        "alternate": "Ar-Riyadh",
+        "coordinates": [
+          46.720487,
+          24.634497
+        ],
+        "sourceId": 1159151581,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SEN": {
+    "place": "Senegal",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Dakar",
+        "ascii": "Dakar",
+        "alternate": null,
+        "coordinates": [
+          -17.475076,
+          14.717778
+        ],
+        "sourceId": 1159151513,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SRB": {
+    "place": "Serbia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Novi Sad",
+        "ascii": "Novi Sad",
+        "alternate": null,
+        "coordinates": [
+          19.849941,
+          45.250376
+        ],
+        "sourceId": 1159144059,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "Belgrade",
+        "ascii": "Belgrade",
+        "alternate": null,
+        "coordinates": [
+          20.466045,
+          44.820591
+        ],
+        "sourceId": 1159151079,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SYC": {
+    "place": "Seychelles",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Victoria",
+        "ascii": "Victoria",
+        "alternate": null,
+        "coordinates": [
+          55.44999,
+          -4.616632
+        ],
+        "sourceId": 1159151191,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "KAS": {
+    "place": "Siachen Glacier",
+    "status": "review-required",
+    "candidates": []
+  },
+  "SLE": {
+    "place": "Sierra Leone",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Freetown",
+        "ascii": "Freetown",
+        "alternate": null,
+        "coordinates": [
+          -13.236162,
+          8.471957
+        ],
+        "sourceId": 1159150625,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SGP": {
+    "place": "Singapore",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Singapore",
+        "ascii": "Singapore",
+        "alternate": null,
+        "coordinates": [
+          103.853875,
+          1.294979
+        ],
+        "sourceId": 1159151627,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SXM": {
+    "place": "Sint Maarten",
+    "status": "review-required",
+    "candidates": []
+  },
+  "SVK": {
+    "place": "Slovakia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bratislava",
+        "ascii": "Bratislava",
+        "alternate": null,
+        "coordinates": [
+          17.116981,
+          48.150018
+        ],
+        "sourceId": 1159149463,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SVN": {
+    "place": "Slovenia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Ljubljana",
+        "ascii": "Ljubljana",
+        "alternate": null,
+        "coordinates": [
+          14.514969,
+          46.055288
+        ],
+        "sourceId": 1159149461,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SLB": {
+    "place": "Solomon Islands",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Honiara",
+        "ascii": "Honiara",
+        "alternate": null,
+        "coordinates": [
+          159.949766,
+          -9.437994
+        ],
+        "sourceId": 1159150665,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SOM": {
+    "place": "Somalia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Mogadishu",
+        "ascii": "Mogadishu",
+        "alternate": "Muqdisho",
+        "coordinates": [
+          45.364732,
+          2.068627
+        ],
+        "sourceId": 1159150715,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SOL": {
+    "place": "Somaliland",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Hargeisa",
+        "ascii": "Hargeysa",
+        "alternate": "Hargeysa",
+        "coordinates": [
+          44.06531,
+          9.560022
+        ],
+        "sourceId": 1159151189,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ZAF": {
+    "place": "South Africa",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bloemfontein",
+        "ascii": "Bloemfontein",
+        "alternate": null,
+        "coordinates": [
+          26.229913,
+          -29.119994
+        ],
+        "sourceId": 1159150659,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      },
+      {
+        "name": "Pretoria",
+        "ascii": "Pretoria",
+        "alternate": null,
+        "coordinates": [
+          28.227483,
+          -25.704975
+        ],
+        "sourceId": 1159150661,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      },
+      {
+        "name": "Cape Town",
+        "ascii": "Cape Town",
+        "alternate": null,
+        "coordinates": [
+          18.433042,
+          -33.918065
+        ],
+        "sourceId": 1159151583,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SGS": {
+    "place": "South Georgia and the South Sandwich Islands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "KOR": {
+    "place": "South Korea",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Seoul",
+        "ascii": "Seoul",
+        "alternate": null,
+        "coordinates": [
+          126.997785,
+          37.568295
+        ],
+        "sourceId": 1159151523,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SDS": {
+    "place": "South Sudan",
+    "status": "review-required",
+    "candidates": []
+  },
+  "ESP": {
+    "place": "Spain",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Madrid",
+        "ascii": "Madrid",
+        "alternate": null,
+        "coordinates": [
+          -3.685297,
+          40.401972
+        ],
+        "sourceId": 1159151503,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "LKA": {
+    "place": "Sri Lanka",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Sri Jayawardenepura Kotte",
+        "ascii": "Sri Jawewardenepura Kotte",
+        "alternate": null,
+        "coordinates": [
+          79.949993,
+          6.900004
+        ],
+        "sourceId": 1159149593,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Colombo",
+        "ascii": "Colombo",
+        "alternate": null,
+        "coordinates": [
+          79.857751,
+          6.931966
+        ],
+        "sourceId": 1159150719,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SDN": {
+    "place": "Sudan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Khartoum",
+        "ascii": "Khartoum",
+        "alternate": "Al-Khartum",
+        "coordinates": [
+          32.532233,
+          15.590024
+        ],
+        "sourceId": 1159151275,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SUR": {
+    "place": "Suriname",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Paramaribo",
+        "ascii": "Paramaribo",
+        "alternate": null,
+        "coordinates": [
+          -55.167031,
+          5.83503
+        ],
+        "sourceId": 1159150597,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "NSV": {
+    "place": "Svalbard",
+    "status": "review-required",
+    "candidates": []
+  },
+  "SWE": {
+    "place": "Sweden",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Stockholm",
+        "ascii": "Stockholm",
+        "alternate": null,
+        "coordinates": [
+          18.0663,
+          59.324127
+        ],
+        "sourceId": 1159151507,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CHE": {
+    "place": "Switzerland",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bern",
+        "ascii": "Bern",
+        "alternate": null,
+        "coordinates": [
+          7.466976,
+          46.916683
+        ],
+        "sourceId": 1159149737,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "SYR": {
+    "place": "Syria",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Damascus",
+        "ascii": "Damascus",
+        "alternate": "Dimashq",
+        "coordinates": [
+          36.29805,
+          33.50198
+        ],
+        "sourceId": 1159151269,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TWN": {
+    "place": "Taiwan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Taipei",
+        "ascii": "Taipei",
+        "alternate": null,
+        "coordinates": [
+          121.568333,
+          25.035833
+        ],
+        "sourceId": 1159151567,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TJK": {
+    "place": "Tajikistan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Dushanbe",
+        "ascii": "Dushanbe",
+        "alternate": null,
+        "coordinates": [
+          68.773879,
+          38.560035
+        ],
+        "sourceId": 1159150609,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TZA": {
+    "place": "Tanzania",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Dodoma",
+        "ascii": "Dodoma",
+        "alternate": null,
+        "coordinates": [
+          35.750004,
+          -6.183306
+        ],
+        "sourceId": 1159149731,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      },
+      {
+        "name": "Dar es Salaam",
+        "ascii": "Dar es Salaam",
+        "alternate": null,
+        "coordinates": [
+          39.266396,
+          -6.798067
+        ],
+        "sourceId": 1159151305,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "THA": {
+    "place": "Thailand",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bangkok",
+        "ascii": "Bangkok",
+        "alternate": "Krung Thep",
+        "coordinates": [
+          100.514699,
+          13.751945
+        ],
+        "sourceId": 1159151509,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "BHS": {
+    "place": "The Bahamas",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Nassau",
+        "ascii": "Nassau",
+        "alternate": null,
+        "coordinates": [
+          -77.350044,
+          25.08339
+        ],
+        "sourceId": 1159151207,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GMB": {
+    "place": "The Gambia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Banjul",
+        "ascii": "Banjul",
+        "alternate": null,
+        "coordinates": [
+          -16.591701,
+          13.453876
+        ],
+        "sourceId": 1159149997,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TLS": {
+    "place": "Timor-Leste",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Dili",
+        "ascii": "Dili",
+        "alternate": null,
+        "coordinates": [
+          125.579456,
+          -8.559388
+        ],
+        "sourceId": 1159150577,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TGO": {
+    "place": "Togo",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Lomé",
+        "ascii": "Lome",
+        "alternate": "Lome",
+        "coordinates": [
+          1.220811,
+          6.133883
+        ],
+        "sourceId": 1159150535,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TKL": {
+    "place": "Tokelau",
+    "status": "review-required",
+    "candidates": []
+  },
+  "TON": {
+    "place": "Tonga",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Nuku'alofa",
+        "ascii": "Nukualofa",
+        "alternate": null,
+        "coordinates": [
+          -175.220564,
+          -21.138512
+        ],
+        "sourceId": 1159151187,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TTO": {
+    "place": "Trinidad and Tobago",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Port-of-Spain",
+        "ascii": "Port-of-Spain",
+        "alternate": null,
+        "coordinates": [
+          -61.517031,
+          10.651997
+        ],
+        "sourceId": 1159149307,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TUN": {
+    "place": "Tunisia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Tunis",
+        "ascii": "Tunis",
+        "alternate": null,
+        "coordinates": [
+          10.179678,
+          36.802778
+        ],
+        "sourceId": 1159150537,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TUR": {
+    "place": "Turkey",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Ankara",
+        "ascii": "Ankara",
+        "alternate": null,
+        "coordinates": [
+          32.862446,
+          39.929184
+        ],
+        "sourceId": 1159151255,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "CYN": {
+    "place": "Turkish Republic of Northern Cyprus",
+    "status": "review-required",
+    "candidates": []
+  },
+  "TKM": {
+    "place": "Turkmenistan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Ashgabat",
+        "ascii": "Ashgabat",
+        "alternate": null,
+        "coordinates": [
+          58.383299,
+          37.949995
+        ],
+        "sourceId": 1159150567,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "TCA": {
+    "place": "Turks and Caicos Islands",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Grand Turk",
+        "ascii": "Grand Turk",
+        "alternate": null,
+        "coordinates": [
+          -71.135979,
+          21.466427
+        ],
+        "sourceId": 1159146035,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      }
+    ]
+  },
+  "TUV": {
+    "place": "Tuvalu",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Funafuti",
+        "ascii": "Funafuti",
+        "alternate": null,
+        "coordinates": [
+          179.216647,
+          -8.516652
+        ],
+        "sourceId": 1159149071,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "UGA": {
+    "place": "Uganda",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kampala",
+        "ascii": "Kampala",
+        "alternate": null,
+        "coordinates": [
+          32.581378,
+          0.318605
+        ],
+        "sourceId": 1159150593,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "UKR": {
+    "place": "Ukraine",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Kyiv",
+        "ascii": "Kiev",
+        "alternate": "Kyiv",
+        "coordinates": [
+          30.514682,
+          50.435313
+        ],
+        "sourceId": 1159151495,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ARE": {
+    "place": "United Arab Emirates",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Abu Dhabi",
+        "ascii": "Abu Dhabi",
+        "alternate": null,
+        "coordinates": [
+          54.366593,
+          24.466684
+        ],
+        "sourceId": 1159150565,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "GBR": {
+    "place": "United Kingdom",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Edinburgh",
+        "ascii": "Edinburgh",
+        "alternate": null,
+        "coordinates": [
+          -3.219091,
+          55.948328
+        ],
+        "sourceId": 1159146365,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "Cardiff",
+        "ascii": "Cardiff",
+        "alternate": null,
+        "coordinates": [
+          -3.167598,
+          51.482619
+        ],
+        "sourceId": 1159146373,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "Belfast",
+        "ascii": "Belfast",
+        "alternate": null,
+        "coordinates": [
+          -5.928178,
+          54.594245
+        ],
+        "sourceId": 1159149369,
+        "primary": false,
+        "classification": "Admin-0 region capital",
+        "note": null
+      },
+      {
+        "name": "London",
+        "ascii": "London",
+        "alternate": null,
+        "coordinates": [
+          -0.118668,
+          51.501941
+        ],
+        "sourceId": 1159151577,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "USA": {
+    "place": "United States of America",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Washington,  D.C.",
+        "ascii": "Washington, D.C.",
+        "alternate": "Washington D.C.",
+        "coordinates": [
+          -77.011364,
+          38.901495
+        ],
+        "sourceId": 1159151573,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "VIR": {
+    "place": "United States Virgin Islands",
+    "status": "review-required",
+    "candidates": []
+  },
+  "URY": {
+    "place": "Uruguay",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Montevideo",
+        "ascii": "Montevideo",
+        "alternate": null,
+        "coordinates": [
+          -56.186823,
+          -34.905376
+        ],
+        "sourceId": 1159150469,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "UZB": {
+    "place": "Uzbekistan",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Tashkent",
+        "ascii": "Tashkent",
+        "alternate": null,
+        "coordinates": [
+          69.268823,
+          41.303828
+        ],
+        "sourceId": 1159151501,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "VUT": {
+    "place": "Vanuatu",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Port Vila",
+        "ascii": "Port Vila",
+        "alternate": null,
+        "coordinates": [
+          168.316641,
+          -17.73335
+        ],
+        "sourceId": 1159150579,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "VAT": {
+    "place": "Vatican City",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Vatican City",
+        "ascii": "Vatican City",
+        "alternate": null,
+        "coordinates": [
+          12.453387,
+          41.903282
+        ],
+        "sourceId": 1159127243,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "VEN": {
+    "place": "Venezuela",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Caracas",
+        "ascii": "Caracas",
+        "alternate": null,
+        "coordinates": [
+          -66.918983,
+          10.502944
+        ],
+        "sourceId": 1159151493,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "VNM": {
+    "place": "Vietnam",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Hanoi",
+        "ascii": "Hanoi",
+        "alternate": "H",
+        "coordinates": [
+          105.848068,
+          21.035273
+        ],
+        "sourceId": 1159151251,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "WLF": {
+    "place": "Wallis and Futuna",
+    "status": "review-required",
+    "candidates": []
+  },
+  "SAH": {
+    "place": "Western Sahara",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Bir Lehlou",
+        "ascii": "Bir Lehlou",
+        "alternate": null,
+        "coordinates": [
+          -9.652522,
+          26.119167
+        ],
+        "sourceId": 1159149075,
+        "primary": false,
+        "classification": "Admin-0 capital alt",
+        "note": null
+      }
+    ]
+  },
+  "YEM": {
+    "place": "Yemen",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Sanaa",
+        "ascii": "Sanaa",
+        "alternate": "Sana'a'",
+        "coordinates": [
+          44.204648,
+          15.356679
+        ],
+        "sourceId": 1159151259,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ZMB": {
+    "place": "Zambia",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Lusaka",
+        "ascii": "Lusaka",
+        "alternate": null,
+        "coordinates": [
+          28.281382,
+          -15.414698
+        ],
+        "sourceId": 1159150571,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  },
+  "ZWE": {
+    "place": "Zimbabwe",
+    "status": "review-required",
+    "candidates": [
+      {
+        "name": "Harare",
+        "ascii": "Harare",
+        "alternate": null,
+        "coordinates": [
+          31.042764,
+          -17.815844
+        ],
+        "sourceId": 1159150573,
+        "primary": true,
+        "classification": "Admin-0 capital",
+        "note": null
+      }
+    ]
+  }
+}

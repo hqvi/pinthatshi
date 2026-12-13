@@ -18,3 +18,7 @@ Philippine boundaries: NAMRIA and PSA via OCHA COD-AB (CC BY 3.0 IGO), adapted a
 ## Flags
 
 Flag artwork: [Hampus Nilsson and contributors / country-flags](https://github.com/hampusborgos/country-flags), pinned revision and asset hashes in `src/data/flags/source.json`; provider-declared public domain. Azores: Tonyjeff/Xrmap, public domain. Madeira: original Brian Boru, vector Nuno Tavares, [CC BY-SA 1.0](https://creativecommons.org/licenses/by-sa/1.0/), SVG unchanged; country-fill adaptations retain that license. See [full flag notices](public/licenses/flags.md) and [learning conventions](docs/flags.md). Flag-map fills additionally reuse extracted artwork from the owner-supplied `Flag_map_of_the_World.svg`; the full reference is not committed. Its original author/license was not embedded in the file; provenance review remains required before production promotion. Extraction hashes and source element mappings are recorded in `src/data/flags/map-art.json`.
+
+## Capitals data
+
+City names and coordinates: Natural Earth populated places (public domain), supplemented by [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The quiz selects one capital/seat per supported place, adds English aliases and documents exceptions. See [Capital conventions and sources](docs/capitals.md); pinned source revisions/checksums and city source IDs are retained in `src/data/capitals/`.

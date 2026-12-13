@@ -1,0 +1,2561 @@
+{
+  "AFG": {
+    "name": "Kabul",
+    "aliases": [],
+    "coordinates": [
+      69.17233,
+      34.52813
+    ],
+    "note": "",
+    "source": "geonames:1138958"
+  },
+  "ALD": {
+    "name": "Mariehamn",
+    "aliases": [],
+    "coordinates": [
+      19.93481,
+      60.09726
+    ],
+    "note": "",
+    "source": "geonames:3041732"
+  },
+  "ALB": {
+    "name": "Tirana",
+    "aliases": [],
+    "coordinates": [
+      19.81866,
+      41.32744
+    ],
+    "note": "",
+    "source": "geonames:3183875"
+  },
+  "DZA": {
+    "name": "Algiers",
+    "aliases": [],
+    "coordinates": [
+      3.08746,
+      36.73225
+    ],
+    "note": "",
+    "source": "geonames:2507480"
+  },
+  "ASM": {
+    "name": "Pago Pago",
+    "aliases": [],
+    "coordinates": [
+      -170.7025,
+      -14.27806
+    ],
+    "note": "",
+    "source": "geonames:5881576"
+  },
+  "AND": {
+    "name": "Andorra",
+    "aliases": [],
+    "coordinates": [
+      1.526594,
+      42.510753
+    ],
+    "note": "",
+    "source": "natural-earth:1159149089"
+  },
+  "AGO": {
+    "name": "Luanda",
+    "aliases": [],
+    "coordinates": [
+      13.23432,
+      -8.83682
+    ],
+    "note": "",
+    "source": "geonames:2240449"
+  },
+  "AIA": {
+    "name": "The Valley",
+    "aliases": [],
+    "coordinates": [
+      -63.05783,
+      18.21704
+    ],
+    "note": "",
+    "source": "geonames:3573374"
+  },
+  "ATG": {
+    "name": "Saint John's",
+    "aliases": [],
+    "coordinates": [
+      -61.84329,
+      17.12096
+    ],
+    "note": "",
+    "source": "geonames:3576022"
+  },
+  "ARG": {
+    "name": "Buenos Aires",
+    "aliases": [],
+    "coordinates": [
+      -58.37723,
+      -34.61315
+    ],
+    "note": "",
+    "source": "geonames:3435910"
+  },
+  "ARM": {
+    "name": "Yerevan",
+    "aliases": [],
+    "coordinates": [
+      44.5126,
+      40.17765
+    ],
+    "note": "",
+    "source": "geonames:616052"
+  },
+  "ABW": {
+    "name": "Oranjestad",
+    "aliases": [],
+    "coordinates": [
+      -70.02703,
+      12.52398
+    ],
+    "note": "",
+    "source": "geonames:3577154"
+  },
+  "ATC": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "No permanent population or established capital.",
+    "source": null
+  },
+  "AUS": {
+    "name": "Canberra",
+    "aliases": [],
+    "coordinates": [
+      149.12807,
+      -35.28346
+    ],
+    "note": "",
+    "source": "geonames:2172517"
+  },
+  "AUT": {
+    "name": "Vienna",
+    "aliases": [],
+    "coordinates": [
+      16.37208,
+      48.20849
+    ],
+    "note": "",
+    "source": "geonames:2761369"
+  },
+  "AZE": {
+    "name": "Baku",
+    "aliases": [],
+    "coordinates": [
+      49.89201,
+      40.37767
+    ],
+    "note": "",
+    "source": "geonames:587084"
+  },
+  "PAZ": {
+    "name": "Ponta Delgada",
+    "aliases": [],
+    "coordinates": [
+      -25.666584,
+      37.748302
+    ],
+    "note": "Ponta Delgada quiz convention; the autonomous region has multiple administrative seats.",
+    "source": "natural-earth:1159149431"
+  },
+  "BHR": {
+    "name": "Manama",
+    "aliases": [],
+    "coordinates": [
+      50.58565,
+      26.22787
+    ],
+    "note": "",
+    "source": "geonames:290340"
+  },
+  "BGD": {
+    "name": "Dhaka",
+    "aliases": [],
+    "coordinates": [
+      90.40744,
+      23.7104
+    ],
+    "note": "",
+    "source": "geonames:1185241"
+  },
+  "BRB": {
+    "name": "Bridgetown",
+    "aliases": [],
+    "coordinates": [
+      -59.62021,
+      13.10732
+    ],
+    "note": "",
+    "source": "geonames:3374036"
+  },
+  "BLR": {
+    "name": "Minsk",
+    "aliases": [],
+    "coordinates": [
+      27.56653,
+      53.90019
+    ],
+    "note": "",
+    "source": "geonames:625144"
+  },
+  "BEL": {
+    "name": "Brussels",
+    "aliases": [],
+    "coordinates": [
+      4.34878,
+      50.85045
+    ],
+    "note": "",
+    "source": "geonames:2800866"
+  },
+  "BLZ": {
+    "name": "Belmopan",
+    "aliases": [],
+    "coordinates": [
+      -88.76401,
+      17.25376
+    ],
+    "note": "",
+    "source": "geonames:3582672"
+  },
+  "BEN": {
+    "name": "Porto-Novo",
+    "aliases": [],
+    "coordinates": [
+      2.60359,
+      6.49646
+    ],
+    "note": "Official capital; Cotonou is the seat of government.",
+    "source": "geonames:2392087"
+  },
+  "BMU": {
+    "name": "Hamilton",
+    "aliases": [],
+    "coordinates": [
+      -64.78303,
+      32.2949
+    ],
+    "note": "",
+    "source": "geonames:3573197"
+  },
+  "BTN": {
+    "name": "Thimphu",
+    "aliases": [
+      "Thimbu",
+      "Thimphu"
+    ],
+    "coordinates": [
+      89.64191,
+      27.46609
+    ],
+    "note": "",
+    "source": "geonames:1252416"
+  },
+  "BOL": {
+    "name": "Sucre",
+    "aliases": [],
+    "coordinates": [
+      -65.26274,
+      -19.03332
+    ],
+    "note": "Constitutional capital; La Paz is the seat of government.",
+    "source": "geonames:3903987"
+  },
+  "BIH": {
+    "name": "Sarajevo",
+    "aliases": [],
+    "coordinates": [
+      18.35644,
+      43.84864
+    ],
+    "note": "",
+    "source": "geonames:3191281"
+  },
+  "BWA": {
+    "name": "Gaborone",
+    "aliases": [],
+    "coordinates": [
+      25.90859,
+      -24.65451
+    ],
+    "note": "",
+    "source": "geonames:933773"
+  },
+  "BRA": {
+    "name": "Brasília",
+    "aliases": [
+      "Brasilia",
+      "Brasília"
+    ],
+    "coordinates": [
+      -47.92972,
+      -15.77972
+    ],
+    "note": "",
+    "source": "geonames:3469058"
+  },
+  "IOT": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "No established civilian capital under the selected convention.",
+    "source": null
+  },
+  "VGB": {
+    "name": "Road Town",
+    "aliases": [],
+    "coordinates": [
+      -64.62079,
+      18.42693
+    ],
+    "note": "",
+    "source": "geonames:3577430"
+  },
+  "BRN": {
+    "name": "Bandar Seri Begawan",
+    "aliases": [],
+    "coordinates": [
+      114.94006,
+      4.89035
+    ],
+    "note": "",
+    "source": "geonames:1820906"
+  },
+  "BGR": {
+    "name": "Sofia",
+    "aliases": [],
+    "coordinates": [
+      23.32415,
+      42.69751
+    ],
+    "note": "",
+    "source": "geonames:727011"
+  },
+  "BFA": {
+    "name": "Ouagadougou",
+    "aliases": [],
+    "coordinates": [
+      -1.53388,
+      12.36566
+    ],
+    "note": "",
+    "source": "geonames:2357048"
+  },
+  "BDI": {
+    "name": "Gitega",
+    "aliases": [],
+    "coordinates": [
+      29.92463,
+      -3.42708
+    ],
+    "note": "Political capital since 2019; Bujumbura remains the economic capital.",
+    "source": "geonames:426272"
+  },
+  "KHM": {
+    "name": "Phnom Penh",
+    "aliases": [],
+    "coordinates": [
+      104.91601,
+      11.56245
+    ],
+    "note": "",
+    "source": "geonames:1821306"
+  },
+  "CMR": {
+    "name": "Yaoundé",
+    "aliases": [
+      "Yaounde"
+    ],
+    "coordinates": [
+      11.51667,
+      3.86667
+    ],
+    "note": "",
+    "source": "geonames:2220957"
+  },
+  "CAN": {
+    "name": "Ottawa",
+    "aliases": [],
+    "coordinates": [
+      -75.69812,
+      45.41117
+    ],
+    "note": "",
+    "source": "geonames:6094817"
+  },
+  "CPV": {
+    "name": "Praia",
+    "aliases": [],
+    "coordinates": [
+      -23.51254,
+      14.93152
+    ],
+    "note": "",
+    "source": "geonames:3374333"
+  },
+  "NLY": {
+    "name": "Kralendijk",
+    "aliases": [],
+    "coordinates": [
+      -68.26667,
+      12.15
+    ],
+    "note": "",
+    "source": "geonames:3513563"
+  },
+  "CYM": {
+    "name": "George Town",
+    "aliases": [],
+    "coordinates": [
+      -81.37436,
+      19.2866
+    ],
+    "note": "",
+    "source": "geonames:3580661"
+  },
+  "CAF": {
+    "name": "Bangui",
+    "aliases": [],
+    "coordinates": [
+      18.55496,
+      4.36122
+    ],
+    "note": "",
+    "source": "geonames:2389853"
+  },
+  "TCD": {
+    "name": "N'Djamena",
+    "aliases": [],
+    "coordinates": [
+      15.0444,
+      12.10672
+    ],
+    "note": "",
+    "source": "geonames:2427123"
+  },
+  "CHL": {
+    "name": "Santiago",
+    "aliases": [],
+    "coordinates": [
+      -70.64827,
+      -33.45694
+    ],
+    "note": "",
+    "source": "geonames:3871336"
+  },
+  "CXR": {
+    "name": "Flying Fish Cove",
+    "aliases": [],
+    "coordinates": [
+      105.67912,
+      -10.42172
+    ],
+    "note": "",
+    "source": "geonames:2078127"
+  },
+  "CCK": {
+    "name": "West Island",
+    "aliases": [],
+    "coordinates": [
+      96.82251,
+      -12.15681
+    ],
+    "note": "",
+    "source": "geonames:7304591"
+  },
+  "COL": {
+    "name": "Bogota",
+    "aliases": [],
+    "coordinates": [
+      -74.08175,
+      4.60971
+    ],
+    "note": "",
+    "source": "geonames:3688689"
+  },
+  "COM": {
+    "name": "Moroni",
+    "aliases": [],
+    "coordinates": [
+      43.25506,
+      -11.70216
+    ],
+    "note": "",
+    "source": "geonames:921772"
+  },
+  "COK": {
+    "name": "Avarua",
+    "aliases": [],
+    "coordinates": [
+      -159.77546,
+      -21.2075
+    ],
+    "note": "",
+    "source": "geonames:4035715"
+  },
+  "CRI": {
+    "name": "San José",
+    "aliases": [
+      "San Jose"
+    ],
+    "coordinates": [
+      -84.08489,
+      9.93388
+    ],
+    "note": "",
+    "source": "geonames:3621849"
+  },
+  "HRV": {
+    "name": "Zagreb",
+    "aliases": [],
+    "coordinates": [
+      15.97798,
+      45.81444
+    ],
+    "note": "",
+    "source": "geonames:3186886"
+  },
+  "CUB": {
+    "name": "Havana",
+    "aliases": [],
+    "coordinates": [
+      -82.38304,
+      23.13302
+    ],
+    "note": "",
+    "source": "geonames:3553478"
+  },
+  "CUW": {
+    "name": "Willemstad",
+    "aliases": [],
+    "coordinates": [
+      -68.88641,
+      12.12246
+    ],
+    "note": "",
+    "source": "geonames:3513090"
+  },
+  "CYP": {
+    "name": "Nicosia",
+    "aliases": [],
+    "coordinates": [
+      33.35397,
+      35.17284
+    ],
+    "note": "",
+    "source": "geonames:146268"
+  },
+  "CZE": {
+    "name": "Prague",
+    "aliases": [],
+    "coordinates": [
+      14.42076,
+      50.08804
+    ],
+    "note": "",
+    "source": "geonames:3067696"
+  },
+  "COD": {
+    "name": "Kinshasa",
+    "aliases": [],
+    "coordinates": [
+      15.31357,
+      -4.32758
+    ],
+    "note": "",
+    "source": "geonames:2314302"
+  },
+  "DNK": {
+    "name": "København",
+    "aliases": [
+      "Kobenhavn"
+    ],
+    "coordinates": [
+      12.56154,
+      55.68051
+    ],
+    "note": "",
+    "source": "natural-earth:1159151437"
+  },
+  "DJI": {
+    "name": "Djibouti",
+    "aliases": [],
+    "coordinates": [
+      43.14503,
+      11.58901
+    ],
+    "note": "",
+    "source": "geonames:223817"
+  },
+  "DMA": {
+    "name": "Roseau",
+    "aliases": [],
+    "coordinates": [
+      -61.38808,
+      15.30174
+    ],
+    "note": "",
+    "source": "geonames:3575635"
+  },
+  "DOM": {
+    "name": "Santo Domingo",
+    "aliases": [],
+    "coordinates": [
+      -69.89232,
+      18.47186
+    ],
+    "note": "",
+    "source": "geonames:3492908"
+  },
+  "ECU": {
+    "name": "Quito",
+    "aliases": [],
+    "coordinates": [
+      -78.52495,
+      -0.22985
+    ],
+    "note": "",
+    "source": "geonames:3652462"
+  },
+  "EGY": {
+    "name": "Cairo",
+    "aliases": [],
+    "coordinates": [
+      31.24967,
+      30.06263
+    ],
+    "note": "",
+    "source": "geonames:360630"
+  },
+  "SLV": {
+    "name": "San Salvador",
+    "aliases": [],
+    "coordinates": [
+      -89.18718,
+      13.68935
+    ],
+    "note": "",
+    "source": "geonames:3583361"
+  },
+  "GNQ": {
+    "name": "Ciudad de la Paz",
+    "aliases": [],
+    "coordinates": [
+      10.82361,
+      1.5925
+    ],
+    "note": "Capital since 2 January 2026; Malabo is the former capital.",
+    "source": "geonames:12226438"
+  },
+  "ERI": {
+    "name": "Asmara",
+    "aliases": [],
+    "coordinates": [
+      38.93184,
+      15.33805
+    ],
+    "note": "",
+    "source": "geonames:343300"
+  },
+  "EST": {
+    "name": "Tallinn",
+    "aliases": [],
+    "coordinates": [
+      24.75353,
+      59.43696
+    ],
+    "note": "",
+    "source": "geonames:588409"
+  },
+  "SWZ": {
+    "name": "Mbabane",
+    "aliases": [],
+    "coordinates": [
+      31.13333,
+      -26.31667
+    ],
+    "note": "",
+    "source": "geonames:934985"
+  },
+  "ETH": {
+    "name": "Addis Ababa",
+    "aliases": [],
+    "coordinates": [
+      38.74689,
+      9.02497
+    ],
+    "note": "",
+    "source": "geonames:344979"
+  },
+  "FLK": {
+    "name": "Stanley",
+    "aliases": [],
+    "coordinates": [
+      -57.85701,
+      -51.69382
+    ],
+    "note": "",
+    "source": "geonames:3426691"
+  },
+  "FRO": {
+    "name": "Tórshavn",
+    "aliases": [
+      "Torshavn"
+    ],
+    "coordinates": [
+      -6.77164,
+      62.00973
+    ],
+    "note": "",
+    "source": "geonames:2611396"
+  },
+  "FSM": {
+    "name": "Palikir",
+    "aliases": [],
+    "coordinates": [
+      158.16109,
+      6.92477
+    ],
+    "note": "",
+    "source": "geonames:2081986"
+  },
+  "FJI": {
+    "name": "Suva",
+    "aliases": [],
+    "coordinates": [
+      178.42531,
+      -18.13683
+    ],
+    "note": "",
+    "source": "geonames:2198148"
+  },
+  "FIN": {
+    "name": "Helsinki",
+    "aliases": [],
+    "coordinates": [
+      24.93545,
+      60.16952
+    ],
+    "note": "",
+    "source": "geonames:658225"
+  },
+  "FRA": {
+    "name": "Paris",
+    "aliases": [],
+    "coordinates": [
+      2.3488,
+      48.85341
+    ],
+    "note": "",
+    "source": "geonames:2988507"
+  },
+  "GUF": {
+    "name": "Cayenne",
+    "aliases": [],
+    "coordinates": [
+      -52.33455,
+      4.9381
+    ],
+    "note": "",
+    "source": "geonames:3382160"
+  },
+  "PYF": {
+    "name": "Papeete",
+    "aliases": [],
+    "coordinates": [
+      -149.56843,
+      -17.5347
+    ],
+    "note": "",
+    "source": "geonames:4033936"
+  },
+  "ATF": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "No established capital; research stations are not treated as capitals.",
+    "source": null
+  },
+  "GAB": {
+    "name": "Libreville",
+    "aliases": [],
+    "coordinates": [
+      9.45356,
+      0.39241
+    ],
+    "note": "",
+    "source": "geonames:2399697"
+  },
+  "GEO": {
+    "name": "Tbilisi",
+    "aliases": [],
+    "coordinates": [
+      44.83412,
+      41.69143
+    ],
+    "note": "",
+    "source": "geonames:611717"
+  },
+  "DEU": {
+    "name": "Berlin",
+    "aliases": [],
+    "coordinates": [
+      13.41053,
+      52.52437
+    ],
+    "note": "",
+    "source": "geonames:2950159"
+  },
+  "GHA": {
+    "name": "Accra",
+    "aliases": [],
+    "coordinates": [
+      -0.1969,
+      5.55602
+    ],
+    "note": "",
+    "source": "geonames:2306104"
+  },
+  "GRC": {
+    "name": "Athens",
+    "aliases": [],
+    "coordinates": [
+      23.72784,
+      37.98376
+    ],
+    "note": "",
+    "source": "geonames:264371"
+  },
+  "GRL": {
+    "name": "Nuuk",
+    "aliases": [],
+    "coordinates": [
+      -51.72157,
+      64.18347
+    ],
+    "note": "",
+    "source": "geonames:3421319"
+  },
+  "GRD": {
+    "name": "Saint George's",
+    "aliases": [],
+    "coordinates": [
+      -61.75226,
+      12.05288
+    ],
+    "note": "",
+    "source": "geonames:3579925"
+  },
+  "GLP": {
+    "name": "Basse-Terre",
+    "aliases": [],
+    "coordinates": [
+      -61.73214,
+      15.99714
+    ],
+    "note": "",
+    "source": "geonames:3579732"
+  },
+  "GUM": {
+    "name": "Hagåtña",
+    "aliases": [
+      "Hagatna"
+    ],
+    "coordinates": [
+      144.74886,
+      13.47567
+    ],
+    "note": "",
+    "source": "geonames:4044012"
+  },
+  "GTM": {
+    "name": "Guatemala City",
+    "aliases": [],
+    "coordinates": [
+      -90.51327,
+      14.64072
+    ],
+    "note": "",
+    "source": "geonames:3598132"
+  },
+  "GGY": {
+    "name": "Saint Peter Port",
+    "aliases": [],
+    "coordinates": [
+      -2.53527,
+      49.45981
+    ],
+    "note": "",
+    "source": "geonames:3042287"
+  },
+  "GIN": {
+    "name": "Conakry",
+    "aliases": [],
+    "coordinates": [
+      -13.67729,
+      9.53795
+    ],
+    "note": "",
+    "source": "geonames:2422465"
+  },
+  "GNB": {
+    "name": "Bissau",
+    "aliases": [],
+    "coordinates": [
+      -15.59767,
+      11.86357
+    ],
+    "note": "",
+    "source": "geonames:2374775"
+  },
+  "GUY": {
+    "name": "Georgetown",
+    "aliases": [],
+    "coordinates": [
+      -58.15527,
+      6.80448
+    ],
+    "note": "",
+    "source": "geonames:3378644"
+  },
+  "HTI": {
+    "name": "Port-au-Prince",
+    "aliases": [],
+    "coordinates": [
+      -72.33881,
+      18.54349
+    ],
+    "note": "",
+    "source": "geonames:3718426"
+  },
+  "HMD": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "No permanent population or established capital.",
+    "source": null
+  },
+  "HND": {
+    "name": "Tegucigalpa",
+    "aliases": [],
+    "coordinates": [
+      -87.20681,
+      14.0818
+    ],
+    "note": "",
+    "source": "geonames:3600949"
+  },
+  "HKG": {
+    "name": "Hong Kong",
+    "aliases": [],
+    "coordinates": [
+      114.17469,
+      22.27832
+    ],
+    "note": "",
+    "source": "geonames:1819729"
+  },
+  "HUN": {
+    "name": "Budapest",
+    "aliases": [],
+    "coordinates": [
+      19.04045,
+      47.49835
+    ],
+    "note": "",
+    "source": "geonames:3054643"
+  },
+  "ISL": {
+    "name": "Reykjavík",
+    "aliases": [
+      "Reykjavik"
+    ],
+    "coordinates": [
+      -21.89541,
+      64.13548
+    ],
+    "note": "",
+    "source": "geonames:3413829"
+  },
+  "IND": {
+    "name": "New Delhi",
+    "aliases": [],
+    "coordinates": [
+      77.2148,
+      28.62137
+    ],
+    "note": "",
+    "source": "geonames:1261481"
+  },
+  "IDN": {
+    "name": "Jakarta",
+    "aliases": [],
+    "coordinates": [
+      106.84513,
+      -6.21462
+    ],
+    "note": "",
+    "source": "geonames:1642911"
+  },
+  "IRN": {
+    "name": "Tehran",
+    "aliases": [],
+    "coordinates": [
+      51.42151,
+      35.69439
+    ],
+    "note": "",
+    "source": "geonames:112931"
+  },
+  "IRQ": {
+    "name": "Baghdad",
+    "aliases": [],
+    "coordinates": [
+      44.40088,
+      33.34058
+    ],
+    "note": "",
+    "source": "geonames:98182"
+  },
+  "IRL": {
+    "name": "Dublin",
+    "aliases": [],
+    "coordinates": [
+      -6.24889,
+      53.33306
+    ],
+    "note": "",
+    "source": "geonames:2964574"
+  },
+  "IMN": {
+    "name": "Douglas",
+    "aliases": [],
+    "coordinates": [
+      -4.48333,
+      54.15
+    ],
+    "note": "",
+    "source": "geonames:3042237"
+  },
+  "ISR": {
+    "name": "Jerusalem",
+    "aliases": [],
+    "coordinates": [
+      35.206626,
+      31.778408
+    ],
+    "note": "Israeli capital convention; international recognition and the status of Jerusalem are disputed.",
+    "source": "natural-earth:1159151203"
+  },
+  "ITA": {
+    "name": "Rome",
+    "aliases": [],
+    "coordinates": [
+      12.51133,
+      41.89193
+    ],
+    "note": "",
+    "source": "geonames:3169070"
+  },
+  "CIV": {
+    "name": "Yamoussoukro",
+    "aliases": [
+      "Yamoussoukro"
+    ],
+    "coordinates": [
+      -5.27674,
+      6.82055
+    ],
+    "note": "Official capital; Abidjan remains a major administrative centre.",
+    "source": "geonames:2279755"
+  },
+  "JAM": {
+    "name": "Kingston",
+    "aliases": [],
+    "coordinates": [
+      -76.79358,
+      17.99702
+    ],
+    "note": "",
+    "source": "geonames:3489854"
+  },
+  "NJM": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "No established capital; research station is not a quiz capital.",
+    "source": null
+  },
+  "JPN": {
+    "name": "Tokyo",
+    "aliases": [],
+    "coordinates": [
+      139.69171,
+      35.6895
+    ],
+    "note": "",
+    "source": "geonames:1850147"
+  },
+  "JEY": {
+    "name": "Saint Helier",
+    "aliases": [],
+    "coordinates": [
+      -2.10491,
+      49.18804
+    ],
+    "note": "",
+    "source": "geonames:3042091"
+  },
+  "JOR": {
+    "name": "Amman",
+    "aliases": [],
+    "coordinates": [
+      35.94503,
+      31.95522
+    ],
+    "note": "",
+    "source": "geonames:250441"
+  },
+  "KAZ": {
+    "name": "Astana",
+    "aliases": [
+      "Nur Sultan",
+      "Nur-Sultan"
+    ],
+    "coordinates": [
+      71.44598,
+      51.1801
+    ],
+    "note": "Current city name; Nur-Sultan is accepted as a former name of the same city.",
+    "source": "geonames:1526273"
+  },
+  "KEN": {
+    "name": "Nairobi",
+    "aliases": [],
+    "coordinates": [
+      36.81667,
+      -1.28333
+    ],
+    "note": "",
+    "source": "geonames:184745"
+  },
+  "KIR": {
+    "name": "Tarawa",
+    "aliases": [],
+    "coordinates": [
+      172.97696,
+      1.3278
+    ],
+    "note": "",
+    "source": "geonames:2110257"
+  },
+  "KOS": {
+    "name": "Pristina",
+    "aliases": [],
+    "coordinates": [
+      21.16688,
+      42.67272
+    ],
+    "note": "",
+    "source": "geonames:786714"
+  },
+  "KWT": {
+    "name": "Kuwait City",
+    "aliases": [],
+    "coordinates": [
+      47.97429,
+      29.367
+    ],
+    "note": "",
+    "source": "geonames:285787"
+  },
+  "KGZ": {
+    "name": "Bishkek",
+    "aliases": [],
+    "coordinates": [
+      74.59,
+      42.87
+    ],
+    "note": "",
+    "source": "geonames:1528675"
+  },
+  "LAO": {
+    "name": "Vientiane",
+    "aliases": [],
+    "coordinates": [
+      102.6,
+      17.96667
+    ],
+    "note": "",
+    "source": "geonames:1651944"
+  },
+  "LVA": {
+    "name": "Riga",
+    "aliases": [],
+    "coordinates": [
+      24.10589,
+      56.946
+    ],
+    "note": "",
+    "source": "geonames:456172"
+  },
+  "LBN": {
+    "name": "Beirut",
+    "aliases": [],
+    "coordinates": [
+      35.50157,
+      33.89332
+    ],
+    "note": "",
+    "source": "geonames:276781"
+  },
+  "LSO": {
+    "name": "Maseru",
+    "aliases": [],
+    "coordinates": [
+      27.48333,
+      -29.31667
+    ],
+    "note": "",
+    "source": "geonames:932505"
+  },
+  "LBR": {
+    "name": "Monrovia",
+    "aliases": [],
+    "coordinates": [
+      -10.7969,
+      6.30054
+    ],
+    "note": "",
+    "source": "geonames:2274895"
+  },
+  "LBY": {
+    "name": "Tripoli",
+    "aliases": [],
+    "coordinates": [
+      13.18733,
+      32.88743
+    ],
+    "note": "",
+    "source": "geonames:2210247"
+  },
+  "LIE": {
+    "name": "Vaduz",
+    "aliases": [],
+    "coordinates": [
+      9.52154,
+      47.14151
+    ],
+    "note": "",
+    "source": "geonames:3042030"
+  },
+  "LTU": {
+    "name": "Vilnius",
+    "aliases": [],
+    "coordinates": [
+      25.2798,
+      54.68916
+    ],
+    "note": "",
+    "source": "geonames:593116"
+  },
+  "LUX": {
+    "name": "Luxembourg",
+    "aliases": [],
+    "coordinates": [
+      6.13268,
+      49.60982
+    ],
+    "note": "",
+    "source": "geonames:2960316"
+  },
+  "MAC": {
+    "name": "Macau",
+    "aliases": [],
+    "coordinates": [
+      113.54611,
+      22.20056
+    ],
+    "note": "",
+    "source": "geonames:1821274"
+  },
+  "MDG": {
+    "name": "Antananarivo",
+    "aliases": [],
+    "coordinates": [
+      47.53613,
+      -18.91368
+    ],
+    "note": "",
+    "source": "geonames:1070940"
+  },
+  "PMD": {
+    "name": "Funchal",
+    "aliases": [],
+    "coordinates": [
+      -16.88004,
+      32.649983
+    ],
+    "note": "Autonomous regional capital.",
+    "source": "natural-earth:1159147945"
+  },
+  "MWI": {
+    "name": "Lilongwe",
+    "aliases": [],
+    "coordinates": [
+      33.78725,
+      -13.96692
+    ],
+    "note": "",
+    "source": "geonames:927967"
+  },
+  "MYS": {
+    "name": "Kuala Lumpur",
+    "aliases": [],
+    "coordinates": [
+      101.68653,
+      3.1412
+    ],
+    "note": "National capital; Putrajaya is the administrative centre.",
+    "source": "geonames:1735161"
+  },
+  "MDV": {
+    "name": "Malé",
+    "aliases": [
+      "Male"
+    ],
+    "coordinates": [
+      73.50916,
+      4.17521
+    ],
+    "note": "",
+    "source": "geonames:1282027"
+  },
+  "MLI": {
+    "name": "Bamako",
+    "aliases": [],
+    "coordinates": [
+      -7.97522,
+      12.60915
+    ],
+    "note": "",
+    "source": "geonames:2460596"
+  },
+  "MLT": {
+    "name": "Valletta",
+    "aliases": [],
+    "coordinates": [
+      14.5148,
+      35.89968
+    ],
+    "note": "",
+    "source": "geonames:2562305"
+  },
+  "MHL": {
+    "name": "Majuro",
+    "aliases": [],
+    "coordinates": [
+      171.38027,
+      7.08971
+    ],
+    "note": "",
+    "source": "geonames:2113779"
+  },
+  "MTQ": {
+    "name": "Fort-de-France",
+    "aliases": [],
+    "coordinates": [
+      -61.07418,
+      14.60365
+    ],
+    "note": "",
+    "source": "geonames:3570675"
+  },
+  "MRT": {
+    "name": "Nouakchott",
+    "aliases": [],
+    "coordinates": [
+      -15.9785,
+      18.08581
+    ],
+    "note": "",
+    "source": "geonames:2377450"
+  },
+  "MUS": {
+    "name": "Port Louis",
+    "aliases": [],
+    "coordinates": [
+      57.49889,
+      -20.16194
+    ],
+    "note": "",
+    "source": "geonames:934154"
+  },
+  "MYT": {
+    "name": "Mamoudzou",
+    "aliases": [],
+    "coordinates": [
+      45.22878,
+      -12.78234
+    ],
+    "note": "",
+    "source": "geonames:921815"
+  },
+  "MEX": {
+    "name": "Mexico City",
+    "aliases": [
+      "Ciudad de Mexico",
+      "Mexico City"
+    ],
+    "coordinates": [
+      -99.12766,
+      19.42847
+    ],
+    "note": "",
+    "source": "geonames:3530597"
+  },
+  "MDA": {
+    "name": "Chișinău",
+    "aliases": [
+      "Chisinau"
+    ],
+    "coordinates": [
+      28.85938,
+      47.00902
+    ],
+    "note": "",
+    "source": "geonames:618426"
+  },
+  "MCO": {
+    "name": "Monaco",
+    "aliases": [],
+    "coordinates": [
+      7.42145,
+      43.73718
+    ],
+    "note": "",
+    "source": "geonames:2993458"
+  },
+  "MNG": {
+    "name": "Ulaanbaatar",
+    "aliases": [],
+    "coordinates": [
+      106.91467,
+      47.918619
+    ],
+    "note": "",
+    "source": "natural-earth:1159150781"
+  },
+  "MNE": {
+    "name": "Podgorica",
+    "aliases": [],
+    "coordinates": [
+      19.26309,
+      42.44124
+    ],
+    "note": "",
+    "source": "geonames:3193044"
+  },
+  "MSR": {
+    "name": "Brades",
+    "aliases": [],
+    "coordinates": [
+      -62.21058,
+      16.79183
+    ],
+    "note": "De facto administrative centre; Plymouth remains the official capital.",
+    "source": "geonames:7266440"
+  },
+  "MAR": {
+    "name": "Rabat",
+    "aliases": [],
+    "coordinates": [
+      -6.83255,
+      34.01325
+    ],
+    "note": "",
+    "source": "geonames:2538475"
+  },
+  "MOZ": {
+    "name": "Maputo",
+    "aliases": [],
+    "coordinates": [
+      32.58322,
+      -25.96553
+    ],
+    "note": "",
+    "source": "geonames:1040652"
+  },
+  "MMR": {
+    "name": "Naypyidaw",
+    "aliases": [],
+    "coordinates": [
+      96.116673,
+      19.768503
+    ],
+    "note": "",
+    "source": "natural-earth:1159151179"
+  },
+  "NAM": {
+    "name": "Windhoek",
+    "aliases": [],
+    "coordinates": [
+      17.08323,
+      -22.55941
+    ],
+    "note": "",
+    "source": "geonames:3352136"
+  },
+  "NRU": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "No official capital. Yaren is the government district, not a designated capital.",
+    "source": null
+  },
+  "NPL": {
+    "name": "Kathmandu",
+    "aliases": [],
+    "coordinates": [
+      85.3206,
+      27.70169
+    ],
+    "note": "",
+    "source": "geonames:1283240"
+  },
+  "NLD": {
+    "name": "Amsterdam",
+    "aliases": [],
+    "coordinates": [
+      4.88969,
+      52.37403
+    ],
+    "note": "Constitutional capital; The Hague is the seat of government.",
+    "source": "geonames:2759794"
+  },
+  "NCL": {
+    "name": "Nouméa",
+    "aliases": [
+      "Noumea"
+    ],
+    "coordinates": [
+      166.44884,
+      -22.27407
+    ],
+    "note": "",
+    "source": "geonames:2139521"
+  },
+  "NZL": {
+    "name": "Wellington",
+    "aliases": [],
+    "coordinates": [
+      174.77557,
+      -41.28664
+    ],
+    "note": "",
+    "source": "geonames:2179537"
+  },
+  "NIC": {
+    "name": "Managua",
+    "aliases": [],
+    "coordinates": [
+      -86.2504,
+      12.13282
+    ],
+    "note": "",
+    "source": "geonames:3617763"
+  },
+  "NER": {
+    "name": "Niamey",
+    "aliases": [],
+    "coordinates": [
+      2.1098,
+      13.51366
+    ],
+    "note": "",
+    "source": "geonames:2440485"
+  },
+  "NGA": {
+    "name": "Abuja",
+    "aliases": [],
+    "coordinates": [
+      7.49508,
+      9.05785
+    ],
+    "note": "",
+    "source": "geonames:2352778"
+  },
+  "NIU": {
+    "name": "Alofi",
+    "aliases": [],
+    "coordinates": [
+      -169.91957,
+      -19.05294
+    ],
+    "note": "",
+    "source": "geonames:4036284"
+  },
+  "NFK": {
+    "name": "Kingston",
+    "aliases": [],
+    "coordinates": [
+      167.96628,
+      -29.05459
+    ],
+    "note": "",
+    "source": "geonames:2161314"
+  },
+  "PRK": {
+    "name": "Pyongyang",
+    "aliases": [],
+    "coordinates": [
+      125.75432,
+      39.03385
+    ],
+    "note": "",
+    "source": "geonames:1871859"
+  },
+  "MKD": {
+    "name": "Skopje",
+    "aliases": [],
+    "coordinates": [
+      21.43141,
+      41.99646
+    ],
+    "note": "",
+    "source": "geonames:785842"
+  },
+  "MNP": {
+    "name": "Saipan",
+    "aliases": [],
+    "coordinates": [
+      145.7545,
+      15.21233
+    ],
+    "note": "",
+    "source": "geonames:7828758"
+  },
+  "NOR": {
+    "name": "Oslo",
+    "aliases": [],
+    "coordinates": [
+      10.74609,
+      59.91273
+    ],
+    "note": "",
+    "source": "geonames:3143244"
+  },
+  "OMN": {
+    "name": "Muscat",
+    "aliases": [],
+    "coordinates": [
+      58.40778,
+      23.58413
+    ],
+    "note": "",
+    "source": "geonames:287286"
+  },
+  "PAK": {
+    "name": "Islamabad",
+    "aliases": [],
+    "coordinates": [
+      73.04329,
+      33.72148
+    ],
+    "note": "",
+    "source": "geonames:1176615"
+  },
+  "PLW": {
+    "name": "Ngerulmud",
+    "aliases": [],
+    "coordinates": [
+      134.6238,
+      7.50077
+    ],
+    "note": "National capital; Melekeok is the surrounding state, not the quiz city.",
+    "source": "geonames:8063361"
+  },
+  "PSX": {
+    "name": "Ramallah",
+    "aliases": [],
+    "coordinates": [
+      35.206209,
+      31.902945
+    ],
+    "note": "Administrative-seat quiz convention; East Jerusalem is claimed as capital. No sovereignty determination.",
+    "source": "natural-earth:1159121947"
+  },
+  "PAN": {
+    "name": "Panama City",
+    "aliases": [],
+    "coordinates": [
+      -79.51973,
+      8.9936
+    ],
+    "note": "",
+    "source": "geonames:3703443"
+  },
+  "PNG": {
+    "name": "Port Moresby",
+    "aliases": [],
+    "coordinates": [
+      147.15089,
+      -9.47723
+    ],
+    "note": "",
+    "source": "geonames:2088122"
+  },
+  "PRY": {
+    "name": "Asunción",
+    "aliases": [
+      "Asuncion"
+    ],
+    "coordinates": [
+      -57.647,
+      -25.28646
+    ],
+    "note": "",
+    "source": "geonames:3439389"
+  },
+  "CHN": {
+    "name": "Beijing",
+    "aliases": [],
+    "coordinates": [
+      116.39723,
+      39.9075
+    ],
+    "note": "",
+    "source": "geonames:1816670"
+  },
+  "PER": {
+    "name": "Lima",
+    "aliases": [],
+    "coordinates": [
+      -77.02824,
+      -12.04318
+    ],
+    "note": "",
+    "source": "geonames:3936456"
+  },
+  "PHL": {
+    "name": "Manila",
+    "aliases": [],
+    "coordinates": [
+      120.9822,
+      14.6042
+    ],
+    "note": "",
+    "source": "geonames:1701668"
+  },
+  "PCN": {
+    "name": "Adamstown",
+    "aliases": [],
+    "coordinates": [
+      -130.10147,
+      -25.06597
+    ],
+    "note": "",
+    "source": "geonames:4030723"
+  },
+  "POL": {
+    "name": "Warsaw",
+    "aliases": [],
+    "coordinates": [
+      21.01178,
+      52.22977
+    ],
+    "note": "",
+    "source": "geonames:756135"
+  },
+  "PRT": {
+    "name": "Lisbon",
+    "aliases": [],
+    "coordinates": [
+      -9.1498,
+      38.72509
+    ],
+    "note": "",
+    "source": "geonames:2267057"
+  },
+  "PRI": {
+    "name": "San Juan",
+    "aliases": [],
+    "coordinates": [
+      -66.10572,
+      18.46633
+    ],
+    "note": "",
+    "source": "geonames:4568127"
+  },
+  "QAT": {
+    "name": "Doha",
+    "aliases": [],
+    "coordinates": [
+      51.53096,
+      25.28545
+    ],
+    "note": "",
+    "source": "geonames:290030"
+  },
+  "COG": {
+    "name": "Brazzaville",
+    "aliases": [],
+    "coordinates": [
+      15.28318,
+      -4.26613
+    ],
+    "note": "",
+    "source": "geonames:2260535"
+  },
+  "REU": {
+    "name": "Saint-Denis",
+    "aliases": [],
+    "coordinates": [
+      55.4504,
+      -20.88231
+    ],
+    "note": "",
+    "source": "geonames:935264"
+  },
+  "ROU": {
+    "name": "Bucharest",
+    "aliases": [],
+    "coordinates": [
+      26.10626,
+      44.43225
+    ],
+    "note": "",
+    "source": "geonames:683506"
+  },
+  "RUS": {
+    "name": "Moscow",
+    "aliases": [],
+    "coordinates": [
+      37.61781,
+      55.75204
+    ],
+    "note": "",
+    "source": "geonames:524901"
+  },
+  "RWA": {
+    "name": "Kigali",
+    "aliases": [],
+    "coordinates": [
+      30.05885,
+      -1.94995
+    ],
+    "note": "",
+    "source": "geonames:202061"
+  },
+  "BLM": {
+    "name": "Gustavia",
+    "aliases": [],
+    "coordinates": [
+      -62.851,
+      17.895
+    ],
+    "note": "",
+    "source": "geonames:3579132"
+  },
+  "SHN": {
+    "name": "Jamestown",
+    "aliases": [],
+    "coordinates": [
+      -5.71816,
+      -15.92488
+    ],
+    "note": "",
+    "source": "geonames:3370903"
+  },
+  "KNA": {
+    "name": "Basseterre",
+    "aliases": [],
+    "coordinates": [
+      -62.72499,
+      17.2955
+    ],
+    "note": "",
+    "source": "geonames:3575551"
+  },
+  "LCA": {
+    "name": "Castries",
+    "aliases": [],
+    "coordinates": [
+      -61.00614,
+      13.9957
+    ],
+    "note": "",
+    "source": "geonames:3576812"
+  },
+  "MAF": {
+    "name": "Marigot",
+    "aliases": [],
+    "coordinates": [
+      -63.08302,
+      18.06819
+    ],
+    "note": "",
+    "source": "geonames:3578851"
+  },
+  "SPM": {
+    "name": "Saint-Pierre",
+    "aliases": [],
+    "coordinates": [
+      -56.1773,
+      46.77914
+    ],
+    "note": "",
+    "source": "geonames:3424934"
+  },
+  "VCT": {
+    "name": "Kingstown",
+    "aliases": [],
+    "coordinates": [
+      -61.22742,
+      13.15527
+    ],
+    "note": "",
+    "source": "geonames:3577887"
+  },
+  "WSM": {
+    "name": "Apia",
+    "aliases": [],
+    "coordinates": [
+      -171.76666,
+      -13.83333
+    ],
+    "note": "",
+    "source": "geonames:4035413"
+  },
+  "SMR": {
+    "name": "San Marino",
+    "aliases": [],
+    "coordinates": [
+      12.44639,
+      43.93667
+    ],
+    "note": "",
+    "source": "geonames:3168070"
+  },
+  "STP": {
+    "name": "São Tomé",
+    "aliases": [
+      "Sao Tome"
+    ],
+    "coordinates": [
+      6.7299,
+      0.33756
+    ],
+    "note": "",
+    "source": "geonames:2410763"
+  },
+  "SAU": {
+    "name": "Riyadh",
+    "aliases": [],
+    "coordinates": [
+      46.72185,
+      24.68773
+    ],
+    "note": "",
+    "source": "geonames:108410"
+  },
+  "SEN": {
+    "name": "Dakar",
+    "aliases": [],
+    "coordinates": [
+      -17.44406,
+      14.6937
+    ],
+    "note": "",
+    "source": "geonames:2253354"
+  },
+  "SRB": {
+    "name": "Belgrade",
+    "aliases": [],
+    "coordinates": [
+      20.46513,
+      44.80401
+    ],
+    "note": "",
+    "source": "geonames:792680"
+  },
+  "SYC": {
+    "name": "Victoria",
+    "aliases": [],
+    "coordinates": [
+      55.45501,
+      -4.62001
+    ],
+    "note": "",
+    "source": "geonames:241131"
+  },
+  "KAS": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "Disputed area without an established capital.",
+    "source": null
+  },
+  "SLE": {
+    "name": "Freetown",
+    "aliases": [],
+    "coordinates": [
+      -13.2356,
+      8.48714
+    ],
+    "note": "",
+    "source": "geonames:2409306"
+  },
+  "SGP": {
+    "name": "Singapore",
+    "aliases": [],
+    "coordinates": [
+      103.85007,
+      1.28967
+    ],
+    "note": "",
+    "source": "geonames:1880252"
+  },
+  "SXM": {
+    "name": "Philipsburg",
+    "aliases": [],
+    "coordinates": [
+      -63.04582,
+      18.026
+    ],
+    "note": "",
+    "source": "geonames:3513392"
+  },
+  "SVK": {
+    "name": "Bratislava",
+    "aliases": [],
+    "coordinates": [
+      17.10674,
+      48.14816
+    ],
+    "note": "",
+    "source": "geonames:3060972"
+  },
+  "SVN": {
+    "name": "Ljubljana",
+    "aliases": [],
+    "coordinates": [
+      14.50513,
+      46.05108
+    ],
+    "note": "",
+    "source": "geonames:3196359"
+  },
+  "SLB": {
+    "name": "Honiara",
+    "aliases": [],
+    "coordinates": [
+      159.95,
+      -9.43333
+    ],
+    "note": "",
+    "source": "geonames:2108502"
+  },
+  "SOM": {
+    "name": "Mogadishu",
+    "aliases": [],
+    "coordinates": [
+      45.34375,
+      2.03711
+    ],
+    "note": "",
+    "source": "geonames:53654"
+  },
+  "SOL": {
+    "name": "Hargeisa",
+    "aliases": [
+      "Hargeysa"
+    ],
+    "coordinates": [
+      44.06531,
+      9.560022
+    ],
+    "note": "Hargeisa administrative-seat convention for the separate Hard roster entry. Easy uses unified Somalia.",
+    "source": "natural-earth:1159151189"
+  },
+  "ZAF": {
+    "name": "Pretoria",
+    "aliases": [],
+    "coordinates": [
+      28.18783,
+      -25.74486
+    ],
+    "note": "Administrative capital; Cape Town and Bloemfontein serve other capital functions.",
+    "source": "geonames:964137"
+  },
+  "SGS": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "No permanent civilian population or established capital.",
+    "source": null
+  },
+  "KOR": {
+    "name": "Seoul",
+    "aliases": [],
+    "coordinates": [
+      126.9784,
+      37.566
+    ],
+    "note": "",
+    "source": "geonames:1835848"
+  },
+  "SDS": {
+    "name": "Juba",
+    "aliases": [],
+    "coordinates": [
+      31.58247,
+      4.85165
+    ],
+    "note": "",
+    "source": "geonames:373303"
+  },
+  "ESP": {
+    "name": "Madrid",
+    "aliases": [],
+    "coordinates": [
+      -3.70256,
+      40.4165
+    ],
+    "note": "",
+    "source": "geonames:3117735"
+  },
+  "LKA": {
+    "name": "Sri Jayawardenepura Kotte",
+    "aliases": [
+      "Kotte",
+      "Sri Jawewardenepura Kotte",
+      "Sri Jayawardenapura Kotte",
+      "Sri Jayewardenepura Kotte"
+    ],
+    "coordinates": [
+      79.949993,
+      6.900004
+    ],
+    "note": "Legislative capital; Colombo serves other government functions.",
+    "source": "natural-earth:1159149593"
+  },
+  "SDN": {
+    "name": "Khartoum",
+    "aliases": [],
+    "coordinates": [
+      32.53241,
+      15.55177
+    ],
+    "note": "",
+    "source": "geonames:379252"
+  },
+  "SUR": {
+    "name": "Paramaribo",
+    "aliases": [],
+    "coordinates": [
+      -55.16682,
+      5.86638
+    ],
+    "note": "",
+    "source": "geonames:3383330"
+  },
+  "NSV": {
+    "name": "Longyearbyen",
+    "aliases": [],
+    "coordinates": [
+      15.64689,
+      78.22334
+    ],
+    "note": "",
+    "source": "geonames:2729907"
+  },
+  "SWE": {
+    "name": "Stockholm",
+    "aliases": [],
+    "coordinates": [
+      18.06871,
+      59.32938
+    ],
+    "note": "",
+    "source": "geonames:2673730"
+  },
+  "CHE": {
+    "name": "Bern",
+    "aliases": [],
+    "coordinates": [
+      7.44744,
+      46.94809
+    ],
+    "note": "",
+    "source": "geonames:2661552"
+  },
+  "SYR": {
+    "name": "Damascus",
+    "aliases": [],
+    "coordinates": [
+      36.29128,
+      33.5102
+    ],
+    "note": "",
+    "source": "geonames:170654"
+  },
+  "TWN": {
+    "name": "Taipei",
+    "aliases": [],
+    "coordinates": [
+      121.52639,
+      25.05306
+    ],
+    "note": "",
+    "source": "geonames:1668341"
+  },
+  "TJK": {
+    "name": "Dushanbe",
+    "aliases": [],
+    "coordinates": [
+      68.77905,
+      38.53575
+    ],
+    "note": "",
+    "source": "geonames:1221874"
+  },
+  "TZA": {
+    "name": "Dodoma",
+    "aliases": [],
+    "coordinates": [
+      35.73947,
+      -6.17221
+    ],
+    "note": "Official capital; Dar es Salaam is the former capital.",
+    "source": "geonames:160196"
+  },
+  "THA": {
+    "name": "Bangkok",
+    "aliases": [],
+    "coordinates": [
+      100.50144,
+      13.75398
+    ],
+    "note": "",
+    "source": "geonames:1609350"
+  },
+  "BHS": {
+    "name": "Nassau",
+    "aliases": [],
+    "coordinates": [
+      -77.34306,
+      25.05823
+    ],
+    "note": "",
+    "source": "geonames:3571824"
+  },
+  "GMB": {
+    "name": "Banjul",
+    "aliases": [],
+    "coordinates": [
+      -16.57803,
+      13.45274
+    ],
+    "note": "",
+    "source": "geonames:2413876"
+  },
+  "TLS": {
+    "name": "Dili",
+    "aliases": [
+      "Dili"
+    ],
+    "coordinates": [
+      125.57361,
+      -8.55861
+    ],
+    "note": "",
+    "source": "geonames:1645457"
+  },
+  "TGO": {
+    "name": "Lomé",
+    "aliases": [
+      "Lome"
+    ],
+    "coordinates": [
+      1.22154,
+      6.12874
+    ],
+    "note": "",
+    "source": "geonames:2365267"
+  },
+  "TKL": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "No single official capital; the atolls have separate administrative centres.",
+    "source": null
+  },
+  "TON": {
+    "name": "Nuku'alofa",
+    "aliases": [],
+    "coordinates": [
+      -175.20114,
+      -21.13683
+    ],
+    "note": "",
+    "source": "geonames:4032402"
+  },
+  "TTO": {
+    "name": "Port-of-Spain",
+    "aliases": [
+      "Port of Spain"
+    ],
+    "coordinates": [
+      -61.51889,
+      10.66668
+    ],
+    "note": "",
+    "source": "geonames:3573890"
+  },
+  "TUN": {
+    "name": "Tunis",
+    "aliases": [],
+    "coordinates": [
+      10.16579,
+      36.81897
+    ],
+    "note": "",
+    "source": "geonames:2464470"
+  },
+  "TUR": {
+    "name": "Ankara",
+    "aliases": [],
+    "coordinates": [
+      32.85427,
+      39.91987
+    ],
+    "note": "",
+    "source": "geonames:323786"
+  },
+  "CYN": {
+    "name": "Nicosia",
+    "aliases": [],
+    "coordinates": [
+      33.35397,
+      35.17284
+    ],
+    "note": "Northern Nicosia administrative-seat convention for the separate Hard roster entry. No sovereignty determination.",
+    "source": "geonames:146268"
+  },
+  "TKM": {
+    "name": "Ashgabat",
+    "aliases": [],
+    "coordinates": [
+      58.38333,
+      37.95
+    ],
+    "note": "",
+    "source": "geonames:162183"
+  },
+  "TCA": {
+    "name": "Cockburn Town",
+    "aliases": [],
+    "coordinates": [
+      -71.14188,
+      21.46122
+    ],
+    "note": "",
+    "source": "geonames:3576994"
+  },
+  "TUV": {
+    "name": "Funafuti",
+    "aliases": [],
+    "coordinates": [
+      179.19417,
+      -8.52425
+    ],
+    "note": "",
+    "source": "geonames:2110394"
+  },
+  "UGA": {
+    "name": "Kampala",
+    "aliases": [],
+    "coordinates": [
+      32.58219,
+      0.31628
+    ],
+    "note": "",
+    "source": "geonames:232422"
+  },
+  "UKR": {
+    "name": "Kyiv",
+    "aliases": [
+      "Kiev",
+      "Kyiv"
+    ],
+    "coordinates": [
+      30.5238,
+      50.45466
+    ],
+    "note": "",
+    "source": "geonames:703448"
+  },
+  "ARE": {
+    "name": "Abu Dhabi",
+    "aliases": [],
+    "coordinates": [
+      54.39696,
+      24.45118
+    ],
+    "note": "",
+    "source": "geonames:292968"
+  },
+  "GBR": {
+    "name": "London",
+    "aliases": [],
+    "coordinates": [
+      -0.12574,
+      51.50853
+    ],
+    "note": "",
+    "source": "geonames:2643743"
+  },
+  "USA": {
+    "name": "Washington,  D.C.",
+    "aliases": [
+      "Washington",
+      "Washington D.C.",
+      "Washington DC",
+      "Washington, D.C."
+    ],
+    "coordinates": [
+      -77.011364,
+      38.901495
+    ],
+    "note": "",
+    "source": "natural-earth:1159151573"
+  },
+  "VIR": {
+    "name": "Charlotte Amalie",
+    "aliases": [],
+    "coordinates": [
+      -64.9307,
+      18.3419
+    ],
+    "note": "",
+    "source": "geonames:4795467"
+  },
+  "URY": {
+    "name": "Montevideo",
+    "aliases": [],
+    "coordinates": [
+      -56.18816,
+      -34.90328
+    ],
+    "note": "",
+    "source": "geonames:3441575"
+  },
+  "UZB": {
+    "name": "Tashkent",
+    "aliases": [],
+    "coordinates": [
+      69.21627,
+      41.26465
+    ],
+    "note": "",
+    "source": "geonames:1512569"
+  },
+  "VUT": {
+    "name": "Port Vila",
+    "aliases": [
+      "Port-Vila"
+    ],
+    "coordinates": [
+      168.31366,
+      -17.73648
+    ],
+    "note": "",
+    "source": "geonames:2135171"
+  },
+  "VAT": {
+    "name": "Vatican City",
+    "aliases": [],
+    "coordinates": [
+      12.45414,
+      41.90268
+    ],
+    "note": "",
+    "source": "geonames:6691831"
+  },
+  "VEN": {
+    "name": "Caracas",
+    "aliases": [],
+    "coordinates": [
+      -66.87919,
+      10.48801
+    ],
+    "note": "",
+    "source": "geonames:3646738"
+  },
+  "VNM": {
+    "name": "Hanoi",
+    "aliases": [],
+    "coordinates": [
+      105.84117,
+      21.0245
+    ],
+    "note": "",
+    "source": "geonames:1581130"
+  },
+  "WLF": {
+    "name": "Paris",
+    "aliases": [],
+    "coordinates": [
+      2.3488,
+      48.85341
+    ],
+    "note": "",
+    "source": "geonames:2988507"
+  },
+  "SAH": {
+    "name": null,
+    "aliases": [],
+    "coordinates": null,
+    "note": "No unambiguous single capital under this quiz convention; competing claims require separate treatment.",
+    "source": null
+  },
+  "YEM": {
+    "name": "Sanaa",
+    "aliases": [],
+    "coordinates": [
+      44.20646,
+      15.35452
+    ],
+    "note": "",
+    "source": "geonames:71137"
+  },
+  "ZMB": {
+    "name": "Lusaka",
+    "aliases": [],
+    "coordinates": [
+      28.28713,
+      -15.40669
+    ],
+    "note": "",
+    "source": "geonames:909137"
+  },
+  "ZWE": {
+    "name": "Harare",
+    "aliases": [],
+    "coordinates": [
+      31.05337,
+      -17.82772
+    ],
+    "note": "",
+    "source": "geonames:890299"
+  }
+}
