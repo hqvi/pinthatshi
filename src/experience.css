@@ -933,11 +933,11 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 @media(max-width:899px) { :is(.screen-philippines,.screen-flags,.screen-capitals) .variant-layout > .map-stage { display:none; } :is(.screen-philippines,.screen-flags,.screen-capitals):not(.screen-play) .area-layout { display:block; } :is(.screen-philippines,.screen-flags,.screen-capitals):not(.screen-play) .area-panel { min-height:calc(100dvh - 28px); } }
 
 /* Scope cards retain the Countries gutters inside the shared mode-selector shell. */
-:is(.screen-philippines,.screen-flags,.screen-capitals) .continent-section { padding:0 24px; }
-:is(.screen-philippines,.screen-flags,.screen-capitals) .overview-note { margin:0;padding:0 24px 24px; }
+:is(.screen-philippines,.screen-flags,.screen-capitals,.screen-subdivisions) .continent-section { padding:0 24px; }
+:is(.screen-philippines,.screen-flags,.screen-capitals,.screen-subdivisions) .overview-note { margin:0;padding:0 24px 24px; }
 @media(max-width:899px) {
- :is(.screen-philippines,.screen-flags,.screen-capitals) .continent-section { padding:0 16px; }
- :is(.screen-philippines,.screen-flags,.screen-capitals) .overview-note { padding:0 16px 16px; }
+ :is(.screen-philippines,.screen-flags,.screen-capitals,.screen-subdivisions) .continent-section { padding:0 16px; }
+ :is(.screen-philippines,.screen-flags,.screen-capitals,.screen-subdivisions) .overview-note { padding:0 16px 16px; }
 }
 
 /* Flags use the existing paper, buttons and responsive round layout. */
@@ -1032,4 +1032,12 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
  .expedition-title h1 { font-size:28px;margin-bottom:4px; }
  .expedition-title p { margin-top:4px; }
  .expedition-dock { margin-top:0; }
+}
+
+
+/* Phone flag typing uses the flag itself as the visual prompt, including above the keyboard. */
+@media(max-width:899px) {
+ .flag-only-round .flag-only-stage { position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,24px);background:var(--paper-texture),var(--sheet); }
+ .flag-only-round .flag-only-stage .quiz-flag { width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain; }
+ .screen-flags .flag-only-round .question-block { padding-right:12px; }
 }

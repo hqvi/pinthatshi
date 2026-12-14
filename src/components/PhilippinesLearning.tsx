@@ -27,6 +27,7 @@ export function PhilippinesLearning(props:Props){return <SubdivisionPackLearning
 export function SubdivisionPackLearning({onBack,onMenu,externallyPaused,routePath='/philippines?',onChangeCountry,pack}:Props&{pack:SubdivisionPack}){
  const [setup,setSetup]=useState(()=>readSetup(pack)),[data,setData]=useState<Geography>(),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0);
  const level=pack.levels.find(level=>level.id===setup.level)??pack.levels[0];
+ useEffect(()=>{document.querySelector('.screen-subdivisions .area-scroll, .screen-philippines .area-scroll')?.scrollTo(0,0);},[setup.step,setup.level,pack.countryId]);
  const info=useMemo(()=>pack.adapter==='generic'?{country:pack.countryId,name:pack.name,level:level.id,version:pack.version!,wrapLongitude:pack.wrapLongitude,noun:level.noun!,plural:level.plural!,attribution:pack.attribution!}:undefined,[pack,level]);
  const [phone,setPhone]=useState(()=>matchMedia('(max-width:899px)').matches);
  useEffect(()=>{const sync=()=>setSetup(readSetup(pack));window.addEventListener('hashchange',sync);const q=matchMedia('(max-width:899px)'),resize=()=>setPhone(q.matches);q.addEventListener('change',resize);return()=>{window.removeEventListener('hashchange',sync);q.removeEventListener('change',resize);};},[]);

@@ -1,3 +1,4 @@
+import { overviewZoomFloor } from '../map/overview-zoom';
 import {pinResultLine} from '../game/map-feedback';
 import {resolvedCapitalPoints} from '../game/capitals';
 import { applyPlaceState } from '../map/feature-state';
@@ -72,7 +73,12 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
     if (area.level === 'world') map.easeTo({ center, zoom: base, duration: animate ? duration() : 0 });
     else {
       const bounds = data ? framing(data, area, new Set(data.features.filter(feature => inScope(feature.properties, area, expanded)).map(feature => feature.properties.id))) : area.bounds;
-      map.fitBounds([[bounds[0], Math.max(-85,bounds[1])],[bounds[2],Math.min(85,bounds[3])]], { padding: Math.min(map.getContainer().clientWidth,map.getContainer().clientHeight) * .23, maxZoom: 12, duration: animate ? duration() : 0 });
+      const box: [[number,number],[number,number]] = [[bounds[0], Math.max(-85,bounds[1])],[bounds[2],Math.min(85,bounds[3])]];
+      const padding = Math.min(map.getContainer().clientWidth,map.getContainer().clientHeight) * .23;
+      map.setMinZoom(-1);
+      const camera = map.cameraForBounds(box, {padding, maxZoom:12});
+      map.setMinZoom(overviewZoomFloor(camera?.zoom));
+      map.fitBounds(box, { padding, maxZoom: 12, duration: animate ? duration() : 0 });
     }
     return;
   }
@@ -86,13 +92,20 @@ function fitArea(map: LibreMap, area: Area, animate = true, data?: Geography | n
     const middleY = (mercatorY(-60) + mercatorY(85)) / 2;
     // Mercator clamps its camera to the equator when the viewport is taller than
     // the projected world. Offset the optical center to center the land bounds.
-    map.easeTo({center:[0,0],zoom:Math.max(minimum,Math.log2(Math.max(1,scale)/512)),padding:{top:Math.max(0,2*scale*(.5-middleY)),bottom:0,left:0,right:0},bearing:0,pitch:0,duration:animate ? duration() : 0});
+    const fittedZoom = Math.max(minimum,Math.log2(Math.max(1,scale)/512));
+    map.setMinZoom(overviewZoomFloor(fittedZoom));
+    map.easeTo({center:[0,0],zoom:fittedZoom,padding:{top:Math.max(0,2*scale*(.5-middleY)),bottom:0,left:0,right:0},bearing:0,pitch:0,duration:animate ? duration() : 0});
     return;
   }
   const bounds=data?framing(data,area,new Set(data.features.filter(f=>inScope(f.properties,area,expanded)).map(f=>f.properties.id))):area.bounds;
   const [west, south, east, north] = bounds;
   const small = map.getContainer().clientWidth < 500;
-  map.fitBounds([[west, Math.max(-85, south)], [east, Math.min(85, north)]], { padding: small ? 32 : 45, maxZoom: 6, duration: animate ? duration() : 0 });
+  const box: [[number,number],[number,number]] = [[west, Math.max(-85, south)], [east, Math.min(85, north)]];
+  const padding = Math.min(small ? 32 : 45, map.getContainer().clientHeight * .15);
+  map.setMinZoom(-1);
+  const camera = map.cameraForBounds(box, {padding, maxZoom:6});
+  map.setMinZoom(overviewZoomFloor(camera?.zoom));
+  map.fitBounds(box, { padding, maxZoom: 6, duration: animate ? duration() : 0 });
 }
 
 export const InteractiveAtlas = memo(function InteractiveAtlas({ pinFeedback, focusId, reliefIds, interaction = 'pin', background = false, highlightedId, area, expanded, selection, onSelect, easySelection = true, mode = 'explore', answered = noAnswers, assisted = noAnswers, wrong, targetId, complete = false, capture = true, hintId, fitRequest = 0, onReady, onSnapshot }: Props) {

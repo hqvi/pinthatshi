@@ -92,3 +92,7 @@ Worldwide Subdivisions (13 December 2026): [country-first plan](world-subdivisio
 
 
 Subdivision architecture: `src/data/subdivision-packs.ts` is the availability registry; `SubdivisionPackLearning` in `PhilippinesLearning.tsx` shares the existing setup across the legacy PH adapter and generic packs. `src/map/subdivision-game.ts` lazily loads reviewed local geometry, retaining at most two pack/level promises. `scripts/import-subdivisions.py` consumes checksum-pinned local files with reviewed manifests under `scripts/subdivision-sources/`. Shapely is an import-time tool only. Do not enable countries merely because geoBoundaries lists coverage. Canada source metadata has an age discrepancy and a Quebec ISO error documented in the audit; do not silently change the pack version or IDs.
+
+## Deferred sidebar preference — 13 December 2026
+
+The owner questioned the full country-list sidebar and suggested showing only recently played countries or favorites. Keep this as a later design task; do not change the picker/sidebar contents during the current layout, zoom-limit and mobile flag-typing fixes. The owner explicitly requested bug fixes first and no additional country expansion in this pass.
