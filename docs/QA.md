@@ -341,3 +341,16 @@ Downloaded and visually inspected postcard-only PNGs for all three: 1000×670, o
 Final automated checks: **125 tests passed; production build passed**. New regressions verify all three target counts, neutral DC and territory exclusion, six Papua provinces, unique IDs and unambiguous aliases, pinned output checksums, d3 winding, polygon retention and the short longitude framing interval. The existing large-map-chunk warning remains. New data files are lazy assets, not included eagerly on Home. File-size measurements and licences are in [the source audit](subdivision-data.md).
 
 Native phone keyboard/audio/sharing, exhaustive visual combinations and map FPS remain unverified. This batch adds three real playable packs; it does not claim every country worldwide is complete. The Subdivisions branch has not been promoted to production.
+
+## Final layout QA and progress-bar overflow — 14 December 2026
+
+Local in-app browser checks used an 800×654 window and a same-origin iframe harness at 390×560, 390×360, 790×470 and 1000×640 CSS pixels. This is viewport emulation, not native browser zoom or a handset.
+
+- USA, UK and Indonesia setup maps fit their complete geometry; USA Find at 790×470 kept Alaska, Hawaii and the full map above HINT/SKIP with no page overflow.
+- Subdivision scope cards kept 16px phone gutters at 390px and 24px desktop gutters at 1000px; the panel scrolled internally at 790×470 without page overflow.
+- Mobile Flags at 390×560 and a 390×360 focused/typing state showed only the flag: no map canvas, and the input, Lock in, HINT and SKIP stayed inside the viewport. The shorter state was produced by iframe resizing plus programmatic focus; no physical keyboard was involved.
+- Desktop Flags at 1000×640 retained the map and flag prompt.
+
+The audit found `.scope-progress progress` inheriting `position:absolute` from the hidden top-bar progress rule together with `width:100%`, giving a 1409px document width at 1000px. Main progress styling now targets `.question-block > progress`, and the top-bar accessibility progress keeps its hidden 1px box. Document width returned to 1000px with no horizontal overflow.
+
+127 tests and the production build pass after the CSS correction. Native keyboard, audio, share sheet, native 150% browser zoom and device FPS remain unverified.

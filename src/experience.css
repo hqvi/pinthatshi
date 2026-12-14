@@ -253,11 +253,11 @@ button:disabled, .button:disabled {
 .round-home,.home-control { min-width:36px; min-height:36px; background:var(--sheet); border:1px solid var(--ink); color:var(--ink); font-size:24px; }
 .outline-stage .hint-silhouette { position:static; inset:auto; transform:none; align-self:stretch; justify-self:stretch; width:100%; height:100%; min-height:0; }
 .typing-layout .clock-readout { gap:6px; }
-.typing-layout progress { width:100%; height:8px; border:1px solid var(--pencil); border-radius:0; accent-color:#b8322b; }
-.typing-layout progress { appearance:none; background:#eadcb7; }
-.typing-layout progress::-webkit-progress-bar { background:#eadcb7; }
-.typing-layout progress::-webkit-progress-value { background:#b8322b; }
-.typing-layout progress::-moz-progress-bar { background:#b8322b; }
+.typing-layout .question-block > progress { width:100%; height:8px; border:1px solid var(--pencil); border-radius:0; accent-color:#b8322b; }
+.typing-layout .question-block > progress { appearance:none; background:#eadcb7; }
+.typing-layout .question-block > progress::-webkit-progress-bar { background:#eadcb7; }
+.typing-layout .question-block > progress::-webkit-progress-value { background:#b8322b; }
+.typing-layout .question-block > progress::-moz-progress-bar { background:#b8322b; }
 .clock-readout { display:grid; grid-template-columns:auto 1fr; grid-template-rows:13px 23px; align-content:center; column-gap:6px; padding:3px 8px; min-width:100px; flex-shrink:0; }
 .clock-readout > .eyebrow,.clock-readout > span { grid-column:1; grid-row:1; margin:0; font-size:12.5px; line-height:13px; }
 .clock-readout strong { grid-column:1 / -1; grid-row:2; white-space:nowrap; }
@@ -985,7 +985,7 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 }
 
 .scope-progress { display:grid;grid-template-columns:auto minmax(24px,1fr);gap:2px 6px;align-items:center;font:14px/16px VT323,monospace; }
-.scope-progress progress { display:block;width:100%;height:5px; }
+.scope-progress progress { display:block; }
 
 /* The country picker keeps a usable map above search on phones. Shared paper and controls remain unchanged. */
 .subdivision-search { display:grid;gap:6px; }
