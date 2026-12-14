@@ -354,3 +354,5 @@ Local in-app browser checks used an 800×654 window and a same-origin iframe har
 The audit found `.scope-progress progress` inheriting `position:absolute` from the hidden top-bar progress rule together with `width:100%`, giving a 1409px document width at 1000px. Main progress styling now targets `.question-block > progress`, and the top-bar accessibility progress keeps its hidden 1px box. Document width returned to 1000px with no horizontal overflow.
 
 127 tests and the production build pass after the CSS correction. Native keyboard, audio, share sheet, native 150% browser zoom and device FPS remain unverified.
+
+The branch was fast-forwarded to main as `51e3a53` and pushed without rewriting history. [Main CI](https://github.com/hqvi/pinthatshi/actions/runs/49271748465) passed, and Vercel production reported success for the same SHA. Production smoke checks confirmed five playable countries in the picker and a USA Find round at a 1000px viewport with map visible and no horizontal overflow.
