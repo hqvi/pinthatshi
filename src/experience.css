@@ -948,6 +948,10 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
 .flag-choices { width:100%;flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px; }
 .flag-choice { width:100%;display:grid;place-items:center;min-width:0;height:96px;padding:10px; }
 .flag-choice .quiz-flag { width:100%;height:72px;max-height:72px;object-fit:contain; }
+.flag-choice.is-revealed { grid-column:1/-1;height:auto;min-height:132px;padding:14px 16px;gap:8px;border-color:#2e7d32;background:rgba(46,125,50,0.14);animation:flagCorrectFlash .45s ease-out;cursor:default; }
+.flag-choice.is-revealed .quiz-flag { height:88px;max-height:88px; }
+.flag-reveal-name { font-family:'Newsreader',Georgia,serif;font-size:18px;font-weight:700;line-height:1.2;color:#1b5e20;text-align:center; }
+@keyframes flagCorrectFlash { 0% { background:rgba(46,125,50,0.38);transform:scale(0.98); } 100% { background:rgba(46,125,50,0.14);transform:scale(1); } }
 .flag-answer-cue { display:none; }
 .screen-flags,[data-cursor-variant="flag"] { --game-cursor:url('./assets/controls/flag-cursor-48.png') 9 43,crosshair; }
 @media(max-width:899px){
@@ -957,6 +961,9 @@ body { background:repeating-linear-gradient(1deg,#ffffff02 0 1px,transparent 1px
  .screen-flags .flag-choices { gap:6px;margin-bottom:7px; }
  .screen-flags .flag-choice { min-height:56px;height:56px;padding:6px; }
  .screen-flags .flag-choice .quiz-flag { height:42px;max-height:42px; }
+ .screen-flags .flag-choice.is-revealed { min-height:92px;height:auto;padding:10px 12px;gap:6px; }
+ .screen-flags .flag-choice.is-revealed .quiz-flag { height:58px;max-height:58px; }
+ .screen-flags .flag-reveal-name { font-size:15px; }
  .screen-flags .keyboard-active .flag-answer-cue { display:block;position:absolute;bottom:100%;left:10px;padding:6px;background:var(--sheet);border:1px solid var(--ink); }
  .screen-flags .flag-answer-cue .quiz-flag { max-height:44px;max-width:90px; }
 }
