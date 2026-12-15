@@ -28,6 +28,9 @@ test('Flags covers every country and explicitly documents two unavailable expand
 test('every flag prompt gets four distinct non-equivalent choices with one correct design',()=>{
  for(const id of ids)for(const seed of [0,9]){const choices=flagChoices(id,ids,seed);assert.equal(choices.length,4);assert.ok(choices.includes(id));assert.equal(new Set(choices.map(flagAsset)).size,4);assert.equal(choices.filter(x=>sameFlag(x,id)).length,1);assert.deepEqual(flagChoices(id,ids,seed),choices);}
  assert.ok(!flagChoices('IDN',ids).includes('MCO'));assert.ok(!flagChoices('ROU',ids).includes('TCD'));
+ const colChoices=flagChoices('COL',ids,0);assert.ok(colChoices.includes('ECU')&&colChoices.includes('VEN'));
+ const tjk=flagChoices('TJK',ids,0).filter(x=>x!=='TJK');const kaz=flagChoices('KAZ',ids,1).filter(x=>x!=='KAZ');
+ assert.notDeepEqual(tjk.sort(),kaz.sort());
 });
 test('shared flag answers score only the selected unfinished place and remain resumable',()=>{
  let s=createSession(['FRA','GUF','DEU'],'flags:map:world',true,'shared',false,()=>.99);
