@@ -1,5 +1,7 @@
 /** Visual similarity groups for hard Flag Match distractors (ordered from most specific to broader families). */
 const SIMILAR_FLAG_GROUPS: readonly (readonly string[])[] = [
+  // Serrated / Dragon / Distinct Non-Rectangular & Maroon/Orange
+  ['BTN', 'QAT', 'BHR', 'NPL'],
   // Horizontal Yellow-Blue-Red
   ['COL', 'ECU', 'VEN'],
   // Horizontal Red-White-Blue & Red-White-Blue with emblems
